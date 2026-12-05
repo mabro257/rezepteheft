@@ -1262,7 +1262,7 @@ function setView(view, skipHistory) {
   set("#menuview", n => { n.hidden = view !== "plan"; });
   set("#viewToggle", n => { n.firstChild.nodeValue = view === "plan" ? "Rezepte" : "Essensplan"; });
   // Titel und Knopf hießen im Plan beide "Rezepte" – der Titel sagt, wo man ist.
-  set(".topbar__brand", n => { n.textContent = view === "plan" ? "Essensplan" : "Rezepte"; });
+  set(".topbar__title", n => { n.textContent = view === "plan" ? "Essensplan" : "Rezepte"; });
   document.querySelectorAll("[data-view]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.view === view)));
   $("#rail")?.classList.remove("open");
@@ -1663,7 +1663,7 @@ function scheduleNotification(timer) {
   if (!swReady || Notification?.permission !== "granted") return;
   swReady.then(reg => reg?.active?.postMessage({
     type: "timer", id: timer.id, at: timer.endsAt, label: timer.label,
-    icon: "bilder/icon-192.png",
+    icon: "icons/icon-192.png",
   })).catch(() => {});
 }
 

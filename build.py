@@ -909,6 +909,8 @@ def write_recipe_pages(recipes):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc_html(r['title'])}</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="canonical" href="{SITE_URL}/#/r/{r['id']}">
 <script type="application/ld+json">
 {json.dumps(data, ensure_ascii=False, indent=1)}
