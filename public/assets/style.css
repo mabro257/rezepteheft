@@ -1159,20 +1159,25 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .card__onmenu { background: var(--saffron); color: var(--ink); }
 
 /* ---------- Minuten-Timer in den Schritten ---------- */
-/* Nur das Logo-Grün (Tinte), kein zweiter Grünton. Bewusst zurückhaltend:
-   Schrift in Tinte auf einem Hauch Tinte, damit der Lesefluss nicht stockt –
-   die Uhr zeigt, dass man tippen kann. Laufend in Safran. */
+/* Das Logo-Grün (#141A15) ist fast schwarz – als Tönung hinter dem Text
+   wirkt es grau, als volle Fläche zu laut. Deshalb trägt nur ein kleines
+   rundes Uhr-Symbol die Farbe, voll und satt wie das Logo-Quadrat; die
+   Zeit selbst bleibt Fließtext, nur etwas kräftiger. Laufend in Safran. */
 .step__time {
-  padding: 0 5px; margin: 0; border: 0; border-radius: 5px;
-  background: rgba(20, 26, 21, .07); color: var(--ink);
-  font-weight: 500; white-space: nowrap;
+  padding: 0; margin: 0; border: 0; background: none;
+  color: var(--ink); font-weight: 600; white-space: nowrap;
   -webkit-tap-highlight-color: rgba(20, 26, 21, .15);
 }
-.step__time::after { content: " ⏱"; font-size: .78em; opacity: .55; }
-.step__time:hover { background: rgba(20, 26, 21, .13); }
-.step__time--running { background: rgba(200, 138, 5, .22); }
-.step__time--running::after { opacity: 1; }
-.step[aria-pressed="true"] .step__time { background: transparent; color: inherit; }
+.step__time::after {
+  content: ""; display: inline-block;
+  width: 1.05em; height: 1.05em; margin-left: .28em; vertical-align: -.16em;
+  border-radius: 50%;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23E8EBE3' stroke-width='1.6'/%3E%3Cpath d='M8 5.4v2.9l1.9 1.2' fill='none' stroke='%23E8EBE3' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 78% no-repeat;
+}
+.step__time:hover::after { box-shadow: 0 0 0 3px rgba(20, 26, 21, .14); }
+.step__time--running::after { background-color: var(--saffron); }
+.step[aria-pressed="true"] .step__time { color: inherit; font-weight: inherit; }
+.step[aria-pressed="true"] .step__time::after { opacity: .4; }
 /* ---------- Seitenleiste ---------- */
 .brand__word { font-family: var(--serif-display); font-weight: 700; font-size: 25px; letter-spacing: -.015em; }
 .brand__mark { width: 34px; height: 34px; border-radius: 9px; }
