@@ -20087,10 +20087,10 @@ window.RECIPES = [
   "id": "kuerbispasta",
   "title": "Kürbispasta",
   "category": "Hauptspeise",
-  "servings": 2,
+  "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Niklas",
-  "kcal": 1400,
+  "kcal": 920,
   "ingredientGroups": [
    {
     "name": "",
@@ -20130,9 +20130,9 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "1 EL",
+       "raw": "2 EL",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "EL",
        "note": ""
@@ -20152,9 +20152,9 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "½",
+       "raw": "1",
        "prefix": "",
-       "qty": 0.5,
+       "qty": 1.0,
        "qtyTo": null,
        "unit": "",
        "note": ""
@@ -20163,9 +20163,9 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "300 g",
+       "raw": "500 g",
        "prefix": "",
-       "qty": 300.0,
+       "qty": 500.0,
        "qtyTo": null,
        "unit": "g",
        "note": ""
@@ -20196,9 +20196,9 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "1 EL",
+       "raw": "2 EL",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "EL",
        "note": ""
@@ -20290,7 +20290,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 2.0,
         "qtyTo": null,
         "unit": "EL",
         "added": true
@@ -20305,7 +20305,7 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 2.0,
         "qtyTo": null,
         "unit": "EL",
         "added": true
@@ -20416,19 +20416,19 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 1400 kcal"
+    "value": "ca. 920 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "149g"
+    "value": "115g"
    },
    {
     "label": "Protein",
-    "value": "28g"
+    "value": "21g"
    },
    {
     "label": "Fett",
-    "value": "83g"
+    "value": "42g"
    }
   ],
   "nutritionNote": "pro Portion, geschätzt",
