@@ -411,11 +411,31 @@ ein fehlendes Element nie die ganze Liste verschwinden lässt.
 ### Design
 
 Bewusst kein generisches Food-Blog-Aussehen. Porzellanfarbener Grund (`#E8EBE3`),
-grünschwarze Schrift, Safran als Akzent, Basilikum und Pflaume für Kategorien.
-Drei Schriften mit klarer Aufgabenteilung: Bricolage Grotesque für Titel,
-Newsreader für Lesetext, IBM Plex Mono für Metadaten. Rezeptbilder sind
-schwarz-weiße Gravuren (Prompt-Vorlage in 6.2), ohne Bild bleibt die Karte
-rein typografisch.
+grünschwarze Tinte (`#141A15`), Safran als Akzent, Basilikum und Pflaume nur
+noch als Kategoriepunkte. Rezeptbilder sind schwarz-weiße Gravuren
+(Prompt-Vorlage in 6.2), ohne Bild bleibt die Karte rein typografisch.
+
+**Stil des Logos (Dezember 2026, Block „Stil des Logos“ am Ende von
+`style.css`):** Das Monogramm ist eine klassische Serife in Porzellan auf
+Tinte mit einem Safran-Akzent – die Oberfläche folgt dem:
+- Überschriften (Rezepttitel, Rezeptansicht, Seitenleiste, mobile Kopfzeile)
+  in **Newsreader 600/700** (`--serif-display`). Bedienelemente bleiben in
+  Bricolage Grotesque (`--display`), Metadaten in IBM Plex Mono.
+- Mobile Kopfzeile in Tinte mit Logo, Browserleiste dunkel (`theme-color`).
+- Karten mit Haarlinie statt farbigem Balken, Kategorie als kleiner Punkt,
+  Tags als kursive Unterzeile („Bowl & Salat · Ofengericht“).
+- Doppelte Linie über der Liste, „+ Rezept“ als dunkler Hauptknopf.
+- Safran nur für aktive Zustände, „geplant“ und Suchtreffer.
+- **Minuten-Timer:** Zeit als fetter Fließtext, dahinter ein kleines rundes
+  Uhr-Symbol voll im Logo-Grün (laufend Safran). Vorher als Basilikum-Schrift,
+  dann als Tinten-Fläche (zu laut) und als Tinten-Tönung (wirkte grau) –
+  Marcel wollte das Logo-Grün, aber dezent im Lesefluss.
+- Kein Kopfkasten über der Suche („Was kochen wir?“) – auf Wunsch entfernt,
+  weil er nur überscrollt wurde. Die Seite beginnt mit der Suche, die
+  `<h1>` ist nur für Screenreader da (`.sr-only`).
+- Mobil ist `.masthead` `display: contents`: Sonst klebte das Suchfeld nur
+  innerhalb des eigenen Kopfblocks und rutschte beim Suchen unter die
+  Kopfzeile (war auch vorher schon so). Kleben nur beim Suchen.
 
 **Logo (Dezember 2026):** Monogramm-„R“ mit Löffel als Schaft und
 Safranblatt, porzellanfarben auf Tinte `#141A15`. Liegt in `public/icons/`
