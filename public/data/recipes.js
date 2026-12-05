@@ -3262,7 +3262,7 @@ window.RECIPES = [
   "nutritionNote": "pro Portion, geschätzt",
   "file": "Bohnen-Frikadellen.md",
   "fresh": [],
-  "image": "",
+  "image": "bilder/bohnen-frikadellen.jpg?v=2d5c92fc",
   "tags": [
    "Meal Prep",
    "Ofengericht",
@@ -9833,7 +9833,7 @@ window.RECIPES = [
    "Ingwer",
    "Limette"
   ],
-  "image": "",
+  "image": "bilder/erdnussbutter-curry-mit-tempeh.jpg?v=9a767a3f",
   "tags": [
    "Asiatisch",
    "Pfannengericht",
@@ -20090,38 +20090,38 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Rezeptheft – von Niklas",
-  "kcal": 680,
+  "kcal": 1400,
   "ingredientGroups": [
    {
     "name": "",
     "items": [
      {
       "amount": {
-       "raw": "½",
+       "raw": "1400 g",
        "prefix": "",
-       "qty": 0.5,
+       "qty": 1400.0,
        "qtyTo": null,
-       "unit": "",
+       "unit": "g",
        "note": ""
       },
       "name": "Hokkaidokürbis"
      },
      {
       "amount": {
-       "raw": "1",
+       "raw": "2",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebeln"
      },
      {
       "amount": {
-       "raw": "3 Zehen",
+       "raw": "4 Zehen",
        "prefix": "",
-       "qty": 3.0,
+       "qty": 4.0,
        "qtyTo": null,
        "unit": "Zehen",
        "note": ""
@@ -20141,11 +20141,11 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "1 Dose",
+       "raw": "1000 ml",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 1000.0,
        "qtyTo": null,
-       "unit": "Dose",
+       "unit": "ml",
        "note": ""
       },
       "name": "Kokosmilch"
@@ -20231,9 +20231,9 @@ window.RECIPES = [
       "parts": [
        {
         "type": "amount",
-        "qty": 0.5,
+        "qty": 1400.0,
         "qtyTo": null,
-        "unit": "",
+        "unit": "g",
         "added": true
        },
        {
@@ -20246,7 +20246,7 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 2.0,
         "qtyTo": null,
         "unit": "",
         "added": true
@@ -20261,7 +20261,7 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 3.0,
+        "qty": 4.0,
         "qtyTo": null,
         "unit": "Zehen",
         "added": true
@@ -20326,9 +20326,9 @@ window.RECIPES = [
       "parts": [
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 1000.0,
         "qtyTo": null,
-        "unit": "Dose",
+        "unit": "ml",
         "added": true
        },
        {
@@ -20416,22 +20416,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 680 kcal"
+    "value": "ca. 1400 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "85g"
+    "value": "149g"
    },
    {
     "label": "Protein",
-    "value": "18g"
+    "value": "28g"
    },
    {
     "label": "Fett",
-    "value": "28g"
+    "value": "83g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro Portion, geschätzt",
   "file": "K├╝rbispasta_33810425b94281c8b031f1cfaee8df38.md",
   "fresh": [
    "Zitrone"
@@ -33579,7 +33579,7 @@ window.RECIPES = [
    "Ingwer",
    "Pilze"
   ],
-  "image": "",
+  "image": "bilder/tempeh-mit-erdnuss-karotten-und-reis.jpg?v=a2dd8463",
   "tags": [
    "Asiatisch",
    "Pfannengericht",
@@ -34122,7 +34122,7 @@ window.RECIPES = [
    "Pilze",
    "Thymian"
   ],
-  "image": "",
+  "image": "bilder/tempeh-wellington.jpg?v=f6b05683",
   "tags": [
    "Ofengericht",
    "Pfannengericht",
@@ -34600,7 +34600,7 @@ window.RECIPES = [
   "fresh": [
    "Rosmarin"
   ],
-  "image": "",
+  "image": "bilder/tempehspiesse-vom-grill.jpg?v=f3fc016e",
   "tags": [
    "Grillen",
    "Vegan"
