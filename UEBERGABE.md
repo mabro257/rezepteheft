@@ -413,9 +413,18 @@ ein fehlendes Element nie die ganze Liste verschwinden lässt.
 Bewusst kein generisches Food-Blog-Aussehen. Porzellanfarbener Grund (`#E8EBE3`),
 grünschwarze Schrift, Safran als Akzent, Basilikum und Pflaume für Kategorien.
 Drei Schriften mit klarer Aufgabenteilung: Bricolage Grotesque für Titel,
-Newsreader für Lesetext, IBM Plex Mono für Metadaten. Keine Bilder — die
-Sammlung hat keine, und leere Platzhalter sähen schlechter aus als eine
-typografische Lösung.
+Newsreader für Lesetext, IBM Plex Mono für Metadaten. Rezeptbilder sind
+schwarz-weiße Gravuren (Prompt-Vorlage in 6.2), ohne Bild bleibt die Karte
+rein typografisch.
+
+**Logo (Dezember 2026):** Monogramm-„R“ mit Löffel als Schaft und
+Safranblatt, porzellanfarben auf Tinte `#141A15`. Liegt in `public/icons/`
+als Favicon (16/32 px), Apple-Icon (180 px) und Manifest-Icons (192/512 px,
+dazu eine „maskable“-Fassung mit Rand für Android). `manifest.webmanifest`
+macht die Seite auf dem Startbildschirm zur App (`display: standalone`, ohne
+Browserleiste). Erzeugt aus dem Gemini-Entwurf: dunkles Feld ausgeschnitten,
+Ecken und Hintergrund auf exakt `#141A15` gesetzt – die Rundung macht das
+Handy selbst.
 
 ## 7. Bring!-Import
 

@@ -319,7 +319,8 @@ function renderEmpty(count) {
 function matches(r) {
   if (state.terms.length && !state.terms.every(t => alts(t).some(a => r.search.includes(a)))) return false;
   if (state.cat && r.category !== state.cat) return false;
-  if (r.time > state.maxTime) return false;
+  // Am Anschlag (120) heißt der Regler "beliebig" – dann zählen auch längere Rezepte.
+  if (state.maxTime < 120 && r.time > state.maxTime) return false;
   if (state.tags.size && ![...state.tags].every(t => (r.tags || []).includes(t))) return false;
   return true;
 }
