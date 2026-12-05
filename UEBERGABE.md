@@ -1,6 +1,6 @@
 # Rezepte-App — Übergabe und Projektwissen
 
-Stand: 84 Rezepte, live unter `rezepteheft.netlify.app`.
+Stand: 85 Rezepte, live unter `rezepteheft.netlify.app`.
 
 Dieses Dokument richtet sich an jemanden, der das Projekt zum ersten Mal sieht
 und daran weiterarbeiten soll. Es beschreibt nicht nur *was* gebaut ist, sondern

@@ -2872,6 +2872,406 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "bohnen-frikadellen",
+  "title": "Bohnen-Frikadellen",
+  "category": "Hauptspeise",
+  "servings": 2,
+  "time": 30,
+  "source": "Plantiful Heart (plantifulheart.com)",
+  "kcal": 590,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "1 Dose",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Dose",
+       "note": ""
+      },
+      "name": "Kidneybohnen (400 g)"
+     },
+     {
+      "amount": {
+       "raw": "100 g",
+       "prefix": "",
+       "qty": 100.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Haferflocken"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel"
+     },
+     {
+      "amount": {
+       "raw": "2 Zehen",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "Zehen",
+       "note": ""
+      },
+      "name": "Knoblauch"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Tomatenmark"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Senf"
+     },
+     {
+      "amount": {
+       "raw": "40 ml",
+       "prefix": "",
+       "qty": 40.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Sojasauce"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Salz und Pfeffer"
+     }
+    ]
+   },
+   {
+    "name": "Zum Braten",
+    "items": [
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Öl"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [
+   "💡 Ergibt 10–12 Frikadellen."
+  ],
+  "ingredientCount": 10,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Vorbereiten",
+      "text": "Den Ofen auf 180 °C Ober-/Unterhitze vorheizen und ein Blech mit Backpapier auslegen. Die Kidneybohnen abtropfen lassen. Die Haferflocken im Mixer zu feinem Mehl mahlen, Zwiebel und Knoblauch klein schneiden.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den Ofen auf 180 °C Ober-/Unterhitze vorheizen und ein Blech mit Backpapier auslegen. Die "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Dose",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Kidneybohnen"
+       },
+       {
+        "type": "text",
+        "value": " abtropfen lassen. Die "
+       },
+       {
+        "type": "amount",
+        "qty": 100.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Haferflocken"
+       },
+       {
+        "type": "text",
+        "value": " im Mixer zu feinem Mehl mahlen, "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " klein schneiden."
+       }
+      ]
+     },
+     {
+      "label": "Masse mixen",
+      "text": "Bohnen, Zwiebel, Knoblauch, Tomatenmark, Senf, Olivenöl und Sojasauce im Mixer zu einer festen Masse verarbeiten und mit Salz und Pfeffer abschmecken. Das Hafermehl zugeben und gründlich einarbeiten, mit dem Mixer oder von Hand.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Bohnen"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tomatenmark"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Senf"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 40.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": " im Mixer zu einer festen Masse verarbeiten und mit "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Pfeffer"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken. Das Hafermehl zugeben und gründlich einarbeiten, mit dem Mixer oder von Hand."
+       }
+      ]
+     },
+     {
+      "label": "Formen",
+      "text": "Mit angefeuchteten Händen 10–12 Frikadellen formen und auf das Blech legen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Mit angefeuchteten Händen 10–12 Frikadellen formen und auf das Blech legen."
+       }
+      ]
+     },
+     {
+      "label": "Vorbacken",
+      "text": "Die Frikadellen 5–7 Minuten im Ofen backen, damit sie Halt bekommen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die Frikadellen "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5–7 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " im Ofen backen, damit sie Halt bekommen."
+       }
+      ]
+     },
+     {
+      "label": "Braten",
+      "text": "Etwas Öl in einer Pfanne erhitzen und die Frikadellen von beiden Seiten knusprig braten. Vor dem Servieren kurz abkühlen lassen, dann werden sie fester.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Etwas "
+       },
+       {
+        "type": "item",
+        "value": "Öl"
+       },
+       {
+        "type": "text",
+        "value": " in einer Pfanne erhitzen und die Frikadellen von beiden Seiten knusprig braten. Vor dem Servieren kurz abkühlen lassen, dann werden sie fester."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Schmecken warm und kalt, zum Beispiel als Snack oder im Brötchen.",
+   "Wer es schärfer mag, mixt einen Teelöffel Sriracha unter die Masse.",
+   "Ist die Masse zu weich, noch einen Esslöffel Haferflocken oder Semmelbrösel einarbeiten.",
+   "Halten sich gekühlt 2–3 Tage und lassen sich gut vorbereiten."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 590 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "55g"
+   },
+   {
+    "label": "Protein",
+    "value": "18g"
+   },
+   {
+    "label": "Fett",
+    "value": "33g"
+   }
+  ],
+  "nutritionNote": "pro Portion, geschätzt",
+  "file": "Bohnen-Frikadellen.md",
+  "fresh": [],
+  "image": "",
+  "tags": [
+   "Meal Prep",
+   "Ofengericht",
+   "Pfannengericht",
+   "Schnell",
+   "Vegan"
+  ]
+ },
+ {
   "id": "brioche-burger-buns",
   "title": "Brioche Burger Buns",
   "category": "Backen",
