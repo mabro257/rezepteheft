@@ -1158,18 +1158,21 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .card__spec { border-top: 1px solid var(--line-soft); }
 .card__onmenu { background: var(--saffron); color: var(--ink); }
 
-/* ---------- Minuten-Timer in den Schritten: Logo-Grün als Fläche ---------- */
-/* Bisher Basilikum-Grün als Schrift – ein zweiter Grünton neben der Tinte
-   des Logos. Jetzt wie das Logo: Porzellan auf Tinte, laufend in Safran. */
+/* ---------- Minuten-Timer in den Schritten ---------- */
+/* Nur das Logo-Grün (Tinte), kein zweiter Grünton. Bewusst zurückhaltend:
+   Schrift in Tinte auf einem Hauch Tinte, damit der Lesefluss nicht stockt –
+   die Uhr zeigt, dass man tippen kann. Laufend in Safran. */
 .step__time {
-  padding: 1px 8px; margin: -1px 1px; border: 0; border-radius: 999px;
-  background: var(--ink); color: var(--porcelain);
-  font-weight: 600; white-space: nowrap;
-  -webkit-tap-highlight-color: rgba(20, 26, 21, .2);
+  padding: 0 5px; margin: 0; border: 0; border-radius: 5px;
+  background: rgba(20, 26, 21, .07); color: var(--ink);
+  font-weight: 500; white-space: nowrap;
+  -webkit-tap-highlight-color: rgba(20, 26, 21, .15);
 }
-.step__time::after { content: " ⏱"; font-size: .8em; }
-.step__time--running { background: var(--saffron); color: var(--ink); }
-.step[aria-pressed="true"] .step__time { background: var(--line); color: var(--ink-2); }
+.step__time::after { content: " ⏱"; font-size: .78em; opacity: .55; }
+.step__time:hover { background: rgba(20, 26, 21, .13); }
+.step__time--running { background: rgba(200, 138, 5, .22); }
+.step__time--running::after { opacity: 1; }
+.step[aria-pressed="true"] .step__time { background: transparent; color: inherit; }
 /* ---------- Seitenleiste ---------- */
 .brand__word { font-family: var(--serif-display); font-weight: 700; font-size: 25px; letter-spacing: -.015em; }
 .brand__mark { width: 34px; height: 34px; border-radius: 9px; }
