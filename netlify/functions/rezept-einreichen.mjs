@@ -87,10 +87,18 @@ function publicUrl(raw) {
   return u;
 }
 
-async function fetchPage(url) {
+/* Manche Shops (z. B. knuspr.de, hinter Cloudflare) lassen Anfragen aus
+   Rechenzentren nicht durch und liefern statt der Seite eine Prüfseite
+   („Just a moment…“). Vom Handy aus geht die Seite, von Netlify aus nicht –
+   lokal getestet sah deshalb alles gut aus. Solche Antworten werden als
+   „gesperrt“ erkannt, damit der Import auf das Internet Archive ausweicht. */
+class Blocked extends Error {}
+const isChallenge = html => /<title>\s*(Just a moment|Attention Required|Access denied|Bitte warten)|cf-chl|challenge-platform|captcha-delivery/i.test(html.slice(0, 20000));
+
+async function fetchPage(url, timeout = 7000) {
   const res = await fetch(url, {
     redirect: "follow",
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(timeout),
     headers: {
       // Viele Rezeptseiten sperren unbekannte Abrufer aus; mit Browserkennung
       // kommt dieselbe Seite, die auch das Handy bekäme.
@@ -99,9 +107,21 @@ async function fetchPage(url) {
       "Accept-Language": "de-DE,de;q=0.9,en;q=0.6",
     },
   });
+  const html = (await res.text()).slice(0, MAX_PAGE);
+  if ([401, 403, 429, 503].includes(res.status) || isChallenge(html)) throw new Blocked("blocked " + res.status);
   if (!res.ok) throw new Error("page " + res.status);
-  const html = await res.text();
-  return { html: html.slice(0, MAX_PAGE), url: res.url || url };
+  return { html, url: res.url || url };
+}
+
+/* Letzter gespeicherter Stand der Seite im Internet Archive – nur für
+   gesperrte Seiten, die Rezeptdaten ändern sich selten. */
+async function fetchArchived(url) {
+  const res = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(4000) });
+  const snap = (await res.json().catch(() => ({})))?.archived_snapshots?.closest;
+  if (!snap?.available || snap.status !== "200") return null;
+  // "id_" liefert die Seite unverändert, ohne die Leiste des Archivs.
+  const page = await fetchPage(`https://web.archive.org/web/${snap.timestamp}id_/${url}`, 8000);
+  return { ...page, url };
 }
 
 function findRecipe(node) {
@@ -174,6 +194,78 @@ function recipeFromHtml(html) {
   return null;
 }
 
+/* Ohne Rezeptdaten: Viele Blogs und Shop-Blogs (z. B. taemptaestic.de, ein
+   Shopify-Blog) schreiben das Rezept nur als Fließtext – „Zutaten:“, eine
+   Liste, „Zubereitung:“, die Schritte. Diesen Aufbau im Artikeltext suchen.
+   Quelle ist zuerst schema.org Article.articleBody, sonst das <article>. */
+const STEP_HEAD = /^(zubereitung|anleitung|so geht'?s|so wird'?s gemacht|und so geht'?s|schritt für schritt|instructions|method)\b[^\n]{0,40}$/i;
+const INGREDIENT_HEAD = /^(zutaten|du brauchst|ihr braucht|einkaufsliste|ingredients)\b[^\n]{0,40}$/i;
+// Ohne \b am Ende: Nach "Spaß" greift keine Wortgrenze (ß zählt nicht als Buchstabe).
+const STOP_LINE = /^(pro-?tipp|tipp|hinweis|guten appetit|viel spa|ganz viel spa|lass es dir|teile |share|berichte)/i;
+const GROUP_LINE = /^(marinade|sauce|soße|dressing|teig|füllung|topping|für (den|die|das))\b/i;
+const NOISE = /[\p{Extended_Pictographic}️‍]/gu;
+
+function articleSource(html) {
+  for (const [, raw] of html.matchAll(/<script[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const nodes = [].concat(JSON.parse(raw.trim())).flatMap(n => [n, ...[].concat(n["@graph"] || [])]);
+      const a = nodes.find(n => n && n.articleBody);
+      if (a) return { title: a.headline || a.name || "", body: String(a.articleBody) };
+    } catch {}
+  }
+  const art = html.match(/<article[\s\S]*?<\/article>/i);
+  if (!art) return null;
+  const body = art[0].replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h[1-6]|div|tr)>|<br\s*\/?>/gi, "\n");
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  return { title: h1 ? h1[1] : "", body };
+}
+
+function recipeFromArticle(html) {
+  const src = articleSource(html);
+  if (!src) return null;
+  const raw = src.body
+    .replace(/<\/(p|li|h[1-6]|div)>|<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]*>/g, " ")
+    // Überschrift und Text in einer Zeile: "Zubereitung:1. Reis kochen" trennen
+    .replace(/^(\s*(?:zubereitung|anleitung|zutaten)[^:\n]{0,30}:)\s*(?=\S)/gim, "$1\n")
+    // "…Packungsanleitung.2. Karotten…" und "…schneiden3. Knoblauch…" –
+    // nummerierte Schritte ohne Umbruch trennen
+    .replace(/([^\d\s])\s*(?=\d{1,2}\.\s+[A-ZÄÖÜ])/g, "$1\n");
+  const lines = raw.split(/\n/).map(l => text(l).replace(NOISE, "").replace(/\s+\)/g, ")").trim())
+    .filter(l => l && !/^\d{1,2}\.?$/.test(l));   // Nummern, die allein in einer Zeile stehen
+  const stepAt = lines.findIndex(l => STEP_HEAD.test(l.replace(/:$/, "")));
+  if (stepAt < 1) return null;
+  let start = lines.findIndex(l => INGREDIENT_HEAD.test(l.replace(/:$/, "")));
+  start = start >= 0 && start < stepAt ? start + 1 : 0;
+  const ingredients = lines.slice(start, stepAt)
+    .filter(l => l.length <= 120 && !/:$/.test(l) && !GROUP_LINE.test(l))   // Gruppenüberschriften wie "Marinade (…)" raus
+    .filter(l => /\d|prise|etwas|nach geschmack|optional|ein|eine|zwei|drei|hand|bund|block|stange|zehe|salz|pfeffer|öl/i.test(l))
+    .map(l => l.replace(/^[-–•*]\s*/, ""));
+  const steps = [];
+  for (const l of lines.slice(stepAt + 1)) {
+    if (STOP_LINE.test(l) || INGREDIENT_HEAD.test(l) || STEP_HEAD.test(l) || steps.length >= 25) break;
+    // Kurze Zeile ohne Satzzeichen und ohne Verb nach den Schritten = Seitenrest
+    // ("Knuspr-Küche", "Leckere Rezepte von Knuspr"); "Reis kochen" bleibt ein Schritt.
+    if (steps.length && l.length <= 40 && !/[.!?;:,)]/.test(l) && !/(^|\s)[a-zäöüß]+en\b/.test(l)) break;
+    steps.push(l.replace(/^\d{1,2}\.\s*/, ""));
+  }
+  if (ingredients.length < 2 || !steps.length) return null;
+  const portions = src.body.match(/(\d+)\s*(portionen|personen)/i);
+  let title = text(src.title).replace(NOISE, "").trim();
+  // "TEMPEH WELLINGTON" → "Tempeh Wellington"
+  if (title === title.toUpperCase()) title = title.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+  return {
+    title: title.slice(0, 120),
+    category: guessCategory({ name: title }),
+    servings: portions ? Math.min(24, +portions[1]) : 0,
+    time: 0,
+    ingredients: ingredients.slice(0, 80),
+    steps: steps.slice(0, 40),
+    author: "",
+    fromText: true,
+  };
+}
+
 /* Ein Pin ist meist nur ein Verweis. Die Originalseite steht im Seitencode –
    je nach Pinterest-Fassung an verschiedenen Stellen, deshalb mehrere Muster. */
 function pinterestTarget(html) {
@@ -197,22 +289,36 @@ async function importRecipe(raw) {
   if (!u) return { ok: false, error: "url" };
   const host = u.hostname.replace(/^www\./, "");
   if (/(^|\.)instagram\.com$|(^|\.)tiktok\.com$|(^|\.)facebook\.com$/.test(host)) return { ok: false, error: "social", host };
-  try {
-    let page = await fetchPage(u.href);
-    let source = page.url;
-    if (/(^|\.)pinterest\.[a-z.]+$|^pin\.it$/.test(new URL(page.url).hostname.replace(/^www\./, "")) || /pin\.it$/.test(host)) {
-      const target = pinterestTarget(page.html);
-      const t = target && publicUrl(target);
-      if (!t) return { ok: false, error: "pin", host };
-      page = await fetchPage(t.href);
-      source = page.url;
+  // Seite holen; ist sie für Rechenzentren gesperrt, den Stand im Archiv nehmen.
+  const load = async href => {
+    try { return await fetchPage(href); }
+    catch (err) {
+      if (!(err instanceof Blocked)) throw err;
+      console.error("import gesperrt", href, err.message);
+      const archived = await fetchArchived(href).catch(() => null);
+      if (!archived) throw err;
+      return { ...archived, archived: true };
     }
-    const recipe = recipeFromHtml(page.html);
-    if (!recipe) return { ok: false, error: "none", host: new URL(source).hostname.replace(/^www\./, ""), source };
-    return { ok: true, recipe: { ...recipe, source }, host: new URL(source).hostname.replace(/^www\./, "") };
+  };
+  let target = u.href;
+  try {
+    let page = await load(target);
+    if (/(^|\.)pinterest\.[a-z.]+$|^pin\.it$/.test(new URL(page.url).hostname.replace(/^www\./, "")) || /pin\.it$/.test(host)) {
+      const pin = pinterestTarget(page.html);
+      const t = pin && publicUrl(pin);
+      if (!t) return { ok: false, error: "pin", host };
+      target = t.href;
+      page = await load(target);
+    }
+    const source = page.url;
+    const sourceHost = new URL(source).hostname.replace(/^www\./, "");
+    const recipe = recipeFromHtml(page.html) || recipeFromArticle(page.html);
+    if (!recipe) return { ok: false, error: "none", host: sourceHost, source };
+    return { ok: true, recipe: { ...recipe, source }, host: sourceHost, archived: !!page.archived };
   } catch (err) {
-    console.error("import", err.message);
-    return { ok: false, error: "fetch", host };
+    console.error("import", target, err.message);
+    const h = new URL(target).hostname.replace(/^www\./, "");
+    return { ok: false, error: err instanceof Blocked ? "blocked" : "fetch", host: h, source: target };
   }
 }
 

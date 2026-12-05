@@ -8928,6 +8928,520 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "erdnussbutter-curry-mit-tempeh",
+  "title": "Erdnussbutter-Curry mit Tempeh",
+  "category": "Hauptspeise",
+  "servings": 2,
+  "time": 25,
+  "source": "Knuspr-Küche (knuspr.de)",
+  "kcal": 685,
+  "ingredientGroups": [
+   {
+    "name": "Curry",
+    "items": [
+     {
+      "amount": {
+       "raw": "200 g",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Tempeh"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Erdnussöl (oder neutrales Öl)"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel (klein)"
+     },
+     {
+      "amount": {
+       "raw": "2 Zehen",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "Zehen",
+       "note": ""
+      },
+      "name": "Knoblauch"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Ingwer (frisch gerieben)"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Rote Currypaste (vegan)"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Erdnussbutter"
+     },
+     {
+      "amount": {
+       "raw": "250 ml",
+       "prefix": "",
+       "qty": 250.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Kokosmilch"
+     },
+     {
+      "amount": {
+       "raw": "100 ml",
+       "prefix": "",
+       "qty": 100.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Gemüsebrühe"
+     },
+     {
+      "amount": {
+       "raw": "100 g",
+       "prefix": "",
+       "qty": 100.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Spinat (oder grüne Bohnen)"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Limettensaft"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Salz"
+     }
+    ]
+   },
+   {
+    "name": "Dazu",
+    "items": [
+     {
+      "amount": {
+       "raw": "120 g",
+       "prefix": "",
+       "qty": 120.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Basmatireis (oder Jasminreis)"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 13,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Reis kochen",
+      "text": "Den Basmatireis nach Packungsangabe garen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "amount",
+        "qty": 120.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Basmatireis"
+       },
+       {
+        "type": "text",
+        "value": " nach Packungsangabe garen."
+       }
+      ]
+     },
+     {
+      "label": "Vorbereiten",
+      "text": "Tempeh in mundgerechte Würfel schneiden, Zwiebel fein hacken, Knoblauch pressen und Ingwer reiben.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " in mundgerechte Würfel schneiden, "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken, "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " pressen und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Ingwer"
+       },
+       {
+        "type": "text",
+        "value": " reiben."
+       }
+      ]
+     },
+     {
+      "label": "Andünsten",
+      "text": "Erdnussöl in einer Pfanne erhitzen und die Zwiebel 2 Minuten glasig dünsten. Knoblauch und Ingwer zugeben und 30 Sekunden mitbraten.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Erdnussöl"
+       },
+       {
+        "type": "text",
+        "value": " in einer Pfanne erhitzen und die "
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " glasig dünsten. "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Ingwer"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und "
+       },
+       {
+        "type": "time",
+        "seconds": 30,
+        "value": "30 Sekunden"
+       },
+       {
+        "type": "text",
+        "value": " mitbraten."
+       }
+      ]
+     },
+     {
+      "label": "Würzen",
+      "text": "Currypaste und Erdnussbutter einrühren und kurz anrösten, bis es duftet.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Currypaste"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Erdnussbutter"
+       },
+       {
+        "type": "text",
+        "value": " einrühren und kurz anrösten, bis es duftet."
+       }
+      ]
+     },
+     {
+      "label": "Köcheln",
+      "text": "Kokosmilch und Gemüsebrühe angießen, den Tempeh zugeben und alles etwa 10 Minuten sanft köcheln lassen, bis die Sauce andickt.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 250.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Kokosmilch"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 100.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Gemüsebrühe"
+       },
+       {
+        "type": "text",
+        "value": " angießen, den "
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und alles etwa "
+       },
+       {
+        "type": "time",
+        "seconds": 600,
+        "value": "10 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " sanft köcheln lassen, bis die Sauce andickt."
+       }
+      ]
+     },
+     {
+      "label": "Fertigstellen",
+      "text": "Spinat und Limettensaft unterrühren und weitere 2 Minuten köcheln lassen. Mit Salz abschmecken und mit dem Reis servieren.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 100.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Spinat"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Limettensaft"
+       },
+       {
+        "type": "text",
+        "value": " unterrühren und weitere "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " köcheln lassen. Mit "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken und mit dem "
+       },
+       {
+        "type": "item",
+        "value": "Reis"
+       },
+       {
+        "type": "text",
+        "value": " servieren."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Statt Spinat passen grüne Bohnen; sie brauchen ein paar Minuten länger in der Sauce.",
+   "Wer es schärfer mag, nimmt etwas mehr Currypaste oder gibt Chiliflocken dazu.",
+   "Mit gerösteten Erdnüssen und frischem Koriander bestreut wird es noch runder."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 685 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "62g"
+   },
+   {
+    "label": "Protein",
+    "value": "27g"
+   },
+   {
+    "label": "Fett",
+    "value": "37g"
+   }
+  ],
+  "nutritionNote": "pro Portion, geschätzt",
+  "file": "Erdnussbutter-Curry_mit_Tempeh.md",
+  "fresh": [
+   "Blattsalat",
+   "Ingwer",
+   "Limette"
+  ],
+  "image": "",
+  "tags": [
+   "Asiatisch",
+   "Pfannengericht",
+   "Schnell",
+   "Vegan"
+  ]
+ },
+ {
   "id": "erdnusssauce",
   "title": "Erdnusssauce",
   "category": "Zutat",
@@ -32060,6 +32574,1635 @@ window.RECIPES = [
    "Asiatisch",
    "Pasta",
    "Pfannengericht",
+   "Vegan"
+  ]
+ },
+ {
+  "id": "tempeh-mit-erdnuss-karotten-und-reis",
+  "title": "Tempeh mit Erdnuss-Karotten und Reis",
+  "category": "Hauptspeise",
+  "servings": 2,
+  "time": 35,
+  "source": "Tämptästic (taemptaestic.de)",
+  "kcal": 850,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "175 g",
+       "prefix": "",
+       "qty": 175.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Jasminreis (150–200 g, je nach Hunger)"
+     }
+    ]
+   },
+   {
+    "name": "Erdnuss-Karotten",
+    "items": [
+     {
+      "amount": {
+       "raw": "2",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Karotten"
+     },
+     {
+      "amount": {
+       "raw": "1 Zehe",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Zehe",
+       "note": ""
+      },
+      "name": "Knoblauch"
+     },
+     {
+      "amount": {
+       "raw": "1 Prise",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Prise",
+       "note": ""
+      },
+      "name": "Chiliflocken"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Zucker (braun)"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Sojasauce"
+     },
+     {
+      "amount": {
+       "raw": "40 g",
+       "prefix": "",
+       "qty": 40.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Erdnüsse (gesalzen)"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Öl"
+     },
+     {
+      "amount": {
+       "raw": "1 Spritzer",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Spritzer",
+       "note": ""
+      },
+      "name": "Essig"
+     }
+    ]
+   },
+   {
+    "name": "Tempeh-Pilz-Pfanne",
+    "items": [
+     {
+      "amount": {
+       "raw": "200 g",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Tempeh (1 Block, z. B. Soja und Quinoa)"
+     },
+     {
+      "amount": {
+       "raw": "200 g",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Champignons"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Öl"
+     },
+     {
+      "amount": {
+       "raw": "1 Stück",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Stück",
+       "note": ""
+      },
+      "name": "Ingwer (ca. 2 cm)"
+     },
+     {
+      "amount": {
+       "raw": "25 ml",
+       "prefix": "",
+       "qty": 25.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Sojasauce"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Zucker (braun)"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Wasser"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Salz"
+     }
+    ]
+   },
+   {
+    "name": "Zum Servieren",
+    "items": [
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Frühlingszwiebel (optional)"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 18,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Reis kochen",
+      "text": "Den Jasminreis nach Packungsangabe garen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "amount",
+        "qty": 175.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Jasminreis"
+       },
+       {
+        "type": "text",
+        "value": " nach Packungsangabe garen."
+       }
+      ]
+     },
+     {
+      "label": "Karotten marinieren",
+      "text": "Karotten mit dem Sparschäler in dünne Streifen hobeln, Knoblauch pressen. Beides mit Chiliflocken, Zucker, Sojasauce und einem Spritzer Essig in einer Schüssel mischen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Karotten"
+       },
+       {
+        "type": "text",
+        "value": " mit dem Sparschäler in dünne Streifen hobeln, "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " pressen. Beides mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Prise",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Chiliflocken"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zucker"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": " und einem Spritzer "
+       },
+       {
+        "type": "item",
+        "value": "Essig"
+       },
+       {
+        "type": "text",
+        "value": " in einer Schüssel mischen."
+       }
+      ]
+     },
+     {
+      "label": "Erdnüsse rösten",
+      "text": "Die Erdnüsse im Öl in einer Pfanne leicht anrösten und samt Öl zu den Karotten geben. Gut mischen und ziehen lassen, während der Rest gart.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die "
+       },
+       {
+        "type": "amount",
+        "qty": 40.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Erdnüsse"
+       },
+       {
+        "type": "text",
+        "value": " im "
+       },
+       {
+        "type": "item",
+        "value": "Öl"
+       },
+       {
+        "type": "text",
+        "value": " in einer Pfanne leicht anrösten und samt "
+       },
+       {
+        "type": "item",
+        "value": "Öl"
+       },
+       {
+        "type": "text",
+        "value": " zu den "
+       },
+       {
+        "type": "item",
+        "value": "Karotten"
+       },
+       {
+        "type": "text",
+        "value": " geben. Gut mischen und ziehen lassen, während der Rest gart."
+       }
+      ]
+     },
+     {
+      "label": "Tempeh und Pilze braten",
+      "text": "Tempeh und Champignons klein schneiden. Den Tempeh im Öl bei mittlerer Hitze einige Minuten anbraten, dann die Champignons zugeben und weitere 5 Minuten braten, bis ihre Flüssigkeit verdampft ist.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Champignons"
+       },
+       {
+        "type": "text",
+        "value": " klein schneiden. Den "
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " im "
+       },
+       {
+        "type": "item",
+        "value": "Öl"
+       },
+       {
+        "type": "text",
+        "value": " bei mittlerer Hitze einige Minuten anbraten, dann die "
+       },
+       {
+        "type": "item",
+        "value": "Champignons"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und weitere "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " braten, bis ihre Flüssigkeit verdampft ist."
+       }
+      ]
+     },
+     {
+      "label": "Ingwersauce",
+      "text": "Ingwer schälen, fein reiben und mit Sojasauce, Zucker und Wasser verrühren. In die Pfanne gießen und einkochen lassen, bis die Sauce leicht andickt. Mit Salz abschmecken.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Stück",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Ingwer"
+       },
+       {
+        "type": "text",
+        "value": " schälen, fein reiben und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 25.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zucker"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Wasser"
+       },
+       {
+        "type": "text",
+        "value": " verrühren. In die Pfanne gießen und einkochen lassen, bis die Sauce leicht andickt. Mit "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken."
+       }
+      ]
+     },
+     {
+      "label": "Anrichten",
+      "text": "Reis, Tempeh-Pilz-Pfanne und Erdnuss-Karotten zusammen anrichten und nach Wunsch mit Frühlingszwiebel in Ringen bestreuen.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Reis"
+       },
+       {
+        "type": "text",
+        "value": ", Tempeh-Pilz-Pfanne und Erdnuss-Karotten zusammen anrichten und nach Wunsch mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Frühlingszwiebel"
+       },
+       {
+        "type": "text",
+        "value": " in Ringen bestreuen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Die Erdnuss-Karotten schmecken auch kalt als Salat und halten sich einen Tag im Kühlschrank.",
+   "Ungesalzene Erdnüsse gehen genauso; dann etwas mehr Sojasauce nehmen.",
+   "Statt Champignons passen braune Pilze oder Shiitake."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 850 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "98g"
+   },
+   {
+    "label": "Protein",
+    "value": "35g"
+   },
+   {
+    "label": "Fett",
+    "value": "35g"
+   }
+  ],
+  "nutritionNote": "pro Portion, geschätzt",
+  "file": "Tempeh_mit_Erdnuss-Karotten_und_Reis.md",
+  "fresh": [
+   "Fruehlingszwiebeln",
+   "Ingwer",
+   "Pilze"
+  ],
+  "image": "",
+  "tags": [
+   "Asiatisch",
+   "Pfannengericht",
+   "Vegan"
+  ]
+ },
+ {
+  "id": "tempeh-wellington",
+  "title": "Tempeh Wellington",
+  "category": "Hauptspeise",
+  "servings": 4,
+  "time": 70,
+  "source": "Tämptästic (taemptaestic.de)",
+  "kcal": 580,
+  "ingredientGroups": [
+   {
+    "name": "Füllung",
+    "items": [
+     {
+      "amount": {
+       "raw": "200 g",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Tempeh (1 Block, z. B. aus Soja)"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel"
+     },
+     {
+      "amount": {
+       "raw": "400 g",
+       "prefix": "",
+       "qty": 400.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Champignons"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Karotte"
+     },
+     {
+      "amount": {
+       "raw": "1 Stange",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Stange",
+       "note": ""
+      },
+      "name": "Staudensellerie"
+     },
+     {
+      "amount": {
+       "raw": "5 Zehen",
+       "prefix": "",
+       "qty": 5.0,
+       "qtyTo": null,
+       "unit": "Zehen",
+       "note": ""
+      },
+      "name": "Knoblauch"
+     },
+     {
+      "amount": {
+       "raw": "4",
+       "prefix": "",
+       "qty": 4.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Getrocknete Tomaten"
+     },
+     {
+      "amount": {
+       "raw": "2 Scheiben",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "Scheiben",
+       "note": ""
+      },
+      "name": "Brot"
+     },
+     {
+      "amount": {
+       "raw": "60 g",
+       "prefix": "",
+       "qty": 60.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Walnüsse (ca. 2 Handvoll)"
+     },
+     {
+      "amount": {
+       "raw": "100 ml",
+       "prefix": "",
+       "qty": 100.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Weißwein (optional)"
+     },
+     {
+      "amount": {
+       "raw": "1 Prise",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Prise",
+       "note": ""
+      },
+      "name": "Salz"
+     },
+     {
+      "amount": {
+       "raw": "nach Bedarf",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Bedarf",
+       "note": ""
+      },
+      "name": "Thymian und Oregano"
+     }
+    ]
+   },
+   {
+    "name": "Hülle",
+    "items": [
+     {
+      "amount": {
+       "raw": "1 Rolle",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Rolle",
+       "note": ""
+      },
+      "name": "Blätterteig (vegan, ca. 275 g)"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Pflanzendrink (zum Bestreichen)"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 15,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Anbraten",
+      "text": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Die Zwiebel in Scheiben schneiden und im Olivenöl in einer großen Pfanne weich und braun braten. Den Tempeh würfeln, dazugeben und goldbraun braten. Beides aus der Pfanne nehmen und beiseitestellen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Die "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " in Scheiben schneiden und im "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " in einer großen Pfanne weich und braun braten. Den "
+       },
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " würfeln, dazugeben und goldbraun braten. Beides aus der Pfanne nehmen und beiseitestellen."
+       }
+      ]
+     },
+     {
+      "label": "Gemüse zerkleinern",
+      "text": "Champignons, Karotte, Staudensellerie, Knoblauch und getrocknete Tomaten im Zerkleinerer grob hacken.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 400.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Champignons"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Karotte"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Stange",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Staudensellerie"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 5.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 4.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "getrocknete Tomaten"
+       },
+       {
+        "type": "text",
+        "value": " im Zerkleinerer grob hacken."
+       }
+      ]
+     },
+     {
+      "label": "Füllung braten",
+      "text": "Das Gemüse in die Pfanne geben, Tempeh und Zwiebeln wieder unterrühren, mit Salz, Thymian und Oregano würzen und alles 5 Minuten kräftig anbraten.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Das Gemüse in die Pfanne geben, "
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zwiebeln"
+       },
+       {
+        "type": "text",
+        "value": " wieder unterrühren, mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Prise",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Thymian"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Oregano"
+       },
+       {
+        "type": "text",
+        "value": " würzen und alles "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " kräftig anbraten."
+       }
+      ]
+     },
+     {
+      "label": "Binden",
+      "text": "Walnüsse und Brot fein zerkleinern und unterheben. Mit dem Weißwein ablöschen und so lange einkochen lassen, bis keine Flüssigkeit mehr in der Pfanne ist.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 60.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Walnüsse"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Scheiben",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Brot"
+       },
+       {
+        "type": "text",
+        "value": " fein zerkleinern und unterheben. Mit dem "
+       },
+       {
+        "type": "amount",
+        "qty": 100.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Weißwein"
+       },
+       {
+        "type": "text",
+        "value": " ablöschen und so lange einkochen lassen, bis keine Flüssigkeit mehr in der Pfanne ist."
+       }
+      ]
+     },
+     {
+      "label": "Einrollen",
+      "text": "Den Blätterteig ausrollen, die Füllung als feste Rolle mittig daraufsetzen und gut andrücken. Die Ränder nach oben über die Füllung klappen und andrücken. Nach Wunsch ein Gitter in die Oberfläche schneiden.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Rolle",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Blätterteig"
+       },
+       {
+        "type": "text",
+        "value": " ausrollen, die Füllung als feste Rolle mittig daraufsetzen und gut andrücken. Die Ränder nach oben über die Füllung klappen und andrücken. Nach Wunsch ein Gitter in die Oberfläche schneiden."
+       }
+      ]
+     },
+     {
+      "label": "Backen",
+      "text": "Den Blätterteig mit Pflanzendrink bestreichen und 30–40 Minuten goldbraun backen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "item",
+        "value": "Blätterteig"
+       },
+       {
+        "type": "text",
+        "value": " mit "
+       },
+       {
+        "type": "item",
+        "value": "Pflanzendrink"
+       },
+       {
+        "type": "text",
+        "value": " bestreichen und "
+       },
+       {
+        "type": "time",
+        "seconds": 1800,
+        "value": "30–40 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " goldbraun backen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Dazu passt eine kräftige Bratensauce.",
+   "Mit zwei Rollen Blätterteig wird es einfacher: die Füllung auf die erste setzen und mit der zweiten abdecken.",
+   "Die Füllung lässt sich am Vortag vorbereiten; dann erst kurz vor dem Backen einrollen, damit der Teig nicht durchweicht."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 580 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "45g"
+   },
+   {
+    "label": "Protein",
+    "value": "20g"
+   },
+   {
+    "label": "Fett",
+    "value": "35g"
+   }
+  ],
+  "nutritionNote": "pro Portion, geschätzt",
+  "file": "Tempeh_Wellington.md",
+  "fresh": [
+   "Pilze",
+   "Thymian"
+  ],
+  "image": "",
+  "tags": [
+   "Ofengericht",
+   "Pfannengericht",
+   "Vegan"
+  ]
+ },
+ {
+  "id": "tempehspiesse-vom-grill",
+  "title": "Tempehspieße vom Grill",
+  "category": "Hauptspeise",
+  "servings": 4,
+  "time": 150,
+  "source": "Tämptästic (taemptaestic.de)",
+  "kcal": 280,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "400 g",
+       "prefix": "",
+       "qty": 400.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Tempeh (2 Blöcke)"
+     }
+    ]
+   },
+   {
+    "name": "Marinade",
+    "items": [
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1½ EL",
+       "prefix": "",
+       "qty": 1.5,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Sojasauce"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Senf"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Tomatenmark"
+     },
+     {
+      "amount": {
+       "raw": "1 Zehe",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Zehe",
+       "note": ""
+      },
+      "name": "Knoblauch (groß)"
+     },
+     {
+      "amount": {
+       "raw": "½ EL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Agavendicksaft (oder Honig)"
+     },
+     {
+      "amount": {
+       "raw": "¼ TL",
+       "prefix": "",
+       "qty": 0.25,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Zimt"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Salz"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Pfeffer"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Rosmarin"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Paprikapulver"
+     },
+     {
+      "amount": {
+       "raw": "¼ TL",
+       "prefix": "",
+       "qty": 0.25,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Chiliflocken (optional)"
+     }
+    ]
+   },
+   {
+    "name": "Außerdem",
+    "items": [
+     {
+      "amount": {
+       "raw": "nach Bedarf",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Bedarf",
+       "note": ""
+      },
+      "name": "Gemüse (z. B. Paprika, Zucchini)"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [
+   "💡 Die Zeit enthält etwa 2 Stunden Marinieren – länger schadet nicht, am besten morgens ansetzen."
+  ],
+  "ingredientCount": 14,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Marinade anrühren",
+      "text": "Den Knoblauch pressen und mit Olivenöl, Sojasauce, Senf, Tomatenmark, Agavendicksaft, Zimt, Salz, Pfeffer, Rosmarin, Paprikapulver und Chiliflocken in einer Schüssel verrühren.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " pressen und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.5,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Senf"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tomatenmark"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Agavendicksaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.25,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zimt"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Pfeffer"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Rosmarin"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Paprikapulver"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 0.25,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Chiliflocken"
+       },
+       {
+        "type": "text",
+        "value": " in einer Schüssel verrühren."
+       }
+      ]
+     },
+     {
+      "label": "Marinieren",
+      "text": "Den Tempeh in Würfel schneiden, gründlich mit der Marinade mischen und abgedeckt einige Stunden im Kühlschrank ziehen lassen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den "
+       },
+       {
+        "type": "amount",
+        "qty": 400.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " in Würfel schneiden, gründlich mit der Marinade mischen und abgedeckt einige Stunden im Kühlschrank ziehen lassen."
+       }
+      ]
+     },
+     {
+      "label": "Aufspießen",
+      "text": "Die Würfel auf Holz- oder Metallstäbe stecken, nach Wunsch abwechselnd mit Gemüse.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die Würfel auf Holz- oder Metallstäbe stecken, nach Wunsch abwechselnd mit "
+       },
+       {
+        "type": "item",
+        "value": "Gemüse"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     },
+     {
+      "label": "Grillen",
+      "text": "Die fertigen Stäbe bei mittlerer Hitze von jeder Seite etwa 5 Minuten knusprig grillen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die fertigen Stäbe bei mittlerer Hitze von jeder Seite etwa "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " knusprig grillen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Holzspieße vorher mindestens 30 Minuten wässern, dann fangen sie auf dem Grill kein Feuer.",
+   "Mit Honig statt Agavendicksaft ist das Rezept nicht mehr vegan.",
+   "Statt Senf passt ein Teelöffel Sriracha, dann wird es scharf.",
+   "Klappt auch in der Grillpfanne oder unter dem Backofengrill."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 280 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "11g"
+   },
+   {
+    "label": "Protein",
+    "value": "19g"
+   },
+   {
+    "label": "Fett",
+    "value": "18g"
+   }
+  ],
+  "nutritionNote": "pro Portion, geschätzt",
+  "file": "Tempehspieße_vom_Grill.md",
+  "fresh": [
+   "Rosmarin"
+  ],
+  "image": "",
+  "tags": [
+   "Grillen",
    "Vegan"
   ]
  },

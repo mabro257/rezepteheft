@@ -1,0 +1,53 @@
+# Tempehspieße vom Grill
+
+Kategorie: Hauptspeise
+Portionen: 4
+Quelle: Tämptästic (taemptaestic.de)
+Tags: Grillen, Vegan
+Zubereitungszeit: 150
+
+## 🛒 Zutaten
+
+> 💡 Die Zeit enthält etwa 2 Stunden Marinieren – länger schadet nicht, am besten morgens ansetzen.
+
+| Menge | Zutat |
+| --- | --- |
+| 400 g | Tempeh (2 Blöcke) |
+| **Marinade:** | |
+| 2 EL | Olivenöl |
+| 1½ EL | Sojasauce |
+| 1 TL | Senf |
+| 1 TL | Tomatenmark |
+| 1 Zehe | Knoblauch (groß) |
+| ½ EL | Agavendicksaft (oder Honig) |
+| ¼ TL | Zimt |
+| ½ TL | Salz |
+| ½ TL | Pfeffer |
+| ½ TL | Rosmarin |
+| ½ TL | Paprikapulver |
+| ¼ TL | Chiliflocken (optional) |
+| **Außerdem:** | |
+| nach Bedarf | Gemüse (z. B. Paprika, Zucchini) |
+
+## 👨‍🍳 Zubereitung
+
+1. **Marinade anrühren:** Den Knoblauch pressen und mit Olivenöl, Sojasauce, Senf, Tomatenmark, Agavendicksaft, Zimt, Salz, Pfeffer, Rosmarin, Paprikapulver und Chiliflocken in einer Schüssel verrühren.
+2. **Marinieren:** Den Tempeh in Würfel schneiden, gründlich mit der Marinade mischen und abgedeckt einige Stunden im Kühlschrank ziehen lassen.
+3. **Aufspießen:** Die Würfel auf Holz- oder Metallstäbe stecken, nach Wunsch abwechselnd mit Gemüse.
+4. **Grillen:** Die fertigen Stäbe bei mittlerer Hitze von jeder Seite etwa 5 Minuten knusprig grillen.
+
+## 💡 Tipps
+
+- Holzspieße vorher mindestens 30 Minuten wässern, dann fangen sie auf dem Grill kein Feuer.
+- Mit Honig statt Agavendicksaft ist das Rezept nicht mehr vegan.
+- Statt Senf passt ein Teelöffel Sriracha, dann wird es scharf.
+- Klappt auch in der Grillpfanne oder unter dem Backofengrill.
+
+## 📊 Nährwerte (pro Portion, geschätzt)
+
+| | Wert |
+| --- | --- |
+| Kalorien | ca. 280 kcal |
+| Kohlenhydrate | 11g |
+| Protein | 19g |
+| Fett | 18g |

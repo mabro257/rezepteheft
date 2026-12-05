@@ -1027,7 +1027,12 @@ async function importLink(form, status) {
       ingredients: r.ingredients.join("\n"), steps: r.steps.join("\n"), tips: "",
       source: r.source || url, imported: d.host,
     };
-    goStep("form", `Von ${d.host} übernommen. Bitte kurz prüfen und anpassen, wo nötig.`);
+    // Aus Fließtext oder einer Archivkopie gelesen: genauer hinschauen lassen.
+    goStep("form", r.fromText
+      ? `Von ${d.host} aus dem Seitentext gelesen. Bitte Zutaten und Schritte genau prüfen und anpassen, wo nötig.`
+      : d.archived
+        ? `Von ${d.host} übernommen (gespeicherte Fassung der Seite). Bitte kurz prüfen und anpassen, wo nötig.`
+        : `Von ${d.host} übernommen. Bitte kurz prüfen und anpassen, wo nötig.`);
     return;
   }
   if (res.status !== 200) { status.textContent = "Gerade nicht erreichbar. Bitte später nochmal versuchen."; return; }
@@ -1039,7 +1044,9 @@ async function importLink(form, status) {
     ? `${network[0].toUpperCase() + network.slice(1)} gibt Rezepte nicht direkt heraus. Öffne den Beitrag, kopiere den Text und füge ihn hier ein.`
     : d.error === "pin"
       ? "Dieser Pin führt zu keiner Rezeptseite. Kopiere den Rezepttext und füge ihn hier ein."
-      : `Auf ${d.host || "der Seite"} war kein Rezept zu finden, das die App lesen kann. Kopiere den Rezepttext von der Seite und füge ihn hier ein.`);
+      : d.error === "blocked"
+        ? `${d.host} lässt die App nicht auf die Seite. Kopiere den Rezepttext von der Seite und füge ihn hier ein.`
+        : `Auf ${d.host || "der Seite"} war kein Rezept zu finden, das die App lesen kann. Kopiere den Rezepttext von der Seite und füge ihn hier ein.`);
 }
 
 /* Fotos werden schon im Browser verkleinert: Handyfotos haben 3–8 MB, die

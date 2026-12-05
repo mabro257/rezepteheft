@@ -1,6 +1,6 @@
 # Rezepte-App — Übergabe und Projektwissen
 
-Stand: 80 Rezepte, live unter `rezepteheft.netlify.app`.
+Stand: 84 Rezepte, live unter `rezepteheft.netlify.app`.
 
 Dieses Dokument richtet sich an jemanden, der das Projekt zum ersten Mal sieht
 und daran weiterarbeiten soll. Es beschreibt nicht nur *was* gebaut ist, sondern
@@ -120,7 +120,7 @@ Die Regeln darin sind allesamt Antworten auf echte Fehler:
 | Mengen pro Stück (`à`, `je`, `pro`, `Patties`, …) skalieren nicht | „125 g große Patties" wurde zu 250 g |
 | Zeiten, Temperaturen, Stufen bleiben unberührt | Einheitenliste `UNIT_RE` enthält bewusst kein `Minuten`, `°C`, `cm` |
 
-Ergebnis heute: 719 verknüpfte Mengen über 80 Rezepte, ohne bekannte Fehlzuordnung.
+Ergebnis heute: 771 verknüpfte Mengen über 84 Rezepte, ohne bekannte Fehlzuordnung.
 
 **Hervorheben ohne Menge (Schritt 2c):** Jede weitere Nennung einer Zutat wird
 markiert, auch ohne Menge – optionale Zutaten, „nach Bedarf“, zweite
@@ -291,6 +291,20 @@ Zugangscode ein Rezept einreichen. Der Weg im Sheet (`newStep`):
    Pins zur Originalseite. Ergebnis landet vorausgefüllt im Formular.
    Getestet: Bianca Zapatka, Chefkoch, lecker.de, utopia.de, essenrezept.de
    klappen; Pins ohne Originallink und Seiten ohne Rezeptdaten nicht.
+   **Zwei Ausweichwege (Dezember 2026):**
+   - *Gesperrte Seiten:* Manche Shops hinter Cloudflare (z. B. knuspr.de)
+     zeigen Anfragen aus Rechenzentren nur eine Prüfseite („Just a
+     moment…“). Vom Handy und vom eigenen Rechner aus geht die Seite – das
+     Problem tritt nur auf Netlify auf und ist lokal nicht zu sehen. Die
+     Funktion erkennt solche Antworten (`Blocked`) und nimmt dann den
+     letzten Stand aus dem Internet Archive. Gibt es keinen, meldet die App
+     „… lässt die App nicht auf die Seite“ und bietet Rezepttext einfügen an.
+   - *Rezept nur als Fließtext:* Blogs ohne Rezeptdaten (z. B. der
+     Shopify-Blog taemptaestic.de) – `recipeFromArticle` sucht im
+     Artikeltext (schema.org `articleBody`, sonst `<article>`) „Zutaten“ bzw.
+     die Liste davor und „Zubereitung“, trennt zusammengeklebte nummerierte
+     Schritte und hört bei Schlusssätzen („Guten Appetit“, „Viel Spaß“) oder
+     Seitenresten auf. Die App weist dann darauf hin, genauer zu prüfen.
    Instagram, TikTok, Facebook und alles ohne lesbare Daten führen zu
    **„Rezepttext einfügen“**: Titel, Kategorie und ein freies Textfeld, die
    Quelle ist schon eingetragen. Zerlegt wird der Text erst im Chat.
@@ -471,9 +485,9 @@ command = "python3 build.py"
 
 ## 11. Zahlen zum Stand
 
-- 80 Rezepte: 54 Hauptspeise, 7 Backen, 7 Zutat, 6 Snack, 5 Vorspeise, 1 Dessert
-- 14 Tags, häufigste: Pfannengericht 39, Schnell 34, Ofengericht 32, Meal Prep 26, Vegan 22
-- 719 Mengen im Fließtext verknüpft
+- 84 Rezepte: 58 Hauptspeise, 7 Backen, 7 Zutat, 6 Snack, 5 Vorspeise, 1 Dessert
+- 14 Tags, häufigste: Pfannengericht 42, Schnell 35, Ofengericht 33, Vegan 26, Meal Prep 26
+- 771 Mengen im Fließtext verknüpft
 
 28 Rezepte stammen aus dem Pinterest-Abschnitt „Ausprobiert und Lecker :)“
 (lorenabrockmann/essen). Die Pins liefert Pinterests öffentliche Resource-API
