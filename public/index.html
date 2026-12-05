@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=c80485b833">
+<link rel="stylesheet" href="assets/style.css?v=acda198d09">
 </head>
 <body>
 
@@ -61,12 +61,9 @@
 
   <main class="main">
     <div class="masthead">
-      <!-- Porzellan auf Tinte, Safran als einziger Akzent – wie das Logo -->
-      <header class="hero">
-        <p class="hero__kicker">Unser Rezeptheft</p>
-        <h1 class="masthead__title">Was <em>kochen</em> wir?</h1>
-        <p class="hero__sub">Gesammelt, nachgekocht und für gut befunden.</p>
-      </header>
+      <!-- Kein sichtbarer Kopf mehr – die Liste beginnt direkt mit der Suche.
+           Die Überschrift bleibt für Screenreader. -->
+      <h1 class="sr-only">Rezepte</h1>
       <div class="search">
         <input type="search" id="search" placeholder="Rezept, Zutat oder Technik suchen" autocomplete="off" enterkeyhint="search" aria-label="Rezepte durchsuchen">
         <kbd class="search__kbd">/</kbd>

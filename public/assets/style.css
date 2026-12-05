@@ -1109,42 +1109,13 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .masthead__title em { font-family: var(--serif-display); font-weight: 500; }
 .sheet__title { font-weight: 600; letter-spacing: -.02em; line-height: 1.02; }
 
-/* ---------- Hero: Porzellan auf Tinte ---------- */
+/* ---------- Kein Kopfbereich: die Liste beginnt mit der Suche ---------- */
 .masthead { max-width: none; }
 .search, .quickfilter, .activefilters { max-width: 780px; }
-.hero {
-  position: relative; overflow: hidden;
-  margin-bottom: 22px; padding: 40px 44px 36px;
-  background: var(--ink); color: var(--porcelain);
-  border-radius: 22px;
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-/* Kreuzschraffur wie in den Rezeptbildern, rechts auslaufend */
-.hero::after {
-  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 46%;
-  background:
-    repeating-linear-gradient(45deg,  rgba(232,235,227,.08) 0 1px, transparent 1px 10px),
-    repeating-linear-gradient(-45deg, rgba(232,235,227,.05) 0 1px, transparent 1px 10px);
-  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
-          mask-image: linear-gradient(to left, #000 20%, transparent);
-  pointer-events: none;
-}
-.hero > * { position: relative; z-index: 1; }
-.hero__kicker {
-  margin: 0 0 14px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--saffron);
-}
-.hero .masthead__title {
-  margin: 0; color: var(--porcelain);
-  font-size: clamp(42px, 5.8vw, 72px);
-}
-.hero .masthead__title em { color: var(--saffron); font-style: italic; }
-.hero__sub {
-  margin: 14px 0 0; max-width: 34ch;
-  font-size: 19px; font-style: italic; line-height: 1.4;
-  color: rgba(232,235,227,.72);
-}
-
 /* ---------- Suche und Kategorien ---------- */
 .search input {
   font-family: var(--body); font-size: 18px;
@@ -1187,6 +1158,18 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .card__spec { border-top: 1px solid var(--line-soft); }
 .card__onmenu { background: var(--saffron); color: var(--ink); }
 
+/* ---------- Minuten-Timer in den Schritten: Logo-Grün als Fläche ---------- */
+/* Bisher Basilikum-Grün als Schrift – ein zweiter Grünton neben der Tinte
+   des Logos. Jetzt wie das Logo: Porzellan auf Tinte, laufend in Safran. */
+.step__time {
+  padding: 1px 8px; margin: -1px 1px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--porcelain);
+  font-weight: 600; white-space: nowrap;
+  -webkit-tap-highlight-color: rgba(20, 26, 21, .2);
+}
+.step__time::after { content: " ⏱"; font-size: .8em; }
+.step__time--running { background: var(--saffron); color: var(--ink); }
+.step[aria-pressed="true"] .step__time { background: var(--line); color: var(--ink-2); }
 /* ---------- Seitenleiste ---------- */
 .brand__word { font-family: var(--serif-display); font-weight: 700; font-size: 25px; letter-spacing: -.015em; }
 .brand__mark { width: 34px; height: 34px; border-radius: 9px; }
@@ -1203,10 +1186,7 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
   .topbar .icon-btn { border-color: rgba(232,235,227,.3); color: var(--porcelain); }
   .topbar__brand { font-family: var(--serif-display); font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
   .topbar__logo { box-shadow: 0 0 0 1px rgba(232,235,227,.22); }
-  .hero { padding: 26px 22px 24px; border-radius: 18px; margin-bottom: 14px; }
-  .hero .masthead__title { font-size: clamp(34px, 10vw, 46px); }
-  .hero__sub { font-size: 16.5px; }
-  .hero::after { width: 60%; }
+
   /* Das Suchfeld klebte nur innerhalb seines eigenen Kopfblocks und rutschte
      beim Scrollen unter die Kopfzeile. Ohne eigenen Kasten ist die ganze
      Liste der Bezugsrahmen – das Feld bleibt oben stehen. */
@@ -1216,6 +1196,4 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
   body.searching .search, body.has-query .search { position: sticky; top: 54px; }
   .activefilters { margin-bottom: 4px; }
   .toolbar { margin-top: 22px; }
-  /* Beim Suchen weicht der ganze Kopf, nicht nur die Überschrift */
-  body.searching .hero, body.has-query .hero { display: none; }
 }
