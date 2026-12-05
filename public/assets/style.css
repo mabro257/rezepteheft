@@ -1088,3 +1088,134 @@ body.view-plan #menuCount { display: none; }
   .toolbar__count { white-space: nowrap; }
   .toolbar .select select { max-width: 128px; text-overflow: ellipsis; }
 }
+
+/* ===========================================================
+   Stil des Logos („Kochbuch“)
+   Das Monogramm ist eine klassische Serifen-Type in Porzellan auf
+   Tinte, mit einem einzigen Safran-Akzent. Die Oberfläche folgt dem:
+   Überschriften in Serifen, Tinte als Fläche statt nur als Schrift,
+   Safran sparsam (aktive Zustände, Kursives) wie das Blatt im Logo,
+   feine Schraffur und doppelte Linien wie in den Gravuren.
+   Bedienelemente behalten die Grotesk – klein gesetzt liest sie sich
+   besser als eine Serife.
+   =========================================================== */
+:root {
+  --serif-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --porcelain: #E8EBE3;
+}
+
+h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spacing: -.012em; }
+.masthead__title { font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.masthead__title em { font-family: var(--serif-display); font-weight: 500; }
+.sheet__title { font-weight: 600; letter-spacing: -.02em; line-height: 1.02; }
+
+/* ---------- Hero: Porzellan auf Tinte ---------- */
+.masthead { max-width: none; }
+.search, .quickfilter, .activefilters { max-width: 780px; }
+.hero {
+  position: relative; overflow: hidden;
+  margin-bottom: 22px; padding: 40px 44px 36px;
+  background: var(--ink); color: var(--porcelain);
+  border-radius: 22px;
+}
+/* Kreuzschraffur wie in den Rezeptbildern, rechts auslaufend */
+.hero::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 46%;
+  background:
+    repeating-linear-gradient(45deg,  rgba(232,235,227,.08) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, rgba(232,235,227,.05) 0 1px, transparent 1px 10px);
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
+          mask-image: linear-gradient(to left, #000 20%, transparent);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero__kicker {
+  margin: 0 0 14px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--saffron);
+}
+.hero .masthead__title {
+  margin: 0; color: var(--porcelain);
+  font-size: clamp(42px, 5.8vw, 72px);
+}
+.hero .masthead__title em { color: var(--saffron); font-style: italic; }
+.hero__sub {
+  margin: 14px 0 0; max-width: 34ch;
+  font-size: 19px; font-style: italic; line-height: 1.4;
+  color: rgba(232,235,227,.72);
+}
+
+/* ---------- Suche und Kategorien ---------- */
+.search input {
+  font-family: var(--body); font-size: 18px;
+  border-color: var(--line); background: var(--surface-2);
+}
+.search input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(200,138,5,.18); }
+.quickchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--porcelain); }
+.quickchip[aria-pressed="true"] .quickchip__dot { background: var(--saffron); }
+
+/* ---------- Leiste über der Liste: doppelte Linie wie im Kochbuch ---------- */
+.toolbar { position: relative; border-bottom: 0; padding-bottom: 16px; }
+.toolbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+}
+.toolbar__new { background: var(--ink); border-color: var(--ink); color: var(--porcelain); }
+.toolbar__new:hover { background: #26302A; border-color: #26302A; }
+
+/* ---------- Karten: Hairline statt Farbbalken, Titel in Serifen ---------- */
+.card {
+  gap: 11px; border: 1px solid var(--line); border-radius: 18px;
+  transition: transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s, border-color .18s;
+}
+.card::before { display: none; }
+.card:hover { border-color: var(--ink); box-shadow: 0 18px 34px -26px rgba(20,26,21,.7); }
+.card__figure { padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); margin-bottom: 4px; }
+.card__cat { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-3); }
+.card__cat::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent, var(--ink-3));
+}
+.card__title { font-size: 23px; line-height: 1.12; font-weight: 600; letter-spacing: -.012em; }
+/* Tags als Fließtext statt Pillen – ruhiger, wie eine Unterzeile im Buch */
+.card__tags {
+  gap: 0; font-family: var(--body); font-style: italic; font-size: 14.5px;
+  letter-spacing: 0; color: var(--ink-2);
+}
+.card__tags span { border: 0; padding: 0; color: inherit; }
+.card__tags span + span::before { content: "·"; padding: 0 7px; color: var(--ink-3); font-style: normal; }
+.card__spec { border-top: 1px solid var(--line-soft); }
+.card__onmenu { background: var(--saffron); color: var(--ink); }
+
+/* ---------- Seitenleiste ---------- */
+.brand__word { font-family: var(--serif-display); font-weight: 700; font-size: 25px; letter-spacing: -.015em; }
+.brand__mark { width: 34px; height: 34px; border-radius: 9px; }
+.navlist__item { font-family: var(--serif-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.navlist__item[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--saffron); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--porcelain); }
+
+/* ---------- Handy: Kopfzeile in Tinte wie das App-Icon ---------- */
+@media (max-width: 900px) {
+  .topbar {
+    background: var(--ink); color: var(--porcelain);
+    border-bottom-color: var(--ink); backdrop-filter: none;
+  }
+  .topbar .icon-btn { border-color: rgba(232,235,227,.3); color: var(--porcelain); }
+  .topbar__brand { font-family: var(--serif-display); font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+  .topbar__logo { box-shadow: 0 0 0 1px rgba(232,235,227,.22); }
+  .hero { padding: 26px 22px 24px; border-radius: 18px; margin-bottom: 14px; }
+  .hero .masthead__title { font-size: clamp(34px, 10vw, 46px); }
+  .hero__sub { font-size: 16.5px; }
+  .hero::after { width: 60%; }
+  /* Das Suchfeld klebte nur innerhalb seines eigenen Kopfblocks und rutschte
+     beim Scrollen unter die Kopfzeile. Ohne eigenen Kasten ist die ganze
+     Liste der Bezugsrahmen – das Feld bleibt oben stehen. */
+  .masthead { display: contents; }
+  /* Kleben nur beim Suchen – beim Blättern scrollt das Feld wie bisher mit. */
+  .search { position: relative; top: auto; }
+  body.searching .search, body.has-query .search { position: sticky; top: 54px; }
+  .activefilters { margin-bottom: 4px; }
+  .toolbar { margin-top: 22px; }
+  /* Beim Suchen weicht der ganze Kopf, nicht nur die Überschrift */
+  body.searching .hero, body.has-query .hero { display: none; }
+}
