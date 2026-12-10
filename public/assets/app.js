@@ -16,12 +16,16 @@ function fold(text) {
     .replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
 }
 
+/* Alle Schrittgruppen eines Rezepts – bei Zubereitungsvarianten aus allen
+   Varianten, damit die Suche auch Wörter aus der zweiten Fassung findet. */
+const allStepGroups = r => r.stepVariants ? r.stepVariants.flatMap(v => v.stepGroups) : r.stepGroups;
+
 const RECIPES = (window.RECIPES || []).map(r => ({
   ...r,
   search: [
     r.title, r.category, r.source, ...(r.tags || []),
     ...r.ingredientGroups.flatMap(g => [g.name, ...g.items.map(i => i.name)]),
-    ...r.stepGroups.flatMap(g => [g.name, ...g.items.map(s => s.label + " " + s.text)]),
+    ...allStepGroups(r).flatMap(g => [g.name, ...g.items.map(s => s.label + " " + s.text)]),
     ...r.tips
   ].join(" "),
 }));
@@ -33,7 +37,7 @@ RECIPES.forEach(r => {
     title: fold(r.title),
     tags: fold([r.category, ...(r.tags || [])].join(" ")),
     ingredients: r.ingredientGroups.flatMap(g => g.items.map(i => i.name)),
-    steps: fold(r.stepGroups.flatMap(g => g.items.map(s => s.label + " " + s.text)).join(" ")),
+    steps: fold(allStepGroups(r).flatMap(g => g.items.map(s => s.label + " " + s.text)).join(" ")),
   };
 });
 
@@ -43,6 +47,7 @@ const ACCENTS = {
   "Dessert": "var(--plum)",
   "Snack": "var(--ember)",
   "Vorspeise": "var(--teal)",
+  "Beilage": "var(--ink-2)",
   "Zutat": "var(--slate)",
   "Sonstiges": "var(--ink-3)"
 };
@@ -71,6 +76,7 @@ const state = {
   sort: "title",
   view: "list",        // "list" oder "plan"
   open: null,          // aktuelles Rezept
+  variant: 0,          // gewählte Zubereitungsvariante im offenen Rezept
   panel: null,         // "form" oder "draft:<id>" – Formular bzw. Entwurf im Sheet
   servings: 0,
   checkedIng: new Set(),
@@ -264,7 +270,7 @@ function vocab() {
   vocabulary = new Map();
   RECIPES.forEach(r => {
     const text = [r.title, ...(r.tags || []), ...r.find.ingredients,
-      ...r.stepGroups.flatMap(g => g.items.map(s => s.text))].join(" ");
+      ...allStepGroups(r).flatMap(g => g.items.map(s => s.text))].join(" ");
     text.split(/[^\p{L}]+/u).forEach(w => {
       if (w.length >= 4 && !vocabulary.has(fold(w))) vocabulary.set(fold(w), w);
     });
@@ -654,7 +660,7 @@ function renderMenu() {
 const DRAFT_KEY = "entwuerfe.v1";
 const CODE_KEY = "rezeptcode.v1";
 const FROM_KEY = "rezeptvon.v1";
-const CATEGORIES = ["Hauptspeise", "Vorspeise", "Backen", "Snack", "Dessert", "Zutat"];
+const CATEGORIES = ["Hauptspeise", "Vorspeise", "Beilage", "Backen", "Snack", "Dessert", "Zutat"];
 let drafts = store.get(DRAFT_KEY, []);
 if (!Array.isArray(drafts)) drafts = [];
 drafts = drafts.filter(d => !RECIPES.some(r => r.id === d.id));
@@ -1287,6 +1293,7 @@ const progress = new Map();
 function saveProgress() {
   if (!state.open) return;
   progress.set(state.open, {
+    variant: state.variant,
     servings: state.servings,
     checkedIng: new Set(state.checkedIng),
     checkedStep: new Set(state.checkedStep),
@@ -1301,6 +1308,7 @@ function openRecipe(id) {
   const saved = progress.get(id);
   state.open = id;
   state.panel = null;
+  state.variant = saved ? saved.variant || 0 : 0;
   state.servings = saved ? saved.servings : (r.servings || 1);
   state.checkedIng = saved ? new Set(saved.checkedIng) : new Set();
   state.checkedStep = saved ? new Set(saved.checkedStep) : new Set();
@@ -1333,7 +1341,13 @@ function renderSheet() {
   sheet.classList.toggle("cook", state.cook);
   sheet.style.setProperty("--accent", accent(r.category));
 
-  const totalSteps = r.stepGroups.reduce((n, g) => n + g.items.length, 0);
+  /* Zubereitungsvarianten ("Am Vortag vorbereiten" / "Am selben Tag"):
+     Zutaten bleiben gleich, nur die Schritte wechseln. Gezählt, abgehakt und
+     mit Timern versehen wird immer die gewählte Variante. */
+  const variants = r.stepVariants || null;
+  const vi = variants ? Math.min(state.variant || 0, variants.length - 1) : 0;
+  const stepGroups = variants ? variants[vi].stepGroups : r.stepGroups;
+  const totalSteps = stepGroups.reduce((n, g) => n + g.items.length, 0);
   const doneSteps = state.checkedStep.size;
 
   /* Auf dem Handy passen vier Knöpfe nicht in eine Zeile – die Leiste brach
@@ -1367,6 +1381,12 @@ function renderSheet() {
           ${r.source ? `<div class="spec__cell"><span class="spec__k">Quelle</span><span class="spec__v">${esc(r.source)}</span></div>` : ""}
         </div>
         ${(r.tags || []).length ? `<p class="sheet__tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+        ${(r.related || []).length ? `
+        <nav class="related" aria-label="Passt dazu">
+          <span class="related__label">Passt dazu</span>
+          ${r.related.map(x => `<a class="related__link" href="#/r/${encodeURIComponent(x.id)}" data-related="${esc(x.id)}">
+            ${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(x.title)}</span></a>`).join("")}
+        </nav>` : ""}
       </header>
 
       <!-- Mobil stehen Zutaten und Schritte untereinander; die Zubereitung
@@ -1410,7 +1430,11 @@ function renderSheet() {
         <div>
           <div class="block" id="stepBlock">
             <h2 class="block__title">Zubereitung</h2>
-            ${r.stepGroups.map((g, gi) => `
+            ${variants ? `
+            <div class="variants" role="group" aria-label="Zubereitung wählen">
+              ${variants.map((v, i) => `<button type="button" class="variants__btn" data-variant="${i}" aria-pressed="${i === vi}">${esc(v.name)}</button>`).join("")}
+            </div>` : ""}
+            ${stepGroups.map((g, gi) => `
               <div class="sgroup">
                 ${g.name ? `<div class="sgroup__name">${esc(g.name)}</div>` : ""}
                 ${g.items.map((s, ii) => {
@@ -1564,6 +1588,23 @@ function renderSheet() {
       top: target.getBoundingClientRect().top + sheet.scrollTop - (bar ? bar.offsetHeight : 0) - 12,
       behavior: "smooth",
     });
+  });
+  // Andere Zubereitung: Haken gehören zur alten Variante, Position bleibt.
+  sheet.querySelectorAll("[data-variant]").forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.variant);
+    if (i === vi) return;
+    state.variant = i;
+    state.checkedStep.clear();
+    // Der Umschalter bleibt dort stehen, wo er angetippt wurde.
+    const before = b.getBoundingClientRect().top;
+    renderSheet();
+    const now = sheet.querySelector(".variants");
+    if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
+  });
+  // Verwandtes Rezept öffnen; "Zurück" führt wieder hierher.
+  sheet.querySelectorAll("[data-related]").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    openRecipe(a.dataset.related);
   });
   sheet.querySelectorAll("[data-ing]").forEach(b => b.onclick = () => {
     const k = b.dataset.ing;

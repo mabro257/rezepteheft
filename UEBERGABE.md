@@ -1,6 +1,6 @@
 # Rezepte-App — Übergabe und Projektwissen
 
-Stand: 85 Rezepte, live unter `rezepteheft.netlify.app`.
+Stand: 87 Rezepte, live unter `rezepteheft.netlify.app`.
 
 Dieses Dokument richtet sich an jemanden, der das Projekt zum ersten Mal sieht
 und daran weiterarbeiten soll. Es beschreibt nicht nur *was* gebaut ist, sondern
@@ -66,17 +66,34 @@ Spezifikation inklusive Vorlage, Beispiel und Checkliste. Kurzfassung:
 ```markdown
 # Titel
 
-Kategorie: Hauptspeise              # Hauptspeise|Vorspeise|Backen|Snack|Dessert|Zutat
+Kategorie: Hauptspeise              # Hauptspeise|Vorspeise|Beilage|Backen|Snack|Dessert|Zutat
 Portionen: 2
 Quelle: Rezeptheft
 Tags: Italienisch, Pasta
 Zubereitungszeit: 30
+Dazu: Pizza-Soße, Brioche Burger Buns   # optional, verwandte Rezepte
 
 ## 🛒 Zutaten      (Tabelle | Menge | Zutat |, optional Gruppen via **Name:**)
 ## 👨‍🍳 Zubereitung (nummerierte Liste, optional **Label:** je Schritt)
 ## 💡 Tipps        (Aufzählung)
 ## 📊 Nährwerte (pro Portion)
 ```
+
+**Zubereitungsvarianten.** Hat ein Rezept mehrere Wege (vorbereiten oder
+direkt kochen), bekommt jeder einen eigenen Abschnitt mit Namen nach dem
+Doppelpunkt: `## 👨‍🍳 Zubereitung: Am Vortag vorbereiten` und
+`## 👨‍🍳 Zubereitung: Am selben Tag`. Der erste ist die Standardansicht (und
+das, was Bring! bekommt). Die Zutaten gelten für alle Varianten. Innerhalb
+einer Variante gliedern `**Am Vortag:**` / `**Am Essenstag:**` die Schritte.
+`build.py` liefert dann `stepVariants: [{name, stepGroups}]`; `stepGroups` ist
+immer die erste Variante, sodass alles ohne Variantenkenntnis weiterläuft.
+Mengen werden je Variante eingesetzt, Tags aus allen Varianten abgeleitet.
+
+**Passt dazu.** `Dazu:` nennt verwandte Rezepte mit ihrem Titel, durch Komma
+getrennt (Titel mit Komma funktionieren, der Build setzt die Teile wieder
+zusammen). Eine Richtung reicht – die Verknüpfung gilt in beide. Unbekannte
+Titel meldet der Build als Hinweis. Eingetragen ist sie am „Grundrezept“
+(Teig, Soße, Buns), nicht an jedem Gericht.
 
 Die Felder `Schwierigkeitsgrad` und `Gesundheitswert` (Gesund / Ausgewogen /
 Genussrezept, „Ernährung“ in der Seitenleiste) gab es früher, beide wurden auf
@@ -224,6 +241,13 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
 - **Rezeptansicht** als Vollbild-Sheet mit eigener URL (`#/r/<id>`). Mobil nur
   Zurück und Kochmodus in der Leiste, Einplanen / Bring! / Teilen hinter „⋯“;
   Sprungmarken zu Zutaten, Zubereitung, Nährwerten; Bild klein neben dem Titel.
+- **Zubereitung wählen**: Bei Rezepten mit Varianten steht über den Schritten
+  ein Umschalter („Am Vortag vorbereiten“ / „Am selben Tag“). Gewählte
+  Variante gehört zum Fortschritt (`progress`), ein Wechsel löscht die Haken
+  der Schritte, Kochmodus zählt die aktive Variante. Die Suche kennt alle.
+- **Passt dazu** im Rezeptkopf: Links mit Bild zu verwandten Rezepten (Menü,
+  Teig ↔ Pasta, Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum
+  vorherigen Rezept, dessen Fortschritt bleibt erhalten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
 - **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet
 - **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).
@@ -514,9 +538,10 @@ command = "python3 build.py"
 
 ## 11. Zahlen zum Stand
 
-- 84 Rezepte: 58 Hauptspeise, 7 Backen, 7 Zutat, 6 Snack, 5 Vorspeise, 1 Dessert
-- 14 Tags, häufigste: Pfannengericht 42, Schnell 35, Ofengericht 33, Vegan 26, Meal Prep 26
-- 771 Mengen im Fließtext verknüpft
+- 87 Rezepte: 59 Hauptspeise, 8 Zutat, 7 Backen, 6 Snack, 5 Vorspeise, 1 Beilage, 1 Dessert
+- 14 Tags, häufigste: Pfannengericht 43, Schnell 37, Ofengericht 35, Meal Prep 29, Vegan 26
+- 821 Mengen im Fließtext verknüpft (alle Zubereitungsvarianten mitgezählt)
+- 3 Rezepte mit zwei Zubereitungen (Weihnachtsmenü), 18 Rezepte mit „Passt dazu“
 
 28 Rezepte stammen aus dem Pinterest-Abschnitt „Ausprobiert und Lecker :)“
 (lorenabrockmann/essen). Die Pins liefert Pinterests öffentliche Resource-API

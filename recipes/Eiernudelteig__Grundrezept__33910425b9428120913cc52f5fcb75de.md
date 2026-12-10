@@ -5,6 +5,7 @@ Kategorie: Zutat
 Portionen: 2
 Quelle: Claude
 Tags: Brot & Teig
+Dazu: Ziegenkäse-Ravioli mit Walnüssen & Honig, Ricotta-Ravioli mit brauner Butter, Pistazien & Honig, Zitronenpasta mit Pinienkernen & Basilikum, Kürbispasta
 Zubereitungszeit: 45
 
 ## 🛒 Zutaten

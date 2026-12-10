@@ -5,6 +5,7 @@ Kategorie: Zutat
 Portionen: 4
 Quelle: Rezeptheft
 Tags: Pfannengericht
+Dazu: Französische Brie Burger
 Zubereitungszeit: 65
 
 ## 🛒 Zutaten

@@ -3646,6 +3646,32 @@ window.RECIPES = [
    "Burger",
    "Meal Prep",
    "Ofengericht"
+  ],
+  "related": [
+   {
+    "id": "franzoesische-brie-burger",
+    "title": "Französische Brie Burger",
+    "category": "Hauptspeise",
+    "image": "bilder/franzoesische-brie-burger.jpg?v=675379e9"
+   },
+   {
+    "id": "smoky-halloumi-burger",
+    "title": "Smoky Halloumi Burger",
+    "category": "Hauptspeise",
+    "image": "bilder/smoky-halloumi-burger.jpg?v=456ab034"
+   },
+   {
+    "id": "italian-burger",
+    "title": "Italian Burger",
+    "category": "Hauptspeise",
+    "image": "bilder/italian-burger.jpg?v=58e8bd4b"
+   },
+   {
+    "id": "pulled-pork-aus-austernpilzen",
+    "title": "Pulled \"Pork\" aus Austernpilzen",
+    "category": "Hauptspeise",
+    "image": "bilder/pulled-pork-aus-austernpilzen.jpg?v=bb4a5627"
+   }
   ]
  },
  {
@@ -9325,6 +9351,32 @@ window.RECIPES = [
   "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e",
   "tags": [
    "Brot & Teig"
+  ],
+  "related": [
+   {
+    "id": "ziegenkaese-ravioli-mit-walnuessen-honig",
+    "title": "Ziegenkäse-Ravioli mit Walnüssen & Honig",
+    "category": "Hauptspeise",
+    "image": "bilder/ziegenkaese-ravioli-mit-walnuessen-honig.jpg?v=26513722"
+   },
+   {
+    "id": "ricotta-ravioli-mit-brauner-butter-pistazien-honig",
+    "title": "Ricotta-Ravioli mit brauner Butter, Pistazien & Honig",
+    "category": "Hauptspeise",
+    "image": "bilder/ricotta-ravioli-mit-brauner-butter-pistazien-honig.jpg?v=3e693edc"
+   },
+   {
+    "id": "zitronenpasta-mit-pinienkernen-basilikum",
+    "title": "Zitronenpasta mit Pinienkernen & Basilikum",
+    "category": "Hauptspeise",
+    "image": "bilder/zitronenpasta-mit-pinienkernen-basilikum.jpg?v=31bb117f"
+   },
+   {
+    "id": "kuerbispasta",
+    "title": "Kürbispasta",
+    "category": "Hauptspeise",
+    "image": "bilder/kuerbispasta.jpg?v=af9a532b"
+   }
   ]
  },
  {
@@ -11739,6 +11791,20 @@ window.RECIPES = [
    "Burger",
    "Meal Prep",
    "Schnell"
+  ],
+  "related": [
+   {
+    "id": "brioche-burger-buns",
+    "title": "Brioche Burger Buns",
+    "category": "Backen",
+    "image": "bilder/brioche-burger-buns.jpg?v=4e46f866"
+   },
+   {
+    "id": "rotweinzwiebeln",
+    "title": "Rotweinzwiebeln",
+    "category": "Zutat",
+    "image": "bilder/rotweinzwiebeln.jpg?v=51266733"
+   }
   ]
  },
  {
@@ -16902,6 +16968,837 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "honig-thymian-moehren",
+  "title": "Honig-Thymian-Möhren",
+  "category": "Beilage",
+  "servings": 4,
+  "time": 35,
+  "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "kcal": 120,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "800 g",
+       "prefix": "",
+       "qty": 800.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Möhren"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Salz und Pfeffer"
+     }
+    ]
+   },
+   {
+    "name": "Glasur",
+    "items": [
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Butter"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Honig"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Thymian (getrocknet)"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Orange (Bio, Abrieb und 2 EL Saft)"
+     }
+    ]
+   },
+   {
+    "name": "Zum Servieren",
+    "items": [
+     {
+      "amount": {
+       "raw": "30 g",
+       "prefix": "",
+       "qty": 30.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Walnüsse"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [
+   "💡 Beilage zum Tempeh-Wellington. Am Essenstag wärmen die Möhren in den letzten 20 Minuten mit im Ofen auf."
+  ],
+  "ingredientCount": 8,
+  "stepGroups": [
+   {
+    "name": "Am Vortag",
+    "items": [
+     {
+      "label": "Vorbereiten",
+      "text": "Den Ofen auf 180 °C Umluft vorheizen. Möhren waschen, schälen und längs halbieren.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den Ofen auf 180 °C Umluft vorheizen. "
+       },
+       {
+        "type": "amount",
+        "qty": 800.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " waschen, schälen und längs halbieren."
+       }
+      ]
+     },
+     {
+      "label": "Rösten",
+      "text": "Die Möhren mit Olivenöl, Salz und Pfeffer auf einem Backblech mischen und etwa 20 Minuten bissfest rösten.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die "
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Pfeffer"
+       },
+       {
+        "type": "text",
+        "value": " auf einem Backblech mischen und etwa "
+       },
+       {
+        "type": "time",
+        "seconds": 1200,
+        "value": "20 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " bissfest rösten."
+       }
+      ]
+     },
+     {
+      "label": "Glasieren",
+      "text": "Butter schmelzen und mit Honig, Thymian, dem Abrieb und 2 EL Saft der Orange verrühren. Über die Möhren geben.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Butter"
+       },
+       {
+        "type": "text",
+        "value": " schmelzen und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Honig"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Thymian"
+       },
+       {
+        "type": "text",
+        "value": ", dem Abrieb und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": false
+       },
+       {
+        "type": "text",
+        "value": " Saft der "
+       },
+       {
+        "type": "item",
+        "value": "Orange"
+       },
+       {
+        "type": "text",
+        "value": " verrühren. Über die "
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " geben."
+       }
+      ]
+     },
+     {
+      "label": "Kühlen",
+      "text": "Abkühlen lassen und abgedeckt in einer ofenfesten Form kühlen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Abkühlen lassen und abgedeckt in einer ofenfesten Form kühlen."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Essenstag",
+    "items": [
+     {
+      "label": "Aufwärmen",
+      "text": "Die Form ohne Deckel für die letzten 20 Minuten mit in den Ofen schieben, bis die Möhren dampfend heiß sind.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die Form ohne Deckel für die letzten "
+       },
+       {
+        "type": "time",
+        "seconds": 1200,
+        "value": "20 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " mit in den Ofen schieben, bis die "
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " dampfend heiß sind."
+       }
+      ]
+     },
+     {
+      "label": "Servieren",
+      "text": "Walnüsse grob hacken und darüberstreuen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 30.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Walnüsse"
+       },
+       {
+        "type": "text",
+        "value": " grob hacken und darüberstreuen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Beim Garen werden die blumigen Noten der Möhre stärker, Orange bringt Frische dazu.",
+   "Mit Ahornsirup statt Honig und Pflanzenmargarine statt Butter sind die Möhren vegan.",
+   "Die Form erst ohne Deckel in den Ofen schieben – mit Deckel werden die Möhren weich statt glänzend."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 120 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "12g"
+   },
+   {
+    "label": "Protein",
+    "value": "1,5g"
+   },
+   {
+    "label": "Fett",
+    "value": "7g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Honig-Thymian-Möhren.md",
+  "fresh": [],
+  "stepVariants": [
+   {
+    "name": "Am Vortag vorbereiten",
+    "stepGroups": [
+     {
+      "name": "Am Vortag",
+      "items": [
+       {
+        "label": "Vorbereiten",
+        "text": "Den Ofen auf 180 °C Umluft vorheizen. Möhren waschen, schälen und längs halbieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Ofen auf 180 °C Umluft vorheizen. "
+         },
+         {
+          "type": "amount",
+          "qty": 800.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " waschen, schälen und längs halbieren."
+         }
+        ]
+       },
+       {
+        "label": "Rösten",
+        "text": "Die Möhren mit Olivenöl, Salz und Pfeffer auf einem Backblech mischen und etwa 20 Minuten bissfest rösten.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die "
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " auf einem Backblech mischen und etwa "
+         },
+         {
+          "type": "time",
+          "seconds": 1200,
+          "value": "20 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " bissfest rösten."
+         }
+        ]
+       },
+       {
+        "label": "Glasieren",
+        "text": "Butter schmelzen und mit Honig, Thymian, dem Abrieb und 2 EL Saft der Orange verrühren. Über die Möhren geben.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schmelzen und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": ", dem Abrieb und "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " Saft der "
+         },
+         {
+          "type": "item",
+          "value": "Orange"
+         },
+         {
+          "type": "text",
+          "value": " verrühren. Über die "
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " geben."
+         }
+        ]
+       },
+       {
+        "label": "Kühlen",
+        "text": "Abkühlen lassen und abgedeckt in einer ofenfesten Form kühlen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Abkühlen lassen und abgedeckt in einer ofenfesten Form kühlen."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Am Essenstag",
+      "items": [
+       {
+        "label": "Aufwärmen",
+        "text": "Die Form ohne Deckel für die letzten 20 Minuten mit in den Ofen schieben, bis die Möhren dampfend heiß sind.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Form ohne Deckel für die letzten "
+         },
+         {
+          "type": "time",
+          "seconds": 1200,
+          "value": "20 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " mit in den Ofen schieben, bis die "
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " dampfend heiß sind."
+         }
+        ]
+       },
+       {
+        "label": "Servieren",
+        "text": "Walnüsse grob hacken und darüberstreuen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": " grob hacken und darüberstreuen."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am selben Tag",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Vorbereiten",
+        "text": "Den Ofen auf 180 °C Umluft vorheizen. Möhren waschen, schälen und längs halbieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Ofen auf 180 °C Umluft vorheizen. "
+         },
+         {
+          "type": "amount",
+          "qty": 800.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " waschen, schälen und längs halbieren."
+         }
+        ]
+       },
+       {
+        "label": "Rösten",
+        "text": "Die Möhren mit Olivenöl, Salz und Pfeffer auf einem Backblech mischen und etwa 20 Minuten bissfest rösten.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die "
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " auf einem Backblech mischen und etwa "
+         },
+         {
+          "type": "time",
+          "seconds": 1200,
+          "value": "20 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " bissfest rösten."
+         }
+        ]
+       },
+       {
+        "label": "Glasieren",
+        "text": "Butter schmelzen und mit Honig, Thymian, dem Abrieb und 2 EL Saft der Orange verrühren. Über die Möhren geben und weitere 5 Minuten im Ofen glasieren.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schmelzen und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": ", dem Abrieb und "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " Saft der "
+         },
+         {
+          "type": "item",
+          "value": "Orange"
+         },
+         {
+          "type": "text",
+          "value": " verrühren. Über die "
+         },
+         {
+          "type": "item",
+          "value": "Möhren"
+         },
+         {
+          "type": "text",
+          "value": " geben und weitere "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " im Ofen glasieren."
+         }
+        ]
+       },
+       {
+        "label": "Servieren",
+        "text": "Walnüsse grob hacken und darüberstreuen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": " grob hacken und darüberstreuen."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "image": "",
+  "tags": [
+   "Meal Prep",
+   "Ofengericht"
+  ],
+  "related": [
+   {
+    "id": "traubensaft-sosse",
+    "title": "Traubensaft-Soße",
+    "category": "Zutat",
+    "image": ""
+   },
+   {
+    "id": "tempeh-wellington",
+    "title": "Tempeh-Wellington",
+    "category": "Hauptspeise",
+    "image": "bilder/tempeh-wellington.jpg?v=f6b05683"
+   }
+  ]
+ },
+ {
   "id": "hot-agave",
   "title": "Hot Agave",
   "category": "Zutat",
@@ -17764,6 +18661,20 @@ window.RECIPES = [
    "Grillen",
    "Italienisch",
    "Ofengericht"
+  ],
+  "related": [
+   {
+    "id": "brioche-burger-buns",
+    "title": "Brioche Burger Buns",
+    "category": "Backen",
+    "image": "bilder/brioche-burger-buns.jpg?v=4e46f866"
+   },
+   {
+    "id": "pistazien-pesto",
+    "title": "Pistazien-Pesto",
+    "category": "Zutat",
+    "image": "bilder/pistazien-pesto.jpg?v=055b3c9b"
+   }
   ]
  },
  {
@@ -20441,6 +21352,20 @@ window.RECIPES = [
    "Asiatisch",
    "Pasta",
    "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "eiernudelteig-grundrezept",
+    "title": "Eiernudelteig (Grundrezept)",
+    "category": "Zutat",
+    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+   },
+   {
+    "id": "pasta-teig-mit-hartweizengriess",
+    "title": "Pasta-Teig mit Hartweizengriess",
+    "category": "Zutat",
+    "image": "bilder/pasta-teig-mit-hartweizengriess.jpg?v=5846f97e"
+   }
   ]
  },
  {
@@ -22767,6 +23692,14 @@ window.RECIPES = [
    "Brot & Teig",
    "Grillen",
    "Italienisch"
+  ],
+  "related": [
+   {
+    "id": "pizza-sosse",
+    "title": "Pizza-Soße",
+    "category": "Zutat",
+    "image": "bilder/pizza-sosse.jpg?v=c0e6358e"
+   }
   ]
  },
  {
@@ -26602,6 +27535,20 @@ window.RECIPES = [
    "Pasta",
    "Schnell",
    "Vegan"
+  ],
+  "related": [
+   {
+    "id": "kuerbispasta",
+    "title": "Kürbispasta",
+    "category": "Hauptspeise",
+    "image": "bilder/kuerbispasta.jpg?v=af9a532b"
+   },
+   {
+    "id": "zitronenpasta-mit-pinienkernen-basilikum",
+    "title": "Zitronenpasta mit Pinienkernen & Basilikum",
+    "category": "Hauptspeise",
+    "image": "bilder/zitronenpasta-mit-pinienkernen-basilikum.jpg?v=31bb117f"
+   }
   ]
  },
  {
@@ -27255,6 +28202,14 @@ window.RECIPES = [
   "tags": [
    "Italienisch",
    "Schnell"
+  ],
+  "related": [
+   {
+    "id": "italian-burger",
+    "title": "Italian Burger",
+    "category": "Hauptspeise",
+    "image": "bilder/italian-burger.jpg?v=58e8bd4b"
+   }
   ]
  },
  {
@@ -27413,6 +28368,14 @@ window.RECIPES = [
   "tags": [
    "Schnell",
    "Vegan"
+  ],
+  "related": [
+   {
+    "id": "neapolitanische-pizza",
+    "title": "Neapolitanische Pizza",
+    "category": "Hauptspeise",
+    "image": "bilder/neapolitanische-pizza.jpg?v=991db6bf"
+   }
   ]
  },
  {
@@ -28112,6 +29075,14 @@ window.RECIPES = [
    "Meal Prep",
    "Ofengericht",
    "Vegan"
+  ],
+  "related": [
+   {
+    "id": "brioche-burger-buns",
+    "title": "Brioche Burger Buns",
+    "category": "Backen",
+    "image": "bilder/brioche-burger-buns.jpg?v=4e46f866"
+   }
   ]
  },
  {
@@ -28811,6 +29782,14 @@ window.RECIPES = [
    "Italienisch",
    "Pasta",
    "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "eiernudelteig-grundrezept",
+    "title": "Eiernudelteig (Grundrezept)",
+    "category": "Zutat",
+    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+   }
   ]
  },
  {
@@ -29126,6 +30105,14 @@ window.RECIPES = [
   "image": "bilder/rotweinzwiebeln.jpg?v=51266733",
   "tags": [
    "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "franzoesische-brie-burger",
+    "title": "Französische Brie Burger",
+    "category": "Hauptspeise",
+    "image": "bilder/franzoesische-brie-burger.jpg?v=675379e9"
+   }
   ]
  },
  {
@@ -30323,6 +31310,14 @@ window.RECIPES = [
    "Grillen",
    "Meal Prep",
    "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "brioche-burger-buns",
+    "title": "Brioche Burger Buns",
+    "category": "Backen",
+    "image": "bilder/brioche-burger-buns.jpg?v=4e46f866"
+   }
   ]
  },
  {
@@ -33588,12 +34583,12 @@ window.RECIPES = [
  },
  {
   "id": "tempeh-wellington",
-  "title": "Tempeh Wellington",
+  "title": "Tempeh-Wellington",
   "category": "Hauptspeise",
   "servings": 4,
-  "time": 70,
-  "source": "Tämptästic (taemptaestic.de)",
-  "kcal": 580,
+  "time": 150,
+  "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "kcal": 290,
   "ingredientGroups": [
    {
     "name": "Füllung",
@@ -33607,7 +34602,18 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Tempeh (1 Block, z. B. aus Soja)"
+      "name": "Tempeh"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Sojasauce"
      },
      {
       "amount": {
@@ -33618,18 +34624,29 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Ahornsirup"
      },
      {
       "amount": {
-       "raw": "1",
+       "raw": "1 EL",
        "prefix": "",
        "qty": 1.0,
        "qtyTo": null,
-       "unit": "",
+       "unit": "EL",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Balsamico"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Paprikapulver (geräuchert)"
      },
      {
       "amount": {
@@ -33640,7 +34657,7 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Champignons"
+      "name": "Champignons (braun)"
      },
      {
       "amount": {
@@ -33651,7 +34668,7 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Karotte"
+      "name": "Möhre"
      },
      {
       "amount": {
@@ -33666,9 +34683,20 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "5 Zehen",
+       "raw": "1",
        "prefix": "",
-       "qty": 5.0,
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel"
+     },
+     {
+      "amount": {
+       "raw": "3 Zehen",
+       "prefix": "",
+       "qty": 3.0,
        "qtyTo": null,
        "unit": "Zehen",
        "note": ""
@@ -33688,17 +34716,6 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "2 Scheiben",
-       "prefix": "",
-       "qty": 2.0,
-       "qtyTo": null,
-       "unit": "Scheiben",
-       "note": ""
-      },
-      "name": "Brot"
-     },
-     {
-      "amount": {
        "raw": "60 g",
        "prefix": "",
        "qty": 60.0,
@@ -33706,56 +34723,62 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Walnüsse (ca. 2 Handvoll)"
+      "name": "Walnüsse"
      },
      {
       "amount": {
-       "raw": "100 ml",
+       "raw": "100 g",
        "prefix": "",
        "qty": 100.0,
        "qtyTo": null,
-       "unit": "ml",
+       "unit": "g",
        "note": ""
       },
-      "name": "Weißwein (optional)"
+      "name": "Maronen (gegart)"
      },
      {
       "amount": {
-       "raw": "1 Prise",
+       "raw": "40 g",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 40.0,
        "qtyTo": null,
-       "unit": "Prise",
+       "unit": "g",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Cranberrys (getrocknet)"
      },
      {
       "amount": {
-       "raw": "nach Bedarf",
-       "prefix": "",
-       "qty": null,
-       "qtyTo": null,
-       "unit": "nach Bedarf",
-       "note": ""
-      },
-      "name": "Thymian und Oregano"
-     }
-    ]
-   },
-   {
-    "name": "Hülle",
-    "items": [
-     {
-      "amount": {
-       "raw": "1 Rolle",
+       "raw": "1 EL",
        "prefix": "",
        "qty": 1.0,
        "qtyTo": null,
-       "unit": "Rolle",
+       "unit": "EL",
        "note": ""
       },
-      "name": "Blätterteig (vegan, ca. 275 g)"
+      "name": "Senf (mittelscharf)"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Thymian (getrocknet)"
+     },
+     {
+      "amount": {
+       "raw": "3 EL",
+       "prefix": "",
+       "qty": 3.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
      },
      {
       "amount": {
@@ -33766,55 +34789,83 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Pflanzendrink (zum Bestreichen)"
+      "name": "Salz und Pfeffer"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Ei"
+     },
+     {
+      "amount": {
+       "raw": "30 g",
+       "prefix": "",
+       "qty": 30.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Semmelbrösel"
+     }
+    ]
+   },
+   {
+    "name": "Hülle",
+    "items": [
+     {
+      "amount": {
+       "raw": "2 Rollen",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "Rollen",
+       "note": ""
+      },
+      "name": "Blätterteig"
+     },
+     {
+      "amount": {
+       "raw": "20 g",
+       "prefix": "",
+       "qty": 20.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Semmelbrösel"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Ei (zum Bestreichen)"
      }
     ]
    }
   ],
-  "ingredientNotes": [],
-  "ingredientCount": 15,
+  "ingredientNotes": [
+   "💡 Teil eines alkoholfreien Weihnachtsmenüs. Das Ei kommt erst am Essenstag in die Füllung, damit sie nicht mit rohem Ei über Nacht steht."
+  ],
+  "ingredientCount": 23,
   "stepGroups": [
    {
-    "name": "",
+    "name": "Am Vortag",
     "items": [
      {
-      "label": "Anbraten",
-      "text": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Die Zwiebel in Scheiben schneiden und im Olivenöl in einer großen Pfanne weich und braun braten. Den Tempeh würfeln, dazugeben und goldbraun braten. Beides aus der Pfanne nehmen und beiseitestellen.",
+      "label": "Tempeh würzen",
+      "text": "Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.",
       "parts": [
-       {
-        "type": "text",
-        "value": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Die "
-       },
-       {
-        "type": "amount",
-        "qty": 1.0,
-        "qtyTo": null,
-        "unit": "",
-        "added": true
-       },
-       {
-        "type": "item",
-        "value": "Zwiebel"
-       },
-       {
-        "type": "text",
-        "value": " in Scheiben schneiden und im "
-       },
-       {
-        "type": "amount",
-        "qty": 1.0,
-        "qtyTo": null,
-        "unit": "EL",
-        "added": true
-       },
-       {
-        "type": "item",
-        "value": "Olivenöl"
-       },
-       {
-        "type": "text",
-        "value": " in einer großen Pfanne weich und braun braten. Den "
-       },
        {
         "type": "amount",
         "qty": 200.0,
@@ -33828,13 +34879,73 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " würfeln, dazugeben und goldbraun braten. Beides aus der Pfanne nehmen und beiseitestellen."
+        "value": " fein zerbröseln und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Ahornsirup"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Balsamico"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Paprikapulver"
+       },
+       {
+        "type": "text",
+        "value": " mischen."
        }
       ]
      },
      {
-      "label": "Gemüse zerkleinern",
-      "text": "Champignons, Karotte, Staudensellerie, Knoblauch und getrocknete Tomaten im Zerkleinerer grob hacken.",
+      "label": "Zerkleinern",
+      "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
       "parts": [
        {
         "type": "amount",
@@ -33860,7 +34971,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Karotte"
+        "value": "Möhre"
        },
        {
         "type": "text",
@@ -33883,7 +34994,22 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 5.0,
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 3.0,
         "qtyTo": null,
         "unit": "Zehen",
         "added": true
@@ -33909,80 +35035,8 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " im Zerkleinerer grob hacken."
-       }
-      ]
-     },
-     {
-      "label": "Füllung braten",
-      "text": "Das Gemüse in die Pfanne geben, Tempeh und Zwiebeln wieder unterrühren, mit Salz, Thymian und Oregano würzen und alles 5 Minuten kräftig anbraten.",
-      "parts": [
-       {
-        "type": "text",
-        "value": "Das Gemüse in die Pfanne geben, "
+        "value": " portionsweise im Zerkleinerer fein hacken. "
        },
-       {
-        "type": "item",
-        "value": "Tempeh"
-       },
-       {
-        "type": "text",
-        "value": " und "
-       },
-       {
-        "type": "item",
-        "value": "Zwiebeln"
-       },
-       {
-        "type": "text",
-        "value": " wieder unterrühren, mit "
-       },
-       {
-        "type": "amount",
-        "qty": 1.0,
-        "qtyTo": null,
-        "unit": "Prise",
-        "added": true
-       },
-       {
-        "type": "item",
-        "value": "Salz"
-       },
-       {
-        "type": "text",
-        "value": ", "
-       },
-       {
-        "type": "item",
-        "value": "Thymian"
-       },
-       {
-        "type": "text",
-        "value": " und "
-       },
-       {
-        "type": "item",
-        "value": "Oregano"
-       },
-       {
-        "type": "text",
-        "value": " würzen und alles "
-       },
-       {
-        "type": "time",
-        "seconds": 300,
-        "value": "5 Minuten"
-       },
-       {
-        "type": "text",
-        "value": " kräftig anbraten."
-       }
-      ]
-     },
-     {
-      "label": "Binden",
-      "text": "Walnüsse und Brot fein zerkleinern und unterheben. Mit dem Weißwein ablöschen und so lange einkochen lassen, bis keine Flüssigkeit mehr in der Pfanne ist.",
-      "parts": [
        {
         "type": "amount",
         "qty": 60.0,
@@ -34000,49 +35054,215 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 2.0,
-        "qtyTo": null,
-        "unit": "Scheiben",
-        "added": true
-       },
-       {
-        "type": "item",
-        "value": "Brot"
-       },
-       {
-        "type": "text",
-        "value": " fein zerkleinern und unterheben. Mit dem "
-       },
-       {
-        "type": "amount",
         "qty": 100.0,
         "qtyTo": null,
-        "unit": "ml",
+        "unit": "g",
         "added": true
        },
        {
         "type": "item",
-        "value": "Weißwein"
+        "value": "Maronen"
        },
        {
         "type": "text",
-        "value": " ablöschen und so lange einkochen lassen, bis keine Flüssigkeit mehr in der Pfanne ist."
+        "value": " grob hacken."
        }
       ]
      },
      {
-      "label": "Einrollen",
-      "text": "Den Blätterteig ausrollen, die Füllung als feste Rolle mittig daraufsetzen und gut andrücken. Die Ränder nach oben über die Füllung klappen und andrücken. Nach Wunsch ein Gitter in die Oberfläche schneiden.",
+      "label": "Tempeh braten",
+      "text": "Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.",
       "parts": [
        {
         "type": "text",
-        "value": "Den "
+        "value": "Die Hälfte von "
+       },
+       {
+        "type": "amount",
+        "qty": 3.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " in einer großen Pfanne stark erhitzen, den "
+       },
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": " darin goldbraun braten und herausnehmen."
+       }
+      ]
+     },
+     {
+      "label": "Gemüse braten",
+      "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Das Gemüse im restlichen "
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " etwa "
+       },
+       {
+        "type": "time",
+        "seconds": 720,
+        "value": "12 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " braten, bis keine Flüssigkeit mehr in der Pfanne ist."
+       }
+      ]
+     },
+     {
+      "label": "Füllung mischen",
+      "text": "Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken. Rasch abkühlen lassen und abgedeckt kühlen.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Tempeh"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Walnüsse"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Maronen"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 40.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Cranberrys"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "amount",
         "qty": 1.0,
         "qtyTo": null,
-        "unit": "Rolle",
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Senf"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Thymian"
+       },
+       {
+        "type": "text",
+        "value": " untermischen und mit "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Pfeffer"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken. Rasch abkühlen lassen und abgedeckt kühlen."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Essenstag",
+    "items": [
+     {
+      "label": "Binden",
+      "text": "Ei und Semmelbrösel unter die kalte Füllung kneten.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Ei"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 30.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Semmelbrösel"
+       },
+       {
+        "type": "text",
+        "value": " unter die kalte Füllung kneten."
+       }
+      ]
+     },
+     {
+      "label": "Einschlagen",
+      "text": "Blätterteig entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen Semmelbröseln bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden. Bis zum Backen kühl stellen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Rollen",
         "added": true
        },
        {
@@ -34051,42 +35271,82 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " ausrollen, die Füllung als feste Rolle mittig daraufsetzen und gut andrücken. Die Ränder nach oben über die Füllung klappen und andrücken. Nach Wunsch ein Gitter in die Oberfläche schneiden."
+        "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+       },
+       {
+        "type": "amount",
+        "qty": 20.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Semmelbröseln"
+       },
+       {
+        "type": "text",
+        "value": " bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden. Bis zum Backen kühl stellen."
+       }
+      ]
+     },
+     {
+      "label": "Bestreichen",
+      "text": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Ei zum Bestreichen verquirlen und den Teig damit einpinseln.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. "
+       },
+       {
+        "type": "item",
+        "value": "Ei"
+       },
+       {
+        "type": "text",
+        "value": " zum Bestreichen verquirlen und den "
+       },
+       {
+        "type": "item",
+        "value": "Teig"
+       },
+       {
+        "type": "text",
+        "value": " damit einpinseln."
        }
       ]
      },
      {
       "label": "Backen",
-      "text": "Den Blätterteig mit Pflanzendrink bestreichen und 30–40 Minuten goldbraun backen.",
+      "text": "Auf der zweiten Schiene von unten 35–40 Minuten goldbraun backen, bis der Kern mindestens 70 °C erreicht.",
       "parts": [
        {
         "type": "text",
-        "value": "Den "
-       },
-       {
-        "type": "item",
-        "value": "Blätterteig"
-       },
-       {
-        "type": "text",
-        "value": " mit "
-       },
-       {
-        "type": "item",
-        "value": "Pflanzendrink"
-       },
-       {
-        "type": "text",
-        "value": " bestreichen und "
+        "value": "Auf der zweiten Schiene von unten "
        },
        {
         "type": "time",
-        "seconds": 1800,
-        "value": "30–40 Minuten"
+        "seconds": 2100,
+        "value": "35–40 Minuten"
        },
        {
         "type": "text",
-        "value": " goldbraun backen."
+        "value": " goldbraun backen, bis der Kern mindestens 70 °C erreicht."
+       }
+      ]
+     },
+     {
+      "label": "Ruhen lassen",
+      "text": "10 Minuten ruhen lassen, dann aufschneiden.",
+      "parts": [
+       {
+        "type": "time",
+        "seconds": 600,
+        "value": "10 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " ruhen lassen, dann aufschneiden."
        }
       ]
      }
@@ -34094,39 +35354,1059 @@ window.RECIPES = [
    }
   ],
   "tips": [
-   "Dazu passt eine kräftige Bratensauce.",
-   "Mit zwei Rollen Blätterteig wird es einfacher: die Füllung auf die erste setzen und mit der zweiten abdecken.",
-   "Die Füllung lässt sich am Vortag vorbereiten; dann erst kurz vor dem Backen einrollen, damit der Teig nicht durchweicht."
+   "Je trockener die Füllung gebraten und je kälter sie eingeschlagen wird, desto knuspriger bleibt der Blätterteig. Kräftiges Anbraten bringt Röstaromen.",
+   "Zum Mitnehmen: eingeschlagen und gekühlt transportieren, erst vor Ort mit Ei bestreichen und backen. Ein Bratenthermometer hilft beim Kern.",
+   "In der Schwangerschaft: die rohe Füllung mit Ei nicht probieren, den Kern mindestens 2 Minuten bei 70 °C halten und bei Blätterteig, Sojasauce und Senf auf Alkohol in der Zutatenliste achten."
   ],
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 580 kcal"
+    "value": "ca. 290 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "45g"
+    "value": "26g"
    },
    {
     "label": "Protein",
-    "value": "20g"
+    "value": "9g"
    },
    {
     "label": "Fett",
-    "value": "35g"
+    "value": "18g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
-  "file": "Tempeh_Wellington.md",
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Tempeh-Wellington.md",
   "fresh": [
-   "Pilze",
-   "Thymian"
+   "Eier",
+   "Pilze"
+  ],
+  "stepVariants": [
+   {
+    "name": "Am Vortag vorbereiten",
+    "stepGroups": [
+     {
+      "name": "Am Vortag",
+      "items": [
+       {
+        "label": "Tempeh würzen",
+        "text": "Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": " fein zerbröseln und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Sojasauce"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ahornsirup"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Balsamico"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": " mischen."
+         }
+        ]
+       },
+       {
+        "label": "Zerkleinern",
+        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Möhre"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Stange",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Staudensellerie"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 3.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 4.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "getrocknete Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " portionsweise im Zerkleinerer fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 60.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 100.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": " grob hacken."
+         }
+        ]
+       },
+       {
+        "label": "Tempeh braten",
+        "text": "Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Hälfte von "
+         },
+         {
+          "type": "amount",
+          "qty": 3.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " in einer großen Pfanne stark erhitzen, den "
+         },
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": " darin goldbraun braten und herausnehmen."
+         }
+        ]
+       },
+       {
+        "label": "Gemüse braten",
+        "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Das Gemüse im restlichen "
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " etwa "
+         },
+         {
+          "type": "time",
+          "seconds": 720,
+          "value": "12 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " braten, bis keine Flüssigkeit mehr in der Pfanne ist."
+         }
+        ]
+       },
+       {
+        "label": "Füllung mischen",
+        "text": "Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken. Rasch abkühlen lassen und abgedeckt kühlen.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Cranberrys"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Senf"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " untermischen und mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken. Rasch abkühlen lassen und abgedeckt kühlen."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Am Essenstag",
+      "items": [
+       {
+        "label": "Binden",
+        "text": "Ei und Semmelbrösel unter die kalte Füllung kneten.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Ei"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Semmelbrösel"
+         },
+         {
+          "type": "text",
+          "value": " unter die kalte Füllung kneten."
+         }
+        ]
+       },
+       {
+        "label": "Einschlagen",
+        "text": "Blätterteig entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen Semmelbröseln bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden. Bis zum Backen kühl stellen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Rollen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Blätterteig"
+         },
+         {
+          "type": "text",
+          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+         },
+         {
+          "type": "amount",
+          "qty": 20.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Semmelbröseln"
+         },
+         {
+          "type": "text",
+          "value": " bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden. Bis zum Backen kühl stellen."
+         }
+        ]
+       },
+       {
+        "label": "Bestreichen",
+        "text": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Ei zum Bestreichen verquirlen und den Teig damit einpinseln.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. "
+         },
+         {
+          "type": "item",
+          "value": "Ei"
+         },
+         {
+          "type": "text",
+          "value": " zum Bestreichen verquirlen und den "
+         },
+         {
+          "type": "item",
+          "value": "Teig"
+         },
+         {
+          "type": "text",
+          "value": " damit einpinseln."
+         }
+        ]
+       },
+       {
+        "label": "Backen",
+        "text": "Auf der zweiten Schiene von unten 35–40 Minuten goldbraun backen, bis der Kern mindestens 70 °C erreicht.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Auf der zweiten Schiene von unten "
+         },
+         {
+          "type": "time",
+          "seconds": 2100,
+          "value": "35–40 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " goldbraun backen, bis der Kern mindestens 70 °C erreicht."
+         }
+        ]
+       },
+       {
+        "label": "Ruhen lassen",
+        "text": "10 Minuten ruhen lassen, dann aufschneiden.",
+        "parts": [
+         {
+          "type": "time",
+          "seconds": 600,
+          "value": "10 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " ruhen lassen, dann aufschneiden."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am selben Tag",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Tempeh würzen",
+        "text": "Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": " fein zerbröseln und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Sojasauce"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ahornsirup"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Balsamico"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": " mischen."
+         }
+        ]
+       },
+       {
+        "label": "Zerkleinern",
+        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Möhre"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Stange",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Staudensellerie"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 3.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 4.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "getrocknete Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " portionsweise im Zerkleinerer fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 60.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 100.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": " grob hacken."
+         }
+        ]
+       },
+       {
+        "label": "Tempeh braten",
+        "text": "Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Hälfte von "
+         },
+         {
+          "type": "amount",
+          "qty": 3.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " in einer großen Pfanne stark erhitzen, den "
+         },
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": " darin goldbraun braten und herausnehmen."
+         }
+        ]
+       },
+       {
+        "label": "Gemüse braten",
+        "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Das Gemüse im restlichen "
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " etwa "
+         },
+         {
+          "type": "time",
+          "seconds": 720,
+          "value": "12 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " braten, bis keine Flüssigkeit mehr in der Pfanne ist."
+         }
+        ]
+       },
+       {
+        "label": "Füllung mischen",
+        "text": "Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Tempeh"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Walnüsse"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Cranberrys"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Senf"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " untermischen und mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken."
+         }
+        ]
+       },
+       {
+        "label": "Abkühlen",
+        "text": "Die Füllung flach auf einem Teller oder Blech ausbreiten und 30 Minuten abkühlen lassen, am besten im Kühlschrank. Warm würde sie die Hülle durchweichen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Füllung flach auf einem Teller oder Blech ausbreiten und "
+         },
+         {
+          "type": "time",
+          "seconds": 1800,
+          "value": "30 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " abkühlen lassen, am besten im Kühlschrank. Warm würde sie die Hülle durchweichen."
+         }
+        ]
+       },
+       {
+        "label": "Binden",
+        "text": "Ei und Semmelbrösel unter die kalte Füllung kneten.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Ei"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Semmelbrösel"
+         },
+         {
+          "type": "text",
+          "value": " unter die kalte Füllung kneten."
+         }
+        ]
+       },
+       {
+        "label": "Einschlagen",
+        "text": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. Blätterteig entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen Semmelbröseln bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Ofen auf 200 °C Ober-/Unterhitze vorheizen. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Rollen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Blätterteig"
+         },
+         {
+          "type": "text",
+          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+         },
+         {
+          "type": "amount",
+          "qty": 20.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Semmelbröseln"
+         },
+         {
+          "type": "text",
+          "value": " bestreuen und die Füllung als feste Rolle daraufsetzen. Die zweite Bahn darüberlegen, die Ränder mit einer Gabel fest andrücken und die Oberseite dreimal einschneiden."
+         }
+        ]
+       },
+       {
+        "label": "Bestreichen",
+        "text": "Ei zum Bestreichen verquirlen und den Teig damit einpinseln.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Ei"
+         },
+         {
+          "type": "text",
+          "value": " zum Bestreichen verquirlen und den "
+         },
+         {
+          "type": "item",
+          "value": "Teig"
+         },
+         {
+          "type": "text",
+          "value": " damit einpinseln."
+         }
+        ]
+       },
+       {
+        "label": "Backen",
+        "text": "Auf der zweiten Schiene von unten 35–40 Minuten goldbraun backen, bis der Kern mindestens 70 °C erreicht, dann 10 Minuten ruhen lassen und aufschneiden.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Auf der zweiten Schiene von unten "
+         },
+         {
+          "type": "time",
+          "seconds": 2100,
+          "value": "35–40 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " goldbraun backen, bis der Kern mindestens 70 °C erreicht, dann "
+         },
+         {
+          "type": "time",
+          "seconds": 600,
+          "value": "10 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " ruhen lassen und aufschneiden."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   ],
   "image": "bilder/tempeh-wellington.jpg?v=f6b05683",
   "tags": [
+   "Meal Prep",
    "Ofengericht",
-   "Pfannengericht",
-   "Vegan"
+   "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "traubensaft-sosse",
+    "title": "Traubensaft-Soße",
+    "category": "Zutat",
+    "image": ""
+   },
+   {
+    "id": "honig-thymian-moehren",
+    "title": "Honig-Thymian-Möhren",
+    "category": "Beilage",
+    "image": ""
+   }
   ]
  },
  {
@@ -35283,6 +37563,820 @@ window.RECIPES = [
    "Orientalisch",
    "Pfannengericht",
    "Schnell"
+  ]
+ },
+ {
+  "id": "traubensaft-sosse",
+  "title": "Traubensaft-Soße",
+  "category": "Zutat",
+  "servings": 4,
+  "time": 30,
+  "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "kcal": 100,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Butter"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Tomatenmark"
+     },
+     {
+      "amount": {
+       "raw": "200 ml",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Traubensaft (rot)"
+     },
+     {
+      "amount": {
+       "raw": "300 ml",
+       "prefix": "",
+       "qty": 300.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Gemüsebrühe"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Balsamico"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Sojasauce"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Thymian (getrocknet)"
+     },
+     {
+      "amount": {
+       "raw": "10 g",
+       "prefix": "",
+       "qty": 10.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Zartbitterschokolade"
+     },
+     {
+      "amount": {
+       "raw": "2 TL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Speisestärke"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [
+   "💡 Alkoholfreie Bratensoße, passt zum Tempeh-Wellington."
+  ],
+  "ingredientCount": 10,
+  "stepGroups": [
+   {
+    "name": "Am Vortag",
+    "items": [
+     {
+      "label": "Anrösten",
+      "text": "Zwiebel fein würfeln und in der Butter kräftig bräunen. Tomatenmark zugeben und kurz mitrösten.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " fein würfeln und in der "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Butter"
+       },
+       {
+        "type": "text",
+        "value": " kräftig bräunen. "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tomatenmark"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und kurz mitrösten."
+       }
+      ]
+     },
+     {
+      "label": "Einkochen",
+      "text": "Mit dem Traubensaft ablöschen und auf die Hälfte einkochen lassen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Mit dem "
+       },
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Traubensaft"
+       },
+       {
+        "type": "text",
+        "value": " ablöschen und auf die Hälfte einkochen lassen."
+       }
+      ]
+     },
+     {
+      "label": "Köcheln",
+      "text": "Gemüsebrühe, Balsamico, Sojasauce und Thymian zugeben und 10 Minuten köcheln lassen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 300.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Gemüsebrühe"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Balsamico"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Sojasauce"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Thymian"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und "
+       },
+       {
+        "type": "time",
+        "seconds": 600,
+        "value": "10 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " köcheln lassen."
+       }
+      ]
+     },
+     {
+      "label": "Binden",
+      "text": "Zartbitterschokolade einrühren. Speisestärke mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 10.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zartbitterschokolade"
+       },
+       {
+        "type": "text",
+        "value": " einrühren. "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Speisestärke"
+       },
+       {
+        "type": "text",
+        "value": " mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen."
+       }
+      ]
+     },
+     {
+      "label": "Kühlen",
+      "text": "Abkühlen lassen und abgedeckt kühlen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Abkühlen lassen und abgedeckt kühlen."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Essenstag",
+    "items": [
+     {
+      "label": "Aufkochen",
+      "text": "Die Soße einmal aufkochen und abschmecken.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die Soße einmal aufkochen und abschmecken."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Die Schokolade verbindet sich mit Zwiebel und Pilzen und gibt der Soße Tiefe, ohne süß zu schmecken.",
+   "Mit Pflanzenmargarine statt Butter ist die Soße vegan.",
+   "Hält sich gekühlt 2–3 Tage."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 100 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "15g"
+   },
+   {
+    "label": "Protein",
+    "value": "1g"
+   },
+   {
+    "label": "Fett",
+    "value": "3,5g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Traubensaft-Soße.md",
+  "fresh": [],
+  "stepVariants": [
+   {
+    "name": "Am Vortag vorbereiten",
+    "stepGroups": [
+     {
+      "name": "Am Vortag",
+      "items": [
+       {
+        "label": "Anrösten",
+        "text": "Zwiebel fein würfeln und in der Butter kräftig bräunen. Tomatenmark zugeben und kurz mitrösten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " fein würfeln und in der "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " kräftig bräunen. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und kurz mitrösten."
+         }
+        ]
+       },
+       {
+        "label": "Einkochen",
+        "text": "Mit dem Traubensaft ablöschen und auf die Hälfte einkochen lassen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit dem "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Traubensaft"
+         },
+         {
+          "type": "text",
+          "value": " ablöschen und auf die Hälfte einkochen lassen."
+         }
+        ]
+       },
+       {
+        "label": "Köcheln",
+        "text": "Gemüsebrühe, Balsamico, Sojasauce und Thymian zugeben und 10 Minuten köcheln lassen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 300.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Balsamico"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Sojasauce"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 600,
+          "value": "10 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " köcheln lassen."
+         }
+        ]
+       },
+       {
+        "label": "Binden",
+        "text": "Zartbitterschokolade einrühren. Speisestärke mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 10.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zartbitterschokolade"
+         },
+         {
+          "type": "text",
+          "value": " einrühren. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Speisestärke"
+         },
+         {
+          "type": "text",
+          "value": " mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen."
+         }
+        ]
+       },
+       {
+        "label": "Kühlen",
+        "text": "Abkühlen lassen und abgedeckt kühlen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Abkühlen lassen und abgedeckt kühlen."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Am Essenstag",
+      "items": [
+       {
+        "label": "Aufkochen",
+        "text": "Die Soße einmal aufkochen und abschmecken.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Soße einmal aufkochen und abschmecken."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am selben Tag",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Anrösten",
+        "text": "Zwiebel fein würfeln und in der Butter kräftig bräunen. Tomatenmark zugeben und kurz mitrösten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " fein würfeln und in der "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " kräftig bräunen. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und kurz mitrösten."
+         }
+        ]
+       },
+       {
+        "label": "Einkochen",
+        "text": "Mit dem Traubensaft ablöschen und auf die Hälfte einkochen lassen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit dem "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Traubensaft"
+         },
+         {
+          "type": "text",
+          "value": " ablöschen und auf die Hälfte einkochen lassen."
+         }
+        ]
+       },
+       {
+        "label": "Köcheln",
+        "text": "Gemüsebrühe, Balsamico, Sojasauce und Thymian zugeben und 10 Minuten köcheln lassen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 300.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Balsamico"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Sojasauce"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 600,
+          "value": "10 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " köcheln lassen."
+         }
+        ]
+       },
+       {
+        "label": "Binden",
+        "text": "Zartbitterschokolade einrühren. Speisestärke mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen. Abschmecken und heiß servieren.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 10.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zartbitterschokolade"
+         },
+         {
+          "type": "text",
+          "value": " einrühren. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Speisestärke"
+         },
+         {
+          "type": "text",
+          "value": " mit wenig kaltem Wasser glatt rühren, zugeben, aufkochen und alles mit dem Pürierstab glatt mixen. Abschmecken und heiß servieren."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "image": "",
+  "tags": [
+   "Schnell"
+  ],
+  "related": [
+   {
+    "id": "honig-thymian-moehren",
+    "title": "Honig-Thymian-Möhren",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "tempeh-wellington",
+    "title": "Tempeh-Wellington",
+    "category": "Hauptspeise",
+    "image": "bilder/tempeh-wellington.jpg?v=f6b05683"
+   }
   ]
  },
  {
@@ -37283,6 +40377,14 @@ window.RECIPES = [
   "tags": [
    "Meal Prep",
    "Pasta"
+  ],
+  "related": [
+   {
+    "id": "eiernudelteig-grundrezept",
+    "title": "Eiernudelteig (Grundrezept)",
+    "category": "Zutat",
+    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+   }
   ]
  },
  {
@@ -37631,6 +40733,20 @@ window.RECIPES = [
    "Pasta",
    "Pfannengericht",
    "Schnell"
+  ],
+  "related": [
+   {
+    "id": "eiernudelteig-grundrezept",
+    "title": "Eiernudelteig (Grundrezept)",
+    "category": "Zutat",
+    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+   },
+   {
+    "id": "pasta-teig-mit-hartweizengriess",
+    "title": "Pasta-Teig mit Hartweizengriess",
+    "category": "Zutat",
+    "image": "bilder/pasta-teig-mit-hartweizengriess.jpg?v=5846f97e"
+   }
   ]
  },
  {

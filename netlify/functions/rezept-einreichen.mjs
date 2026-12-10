@@ -30,7 +30,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 export const config = { path: "/api/rezept-einreichen" };
 
 const REPO = process.env.GITHUB_REPO || "mabro257/rezepteheft";
-const CATEGORIES = ["Hauptspeise", "Vorspeise", "Backen", "Snack", "Dessert", "Zutat"];
+const CATEGORIES = ["Hauptspeise", "Vorspeise", "Beilage", "Backen", "Snack", "Dessert", "Zutat"];
 // Netlify nimmt höchstens 6 MB je Aufruf an; Fotos brauchen den Großteil.
 const MAX_BODY = 5_800_000;
 const MAX_PHOTOS = 4;

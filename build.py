@@ -113,6 +113,15 @@ def split_sections(body):
             for needle, name in SECTION_KEYS.items():
                 if needle in head.lower():
                     key = name
+            # Mehrere Zubereitungen in einem Rezept ("## 👨‍🍳 Zubereitung: Am
+            # Vortag vorbereiten", "## 👨‍🍳 Zubereitung: Am selben Tag") sind
+            # Varianten. Jede bekommt einen eigenen Abschnitt, die Reihenfolge
+            # merkt sich "_variants" – die erste ist die Standardansicht.
+            if key == "steps":
+                name = re.sub(r"(?i)^.*?zubereitung\s*", "", head).strip(" -–()")
+                if name:
+                    key = f"steps::{len(sections.get('_variants', []))}"
+                    sections.setdefault("_variants", []).append((name, key))
             current = key or slugify(head)
             sections[current] = []
             sections.setdefault("_captions", {})
@@ -227,7 +236,7 @@ def parse_nutrition(lines):
 # Mengenangaben ohne Zahl – gewollt, keine Fehler
 NO_QUANTITY = ("nach Bedarf", "nach Geschmack", "nach Belieben", "etwas", "optional", "")
 
-KNOWN_CATEGORIES = {"Hauptspeise", "Vorspeise", "Backen", "Snack", "Dessert", "Zutat"}
+KNOWN_CATEGORIES = {"Hauptspeise", "Vorspeise", "Beilage", "Backen", "Snack", "Dessert", "Zutat"}
 # "Gesundheitswert" (Gesund / Ausgewogen / Genussrezept) wurde auf Wunsch
 # entfernt. Steht die Zeile noch in einer Datei, wird sie ignoriert; neue
 # Rezepte bekommen sie nicht mehr.
@@ -646,8 +655,11 @@ def derive_tags(recipe, manual):
     fields = {
         "title": recipe["title"].lower(),
         "ingredients": ingredients,
+        # Bei Varianten zählen alle Zubereitungen ("im Ofen" steckt evtl. nur in einer)
         "steps": " ".join(s["label"] + " " + s["text"]
-                          for g in recipe["stepGroups"] for s in g["items"]).lower(),
+                          for groups in ([v["stepGroups"] for v in recipe.get("stepVariants", [])]
+                                         or [recipe["stepGroups"]])
+                          for g in groups for s in g["items"]).lower(),
         "tips": " ".join(recipe["tips"]).lower(),
     }
 
@@ -810,6 +822,17 @@ def parse_file(path):
                 kcal = int(m.group(1))
 
     ingredients, ing_notes = parse_ingredients(sections.get("ingredients", []))
+
+    # Zubereitung: eine oder mehrere Varianten. Mengen werden je Variante
+    # eingesetzt (erste Nennung in *dieser* Zubereitung), sonst fehlten sie in
+    # der zweiten. stepGroups ist immer die erste – Bring! und alles, was keine
+    # Varianten kennt, sieht so ein ganz normales Rezept.
+    variants = [{"name": name, "stepGroups": annotate_steps(parse_steps(sections[key]), ingredients, title)}
+                for name, key in sections.get("_variants", [])]
+    variants = [v for v in variants if v["stepGroups"]]
+    plain = annotate_steps(parse_steps(sections.get("steps", [])), ingredients, title)
+    step_groups = variants[0]["stepGroups"] if variants else plain
+
     recipe = {
         "id": slugify(title),
         "title": title,
@@ -821,13 +844,19 @@ def parse_file(path):
         "ingredientGroups": ingredients,
         "ingredientNotes": ing_notes,
         "ingredientCount": sum(len(g["items"]) for g in ingredients),
-        "stepGroups": annotate_steps(parse_steps(sections.get("steps", [])), ingredients, title),
+        "stepGroups": step_groups,
         "tips": parse_tips(sections.get("tips", [])),
         "nutrition": parse_nutrition(sections.get("nutrition", [])),
         "nutritionNote": caps.get("nutrition", ""),
         "file": path.name,
         "fresh": fresh_ingredients(ingredients),
     }
+    if len(variants) > 1:
+        recipe["stepVariants"] = variants
+    # "Dazu: Traubensaft-Soße, Honig-Thymian-Möhren" – verwandte Rezepte
+    # (Menü, Teig + Sauce …). Aufgelöst wird erst in main(), wenn alle
+    # Rezepte bekannt sind.
+    recipe["_dazu"] = meta.get("Dazu", "")
     recipe["image"] = find_image(recipe["id"])
     manual = [t.strip() for t in re.split(r"[,;]", meta.get("Tags", "")) if t.strip()]
     recipe["tags"] = derive_tags(recipe, manual)
@@ -963,10 +992,59 @@ def stamp_assets():
     return True
 
 
+def link_related(recipes):
+    """Löst die "Dazu:"-Zeilen auf und verknüpft in beide Richtungen.
+
+    Steht beim Wellington "Dazu: Traubensaft-Soße", zeigt auch die Soße das
+    Wellington – man muss die Verbindung nur an einer Stelle eintragen.
+    Unbekannte Titel werden als Hinweis gemeldet, nicht stillschweigend
+    verworfen.
+    """
+    by_id = {r["id"]: r for r in recipes}
+    links = {r["id"]: [] for r in recipes}
+
+    def add(a, b):
+        if a != b and b not in links[a]:
+            links[a].append(b)
+
+    def resolve(raw):
+        # Titel werden mit Komma getrennt – manche Titel enthalten selbst ein
+        # Komma ("… mit brauner Butter, Pistazien & Honig"). Deshalb Teile so
+        # lange zusammensetzen, bis ein bekannter Titel entsteht.
+        found, missing, buf = [], [], []
+        for piece in [p.strip() for p in re.split(r"[,;]", raw) if p.strip()]:
+            if buf and slugify(piece) in by_id and slugify(", ".join(buf + [piece])) not in by_id:
+                missing.append(", ".join(buf))   # Tippfehler davor nicht mitschleppen
+                buf = []
+            buf.append(piece)
+            if slugify(", ".join(buf)) in by_id:
+                found.append(slugify(", ".join(buf)))
+                buf = []
+        if buf:
+            missing.append(", ".join(buf))
+        return found, missing
+
+    for r in recipes:
+        r.setdefault("_warnings", [])
+        found, missing = resolve(r.pop("_dazu", ""))
+        for title in missing:
+            r["_warnings"].append(f"'Dazu: {title}' – kein Rezept mit diesem Titel gefunden")
+        for target in found:
+            add(r["id"], target)
+            add(target, r["id"])
+    for r in recipes:
+        r["related"] = [{"id": t, "title": by_id[t]["title"], "category": by_id[t]["category"],
+                         "image": by_id[t]["image"]} for t in links[r["id"]]]
+        if not r["related"]:
+            del r["related"]
+
+
 def main():
     strict = "--strict" in os.sys.argv
     recipes = [parse_file(p) for p in sorted(SRC.glob("*.md"))]
     recipes.sort(key=lambda r: r["title"].lower())
+    link_related(recipes)
+    extra_warnings = {r["id"]: r.pop("_warnings", []) for r in recipes}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(recipes, ensure_ascii=False, indent=1)
     OUT.write_text(
@@ -982,7 +1060,7 @@ def main():
 
     issues = 0
     for r in recipes:
-        warnings = validate(r)
+        warnings = validate(r) + extra_warnings.get(r["id"], [])
         flag = "!" if warnings else " "
         print(f"{flag} {r['title'][:38]:40s} {r['category'][:12]:13s} "
               f"{r['ingredientCount']:2d} Zutaten  "

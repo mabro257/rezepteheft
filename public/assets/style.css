@@ -1205,3 +1205,37 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
   .activefilters { margin-bottom: 4px; }
   .toolbar { margin-top: 22px; }
 }
+
+/* ===========================================================
+   Zubereitungsvarianten und verknüpfte Rezepte
+   =========================================================== */
+/* Umschalter "Am Vortag vorbereiten / Am selben Tag" über den Schritten */
+.variants {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;
+  padding: 4px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); width: fit-content; max-width: 100%;
+}
+.variants__btn {
+  padding: 7px 14px; border: 0; border-radius: 999px; background: transparent;
+  font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--ink-2);
+  cursor: pointer; transition: background .14s, color .14s;
+}
+.variants__btn:hover { color: var(--ink); }
+.variants__btn[aria-pressed="true"] { background: var(--ink); color: var(--porcelain, #E8EBE3); }
+
+/* "Passt dazu" im Rezeptkopf: kleine Links mit Bild */
+.related { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
+.related__label {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); margin-right: 2px;
+}
+.related__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink); text-decoration: none;
+  font-family: var(--serif-display, var(--body)); font-size: 15px; font-weight: 600;
+  transition: border-color .14s;
+}
+.related__link:not(:has(img)) { padding-left: 12px; }
+.related__link:hover { border-color: var(--ink); }
+.related__link img { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: multiply; border-radius: 50%; }

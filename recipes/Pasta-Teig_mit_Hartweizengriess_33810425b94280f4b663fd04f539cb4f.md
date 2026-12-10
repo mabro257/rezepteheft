@@ -4,6 +4,7 @@ Kategorie: Zutat
 Portionen: 2
 Quelle: Rezeptheft
 Tags: Brot & Teig, Pasta, Schnell, Vegan
+Dazu: Kürbispasta, Zitronenpasta mit Pinienkernen & Basilikum
 Zubereitungszeit: 15
 
 ## 🛒 Zutaten

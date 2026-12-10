@@ -5,6 +5,7 @@ Kategorie: Backen
 Portionen: 8
 Quelle: Rezeptheft
 Tags: Brot & Teig, Burger, Meal Prep, Ofengericht
+Dazu: Französische Brie Burger, Smoky Halloumi Burger, Italian Burger, Pulled "Pork" aus Austernpilzen
 Zubereitungszeit: 60
 
 ## 🛒 Zutaten

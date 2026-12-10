@@ -5,6 +5,7 @@ Kategorie: Zutat
 Portionen: 4
 Quelle: Rezeptheft
 Tags: Italienisch, Schnell
+Dazu: Italian Burger
 Zubereitungszeit: 10
 
 ## 🛒 Zutaten
