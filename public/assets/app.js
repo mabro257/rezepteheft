@@ -81,7 +81,8 @@ const state = {
   servings: 0,
   checkedIng: new Set(),
   checkedStep: new Set(),
-  cook: false
+  cook: false,
+  menuCook: null       // geöffnete Ansicht "Menü kochen"
 };
 
 const $ = sel => document.querySelector(sel);
@@ -548,19 +549,74 @@ function planWholeMenu(name, after) {
   });
 }
 
+const menuPlannedCount = m => m.recipes.filter(r => onMenu(r.id)).length;
+
+/* Ganzes Menü wieder herausnehmen: alle offenen Einträge seiner Rezepte,
+   egal ob sie einzeln oder als Menü eingeplant wurden. Mit Rückgängig. */
+function unplanMenu(name, after) {
+  const m = MENUS.find(x => x.name === name);
+  if (!m) return;
+  const ids = new Set(m.recipes.map(r => r.id));
+  const removed = [];
+  menu = menu.filter((e, i) => {
+    if (!e.cooked && ids.has(e.recipe)) { removed.push([i, e]); return false; }
+    return true;
+  });
+  saveMenu();
+  const refresh = () => { renderMenu(); if (state.view === "list") render(); if (after) after(); };
+  refresh();
+  toast(`${m.name}: ${removed.length} ${removed.length === 1 ? "Rezept" : "Rezepte"} entfernt`, "Rückgängig", () => {
+    removed.forEach(([i, e]) => menu.splice(Math.min(i, menu.length), 0, e));
+    saveMenu();
+    refresh();
+  });
+}
+
+/* Einzelnen Gang eines Menüs ein- oder ausplanen. */
+function toggleMenuDish(name, id) {
+  const r = RECIPES.find(x => x.id === id);
+  if (!r) return;
+  const open = menu.find(e => !e.cooked && e.recipe === id);
+  if (open) { menuRemove(open.id); return; }
+  menuAdd(r.title, r.id, name);
+  renderMenu();
+  if (state.view === "list") render();
+}
+
+/* Karte je Menü: Gänge einzeln antippen, alle auf einmal einplanen oder
+   herausnehmen, und von hier aus das ganze Menü kochen. */
 function renderMenuPresets() {
   const host = $("#menuPresets");
   if (!host) return;
   host.innerHTML = MENUS.length ? `
-    <h2 class="block__title">Ganzes Menü planen</h2>
-    <div class="presets">${MENUS.map(m => `
-      <button type="button" class="preset" data-preset="${esc(m.name)}" aria-pressed="${menuPlanned(m)}">
-        <span class="preset__name">${esc(m.name)}${menuPlanned(m) ? " ✓" : ""}</span>
-        <span class="preset__dishes">${m.recipes.map(r => esc(r.title)).join(" · ")}</span>
-      </button>`).join("")}
+    <h2 class="block__title">Menüs</h2>
+    <div class="presets">${MENUS.map(m => {
+      const n = menuPlannedCount(m), all = n === m.recipes.length;
+      return `
+      <div class="preset" data-state="${all ? "all" : n ? "some" : "none"}">
+        <div class="preset__head">
+          <span class="preset__name">${esc(m.name)}</span>
+          <span class="preset__count">${n ? `${n}/${m.recipes.length} geplant` : `${m.recipes.length} Gänge`}</span>
+        </div>
+        <div class="preset__dishes">${m.recipes.map(r => `
+          <button type="button" class="dish" data-dish="${esc(r.id)}" data-menu="${esc(m.name)}" aria-pressed="${onMenu(r.id)}">${esc(r.title)}</button>`).join("")}
+        </div>
+        <div class="preset__actions">
+          ${all ? "" : `<button type="button" class="ghost-btn" data-preset="${esc(m.name)}">${n ? "Rest einplanen" : "Alle einplanen"}</button>`}
+          ${n ? `<button type="button" class="ghost-btn" data-unplan="${esc(m.name)}">${all ? "Menü entfernen" : "Entfernen"}</button>` : ""}
+          <button type="button" class="ghost-btn preset__cook" data-cook-menu="${esc(m.name)}">Menü kochen</button>
+        </div>
+      </div>`;
+    }).join("")}
     </div>` : "";
   host.querySelectorAll("[data-preset]").forEach(b =>
     b.onclick = () => planWholeMenu(b.dataset.preset));
+  host.querySelectorAll("[data-unplan]").forEach(b =>
+    b.onclick = () => unplanMenu(b.dataset.unplan));
+  host.querySelectorAll("[data-dish]").forEach(b =>
+    b.onclick = () => toggleMenuDish(b.dataset.menu, b.dataset.dish));
+  host.querySelectorAll("[data-cook-menu]").forEach(b =>
+    b.onclick = () => openMenuCook(b.dataset.cookMenu));
 }
 
 function menuPatch(id, patch) {
@@ -1361,6 +1417,8 @@ function openRecipe(id) {
   const r = RECIPES.find(x => x.id === id);
   if (!r) return;
   saveProgress();
+  saveMenuProgress();
+  state.menuCook = null;
   const saved = progress.get(id);
   state.open = id;
   state.panel = null;
@@ -1376,7 +1434,10 @@ function openRecipe(id) {
 }
 
 function closeRecipe(pop) {
+  if (!pop && state.open && history.state?.fromMenu) { history.back(); return; }
   saveProgress();
+  saveMenuProgress();
+  state.menuCook = null;
   state.open = null;
   state.panel = null;
   $("#sheet").hidden = true;
@@ -1430,12 +1491,19 @@ function renderSheet() {
              Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
-        ${MENUS.filter(m => (r.menus || []).includes(m.name)).map(m => `
+        ${MENUS.filter(m => (r.menus || []).includes(m.name)).map(m => {
+          const n = menuPlannedCount(m), all = n === m.recipes.length;
+          return `
         <div class="menuline">
           <span class="menuline__text"><span class="menuline__k">Menü</span> ${esc(m.name)}
-            <span class="menuline__n">· ${m.recipes.length} Rezepte</span></span>
-          <button type="button" class="ghost-btn menuline__btn" data-plan-menu="${esc(m.name)}" aria-pressed="${menuPlanned(m)}">${menuPlanned(m) ? "Eingeplant ✓" : "Ganzes Menü einplanen"}</button>
-        </div>`).join("")}
+            <span class="menuline__n">· ${n && !all ? `${n}/${m.recipes.length} geplant` : `${m.recipes.length} Rezepte`}</span></span>
+          <span class="menuline__btns">
+            <button type="button" class="ghost-btn menuline__btn" data-plan-menu="${esc(m.name)}" aria-pressed="${all}"
+              ${all ? `aria-label="Menü aus dem Essensplan nehmen"` : ""}>${all ? "Eingeplant ✓" : n ? "Rest einplanen" : "Ganzes Menü einplanen"}</button>
+            <button type="button" class="ghost-btn menuline__btn" data-cook-menu="${esc(m.name)}">Menü kochen</button>
+          </span>
+        </div>`;
+        }).join("")}
         ${(r.related || []).length ? `
         <details class="related">
           <summary class="related__label">Passt dazu <span class="related__count">${r.related.length}</span></summary>
@@ -1660,10 +1728,16 @@ function renderSheet() {
     const now = sheet.querySelector(".variants");
     if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
   });
+  /* Einmal tippen plant das Menü (oder den Rest) ein; ist alles geplant,
+     nimmt derselbe Knopf es wieder heraus – wie "Einplanen" beim Rezept. */
   sheet.querySelectorAll("[data-plan-menu]").forEach(b => b.onclick = () => {
     const top = sheet.scrollTop;
-    planWholeMenu(b.dataset.planMenu, () => { if (state.open) { renderSheet(); sheet.scrollTop = top; } });
+    const back = () => { if (state.open) { renderSheet(); sheet.scrollTop = top; } };
+    const m = MENUS.find(x => x.name === b.dataset.planMenu);
+    if (m && menuPlanned(m)) unplanMenu(m.name, back);
+    else planWholeMenu(b.dataset.planMenu, back);
   });
+  sheet.querySelectorAll("[data-cook-menu]").forEach(b => b.onclick = () => openMenuCook(b.dataset.cookMenu));
   // Verwandtes Rezept öffnen; "Zurück" führt wieder hierher.
   sheet.querySelectorAll("[data-related]").forEach(a => a.onclick = e => {
     e.preventDefault();
@@ -1693,6 +1767,257 @@ function renderSheet() {
     if (btn && totalSteps) btn.textContent = `Kochmodus (${state.checkedStep.size}/${totalSteps})`;
   });
   sheet.scrollTop = 0;
+}
+
+/* =========================================================================
+   Menü kochen
+   Alle Gänge eines Menüs auf einer Seite, als ein durchgehender Ablauf:
+   erst alles, was vorher erledigt werden kann (Vortag, bei Teig auch früher),
+   dann der Essenstag. Am Essenstag kommt zuerst, was warten kann (Dessert,
+   Dips, Gebäck), danach die warmen Gerichte – das längste zuerst, damit alles
+   ungefähr gleichzeitig fertig wird. Mengen laufen über eine Personenzahl
+   für das ganze Menü. Fortschritt gilt wie beim Rezept für die Sitzung.
+   ========================================================================= */
+const menuProgress = new Map();
+const VORTAG = /vortag/i;
+const WAITS = new Set(["Dessert", "Snack", "Backen"]);
+
+function saveMenuProgress() {
+  const c = state.menuCook;
+  if (c) menuProgress.set(c.name, { ...c, checked: new Set(c.checked), ing: new Set(c.ing) });
+}
+
+function openMenuCook(name) {
+  const m = MENUS.find(x => x.name === name);
+  if (!m) return;
+  saveProgress();
+  saveMenuProgress();
+  const saved = menuProgress.get(name);
+  const planned = m.recipes.filter(r => onMenu(r.id)).map(r => r.id);
+  const main = m.recipes.find(r => r.category === "Hauptspeise") || m.recipes[0];
+  state.open = null;
+  state.panel = null;
+  state.menuCook = saved || {
+    name,
+    dishes: planned.length ? planned : m.recipes.map(r => r.id),
+    persons: main.servings || 4,
+    // Vorbereiten am Vortag, wenn ein Gang das ohnehin als Standard vorsieht.
+    ahead: m.recipes.some(r => VORTAG.test(r.stepVariants?.[0]?.name || "")),
+    checked: new Set(), ing: new Set(), cook: false,
+  };
+  if (state.menuCook.cook) requestWakeLock();
+  document.body.classList.add("locked");
+  const hash = "#/m/" + encodeURIComponent(name);
+  if (location.hash !== hash) history.pushState({ menu: name }, "", hash);
+  renderMenuCook();
+  $("#sheet").scrollTop = 0;
+}
+
+function menuCookPlan(c, m) {
+  const dishes = m.recipes.filter(r => c.dishes.includes(r.id));
+  const groupsOf = r => {
+    const vs = r.stepVariants;
+    if (!vs) return r.stepGroups;
+    const i = vs.findIndex(v => VORTAG.test(v.name) === c.ahead);
+    return vs[i < 0 ? 0 : i].stepGroups;
+  };
+  const order = [...dishes].sort((a, b) =>
+    (WAITS.has(b.category) - WAITS.has(a.category)) || (b.time || 0) - (a.time || 0));
+  const before = [], day = [];
+  order.forEach(r => {
+    const gs = groupsOf(r);
+    const days = gs.map(g => /^Tag (\d+)/i.exec(g.name || "")).filter(Boolean).map(x => +x[1]);
+    const last = days.length ? Math.max(...days) : 0;
+    gs.forEach((g, gi) => {
+      const t = /^Tag (\d+)/i.exec(g.name || "");
+      const ahead = VORTAG.test(g.name || "") ? 1 : t ? last - +t[1] : 0;
+      (ahead > 0 ? before : day).push({ r, g, gi, ahead });
+    });
+  });
+  before.sort((a, b) => b.ahead - a.ahead);
+  return { dishes, before, day };
+}
+
+function renderMenuCook() {
+  const c = state.menuCook;
+  const m = c && MENUS.find(x => x.name === c.name);
+  if (!m) return;
+  const sheet = $("#sheet");
+  sheet.hidden = false;
+  sheet.classList.toggle("cook", c.cook);
+  sheet.style.setProperty("--accent", "var(--ink)");
+  const { dishes, before, day } = menuCookPlan(c, m);
+  const factor = r => r.servings ? c.persons / r.servings : 1;
+  const total = before.concat(day).reduce((n, x) => n + x.g.items.length, 0);
+  const done = [...c.checked].filter(k => dishes.some(r => k.startsWith(r.id + "|"))).length;
+  const canAhead = m.recipes.some(r => (r.stepVariants || []).some(v => VORTAG.test(v.name)));
+
+  const phase = (heading, items) => {
+    let title = heading;
+    if (!items.length) return "";
+    let n = 0;
+    // Nur Vortag: Überschrift "Am Vortag". Mischen sich Tage, steht er je Gang dabei.
+    const mixed = items.some(x => x.ahead > 1);
+    if (title === "Vorbereiten" && !mixed) title = "Am Vortag";
+    const when = a => a > 1 ? `${a} Tage vorher` : a === 1 && mixed ? "am Vortag" : "";
+    return `<div class="phase">
+      <h3 class="phase__title">${title}</h3>
+      ${items.map(({ r, g, gi, ahead }) => `
+        <div class="sgroup">
+          <div class="sgroup__name mcook__group" style="--accent:${accent(r.category)}">
+            <span class="mcook__dot"></span>${esc(r.title)}${when(ahead) ? ` <span class="mcook__when">· ${when(ahead)}</span>` : ""}
+          </div>
+          ${g.items.map((s, ii) => {
+            const key = `${r.id}|${gi}|${ii}`;
+            n += 1;
+            return `<button class="step" data-mstep="${esc(key)}" data-rid="${esc(r.id)}" aria-pressed="${c.checked.has(key)}">
+              <span class="step__n"><span>${String(n).padStart(2, "0")}</span></span>
+              <span class="step__body">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor(r))}</span>
+            </button>`;
+          }).join("")}
+        </div>`).join("")}
+    </div>`;
+  };
+
+  sheet.innerHTML = `
+    <div class="sheet__bar">
+      <button class="icon-btn nowrap" data-mact="close">←<span class="lbl"> Zurück</span></button>
+      <div class="sheet__bar-actions">
+        <button data-mact="cook" class="ghost-btn nowrap" aria-pressed="${c.cook}">Kochmodus${total ? ` (${done}/${total})` : ""}</button>
+      </div>
+    </div>
+    <div class="sheet__wrap mcook">
+      <header class="sheet__head">
+        <p class="sheet__eyebrow">Menü <span class="sheet__time">· ${dishes.length} ${dishes.length === 1 ? "Gang" : "Gänge"}</span></p>
+        <h1 class="sheet__title">${esc(m.name)}</h1>
+        <div class="mcook__dishes" role="group" aria-label="Gänge auswählen">
+          ${m.recipes.map(r => `<button type="button" class="dish" data-mdish="${esc(r.id)}" aria-pressed="${c.dishes.includes(r.id)}">${esc(r.title)}</button>`).join("")}
+        </div>
+        <div class="mcook__controls">
+          <div class="servings">
+            <div><div class="servings__label">Personen</div></div>
+            <div class="stepper">
+              <button data-mact="minus" aria-label="Weniger Personen" ${c.persons <= 1 ? "disabled" : ""}>−</button>
+              <span class="servings__val">${c.persons}</span>
+              <button data-mact="plus" aria-label="Mehr Personen" ${c.persons >= 24 ? "disabled" : ""}>+</button>
+            </div>
+          </div>
+          ${canAhead ? `
+          <div class="variants" role="group" aria-label="Ablauf wählen">
+            <button type="button" class="variants__btn" data-ahead="1" aria-pressed="${c.ahead}">Mit Vortag</button>
+            <button type="button" class="variants__btn" data-ahead="0" aria-pressed="${!c.ahead}">Alles am selben Tag</button>
+          </div>` : ""}
+        </div>
+      </header>
+
+      <nav class="jump" aria-label="Abschnitte">
+        <button data-jump="ingBlock">Zutaten</button>
+        <button data-jump="stepBlock">Ablauf</button>
+      </nav>
+
+      <div class="cols">
+        <div class="panel">
+          <div class="block" id="ingBlock">
+            <h2 class="block__title">Zutaten</h2>
+            ${dishes.map(r => `
+            <details class="mcook__ing" style="--accent:${accent(r.category)}">
+              <summary><span class="mcook__dot"></span>${esc(r.title)}
+                <span class="mcook__n">${r.ingredientGroups.reduce((n, g) => n + g.items.length, 0)}</span></summary>
+              ${r.ingredientGroups.map((g, gi) => `
+                <div class="igroup">
+                  ${g.name ? `<div class="igroup__name">${esc(g.name)}</div>` : ""}
+                  ${g.items.map((it, ii) => {
+                    const key = `${r.id}|${gi}:${ii}`;
+                    return `<button class="ing" data-ming="${esc(key)}" aria-pressed="${c.ing.has(key)}">
+                      <span class="ing__name">${esc(it.name)}</span>
+                      <span class="ing__amt">${amountText(it.amount, factor(r))}</span>
+                    </button>`;
+                  }).join("")}
+                </div>`).join("")}
+              <button type="button" class="ghost-btn mcook__open" data-mopen="${esc(r.id)}">Ganzes Rezept öffnen</button>
+            </details>`).join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="block" id="stepBlock">
+            <h2 class="block__title">Ablauf</h2>
+            ${phase("Vorbereiten", before)}
+            ${phase(before.length ? "Am Essenstag" : "Kochen", day)}
+          </div>
+          ${dishes.length > 1 ? `
+          <div class="block">
+            <h2 class="block__title">Auf den Tisch</h2>
+            <ol class="mcook__serve">${dishes.map(r => `<li><span class="mcook__k">${esc(r.category)}</span> ${esc(r.title)}</li>`).join("")}</ol>
+          </div>` : ""}
+        </div>
+      </div>
+    </div>`;
+
+  const keepScroll = fn => { const top = sheet.scrollTop; fn(); renderMenuCook(); sheet.scrollTop = top; };
+  sheet.querySelectorAll("[data-mact]").forEach(b => b.onclick = () => {
+    const a = b.dataset.mact;
+    if (a === "close") closeRecipe();
+    if (a === "cook") keepScroll(() => { c.cook = !c.cook; c.cook ? requestWakeLock() : releaseWakeLock(); });
+    if (a === "plus" || a === "minus") keepScroll(() => {
+      c.persons = Math.min(24, Math.max(1, c.persons + (a === "plus" ? 1 : -1)));
+    });
+  });
+  sheet.querySelectorAll("[data-mdish]").forEach(b => b.onclick = () => {
+    const id = b.dataset.mdish;
+    if (c.dishes.includes(id)) {
+      if (c.dishes.length === 1) return;  // ein Gang bleibt immer
+      c.dishes = c.dishes.filter(x => x !== id);
+    } else c.dishes = [...c.dishes, id];
+    keepScroll(() => {});
+  });
+  sheet.querySelectorAll("[data-ahead]").forEach(b => b.onclick = () => {
+    const v = b.dataset.ahead === "1";
+    if (v === c.ahead) return;
+    const before = b.getBoundingClientRect().top;
+    c.ahead = v;
+    c.checked.clear();
+    renderMenuCook();
+    const now = sheet.querySelector("[data-ahead]");
+    if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
+  });
+  // "Zurück" im Rezept führt dann wieder in den Menü-Ablauf.
+  sheet.querySelectorAll("[data-mopen]").forEach(b => b.onclick = () => {
+    openRecipe(b.dataset.mopen);
+    history.replaceState({ id: b.dataset.mopen, fromMenu: true }, "", location.hash);
+  });
+  sheet.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
+    const target = sheet.querySelector("#" + b.dataset.jump);
+    const bar = sheet.querySelector(".sheet__bar");
+    if (target) sheet.scrollTo({
+      top: target.getBoundingClientRect().top + sheet.scrollTop - (bar ? bar.offsetHeight : 0) - 12,
+      behavior: "smooth",
+    });
+  });
+  sheet.querySelectorAll("[data-ming]").forEach(b => b.onclick = () => {
+    const k = b.dataset.ming;
+    c.ing.has(k) ? c.ing.delete(k) : c.ing.add(k);
+    b.setAttribute("aria-pressed", String(c.ing.has(k)));
+  });
+  sheet.querySelectorAll(".step__time").forEach(el => {
+    const r = RECIPES.find(x => x.id === el.closest("[data-rid]")?.dataset.rid);
+    const fire = e => {
+      e.stopPropagation();
+      e.preventDefault();
+      startTimer(Number(el.dataset.seconds), `${timerLabel(el, r || { title: m.name })} · ${el.textContent.trim()}`);
+      el.classList.add("step__time--running");
+    };
+    el.onclick = fire;
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") fire(e); };
+  });
+  sheet.querySelectorAll("[data-mstep]").forEach(b => b.onclick = () => {
+    const k = b.dataset.mstep;
+    c.checked.has(k) ? c.checked.delete(k) : c.checked.add(k);
+    b.setAttribute("aria-pressed", String(c.checked.has(k)));
+    const n = [...c.checked].filter(x => dishes.some(r => x.startsWith(r.id + "|"))).length;
+    const btn = sheet.querySelector('[data-mact="cook"]');
+    if (btn && total) btn.textContent = `Kochmodus (${n}/${total})`;
+  });
 }
 
 /* =========================================================================
@@ -1967,13 +2292,15 @@ document.addEventListener("visibilitychange", () => {
 
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
-  if (e.key === "Escape" && (state.open || state.panel)) closeRecipe();
+  if (e.key === "Escape" && (state.open || state.panel || state.menuCook)) closeRecipe();
 });
 
 /* Adresse → Ansicht: Rezept, Entwurf oder das Formular für ein neues Rezept. */
 function openFromHash() {
   const m = location.hash.match(/^#\/r\/(.+)$/);
   if (m) { openRecipe(decodeURIComponent(m[1])); return true; }
+  const mc = location.hash.match(/^#\/m\/(.+)$/);
+  if (mc && MENUS.some(x => x.name === decodeURIComponent(mc[1]))) { openMenuCook(decodeURIComponent(mc[1])); return true; }
   const e = location.hash.match(/^#\/e\/(.+)$/);
   if (e && drafts.some(d => d.id === decodeURIComponent(e[1]))) { openDraft(decodeURIComponent(e[1])); return true; }
   if (location.hash === "#/neu") { openForm(); return true; }
@@ -1982,7 +2309,7 @@ function openFromHash() {
 
 window.addEventListener("popstate", () => {
   if (openFromHash()) return;
-  if (state.open || state.panel) closeRecipe(true);
+  if (state.open || state.panel || state.menuCook) closeRecipe(true);
   setView(location.hash === "#/plan" ? "plan" : "list", true);
 });
 

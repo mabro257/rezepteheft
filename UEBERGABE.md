@@ -255,12 +255,23 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Anzahl): Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
   Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum vorherigen Rezept,
   dessen Fortschritt bleibt erhalten.
-- **Ganzes Menü einplanen**: Gehört ein Rezept zu einem Menü, steht unter dem
-  Titel „Menü Grillabend · 4 Rezepte“ mit Knopf „Ganzes Menü einplanen“. Im
-  Essensplan stehen unter „Geplant“ alle Menüs als Karten („Ganzes Menü
-  planen“). Ein Tipp legt alle noch nicht geplanten Gänge an (Reihenfolge
-  Vorspeise → Hauptspeise → Beilage → Dessert), mit Rückgängig. Einträge
-  tragen den Menünamen (`entry.menu`) und zeigen ihn klein über dem Titel.
+- **Menüs planen**: Gehört ein Rezept zu einem Menü, steht unter dem Titel
+  „Menü Grillabend · 4 Rezepte“ mit „Ganzes Menü einplanen“ (bzw. „Rest
+  einplanen“; ist alles geplant, nimmt „Eingeplant ✓“ das Menü wieder heraus)
+  und „Menü kochen“. Im Essensplan steht unter „Geplant“ der Block „Menüs“:
+  eine Karte je Menü, jeder Gang ein Schalter zum einzelnen Ein-/Ausplanen,
+  dazu „Alle/Rest einplanen“, „Entfernen“ und „Menü kochen“. Alles mit
+  Rückgängig. Einträge tragen den Menünamen (`entry.menu`).
+- **Menü kochen** (`#/m/<Menüname>`): alle Gänge auf einer Seite als ein
+  Ablauf. Gänge sind Schalter (Standard: die eingeplanten, sonst alle);
+  eine Personenzahl für das ganze Menü skaliert jedes Rezept; „Mit Vortag /
+  Alles am selben Tag“ wählt bei Rezepten mit Varianten die passende.
+  Reihenfolge: erst „Vorbereiten“ bzw. „Am Vortag“ (Gruppen „Am Vortag“ und
+  frühe „Tag N“, früheste zuerst), dann der Essenstag: was warten kann
+  (Dessert, Snack, Backen) zuerst, dann die übrigen Gänge nach Gesamtzeit,
+  längste zuerst. Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
+  Servierfolge. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
+  für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.
 - Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
   **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
   Karten und im Filter); die **Quelle** steht unten unter den Nährwerten.
