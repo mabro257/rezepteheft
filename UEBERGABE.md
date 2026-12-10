@@ -276,8 +276,14 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   warten kann (Dessert, Snack, Backen) startet sofort, warme Gänge so spät,
   dass sie etwa mit dem längsten fertig werden. Angezeigt: „Beginnen ca. …
   vor dem Essen“, Uhrzeit ab Start je Abschnitt, „währenddessen/weiter“,
-  „läuft ca. …“, Pausen, Hinweise bei doppeltem Grill-Vorheizen und geteiltem
-  Ofen. Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
+  „läuft ca. …“, Pausen und Hinweise. Grill wird nur einmal vorgeheizt.
+  **Es gibt genau einen Backofen**: Temperatur je Gang aus dem Rezepttext
+  (Umluft ≈ +20 °C, alle Varianten durchsucht). Liegen zwei Gänge höchstens
+  20 °C auseinander (oder einer hat keine Angabe), teilen sie den Ofen auf zwei
+  Schienen; das Vorheizen entfällt („Der Ofen ist schon heiß …“). Sonst
+  wartet der zweite Gang, bis der Ofen frei ist („Den Ofen jetzt auf …
+  umstellen“). Als Ofenzeit zählt nur, was im Ofen gart, nicht Ruhen danach.
+  Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
   Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
   Servierfolge. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
   für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.

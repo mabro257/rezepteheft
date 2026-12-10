@@ -1854,17 +1854,42 @@ const LONG_WAIT = /\b(einige|ein paar|mehrere) Stunden\b|über Nacht/i;
 function stepTiming(s) {
   const parts = s.parts || [];
   const text = s.text || "";
-  let active = Math.min(12, 2 + text.length / 70), wait = 0;
+  let active = Math.min(12, 2 + text.length / 70), wait = 0, oven = 0;
   parts.forEach((p, i) => {
     if (p.type !== "time") return;
     const near = q => q.filter(x => x.type !== "amount").map(x => x.value || "").join("");
     const before = near(parts.slice(Math.max(0, i - 2), i)).slice(-30);
     const after = near(parts.slice(i + 1, i + 4)).slice(0, 30);
     const min = (p.seconds || 0) / 60;
-    if (ACTIVE_NEAR.test(before) || ACTIVE_NEAR.test(after)) active += min; else wait += min;
+    if (ACTIVE_NEAR.test(before) || ACTIVE_NEAR.test(after)) active += min;
+    else {
+      wait += min;
+      // Belegt den Ofen nur, was darin gart – nicht das Ruhen danach.
+      if (OVEN_USE.test(after) || (OVEN_USE.test(before) && !/ruhen|abkühlen|ziehen/i.test(after))) oven += min;
+    }
   });
   if (!wait && LONG_WAIT.test(text)) wait = 180;
-  return { active, wait, parallel: /^(Inzwischen|Währenddessen|In der Zwischenzeit)\b/.test(text) };
+  return {
+    active, wait, oven,
+    preheat: /(Back)?[Oo]fen[^.]{0,50}vorheizen/.test(text),
+    parallel: /^(Inzwischen|Währenddessen|In der Zwischenzeit)\b/.test(text),
+  };
+}
+
+const OVEN_USE = /\b(backen|rösten|glasieren|garen|überbacken)\b|(im|in den) (Back)?[Oo]fen/i;
+
+/* Ofentemperatur eines Gangs als Ober-/Unterhitze-Wert (Umluft ≈ +20 °C),
+   samt Text für Hinweise. Ohne Angabe: unbekannt. */
+function ovenSetting(r) {
+  // Alle Varianten durchsuchen: beim Aufwärmen steht die Temperatur oft nur im Vortagsteil.
+  for (const s of allStepGroups(r).flatMap(g => g.items)) {
+    const m = /(\d{2,3})\s*°C\s*(Umluft|Ober-\s*\/\s*Unterhitze|O\/U)?/.exec(s.text || "");
+    if (m && /[Oo]fen|Umluft|Unterhitze/.test(s.text)) {
+      const fan = /Umluft/.test(m[2] || "");
+      return { eq: +m[1] + (fan ? 20 : 0), label: `${m[1]} °C ${fan ? "Umluft" : "Ober-/Unterhitze"}` };
+    }
+  }
+  return null;
 }
 
 function scheduleDay(day) {
@@ -1878,28 +1903,54 @@ function scheduleDay(day) {
   const longest = Math.max(0, ...D.map(d => d.len));
   D.forEach(d => { d.readyAt = d.cold ? 0 : Math.max(0, longest - d.len - 5); });
 
-  let t = 0, cur = null, grillOn = false, oven = null;
+  /* Es gibt einen Backofen. Gänge mit ähnlicher Temperatur (±20 °C) teilen
+     ihn auf zwei Schienen; sonst wartet der zweite Gang, bis der Ofen frei
+     ist, und stellt ihn dann um. Ist der Ofen schon heiß, entfällt das
+     Vorheizen. */
+  D.forEach(d => { d.oven = ovenSetting(d.r); });
+  let t = 0, cur = null, grillOn = false;
+  let oven = null;  // { d, until, set } – zuletzt eingestellter Gang und bis wann er drin ist
+  // Ohne Temperaturangabe passt sich ein Gang dem an, was gerade läuft.
+  const fits = (a, b) => !a || !b || Math.abs(a.eq - b.eq) <= 20;
+  const needsOven = st => st.t.oven > 0 || st.t.preheat;
+  const ovenFreeAt = d => {
+    const st = d.steps[d.i];
+    if (!needsOven(st) || !oven || oven.d === d || oven.until <= t || fits(oven.set, d.oven)) return 0;
+    return oven.until;
+  };
   const out = [];
   const GRILL_PRE = /(Grill|Plancha)[^.]{0,60}vorheizen|vorheizen[^.]{0,40}(Grill|Plancha)/i;
-  const OVEN = /\b(Back)?[Oo]fen\b|Backblech|\bBlech\b|\bbacken\b|\bglasieren\b/;
   for (let guard = 0; guard < 500; guard++) {
     const left = D.filter(d => d.i < d.steps.length);
     if (!left.length) break;
-    const ready = left.filter(d => d.readyAt <= t || (d.waiting && d.steps[d.i].t.parallel));
-    if (!ready.length) { t = Math.min(...left.map(d => d.readyAt)); continue; }
+    const ready = left.filter(d => (d.readyAt <= t || (d.waiting && d.steps[d.i].t.parallel)) && !ovenFreeAt(d));
+    if (!ready.length) { t = Math.min(...left.map(d => Math.max(d.readyAt, ovenFreeAt(d)))); continue; }
     const resumed = ready.filter(d => d.waiting && d.readyAt <= t).sort((a, b) => a.readyAt - b.readyAt)[0];
     const pick = resumed || (cur && ready.includes(cur) ? cur
       : ready.sort((a, b) => (b.cold - a.cold) || sum(b.steps.slice(b.i)) - sum(a.steps.slice(a.i)))[0]);
     const st = pick.steps[pick.i++];
     const text = st.s.text || "";
     let note = "";
-    /* Der Grill wird nur einmal vorgeheizt; ein belegter Ofen wird geteilt. */
+    /* Der Grill wird nur einmal vorgeheizt. */
     if (GRILL_PRE.test(text)) {
       if (grillOn) { st.t = { ...st.t, active: 1, wait: 0 }; note = "Der Grill ist schon an – nur prüfen, ob er heiß genug ist."; }
       grillOn = true;
-    } else if (OVEN.test(text) && st.t.wait) {
-      if (oven && oven.r !== pick.r && oven.until > t) note = `Teilt sich den Ofen mit „${oven.r.title}“ – auf einer zweiten Schiene, Temperatur notfalls angleichen.`;
-      oven = { r: pick.r, until: t + st.t.active + st.t.wait };
+    }
+    if (needsOven(st)) {
+      const other = oven && oven.d !== pick ? oven : null;
+      const busy = other && other.until > t;
+      const shared = busy && fits(other.set, pick.oven);
+      if (st.t.preheat && other) {
+        const was = other.set ? ` (${other.set.label})` : "";
+        if (fits(other.set, pick.oven)) note = `Der Ofen ist schon heiß${was} – nicht neu vorheizen${busy ? `, „${pick.r.title}“ kommt mit hinein` : ""}.`;
+        else if (pick.oven) note = `Den Ofen jetzt auf ${pick.oven.label} umstellen.`;
+      } else if (st.t.oven && shared) {
+        note = `Zusammen mit „${other.d.r.title}“ im Ofen – auf eine zweite Schiene.`;
+      }
+      const until = t + st.t.active + st.t.oven;
+      if (shared) oven.until = Math.max(oven.until, until);
+      else oven = { d: pick, set: pick.oven || (other && other.set), until: st.t.oven ? until : t };
+      if (st.t.oven && shared) oven.d = oven.until === until ? pick : oven.d;
     }
     out.push({ r: pick.r, st, at: t, resumed: pick === resumed, note });
     t += st.t.active;
