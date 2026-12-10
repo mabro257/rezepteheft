@@ -29775,6 +29775,557 @@ window.RECIPES = [
    "Thymian",
    "Zitrone"
   ],
+  "stepVariants": [
+   {
+    "name": "Am selben Tag",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Füllung vorbereiten",
+        "text": "Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 250.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ricotta"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": ", Zitronenabrieb, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zitronensaft"
+         },
+         {
+          "type": "text",
+          "value": ", Muskat und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " in einer Schüssel vermengen. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen."
+         }
+        ]
+       },
+       {
+        "label": "Teig ausrollen (Nudelmaschine)",
+        "text": "Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn 5 Minuten antrocknen lassen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " antrocknen lassen."
+         }
+        ]
+       },
+       {
+        "label": "Ravioli formen (Klapp-Pressform)",
+        "text": "Eine Teigbahn auf die Form legen, sodass alle 10 Mulden bedeckt sind. Pro Mulde ca. 1 TL Füllung einsetzen – nicht überfüllen. Zweite Teigbahn darüberlegen. Mit der Teigrolle fest andrücken, Form öffnen, Ravioli auf ein bemehltes Brett legen. Vorgang wiederholen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Eine Teigbahn auf die Form legen, sodass alle 10 Mulden bedeckt sind. Pro Mulde ca. 1 TL Füllung einsetzen – nicht überfüllen. Zweite Teigbahn darüberlegen. Mit der Teigrolle fest andrücken, Form öffnen, Ravioli auf ein bemehltes Brett legen. Vorgang wiederholen."
+         }
+        ]
+       },
+       {
+        "label": "Ravioli kochen",
+        "text": "Großen Topf Salzwasser auf dem Induktionsherd (Stufe 9) zum Kochen bringen, dann auf Stufe 7 halten. Ravioli in 2–3 Chargen ca. 3–4 Minuten kochen – sie sind gar, wenn sie aufschwimmen. Etwas Kochwasser aufheben!",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Großen Topf Salzwasser auf dem Induktionsherd (Stufe 9) zum Kochen bringen, dann auf Stufe 7 halten. Ravioli in 2–3 Chargen ca. "
+         },
+         {
+          "type": "time",
+          "seconds": 180,
+          "value": "3–4 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " kochen – sie sind gar, wenn sie aufschwimmen. Etwas Kochwasser aufheben!"
+         }
+        ]
+       },
+       {
+        "label": "Braune Butter",
+        "text": "In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "In einer Edelstahlpfanne "
+         },
+         {
+          "type": "amount",
+          "qty": 60.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " bei Stufe 6–7 schmelzen. Weitererhitzen bis die "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. "
+         },
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
+          "value": " kurz in der braunen "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schwenken."
+         }
+        ]
+       },
+       {
+        "label": "Fertigstellen",
+        "text": "Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf 1–2 EL Kochwasser einarbeiten. Mit Honig beträufeln, Zitronenabrieb drüber – sofort servieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": 2.0,
+          "unit": "EL",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " Kochwasser einarbeiten. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": " beträufeln, Zitronenabrieb drüber – sofort servieren."
+         }
+        ]
+       },
+       {
+        "label": "Anrichten",
+        "text": "Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, braune "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " mit "
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
+          "value": " darüber, frischen "
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " und optional extra "
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": " garnieren."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Vortag vorbereiten",
+    "stepGroups": [
+     {
+      "name": "Am Vortag",
+      "items": [
+       {
+        "label": "Füllung vorbereiten",
+        "text": "Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 250.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ricotta"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": ", Zitronenabrieb, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zitronensaft"
+         },
+         {
+          "type": "text",
+          "value": ", Muskat und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " in einer Schüssel vermengen. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen."
+         }
+        ]
+       },
+       {
+        "label": "Teig ausrollen (Nudelmaschine)",
+        "text": "Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn 5 Minuten antrocknen lassen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " antrocknen lassen."
+         }
+        ]
+       },
+       {
+        "label": "Ravioli formen (Klapp-Pressform)",
+        "text": "Eine Teigbahn auf die Form legen, sodass alle 10 Mulden bedeckt sind. Pro Mulde ca. 1 TL Füllung einsetzen – nicht überfüllen. Zweite Teigbahn darüberlegen. Mit der Teigrolle fest andrücken, Form öffnen, Ravioli auf ein bemehltes Brett legen. Vorgang wiederholen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Eine Teigbahn auf die Form legen, sodass alle 10 Mulden bedeckt sind. Pro Mulde ca. 1 TL Füllung einsetzen – nicht überfüllen. Zweite Teigbahn darüberlegen. Mit der Teigrolle fest andrücken, Form öffnen, Ravioli auf ein bemehltes Brett legen. Vorgang wiederholen."
+         }
+        ]
+       },
+       {
+        "label": "Einfrieren",
+        "text": "Die Ravioli nicht kochen, sondern lagenweise in eine Frischhaltedose schichten, jede Lage durch Backpapier getrennt, damit sie nicht zusammenkleben. Verschließen und einfrieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Ravioli nicht kochen, sondern lagenweise in eine Frischhaltedose schichten, jede Lage durch Backpapier getrennt, damit sie nicht zusammenkleben. Verschließen und einfrieren."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Am Essenstag",
+      "items": [
+       {
+        "label": "Ravioli kochen",
+        "text": "Großen Topf Salzwasser zum Kochen bringen. Die Ravioli gefroren, ohne Auftauen, in 2–3 Chargen hineingeben und ca. 5–6 Minuten kochen – sie sind gar, wenn sie aufschwimmen und der Rand weich ist. Etwas Kochwasser aufheben!",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Großen Topf Salzwasser zum Kochen bringen. Die Ravioli gefroren, ohne Auftauen, in 2–3 Chargen hineingeben und ca. "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5–6 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " kochen – sie sind gar, wenn sie aufschwimmen und der Rand weich ist. Etwas Kochwasser aufheben!"
+         }
+        ]
+       },
+       {
+        "label": "Braune Butter",
+        "text": "In einer Edelstahlpfanne Butter bei mittlerer bis hoher Hitze schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "In einer Edelstahlpfanne "
+         },
+         {
+          "type": "amount",
+          "qty": 60.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " bei mittlerer bis hoher Hitze schmelzen. Weitererhitzen bis die "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. "
+         },
+         {
+          "type": "amount",
+          "qty": 30.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
+          "value": " kurz in der braunen "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " schwenken."
+         }
+        ]
+       },
+       {
+        "label": "Fertigstellen",
+        "text": "Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf 1–2 EL Kochwasser einarbeiten. Mit Honig beträufeln, Zitronenabrieb drüber.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": 2.0,
+          "unit": "EL",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " Kochwasser einarbeiten. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": " beträufeln, Zitronenabrieb drüber."
+         }
+        ]
+       },
+       {
+        "label": "Anrichten",
+        "text": "Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, braune "
+         },
+         {
+          "type": "item",
+          "value": "Butter"
+         },
+         {
+          "type": "text",
+          "value": " mit "
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
+          "value": " darüber, frischen "
+         },
+         {
+          "type": "item",
+          "value": "Thymian"
+         },
+         {
+          "type": "text",
+          "value": " und optional extra "
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": " garnieren."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "image": "bilder/ricotta-ravioli-mit-brauner-butter-pistazien-honig.jpg?v=3e693edc",
   "tags": [
    "Italienisch",
@@ -40325,7 +40876,7 @@ window.RECIPES = [
    "Ohne Ei in der Füllung ist die Konsistenz etwas weicher – kurz kühlen lassen macht das Befüllen der Ravioli leichter.",
    "Flavor Pairing: Ziegenkäse, Walnuss und Honig teilen florale und nussige Aromaverbindungen und ergänzen sich geschmacklich perfekt. Der Senf bringt Frische und verhindert, dass die Füllung zu schwer wird.",
    "Die Ravioli können am Vorabend fertig geformt und abgedeckt im Kühlschrank gelagert werden.",
-   "Die Ravioli können, mit Backpapier getrennt, vor dem Kochen für mehrere Wochen eingefroren werden."
+   "Eingefroren halten sich die ungekochten Ravioli mehrere Wochen."
   ],
   "nutrition": [
    {
@@ -40365,6 +40916,331 @@ window.RECIPES = [
   "file": "Ziegenk├ñse-Ravioli_mit_Waln├╝ssen___Honig_33910425b94281fab45fc5e378187398.md",
   "fresh": [
    "Frischkaese"
+  ],
+  "stepVariants": [
+   {
+    "name": "Am selben Tag",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Füllung vorbereiten",
+        "text": "Walnusskerne fein hacken. Ziegenfrischkäse, Parmesan, Walnusskerne, Senf und Honig in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit Salz und Pfeffer abschmecken.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 70.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnusskerne"
+         },
+         {
+          "type": "text",
+          "value": " fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ziegenfrischkäse"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 80.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Walnusskerne"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL gestrichen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Senf"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": " in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken."
+         }
+        ]
+       },
+       {
+        "label": "Teig ausrollen",
+        "text": "Den Eiernudelteig portionsweise auf der Nudelmaschine bis Stufe 8–9 ausrollen (ca. 0,5–1 mm). Teigbahn leicht mit Hartweizengrieß bestäuben.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Eiernudelteig portionsweise auf der Nudelmaschine bis Stufe 8–9 ausrollen (ca. 0,5–1 mm). Teigbahn leicht mit Hartweizengrieß bestäuben."
+         }
+        ]
+       },
+       {
+        "label": "Ravioli formen",
+        "text": "Teigbahn auf die Ravioliform legen, je ca. 1 TL Füllung in jede Mulde geben. Zweite Teigbahn auflegen und fest andrücken. Form öffnen, Ravioli lösen. Mit restlichem Teig wiederholen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Teigbahn auf die Ravioliform legen, je ca. 1 TL Füllung in jede Mulde geben. Zweite Teigbahn auflegen und fest andrücken. Form öffnen, Ravioli lösen. Mit restlichem Teig wiederholen."
+         }
+        ]
+       },
+       {
+        "label": "Kochen",
+        "text": "Reichlich Salzwasser in einem großen Topf zum Kochen bringen (Induktionsherd, Stufe P zum Aufkochen, dann auf 7 reduzieren). Ravioli hineingeben. Sobald sie an die Oberfläche steigen, noch 2–3 Minuten kochen, dann mit einem Schaumlöffel herausheben.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Reichlich Salzwasser in einem großen Topf zum Kochen bringen (Induktionsherd, Stufe P zum Aufkochen, dann auf 7 reduzieren). Ravioli hineingeben. Sobald sie an die Oberfläche steigen, noch "
+         },
+         {
+          "type": "time",
+          "seconds": 120,
+          "value": "2–3 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " kochen, dann mit einem Schaumlöffel herausheben."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Vortag vorbereiten",
+    "stepGroups": [
+     {
+      "name": "Am Vortag",
+      "items": [
+       {
+        "label": "Füllung vorbereiten",
+        "text": "Walnusskerne fein hacken. Ziegenfrischkäse, Parmesan, Walnusskerne, Senf und Honig in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit Salz und Pfeffer abschmecken.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 70.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Walnusskerne"
+         },
+         {
+          "type": "text",
+          "value": " fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ziegenfrischkäse"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 80.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Walnusskerne"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL gestrichen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Senf"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Honig"
+         },
+         {
+          "type": "text",
+          "value": " in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken."
+         }
+        ]
+       },
+       {
+        "label": "Teig ausrollen",
+        "text": "Den Eiernudelteig portionsweise auf der Nudelmaschine bis Stufe 8–9 ausrollen (ca. 0,5–1 mm). Teigbahn leicht mit Hartweizengrieß bestäuben.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Eiernudelteig portionsweise auf der Nudelmaschine bis Stufe 8–9 ausrollen (ca. 0,5–1 mm). Teigbahn leicht mit Hartweizengrieß bestäuben."
+         }
+        ]
+       },
+       {
+        "label": "Ravioli formen",
+        "text": "Teigbahn auf die Ravioliform legen, je ca. 1 TL Füllung in jede Mulde geben. Zweite Teigbahn auflegen und fest andrücken. Form öffnen, Ravioli lösen. Mit restlichem Teig wiederholen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Teigbahn auf die Ravioliform legen, je ca. 1 TL Füllung in jede Mulde geben. Zweite Teigbahn auflegen und fest andrücken. Form öffnen, Ravioli lösen. Mit restlichem Teig wiederholen."
+         }
+        ]
+       },
+       {
+        "label": "Einfrieren",
+        "text": "Die Ravioli nicht kochen, sondern lagenweise in eine Frischhaltedose schichten, jede Lage durch Backpapier getrennt, damit sie nicht zusammenkleben. Verschließen und einfrieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Die Ravioli nicht kochen, sondern lagenweise in eine Frischhaltedose schichten, jede Lage durch Backpapier getrennt, damit sie nicht zusammenkleben. Verschließen und einfrieren."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Am Essenstag",
+      "items": [
+       {
+        "label": "Kochen",
+        "text": "Reichlich Salzwasser in einem großen Topf zum Kochen bringen. Die Ravioli gefroren, ohne Auftauen, hineingeben. Sobald sie an die Oberfläche steigen, noch 3–4 Minuten kochen, dann mit einem Schaumlöffel herausheben.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Reichlich Salzwasser in einem großen Topf zum Kochen bringen. Die Ravioli gefroren, ohne Auftauen, hineingeben. Sobald sie an die Oberfläche steigen, noch "
+         },
+         {
+          "type": "time",
+          "seconds": 180,
+          "value": "3–4 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " kochen, dann mit einem Schaumlöffel herausheben."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   ],
   "image": "bilder/ziegenkaese-ravioli-mit-walnuessen-honig.jpg?v=26513722",
   "tags": [

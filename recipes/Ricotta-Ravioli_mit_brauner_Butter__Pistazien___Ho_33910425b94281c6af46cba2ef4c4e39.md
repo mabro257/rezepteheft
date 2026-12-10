@@ -35,7 +35,7 @@ Zubereitungszeit: 55
 > 💡 Nudelteig: vgl. Grundrezept Nudelteig (ca. 200 g Mehl für ~20 Ravioli)
 > 
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Füllung vorbereiten:** Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.
 2. **Teig ausrollen (Nudelmaschine):** Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn 5 Minuten antrocknen lassen.
@@ -44,6 +44,22 @@ Zubereitungszeit: 55
 5. **Braune Butter:** In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.
 6. **Fertigstellen:** Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf 1–2 EL Kochwasser einarbeiten. Mit Honig beträufeln, Zitronenabrieb drüber – sofort servieren.
 7. **Anrichten:** Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.
+
+## 👨‍🍳 Zubereitung: Am Vortag vorbereiten
+
+**Am Vortag:**
+
+1. **Füllung vorbereiten:** Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.
+2. **Teig ausrollen (Nudelmaschine):** Teig in 4 Stücke teilen, jeden Teigling flach drücken und mit Semola bemehlen. Stufenweise ausrollen: Stufe 0–1, dann 3, dann 5, dann Stufe 8 (ca. 0,5–1 mm). Teigbahn 5 Minuten antrocknen lassen.
+3. **Ravioli formen (Klapp-Pressform):** Eine Teigbahn auf die Form legen, sodass alle 10 Mulden bedeckt sind. Pro Mulde ca. 1 TL Füllung einsetzen – nicht überfüllen. Zweite Teigbahn darüberlegen. Mit der Teigrolle fest andrücken, Form öffnen, Ravioli auf ein bemehltes Brett legen. Vorgang wiederholen.
+4. **Einfrieren:** Die Ravioli nicht kochen, sondern lagenweise in eine Frischhaltedose schichten, jede Lage durch Backpapier getrennt, damit sie nicht zusammenkleben. Verschließen und einfrieren.
+
+**Am Essenstag:**
+
+1. **Ravioli kochen:** Großen Topf Salzwasser zum Kochen bringen. Die Ravioli gefroren, ohne Auftauen, in 2–3 Chargen hineingeben und ca. 5–6 Minuten kochen – sie sind gar, wenn sie aufschwimmen und der Rand weich ist. Etwas Kochwasser aufheben!
+2. **Braune Butter:** In einer Edelstahlpfanne Butter bei mittlerer bis hoher Hitze schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.
+3. **Fertigstellen:** Ravioli in die Pfanne geben, vorsichtig wenden. Bei Bedarf 1–2 EL Kochwasser einarbeiten. Mit Honig beträufeln, Zitronenabrieb drüber.
+4. **Anrichten:** Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.
 
 ## 💡 Tipps
 
