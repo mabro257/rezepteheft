@@ -1,4 +1,4 @@
-# Der ultimative Dattel Dip
+# Dattel Dip
 
 Gesundheitswert: 🍰 Genussrezept
 Kategorie: Snack

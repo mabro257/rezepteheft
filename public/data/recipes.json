@@ -8466,8 +8466,8 @@
   ]
  },
  {
-  "id": "der-ultimative-dattel-dip",
-  "title": "Der ultimative Dattel Dip",
+  "id": "dattel-dip",
+  "title": "Dattel Dip",
   "category": "Snack",
   "servings": 6,
   "time": 10,
@@ -8635,12 +8635,12 @@
    }
   ],
   "nutritionNote": "pro 100g",
-  "file": "Der_ultimative_Dattel_Dip_3c310425b94281ec82f0f0bd15eca436.md",
+  "file": "Dattel_Dip.md",
   "fresh": [
    "Frischkaese",
    "Sahne"
   ],
-  "image": "bilder/der-ultimative-dattel-dip.jpg?v=e449b479",
+  "image": "bilder/dattel-dip.jpg?v=e449b479",
   "tags": [
    "Grillen",
    "Schnell"
