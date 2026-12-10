@@ -249,8 +249,9 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Anzahl): Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
   Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum vorherigen Rezept,
   dessen Fortschritt bleibt erhalten.
-- Im Rezeptkopf stehen bewusst **keine Tags** (nur auf Karten und im Filter);
-  die **Quelle** steht unten unter den Nährwerten.
+- Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
+  **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
+  Karten und im Filter); die **Quelle** steht unten unter den Nährwerten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
 - **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet
 - **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).

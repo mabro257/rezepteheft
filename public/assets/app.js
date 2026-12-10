@@ -1369,18 +1369,11 @@ function renderSheet() {
     <div class="sheet__wrap">
       <header class="sheet__head${r.image ? " sheet__head--illustrated" : ""}">
         ${r.image ? `<figure class="sheet__figure"><img src="${esc(r.image)}" alt="" decoding="async"></figure>` : ""}
-        <p class="sheet__eyebrow">${esc(r.category)}</p>
+        <!-- Oben nur Kategorie und Zeit. Portionen stehen am Regler, Zutaten
+             in der Liste, kcal unter Nährwerte; Tags nur auf Karten und im
+             Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
+        <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
-        <div class="spec">
-          <div class="spec__cell"><span class="spec__k">Zeit</span><span class="spec__v">${r.time} min</span></div>
-          <div class="spec__cell"><span class="spec__k">Portionen</span><span class="spec__v">${state.servings}</span></div>
-          <div class="spec__cell"><span class="spec__k">Zutaten</span><span class="spec__v">${r.ingredientCount}</span></div>
-          ${r.kcal ? `<div class="spec__cell"><span class="spec__k">Energie${
-            kcalUnit(r.nutritionNote) ? " je " + esc(kcalUnit(r.nutritionNote)) : ""
-          }</span><span class="spec__v">${r.kcal} kcal</span></div>` : ""}
-        </div>
-        <!-- Tags stehen nur noch auf den Karten und im Filter; Quelle unten
-             unter den Nährwerten. "Passt dazu" ist zugeklappt, um Platz zu sparen. -->
         ${(r.related || []).length ? `
         <details class="related">
           <summary class="related__label">Passt dazu <span class="related__count">${r.related.length}</span></summary>

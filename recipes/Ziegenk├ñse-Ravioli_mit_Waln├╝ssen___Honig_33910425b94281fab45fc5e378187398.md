@@ -21,7 +21,7 @@ Zubereitungszeit: 75
 | 2 | Knoblauchzehe |
 | nach Geschmack | Meersalz & schwarzer Pfeffer |
 
-**Außerdem:** 1 Portion Eiernudelteig (vgl. Eiernudelteig Grundrezept)
+**Außerdem:** 1 Portion Eiernudelteig
 
 ## 👨‍🍳 Zubereitung: Am selben Tag
 

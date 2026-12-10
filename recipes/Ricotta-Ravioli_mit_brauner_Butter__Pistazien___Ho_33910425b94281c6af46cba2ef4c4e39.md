@@ -32,7 +32,7 @@ Zubereitungszeit: 55
 | nach Bedarf | Frischer Thymian zum Garnieren |
 | nach Bedarf | Salz & Pfeffer |
 
-> 💡 Nudelteig: vgl. Grundrezept Nudelteig (ca. 200 g Mehl für ~20 Ravioli)
+> 💡 Nudelteig: vgl. Eiernudelteig (ca. 200 g Mehl für ~20 Ravioli)
 > 
 
 ## 👨‍🍳 Zubereitung: Am selben Tag

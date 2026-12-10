@@ -11,7 +11,7 @@ Zubereitungszeit: 30
 
 | Menge | Zutat |
 | --- | --- |
-| 300 g | Bandnudeln (frisch, vgl. Eiernudelteig Grundrezept) |
+| 300 g | Bandnudeln (frisch, vgl. Eiernudelteig) |
 | 1,5 | Bio-Zitronen (Abrieb und Saft) |
 | 80 g | Butter |
 | 100 ml | Sahne oder Crème fraîche |

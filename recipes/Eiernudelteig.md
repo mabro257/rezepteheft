@@ -1,4 +1,4 @@
-# Eiernudelteig (Grundrezept)
+# Eiernudelteig
 
 Gesundheitswert: ⚖️ Ausgewogen
 Kategorie: Zutat

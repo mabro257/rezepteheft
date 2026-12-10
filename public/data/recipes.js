@@ -9151,8 +9151,8 @@ window.RECIPES = [
   ]
  },
  {
-  "id": "eiernudelteig-grundrezept",
-  "title": "Eiernudelteig (Grundrezept)",
+  "id": "eiernudelteig",
+  "title": "Eiernudelteig",
   "category": "Zutat",
   "servings": 2,
   "time": 45,
@@ -9344,11 +9344,11 @@ window.RECIPES = [
    }
   ],
   "nutritionNote": "pro 100 g, roh",
-  "file": "Eiernudelteig__Grundrezept__33910425b9428120913cc52f5fcb75de.md",
+  "file": "Eiernudelteig.md",
   "fresh": [
    "Eier"
   ],
-  "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e",
+  "image": "bilder/eiernudelteig.jpg?v=5846f97e",
   "tags": [
    "Brot & Teig"
   ],
@@ -21353,10 +21353,10 @@ window.RECIPES = [
   ],
   "related": [
    {
-    "id": "eiernudelteig-grundrezept",
-    "title": "Eiernudelteig (Grundrezept)",
+    "id": "eiernudelteig",
+    "title": "Eiernudelteig",
     "category": "Zutat",
-    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+    "image": "bilder/eiernudelteig.jpg?v=5846f97e"
    },
    {
     "id": "pasta-teig-mit-hartweizengriess",
@@ -29476,7 +29476,7 @@ window.RECIPES = [
    }
   ],
   "ingredientNotes": [
-   "💡 Nudelteig: vgl. Grundrezept Nudelteig (ca. 200 g Mehl für ~20 Ravioli)"
+   "💡 Nudelteig: vgl. Eiernudelteig (ca. 200 g Mehl für ~20 Ravioli)"
   ],
   "ingredientCount": 13,
   "stepGroups": [
@@ -30334,10 +30334,10 @@ window.RECIPES = [
   ],
   "related": [
    {
-    "id": "eiernudelteig-grundrezept",
-    "title": "Eiernudelteig (Grundrezept)",
+    "id": "eiernudelteig",
+    "title": "Eiernudelteig",
     "category": "Zutat",
-    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+    "image": "bilder/eiernudelteig.jpg?v=5846f97e"
    }
   ]
  },
@@ -40717,7 +40717,7 @@ window.RECIPES = [
    }
   ],
   "ingredientNotes": [
-   "Außerdem: 1 Portion Eiernudelteig (vgl. Eiernudelteig Grundrezept)"
+   "Außerdem: 1 Portion Eiernudelteig"
   ],
   "ingredientCount": 7,
   "stepGroups": [
@@ -41249,10 +41249,10 @@ window.RECIPES = [
   ],
   "related": [
    {
-    "id": "eiernudelteig-grundrezept",
-    "title": "Eiernudelteig (Grundrezept)",
+    "id": "eiernudelteig",
+    "title": "Eiernudelteig",
     "category": "Zutat",
-    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+    "image": "bilder/eiernudelteig.jpg?v=5846f97e"
    }
   ]
  },
@@ -41277,7 +41277,7 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Bandnudeln (frisch, vgl. Eiernudelteig Grundrezept)"
+      "name": "Bandnudeln (frisch, vgl. Eiernudelteig)"
      },
      {
       "amount": {
@@ -41605,10 +41605,10 @@ window.RECIPES = [
   ],
   "related": [
    {
-    "id": "eiernudelteig-grundrezept",
-    "title": "Eiernudelteig (Grundrezept)",
+    "id": "eiernudelteig",
+    "title": "Eiernudelteig",
     "category": "Zutat",
-    "image": "bilder/eiernudelteig-grundrezept.jpg?v=5846f97e"
+    "image": "bilder/eiernudelteig.jpg?v=5846f97e"
    },
    {
     "id": "pasta-teig-mit-hartweizengriess",
