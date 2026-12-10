@@ -17778,7 +17778,7 @@ window.RECIPES = [
     ]
    }
   ],
-  "image": "",
+  "image": "bilder/honig-thymian-moehren.jpg?v=407c2036",
   "tags": [
    "Meal Prep",
    "Ofengericht"
@@ -17788,7 +17788,7 @@ window.RECIPES = [
     "id": "traubensaft-sosse",
     "title": "Traubensaft-Soße",
     "category": "Zutat",
-    "image": ""
+    "image": "bilder/traubensaft-sosse.jpg?v=e92c389b"
    },
    {
     "id": "tempeh-wellington",
@@ -36398,13 +36398,13 @@ window.RECIPES = [
     "id": "traubensaft-sosse",
     "title": "Traubensaft-Soße",
     "category": "Zutat",
-    "image": ""
+    "image": "bilder/traubensaft-sosse.jpg?v=e92c389b"
    },
    {
     "id": "honig-thymian-moehren",
     "title": "Honig-Thymian-Möhren",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/honig-thymian-moehren.jpg?v=407c2036"
    }
   ]
  },
@@ -38359,7 +38359,7 @@ window.RECIPES = [
     ]
    }
   ],
-  "image": "",
+  "image": "bilder/traubensaft-sosse.jpg?v=e92c389b",
   "tags": [
    "Schnell"
   ],
@@ -38368,7 +38368,7 @@ window.RECIPES = [
     "id": "honig-thymian-moehren",
     "title": "Honig-Thymian-Möhren",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/honig-thymian-moehren.jpg?v=407c2036"
    },
    {
     "id": "tempeh-wellington",
