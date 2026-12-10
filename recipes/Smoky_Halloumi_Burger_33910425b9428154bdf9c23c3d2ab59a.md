@@ -56,7 +56,7 @@ Zubereitungszeit: 40
 | nach Bedarf | Salz |
 | 1 TL | Sesam (geröstet) |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. Weißkohl in feine Streifen schneiden. Möhre mit dem Sparschäler in lange, dünne Bänder ziehen. Ingwer fein reiben und mit Reisessig, Sesamöl, Honig und Salz vermengen. Alles gut durchkneten und mindestens 30 Minuten ziehen lassen. Vor dem Servieren mit Sesam bestreuen.
 2. Mango würfeln. Jalapeño und rote Zwiebel fein hacken. Ingwer reiben. Alles in einer kleinen Pfanne auf dem Induktionsherd (Stufe 5) mit Limettensaft und Honig ca. 8–10 Minuten köcheln lassen bis es leicht eindickt. Mit Salz abschmecken, beiseitestellen.
@@ -65,6 +65,21 @@ Zubereitungszeit: 40
 5. Plancha des Gasgrills auf maximale Temperatur vorheizen (10–15 Min., Wassertropfen-Test bei ~200 °C). Halloumi-Scheiben direkt auf die Plancha legen und je ca. 2–3 Minuten pro Seite grillen, bis eine tiefbraune Kruste entsteht. Nicht zu früh wenden – der Halloumi löst sich von selbst.
 6. Buns mit der Schnittseite kurz auf der Plancha anrösten.
 7. Von unten nach oben belegen: Kokos-Sriracha-Sauce → Feldsalat → Ingwer-Slaw → Halloumi-Scheiben → Mango-Jalapeño-Chutney → frischer Koriander → Bun-Deckel.
+
+## 👨‍🍳 Zubereitung: Am Vortag vorbereiten
+
+**Am Vortag:**
+
+1. **Slaw:** Weißkohl in feine Streifen schneiden. Möhre mit dem Sparschäler in lange, dünne Bänder ziehen. Ingwer fein reiben und mit Reisessig, Sesamöl, Honig und Salz vermengen. Alles gut durchkneten und abgedeckt kühlen.
+2. **Chutney:** Mango würfeln. Jalapeño und rote Zwiebel fein hacken. Ingwer reiben. Alles in einer kleinen Pfanne mit Limettensaft und Honig bei mittlerer Hitze ca. 8–10 Minuten köcheln lassen, bis es leicht eindickt. Mit Salz abschmecken, abkühlen lassen und kühlen.
+3. **Sauce:** Alle Zutaten für die Kokos-Sriracha-Sauce mit dem Pürierstab kurz glattrühren und kalt stellen.
+
+**Am Essenstag:**
+
+1. **Halloumi würzen:** Halloumi in ca. 1,5 cm dicke Scheiben schneiden. Mit Paprikapulver, Kreuzkümmel und Olivenöl einreiben.
+2. **Grillen:** Grillplatte oder Pfanne stark erhitzen. Halloumi-Scheiben je ca. 2–3 Minuten pro Seite grillen, bis eine tiefbraune Kruste entsteht. Nicht zu früh wenden.
+3. **Buns rösten:** Buns mit der Schnittseite kurz anrösten. Den Slaw durchmischen und mit Sesam bestreuen.
+4. **Belegen:** Von unten nach oben: Kokos-Sriracha-Sauce → Feldsalat → Ingwer-Slaw → Halloumi-Scheiben → Mango-Jalapeño-Chutney → frischer Koriander → Bun-Deckel.
 
 ## 💡 Tipps
 

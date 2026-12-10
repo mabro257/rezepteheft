@@ -857,6 +857,12 @@ def parse_file(path):
     # (Menü, Teig + Sauce …). Aufgelöst wird erst in main(), wenn alle
     # Rezepte bekannt sind.
     recipe["_dazu"] = meta.get("Dazu", "")
+    # "Menü: Grillabend; Italienischer Abend" – ganze Menüs. Alle Rezepte mit
+    # demselben Menünamen gehören zusammen (und sind automatisch verknüpft).
+    # Getrennt wird mit Semikolon, Menünamen dürfen Kommas enthalten.
+    menus = [m.strip() for m in meta.get("Menü", "").split(";") if m.strip()]
+    if menus:
+        recipe["menus"] = menus
     recipe["image"] = find_image(recipe["id"])
     manual = [t.strip() for t in re.split(r"[,;]", meta.get("Tags", "")) if t.strip()]
     recipe["tags"] = derive_tags(recipe, manual)
@@ -1032,8 +1038,19 @@ def link_related(recipes):
         for target in found:
             add(r["id"], target)
             add(target, r["id"])
+    # Rezepte eines Menüs kennen sich gegenseitig
+    by_menu = {}
     for r in recipes:
-        r["related"] = [{"id": t, "title": by_id[t]["title"], "category": by_id[t]["category"],
+        for m in r.get("menus", []):
+            by_menu.setdefault(m, []).append(r["id"])
+    for name, ids in by_menu.items():
+        if len(ids) < 2:
+            by_id[ids[0]]["_warnings"].append(f"'Menü: {name}' – nur ein Rezept in diesem Menü")
+        for a in ids:
+            for b in ids:
+                add(a, b)
+    for r in recipes:
+        r["related"] =[{"id": t, "title": by_id[t]["title"], "category": by_id[t]["category"],
                          "image": by_id[t]["image"]} for t in links[r["id"]]]
         if not r["related"]:
             del r["related"]

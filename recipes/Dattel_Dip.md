@@ -6,6 +6,8 @@ Portionen: 6
 Quelle: http://rezeptwelt.de (angepasst)
 Tags: Grillen, Schnell
 Zubereitungszeit: 10
+Menü: Grillabend
+Dazu: Zwiebelbrot, Blitzbrot
 
 ## 🛒 Zutaten
 

@@ -1257,3 +1257,41 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .related__link:not(:has(img)) { padding-left: 12px; }
 .related__link:hover { border-color: var(--ink); }
 .related__link img { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: multiply; border-radius: 50%; }
+
+/* ===========================================================
+   Ganze Menüs
+   =========================================================== */
+/* Rezeptkopf: "Menü Weihnachtsmenü · 3 Rezepte  [Ganzes Menü einplanen]" */
+.menuline {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-2);
+}
+.menuline__text { font-family: var(--serif-display, var(--body)); font-size: 16px; font-weight: 600; color: var(--ink); }
+.menuline__k {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3); margin-right: 4px;
+}
+.menuline__n { font-family: var(--body); font-weight: 400; color: var(--ink-3); font-size: 14px; }
+.menuline__btn { white-space: nowrap; }
+.menuline__btn[aria-pressed="true"] { background: var(--ink); color: var(--porcelain, #E8EBE3); border-color: var(--ink); }
+
+/* Essensplan: Menü-Vorlagen als Karten zum Antippen */
+#menuPresets:not(:empty) { margin: 28px 0 8px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.preset {
+  display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-2); color: var(--ink); transition: border-color .14s;
+}
+.preset:hover { border-color: var(--ink); }
+.preset__name { font-family: var(--serif-display, var(--body)); font-size: 17px; font-weight: 600; }
+.preset__dishes { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+.preset[aria-pressed="true"] { border-color: var(--ink); }
+
+/* Eintrag im Plan, der aus einem Menü stammt */
+.meal__menu {
+  display: block; margin-bottom: 1px;
+  font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}

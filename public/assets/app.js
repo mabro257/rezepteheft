@@ -491,22 +491,76 @@ const menuOpen = () => menu.filter(e => !e.cooked);
 const menuDone = () => menu.filter(e => e.cooked).sort((a, b) => (b.cookedAt || 0) - (a.cookedAt || 0));
 const onMenu = id => menu.some(e => !e.cooked && e.recipe === id);
 
-function menuAdd(title, recipeId) {
+function menuAdd(title, recipeId, menuName) {
   title = String(title || "").trim();
   if (!title) return false;
   /* Dasselbe Rezept nicht zweimal offen führen – ein zweiter Haken bei
      "eingekauft" wäre sonst sinnlos. */
   if (recipeId && onMenu(recipeId)) return false;
-  menu.push({
+  const entry = {
     id: "e" + Date.now() + Math.round(Math.random() * 1e4),
     recipe: recipeId || null,
     title,
     bought: false,
     cooked: false,
     cookedAt: null,
-  });
+  };
+  if (menuName) entry.menu = menuName;
+  menu.push(entry);
   saveMenu();
-  return true;
+  return entry;
+}
+
+/* =========================================================================
+   Ganze Menüs ("Menü: Grillabend" im Rezeptkopf der Datei)
+   Ein Menü ist nur ein Name, den mehrere Rezepte tragen. Einplanen legt alle
+   noch nicht geplanten Gänge auf einmal in den Essensplan – mit Rückgängig.
+   ========================================================================= */
+const COURSE_ORDER = ["Vorspeise", "Snack", "Hauptspeise", "Beilage", "Zutat", "Backen", "Dessert"];
+const MENUS = (() => {
+  const m = new Map();
+  RECIPES.forEach(r => (r.menus || []).forEach(n => {
+    if (!m.has(n)) m.set(n, []);
+    m.get(n).push(r);
+  }));
+  const rank = r => { const i = COURSE_ORDER.indexOf(r.category); return i < 0 ? 99 : i; };
+  return [...m].map(([name, list]) => ({
+    name, recipes: list.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, "de")),
+  })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+})();
+const menuPlanned = m => m.recipes.every(r => onMenu(r.id));
+
+function planWholeMenu(name, after) {
+  const m = MENUS.find(x => x.name === name);
+  if (!m) return;
+  const added = m.recipes.map(r => menuAdd(r.title, r.id, m.name)).filter(Boolean);
+  if (state.view === "list") render();
+  renderMenu();
+  if (after) after();
+  if (!added.length) { toast(`„${m.name}“ ist schon eingeplant`); return; }
+  toast(`${m.name}: ${added.length} ${added.length === 1 ? "Rezept" : "Rezepte"} eingeplant`, "Rückgängig", () => {
+    const ids = new Set(added.map(e => e.id));
+    menu = menu.filter(e => !ids.has(e.id));
+    saveMenu();
+    renderMenu();
+    if (state.view === "list") render();
+    if (after) after();
+  });
+}
+
+function renderMenuPresets() {
+  const host = $("#menuPresets");
+  if (!host) return;
+  host.innerHTML = MENUS.length ? `
+    <h2 class="block__title">Ganzes Menü planen</h2>
+    <div class="presets">${MENUS.map(m => `
+      <button type="button" class="preset" data-preset="${esc(m.name)}" aria-pressed="${menuPlanned(m)}">
+        <span class="preset__name">${esc(m.name)}${menuPlanned(m) ? " ✓" : ""}</span>
+        <span class="preset__dishes">${m.recipes.map(r => esc(r.title)).join(" · ")}</span>
+      </button>`).join("")}
+    </div>` : "";
+  host.querySelectorAll("[data-preset]").forEach(b =>
+    b.onclick = () => planWholeMenu(b.dataset.preset));
 }
 
 function menuPatch(id, patch) {
@@ -597,9 +651,10 @@ function renderMenuSuggest() {
 }
 
 function mealRow(e, archived) {
+  const label = e.menu ? `<span class="meal__menu">${esc(e.menu)}</span>` : "";
   const name = e.recipe
-    ? `<button class="meal__title meal__title--link" data-open="${esc(e.recipe)}">${esc(e.title)}</button>`
-    : `<span class="meal__title">${esc(e.title)}</span>`;
+    ? `<button class="meal__title meal__title--link" data-open="${esc(e.recipe)}">${label}${esc(e.title)}</button>`
+    : `<span class="meal__title">${label}${esc(e.title)}</span>`;
   const checks = archived ? `
       <button class="ghost-btn" data-again="${e.id}">Nochmal kochen</button>` : `
       <label class="check"><input type="checkbox" data-bought="${e.id}"${e.bought ? " checked" : ""}><span>eingekauft</span></label>
@@ -626,6 +681,7 @@ function renderMenu() {
     : `<p class="menu__empty">Noch nichts geplant. Oben ein Rezept auswählen oder frei eintippen – der Plan bleibt auf diesem Gerät.</p>`;
 
   renderMenuSuggest();
+  renderMenuPresets();
 
   const done = menuDone();
   doneHost.innerHTML = done.length
@@ -1374,6 +1430,12 @@ function renderSheet() {
              Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
+        ${MENUS.filter(m => (r.menus || []).includes(m.name)).map(m => `
+        <div class="menuline">
+          <span class="menuline__text"><span class="menuline__k">Menü</span> ${esc(m.name)}
+            <span class="menuline__n">· ${m.recipes.length} Rezepte</span></span>
+          <button type="button" class="ghost-btn menuline__btn" data-plan-menu="${esc(m.name)}" aria-pressed="${menuPlanned(m)}">${menuPlanned(m) ? "Eingeplant ✓" : "Ganzes Menü einplanen"}</button>
+        </div>`).join("")}
         ${(r.related || []).length ? `
         <details class="related">
           <summary class="related__label">Passt dazu <span class="related__count">${r.related.length}</span></summary>
@@ -1597,6 +1659,10 @@ function renderSheet() {
     renderSheet();
     const now = sheet.querySelector(".variants");
     if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
+  });
+  sheet.querySelectorAll("[data-plan-menu]").forEach(b => b.onclick = () => {
+    const top = sheet.scrollTop;
+    planWholeMenu(b.dataset.planMenu, () => { if (state.open) { renderSheet(); sheet.scrollTop = top; } });
   });
   // Verwandtes Rezept öffnen; "Zurück" führt wieder hierher.
   sheet.querySelectorAll("[data-related]").forEach(a => a.onclick = e => {

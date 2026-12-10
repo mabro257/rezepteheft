@@ -93,7 +93,13 @@ Mengen werden je Variante eingesetzt, Tags aus allen Varianten abgeleitet.
 getrennt (Titel mit Komma funktionieren, der Build setzt die Teile wieder
 zusammen). Eine Richtung reicht – die Verknüpfung gilt in beide. Unbekannte
 Titel meldet der Build als Hinweis. Eingetragen ist sie am „Grundrezept“
-(Teig, Soße, Buns), nicht an jedem Gericht.
+(Teig, Soße, Buns, Naan, Wedges), nicht an jedem Gericht.
+
+**Menüs.** `Menü: Grillabend` (mehrere mit Semikolon) macht ein Rezept zum
+Gang eines Menüs. Alle Rezepte mit demselben Namen bilden das Menü und sind
+automatisch untereinander verknüpft – eine `Dazu:`-Zeile ist dafür nicht
+nötig. Ein Menü mit nur einem Rezept meldet der Build. Aktuell:
+Weihnachtsmenü, Grillabend, Italienischer Abend.
 
 Die Felder `Schwierigkeitsgrad` und `Gesundheitswert` (Gesund / Ausgewogen /
 Genussrezept, „Ernährung“ in der Seitenleiste) gab es früher, beide wurden auf
@@ -249,6 +255,12 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Anzahl): Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
   Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum vorherigen Rezept,
   dessen Fortschritt bleibt erhalten.
+- **Ganzes Menü einplanen**: Gehört ein Rezept zu einem Menü, steht unter dem
+  Titel „Menü Grillabend · 4 Rezepte“ mit Knopf „Ganzes Menü einplanen“. Im
+  Essensplan stehen unter „Geplant“ alle Menüs als Karten („Ganzes Menü
+  planen“). Ein Tipp legt alle noch nicht geplanten Gänge an (Reihenfolge
+  Vorspeise → Hauptspeise → Beilage → Dessert), mit Rückgängig. Einträge
+  tragen den Menünamen (`entry.menu`) und zeigen ihn klein über dem Titel.
 - Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
   **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
   Karten und im Filter); die **Quelle** steht unten unter den Nährwerten.
@@ -545,7 +557,8 @@ command = "python3 build.py"
 - 87 Rezepte: 59 Hauptspeise, 8 Zutat, 7 Backen, 6 Snack, 5 Vorspeise, 1 Beilage, 1 Dessert
 - 14 Tags, häufigste: Pfannengericht 43, Schnell 37, Ofengericht 35, Meal Prep 29, Vegan 26
 - 821 Mengen im Fließtext verknüpft (alle Zubereitungsvarianten mitgezählt)
-- 3 Rezepte mit zwei Zubereitungen (Weihnachtsmenü), 18 Rezepte mit „Passt dazu“
+- 13 Rezepte mit zwei Zubereitungen („Am selben Tag“ / „Am Vortag vorbereiten“),
+  3 Menüs, Verknüpfungen über „Passt dazu“ bei rund 45 Rezepten
 
 28 Rezepte stammen aus dem Pinterest-Abschnitt „Ausprobiert und Lecker :)“
 (lorenabrockmann/essen). Die Pins liefert Pinterests öffentliche Resource-API

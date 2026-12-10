@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Grillen, Italienisch, Pfannengericht, Schnell
 Zubereitungszeit: 20
+Menü: Grillabend; Italienischer Abend
 
 ## 🛒 Zutaten
 

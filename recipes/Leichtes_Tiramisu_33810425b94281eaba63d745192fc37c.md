@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Schnell
 Zubereitungszeit: 25
+Menü: Italienischer Abend
 
 ## 🛒 Zutaten
 

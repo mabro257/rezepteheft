@@ -5,6 +5,7 @@ Portionen: 6
 Quelle: Rezeptheft
 Tags: Brot & Teig, Grillen, Italienisch
 Zubereitungszeit: 60
+Menü: Italienischer Abend
 
 ## 🛒 Zutaten
 

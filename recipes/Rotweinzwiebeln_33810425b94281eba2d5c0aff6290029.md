@@ -5,7 +5,7 @@ Kategorie: Zutat
 Portionen: 4
 Quelle: Rezeptheft
 Tags: Pfannengericht
-Dazu: Französische Brie Burger
+Dazu: Französische Brie Burger, Flammkuchen mit Ziegenkäse und Birne
 Zubereitungszeit: 65
 
 ## 🛒 Zutaten

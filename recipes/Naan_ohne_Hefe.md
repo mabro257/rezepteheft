@@ -5,6 +5,7 @@ Portionen: 3
 Quelle: Kichererb.se (kichererb.se)
 Tags: Brot & Teig, Orientalisch, Pfannengericht, Schnell, Vegan
 Zubereitungszeit: 25
+Dazu: Blumenkohl-Curry, Blumenkohl-Curry vom Blech, Tikka-Masala-Curry mit Blumenkohl und Kichererbsen, Kichererbsen-Tajine, Erdnussbutter-Curry mit Tempeh
 
 ## 🛒 Zutaten
 

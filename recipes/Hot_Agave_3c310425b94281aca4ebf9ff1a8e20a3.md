@@ -6,6 +6,7 @@ Portionen: 10
 Quelle: Eigenes Rezept
 Tags: Schnell, Vegan
 Zubereitungszeit: 15
+Dazu: Neapolitanische Pizza, Burrata mit gegrilltem Pfirsich
 
 ## 🛒 Zutaten
 

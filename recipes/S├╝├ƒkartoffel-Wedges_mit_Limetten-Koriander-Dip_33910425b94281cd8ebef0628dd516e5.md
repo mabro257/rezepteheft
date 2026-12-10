@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Ofengericht
 Zubereitungszeit: 35
+Dazu: Französische Brie Burger, Smoky Halloumi Burger, Italian Burger, Crunchy Honey BBQ Halloumi Burger, Pulled "Pork" aus Austernpilzen
 
 ## 🛒 Zutaten
 

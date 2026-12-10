@@ -29,7 +29,7 @@ Zubereitungszeit: 30
 | nach Bedarf | Salz |
 | nach Bedarf | Pfeffer |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Bulgur garen:** Wasser in einem kleinen Topf leicht salzen und aufkochen. Bulgur einrühren, Deckel auflegen und bei reduzierter Hitze etwa 25 Minuten quellen lassen, bis die Flüssigkeit aufgesogen ist. Gelegentlich umrühren.
 2. **Minzjoghurt:** Minze abzupfen, fein hacken und mit dem Joghurt verrühren. Mit Salz und Pfeffer abschmecken.
@@ -38,9 +38,23 @@ Zubereitungszeit: 30
 5. **Halloumi braten:** Eine große Pfanne ohne Fett auf mittlerer Stufe erhitzen und den Halloumi je Seite 2–3 Minuten goldbraun braten.
 6. **Anrichten:** Bulgur mit einer Gabel auflockern, unter das Gemüse heben und das Tabbouleh auf Teller verteilen. Halloumi daneben legen und mit dem Minzjoghurt servieren.
 
+## 👨‍🍳 Zubereitung: Am Vortag vorbereiten
+
+**Am Vortag:**
+
+1. **Bulgur garen:** Wasser in einem kleinen Topf leicht salzen und aufkochen. Bulgur einrühren, Deckel auflegen und bei reduzierter Hitze etwa 25 Minuten quellen lassen, bis die Flüssigkeit aufgesogen ist. Mit einer Gabel auflockern und abkühlen lassen.
+2. **Tabbouleh:** Tomaten entkernen und klein würfeln, Frühlingszwiebeln in feine Ringe schneiden, Petersilie hacken. Mit dem Bulgur, Saft der Zitrone nach Geschmack und Olivenöl mischen, salzen, pfeffern und abgedeckt kühlen.
+3. **Minzjoghurt:** Minze abzupfen, fein hacken und mit dem Joghurt verrühren. Mit Salz und Pfeffer abschmecken und abgedeckt kühlen.
+
+**Am Essenstag:**
+
+1. **Abschmecken:** Das Tabbouleh 30 Minuten vor dem Essen aus dem Kühlschrank nehmen, durchmischen und mit etwas Zitronensaft und Salz nachwürzen.
+2. **Halloumi würzen:** Halloumi in 8 Scheiben schneiden. Öl mit dem Harissa-Gewürz verrühren und die Scheiben darin wenden.
+3. **Halloumi braten:** Eine große Pfanne ohne Fett auf mittlerer Stufe erhitzen und den Halloumi je Seite 2–3 Minuten goldbraun braten.
+4. **Anrichten:** Tabbouleh auf Teller verteilen, Halloumi daneben legen und mit dem Minzjoghurt servieren.
+
 ## 💡 Tipps
 
-- Das Tabbouleh schmeckt auch kalt und lässt sich gut am Vortag vorbereiten – Halloumi dann frisch braten.
 - Statt Bulgur passt auch Couscous; der muss nur 5 Minuten in heißem Wasser quellen.
 - Gurkenwürfel, Granatapfelkerne oder ein Klecks Hummus machen den Teller noch bunter.
 

@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Grillen, Pfannengericht, Schnell
 Zubereitungszeit: 30
+Menü: Grillabend
 
 ## 🛒 Zutaten
 

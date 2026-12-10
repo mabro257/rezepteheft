@@ -5,10 +5,11 @@ Portionen: 4
 Quelle: Tämptästic (taemptaestic.de)
 Tags: Grillen, Vegan
 Zubereitungszeit: 150
+Menü: Grillabend
 
 ## 🛒 Zutaten
 
-> 💡 Die Zeit enthält etwa 2 Stunden Marinieren – länger schadet nicht, am besten morgens ansetzen.
+> 💡 Die Zeit enthält etwa 2 Stunden Marinieren. Über Nacht mariniert wird der Tempeh noch würziger.
 
 | Menge | Zutat |
 | --- | --- |
@@ -29,12 +30,24 @@ Zubereitungszeit: 150
 | **Außerdem:** | |
 | nach Bedarf | Gemüse (z. B. Paprika, Zucchini) |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Marinade anrühren:** Den Knoblauch pressen und mit Olivenöl, Sojasauce, Senf, Tomatenmark, Agavendicksaft, Zimt, Salz, Pfeffer, Rosmarin, Paprikapulver und Chiliflocken in einer Schüssel verrühren.
 2. **Marinieren:** Den Tempeh in Würfel schneiden, gründlich mit der Marinade mischen und abgedeckt einige Stunden im Kühlschrank ziehen lassen.
 3. **Aufspießen:** Die Würfel auf Holz- oder Metallstäbe stecken, nach Wunsch abwechselnd mit Gemüse.
 4. **Grillen:** Die fertigen Stäbe bei mittlerer Hitze von jeder Seite etwa 5 Minuten knusprig grillen.
+
+## 👨‍🍳 Zubereitung: Am Vortag vorbereiten
+
+**Am Vortag:**
+
+1. **Marinade anrühren:** Den Knoblauch pressen und mit Olivenöl, Sojasauce, Senf, Tomatenmark, Agavendicksaft, Zimt, Salz, Pfeffer, Rosmarin, Paprikapulver und Chiliflocken in einer Schüssel verrühren.
+2. **Marinieren:** Den Tempeh in Würfel schneiden, gründlich mit der Marinade mischen und abgedeckt über Nacht im Kühlschrank ziehen lassen.
+
+**Am Essenstag:**
+
+1. **Aufspießen:** Die Würfel auf Holz- oder Metallstäbe stecken, nach Wunsch abwechselnd mit Gemüse.
+2. **Grillen:** Die fertigen Stäbe bei mittlerer Hitze von jeder Seite etwa 5 Minuten knusprig grillen.
 
 ## 💡 Tipps
 

@@ -5,7 +5,7 @@ Portionen: 4
 Quelle: Eigenes Rezept (Weihnachtsmenü)
 Tags: Ofengericht, Meal Prep
 Zubereitungszeit: 35
-Dazu: Traubensaft-Soße
+Menü: Weihnachtsmenü
 
 ## 🛒 Zutaten
 

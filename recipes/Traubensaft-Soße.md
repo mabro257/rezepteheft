@@ -4,6 +4,7 @@ Kategorie: Zutat
 Portionen: 4
 Quelle: Eigenes Rezept (Weihnachtsmenü)
 Zubereitungszeit: 30
+Menü: Weihnachtsmenü
 
 ## 🛒 Zutaten
 

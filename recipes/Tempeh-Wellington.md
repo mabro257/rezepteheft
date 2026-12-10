@@ -5,7 +5,7 @@ Portionen: 4
 Quelle: Eigenes Rezept (Weihnachtsmenü)
 Tags: Ofengericht, Meal Prep
 Zubereitungszeit: 150
-Dazu: Traubensaft-Soße, Honig-Thymian-Möhren
+Menü: Weihnachtsmenü
 
 ## 🛒 Zutaten
 

@@ -30,7 +30,7 @@ Zubereitungszeit: 60
 | 10 | Lasagneplatten |
 | 1 Zweig | Salbei |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Andünsten:** Schalotten fein würfeln. Gut die Hälfte vom Olivenöl in einer großen Pfanne erhitzen und die Schalotten darin bei mittlerer Hitze 4 Minuten glasig dünsten.
 2. **Kürbis garen:** Hokkaidokürbis entkernen und mit den Champignons in etwa 1 cm große Würfel schneiden. In die Pfanne geben und 5 Minuten braten. Mit Gemüsebrühe und Weißwein ablöschen, mit dem Großteil vom Salz würzen und bei schwacher Hitze 15–20 Minuten köcheln lassen, bis der Kürbis zerfällt. In eine Schüssel füllen und abkühlen lassen.
@@ -39,6 +39,21 @@ Zubereitungszeit: 60
 5. **Füllung abschmecken:** Etwa zwei Drittel vom veganen Quark unter die abgekühlte Kürbismasse rühren und mit Pfeffer und eventuell etwas Salz abschmecken.
 6. **Schichten:** Auflaufform mit etwas Olivenöl auspinseln. Nacheinander Kürbisfüllung, Spinat und Lasagneplatten einschichten, das Ganze dreimal wiederholen und mit Kürbisfüllung abschließen.
 7. **Backen:** Den übrigen Quark auf der Oberfläche verstreichen, Salbeiblätter darauflegen und mit dem restlichen Olivenöl beträufeln. Im Ofen 25–30 Minuten backen.
+
+## 👨‍🍳 Zubereitung: Am Vortag vorbereiten
+
+**Am Vortag:**
+
+1. **Andünsten:** Schalotten fein würfeln. Gut die Hälfte vom Olivenöl in einer großen Pfanne erhitzen und die Schalotten darin bei mittlerer Hitze 4 Minuten glasig dünsten.
+2. **Kürbis garen:** Hokkaidokürbis entkernen und mit den Champignons in etwa 1 cm große Würfel schneiden. In die Pfanne geben und 5 Minuten braten. Mit Gemüsebrühe und Weißwein ablöschen, mit dem Großteil vom Salz würzen und bei schwacher Hitze 15–20 Minuten köcheln lassen, bis der Kürbis zerfällt. In eine Schüssel füllen und abkühlen lassen.
+3. **Spinat zubereiten:** Babyspinat mit einem kleinen Schuss Wasser in die noch heiße Pfanne geben und bei niedriger Hitze zusammenfallen lassen. Knoblauch dazupressen und mit dem restlichen Salz und den Hefeflocken untermischen.
+4. **Füllung abschmecken:** Etwa zwei Drittel vom veganen Quark unter die abgekühlte Kürbismasse rühren und mit Pfeffer und eventuell etwas Salz abschmecken.
+5. **Schichten:** Auflaufform mit etwas Olivenöl auspinseln. Nacheinander Kürbisfüllung, Spinat und Lasagneplatten einschichten, das Ganze dreimal wiederholen und mit Kürbisfüllung abschließen. Abgedeckt in den Kühlschrank stellen.
+
+**Am Essenstag:**
+
+1. **Ofen vorheizen:** Die Lasagne 30 Minuten vorher aus dem Kühlschrank nehmen. Backofen auf 200 °C Ober-/Unterhitze vorheizen.
+2. **Backen:** Den übrigen Quark auf der Oberfläche verstreichen, Salbeiblätter darauflegen und mit dem restlichen Olivenöl beträufeln. Im Ofen 35–40 Minuten backen, bis die Lasagne in der Mitte heiß ist.
 
 ## 💡 Tipps
 
