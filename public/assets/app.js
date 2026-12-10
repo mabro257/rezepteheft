@@ -1838,6 +1838,91 @@ function menuCookPlan(c, m) {
   return { dishes, before, day };
 }
 
+/* ---------- Verschachteln am Essenstag ----------
+   Jeder Schritt bekommt eine grobe Dauer: Arbeitszeit (geschätzt aus der
+   Textlänge plus Zeiten wie "12 Minuten braten") und Wartezeit (Zeiten, bei
+   denen man nichts tun muss: backen, köcheln, ruhen, vorheizen, kühlen …).
+   Eine Zeitangabe gilt als Arbeit, wenn direkt davor oder danach ein Verb
+   steht, bei dem man dabeibleibt. Während ein Gang wartet, geht es mit dem
+   nächsten weiter; endet die Wartezeit, kommt der Gang als Erstes wieder
+   dran (der Ofen klingelt). Warme Gänge starten so spät, dass sie ungefähr
+   mit dem längsten zusammen fertig werden; was warten kann, kommt zuerst.
+   Ohne Wartezeiten ergibt das von selbst den Ablauf Gang für Gang. */
+const ACTIVE_NEAR = /\b(braten|anbraten|kneten|rühren|verrühren|grillen|schlagen|dünsten|anschwitzen|karamellisieren|wenden|mixen|pürieren|anrösten)\b/i;
+const LONG_WAIT = /\b(einige|ein paar|mehrere) Stunden\b|über Nacht/i;
+
+function stepTiming(s) {
+  const parts = s.parts || [];
+  const text = s.text || "";
+  let active = Math.min(12, 2 + text.length / 70), wait = 0;
+  parts.forEach((p, i) => {
+    if (p.type !== "time") return;
+    const near = q => q.filter(x => x.type !== "amount").map(x => x.value || "").join("");
+    const before = near(parts.slice(Math.max(0, i - 2), i)).slice(-30);
+    const after = near(parts.slice(i + 1, i + 4)).slice(0, 30);
+    const min = (p.seconds || 0) / 60;
+    if (ACTIVE_NEAR.test(before) || ACTIVE_NEAR.test(after)) active += min; else wait += min;
+  });
+  if (!wait && LONG_WAIT.test(text)) wait = 180;
+  return { active, wait, parallel: /^(Inzwischen|Währenddessen|In der Zwischenzeit)\b/.test(text) };
+}
+
+function scheduleDay(day) {
+  const byDish = new Map();
+  day.forEach(({ r, g, gi }) => {
+    if (!byDish.has(r.id)) byDish.set(r.id, { r, steps: [] });
+    g.items.forEach((s, ii) => byDish.get(r.id).steps.push({ s, key: `${r.id}|${gi}|${ii}`, t: stepTiming(s) }));
+  });
+  const sum = list => list.reduce((n, st) => n + st.t.active + st.t.wait, 0);
+  const D = [...byDish.values()].map(d => ({ ...d, i: 0, waiting: false, cold: WAITS.has(d.r.category), len: sum(d.steps) }));
+  const longest = Math.max(0, ...D.map(d => d.len));
+  D.forEach(d => { d.readyAt = d.cold ? 0 : Math.max(0, longest - d.len - 5); });
+
+  let t = 0, cur = null, grillOn = false, oven = null;
+  const out = [];
+  const GRILL_PRE = /(Grill|Plancha)[^.]{0,60}vorheizen|vorheizen[^.]{0,40}(Grill|Plancha)/i;
+  const OVEN = /\b(Back)?[Oo]fen\b|Backblech|\bBlech\b|\bbacken\b|\bglasieren\b/;
+  for (let guard = 0; guard < 500; guard++) {
+    const left = D.filter(d => d.i < d.steps.length);
+    if (!left.length) break;
+    const ready = left.filter(d => d.readyAt <= t || (d.waiting && d.steps[d.i].t.parallel));
+    if (!ready.length) { t = Math.min(...left.map(d => d.readyAt)); continue; }
+    const resumed = ready.filter(d => d.waiting && d.readyAt <= t).sort((a, b) => a.readyAt - b.readyAt)[0];
+    const pick = resumed || (cur && ready.includes(cur) ? cur
+      : ready.sort((a, b) => (b.cold - a.cold) || sum(b.steps.slice(b.i)) - sum(a.steps.slice(a.i)))[0]);
+    const st = pick.steps[pick.i++];
+    const text = st.s.text || "";
+    let note = "";
+    /* Der Grill wird nur einmal vorgeheizt; ein belegter Ofen wird geteilt. */
+    if (GRILL_PRE.test(text)) {
+      if (grillOn) { st.t = { ...st.t, active: 1, wait: 0 }; note = "Der Grill ist schon an – nur prüfen, ob er heiß genug ist."; }
+      grillOn = true;
+    } else if (OVEN.test(text) && st.t.wait) {
+      if (oven && oven.r !== pick.r && oven.until > t) note = `Teilt sich den Ofen mit „${oven.r.title}“ – auf einer zweiten Schiene, Temperatur notfalls angleichen.`;
+      oven = { r: pick.r, until: t + st.t.active + st.t.wait };
+    }
+    out.push({ r: pick.r, st, at: t, resumed: pick === resumed, note });
+    t += st.t.active;
+    if (st.t.wait) { pick.readyAt = Math.max(pick.readyAt, t + st.t.wait); pick.waiting = true; }
+    else if (!st.t.parallel) { pick.readyAt = t; pick.waiting = false; }
+    cur = pick;
+  }
+  const end = Math.max(t, ...D.map(d => d.readyAt));
+  /* Ein Zeitpunkt, an dem ein anderer Gang gerade wartet → "währenddessen" */
+  out.forEach((x, i) => {
+    x.during = out.slice(0, i).some(y => y.r !== x.r && y.st.t.wait && y.at + y.st.t.active + y.st.t.wait > x.at);
+  });
+  const switches = out.filter((x, i) => i && x.r !== out[i - 1].r).length;
+  return { out, end, interleaved: switches > D.length - 1 };
+}
+
+const fmtDur = min => {
+  min = Math.max(5, Math.round(min / 5) * 5);
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? `${h} Std.${m ? ` ${m} Min.` : ""}` : `${m} Min.`;
+};
+const fmtAt = min => { min = Math.round(min / 5) * 5; return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; };
+
 function renderMenuCook() {
   const c = state.menuCook;
   const m = c && MENUS.find(x => x.name === c.name);
@@ -1851,6 +1936,50 @@ function renderMenuCook() {
   const total = before.concat(day).reduce((n, x) => n + x.g.items.length, 0);
   const done = [...c.checked].filter(k => dishes.some(r => k.startsWith(r.id + "|"))).length;
   const canAhead = m.recipes.some(r => (r.stepVariants || []).some(v => VORTAG.test(v.name)));
+
+  const stepBtn = (r, s, key, n, note = "") =>
+    `<button class="step" data-mstep="${esc(key)}" data-rid="${esc(r.id)}" aria-pressed="${c.checked.has(key)}">
+      <span class="step__n"><span>${String(n).padStart(2, "0")}</span></span>
+      <span class="step__body">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor(r))}${note}</span>
+    </button>`;
+  const dot = r => `<span class="mcook__dot" style="--accent:${accent(r.category)}"></span>`;
+
+  /* Essenstag als ein verschachtelter Ablauf; Gruppenkopf bei jedem Wechsel
+     des Gangs, mit ungefährer Uhrzeit ab Start. */
+  const dayPhase = (title, items) => {
+    if (!items.length) return "";
+    const { out, end, interleaved } = scheduleDay(items);
+    let html = "", n = 0, prev = null, prevEnd = 0, open = false;
+    out.forEach((x, i) => {
+      const gap = x.at - prevEnd;
+      if (i && gap >= 10) {
+        html += `${open ? "</div>" : ""}<p class="mcook__pause">Pause · ca. ${fmtDur(gap)}</p>`;
+        open = false;
+      }
+      if (!open || prev.r !== x.r) {
+        const tag = x.resumed && prev && prev.r !== x.r ? "weiter" : x.during && prev && prev.r !== x.r ? "währenddessen" : "";
+        html += `${open ? "</div>" : ""}<div class="sgroup">
+          <div class="sgroup__name mcook__group">${dot(x.r)}${esc(x.r.title)}
+            ${tag ? `<span class="mcook__when">· ${tag}</span>` : ""}
+            ${interleaved ? `<span class="mcook__at">${fmtAt(x.at)}</span>` : ""}</div>`;
+        open = true;
+      }
+      n += 1;
+      const w = x.st.t.wait;
+      const note = (x.note ? `<span class="mcook__wait mcook__wait--hint">${esc(x.note)}</span>` : "") +
+        (interleaved && w >= 5 && i < out.length - 1
+          ? `<span class="mcook__wait">läuft ca. ${fmtDur(w)}${out[i + 1].r !== x.r &&
+              out[i + 1].at < x.at + x.st.t.active + w ? " – inzwischen weiter" : ""}</span>` : "");
+      html += stepBtn(x.r, x.st.s, x.st.key, n, note);
+      prev = x;
+      prevEnd = x.at + x.st.t.active;
+    });
+    return `<div class="phase">
+      <h3 class="phase__title">${title}</h3>
+      <p class="mcook__start">Beginnen ca. ${fmtDur(end)} vor dem Essen${interleaved ? " · Wartezeiten sind für die anderen Gänge genutzt" : ""}.</p>
+      ${html}${open ? "</div>" : ""}
+    </div>`;
+  };
 
   const phase = (heading, items) => {
     let title = heading;
@@ -1943,7 +2072,7 @@ function renderMenuCook() {
           <div class="block" id="stepBlock">
             <h2 class="block__title">Ablauf</h2>
             ${phase("Vorbereiten", before)}
-            ${phase(before.length ? "Am Essenstag" : "Kochen", day)}
+            ${dayPhase(before.length ? "Am Essenstag" : "Kochen", day)}
           </div>
           ${dishes.length > 1 ? `
           <div class="block">

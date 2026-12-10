@@ -267,9 +267,18 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   eine Personenzahl für das ganze Menü skaliert jedes Rezept; „Mit Vortag /
   Alles am selben Tag“ wählt bei Rezepten mit Varianten die passende.
   Reihenfolge: erst „Vorbereiten“ bzw. „Am Vortag“ (Gruppen „Am Vortag“ und
-  frühe „Tag N“, früheste zuerst), dann der Essenstag: was warten kann
-  (Dessert, Snack, Backen) zuerst, dann die übrigen Gänge nach Gesamtzeit,
-  längste zuerst. Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
+  frühe „Tag N“, früheste zuerst), dann der Essenstag **verschachtelt**
+  (`scheduleDay` in app.js): Jeder Schritt bekommt grob Arbeitszeit (aus
+  Textlänge + Zeiten neben „braten, kneten, rühren, grillen …“) und
+  Wartezeit (übrige Zeiten: backen, köcheln, ruhen, vorheizen, kühlen; „einige
+  Stunden/über Nacht“ = 3 Std.). Während ein Gang wartet, geht es mit dem
+  nächsten weiter; endet die Wartezeit, kommt er zuerst wieder dran. Was
+  warten kann (Dessert, Snack, Backen) startet sofort, warme Gänge so spät,
+  dass sie etwa mit dem längsten fertig werden. Angezeigt: „Beginnen ca. …
+  vor dem Essen“, Uhrzeit ab Start je Abschnitt, „währenddessen/weiter“,
+  „läuft ca. …“, Pausen, Hinweise bei doppeltem Grill-Vorheizen und geteiltem
+  Ofen. Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
+  Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
   Servierfolge. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
   für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.
 - Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
