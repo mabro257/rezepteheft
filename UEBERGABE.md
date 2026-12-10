@@ -261,7 +261,13 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   und „Menü kochen“. Im Essensplan steht unter „Geplant“ der Block „Menüs“:
   eine Karte je Menü, jeder Gang ein Schalter zum einzelnen Ein-/Ausplanen,
   dazu „Alle/Rest einplanen“, „Entfernen“ und „Menü kochen“. Alles mit
-  Rückgängig. Einträge tragen den Menünamen (`entry.menu`).
+  Rückgängig. Einträge tragen den Menünamen (`entry.menu`). Geplant wird
+  **je Zusammenhang**: Ein Rezept in zwei Menüs (z. B. Gegrillte Tomaten im
+  Grillabend und im Italienischen Abend) gilt nur in dem Menü als geplant, in
+  dem es angetippt wurde, und kann in beiden (und zusätzlich einzeln) im Plan
+  stehen. „Menü entfernen“ nimmt nur die Einträge dieses Menüs heraus. Der
+  Knopf „Einplanen“ im Rezept betrifft den einzelnen Eintrag; steht das
+  Rezept nur über ein Menü im Plan, heißt er „Einzeln einplanen“.
 - **Menü kochen** (`#/m/<Menüname>`): alle Gänge auf einer Seite als ein
   Ablauf. Gänge sind Schalter (Standard: die eingeplanten, sonst alle);
   eine Personenzahl für das ganze Menü skaliert jedes Rezept; „Mit Vortag /

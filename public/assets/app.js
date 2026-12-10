@@ -491,13 +491,22 @@ const saveMenu = () => store.set(MENU_KEY, menu);
 const menuOpen = () => menu.filter(e => !e.cooked);
 const menuDone = () => menu.filter(e => e.cooked).sort((a, b) => (b.cookedAt || 0) - (a.cookedAt || 0));
 const onMenu = id => menu.some(e => !e.cooked && e.recipe === id);
+/* Offener Eintrag eines Rezepts in genau einem Zusammenhang: in einem Menü
+   (Name) oder einzeln (ohne Menü). Steht ein Rezept in zwei Menüs, wird es
+   für jedes Menü getrennt geplant – es gilt nur dort als geplant, wo es
+   angetippt wurde. */
+const planEntry = (id, menuName) =>
+  menu.find(e => !e.cooked && e.recipe === id && (e.menu || null) === (menuName || null));
+const inMenu = (id, menuName) => !!planEntry(id, menuName);
+// Knopf im Rezept: steht es nur über ein Menü im Plan, heißt er "Einzeln einplanen".
+const planLabel = r => inMenu(r.id, null) ? "Im Essensplan ✓" : onMenu(r.id) ? "Einzeln einplanen" : "Einplanen";
 
 function menuAdd(title, recipeId, menuName) {
   title = String(title || "").trim();
   if (!title) return false;
-  /* Dasselbe Rezept nicht zweimal offen führen – ein zweiter Haken bei
-     "eingekauft" wäre sonst sinnlos. */
-  if (recipeId && onMenu(recipeId)) return false;
+  /* Dasselbe Rezept nicht zweimal im selben Zusammenhang führen; in einem
+     anderen Menü oder zusätzlich einzeln darf es ein zweites Mal stehen. */
+  if (recipeId && inMenu(recipeId, menuName)) return false;
   const entry = {
     id: "e" + Date.now() + Math.round(Math.random() * 1e4),
     recipe: recipeId || null,
@@ -529,7 +538,7 @@ const MENUS = (() => {
     name, recipes: list.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, "de")),
   })).sort((a, b) => a.name.localeCompare(b.name, "de"));
 })();
-const menuPlanned = m => m.recipes.every(r => onMenu(r.id));
+const menuPlanned = m => m.recipes.every(r => inMenu(r.id, m.name));
 
 function planWholeMenu(name, after) {
   const m = MENUS.find(x => x.name === name);
@@ -549,17 +558,16 @@ function planWholeMenu(name, after) {
   });
 }
 
-const menuPlannedCount = m => m.recipes.filter(r => onMenu(r.id)).length;
+const menuPlannedCount = m => m.recipes.filter(r => inMenu(r.id, m.name)).length;
 
-/* Ganzes Menü wieder herausnehmen: alle offenen Einträge seiner Rezepte,
-   egal ob sie einzeln oder als Menü eingeplant wurden. Mit Rückgängig. */
+/* Ganzes Menü wieder herausnehmen: nur die offenen Einträge dieses Menüs.
+   Einzeln oder für ein anderes Menü Geplantes bleibt stehen. Mit Rückgängig. */
 function unplanMenu(name, after) {
   const m = MENUS.find(x => x.name === name);
   if (!m) return;
-  const ids = new Set(m.recipes.map(r => r.id));
   const removed = [];
   menu = menu.filter((e, i) => {
-    if (!e.cooked && ids.has(e.recipe)) { removed.push([i, e]); return false; }
+    if (!e.cooked && e.menu === name) { removed.push([i, e]); return false; }
     return true;
   });
   saveMenu();
@@ -576,7 +584,7 @@ function unplanMenu(name, after) {
 function toggleMenuDish(name, id) {
   const r = RECIPES.find(x => x.id === id);
   if (!r) return;
-  const open = menu.find(e => !e.cooked && e.recipe === id);
+  const open = planEntry(id, name);
   if (open) { menuRemove(open.id); return; }
   menuAdd(r.title, r.id, name);
   renderMenu();
@@ -599,7 +607,7 @@ function renderMenuPresets() {
           <span class="preset__count">${n ? `${n}/${m.recipes.length} geplant` : `${m.recipes.length} Gänge`}</span>
         </div>
         <div class="preset__dishes">${m.recipes.map(r => `
-          <button type="button" class="dish" data-dish="${esc(r.id)}" data-menu="${esc(m.name)}" aria-pressed="${onMenu(r.id)}">${esc(r.title)}</button>`).join("")}
+          <button type="button" class="dish" data-dish="${esc(r.id)}" data-menu="${esc(m.name)}" aria-pressed="${inMenu(r.id, m.name)}">${esc(r.title)}</button>`).join("")}
         </div>
         <div class="preset__actions">
           ${all ? "" : `<button type="button" class="ghost-btn" data-preset="${esc(m.name)}">${n ? "Rest einplanen" : "Alle einplanen"}</button>`}
@@ -1477,7 +1485,7 @@ function renderSheet() {
         <button data-act="cook" class="ghost-btn nowrap" aria-pressed="${state.cook}">Kochmodus${totalSteps ? ` (${doneSteps}/${totalSteps})` : ""}</button>
         <button class="ghost-btn sheet__more" data-act="more" aria-expanded="false" aria-controls="sheetMenu" aria-label="Weitere Aktionen">⋯</button>
         <div class="sheet__menu" id="sheetMenu">
-          <button data-act="menu" class="ghost-btn nowrap" aria-pressed="${onMenu(r.id)}">${onMenu(r.id) ? "Im Essensplan ✓" : "Einplanen"}</button>
+          <button data-act="menu" class="ghost-btn nowrap" aria-pressed="${inMenu(r.id, null)}">${planLabel(r)}</button>
           <a class="ghost-btn nowrap bring" href="${bringLink(r)}" target="_blank" rel="noopener">In Bring! öffnen</a>
           <button data-act="share" class="ghost-btn nowrap">Teilen</button>
         </div>
@@ -1685,14 +1693,15 @@ function renderSheet() {
       b.setAttribute("aria-expanded", String(open));
     }
     if (a === "share") shareRecipe(r);
-    /* Einmal drücken plant ein; ein zweites Mal nimmt den offenen Eintrag
-       wieder heraus. Archivierte Einträge bleiben unberührt. */
+    /* Einmal drücken plant das Rezept einzeln ein; ein zweites Mal nimmt
+       diesen Eintrag wieder heraus. Einträge aus Menüs und archivierte
+       bleiben unberührt. */
     if (a === "menu") {
-      const open = menu.find(e => !e.cooked && e.recipe === r.id);
+      const open = planEntry(r.id, null);
       open ? menuRemove(open.id) : menuAdd(r.title, r.id);
       renderMenu();
-      b.setAttribute("aria-pressed", String(onMenu(r.id)));
-      b.textContent = onMenu(r.id) ? "Im Essensplan ✓" : "Einplanen";
+      b.setAttribute("aria-pressed", String(inMenu(r.id, null)));
+      b.textContent = planLabel(r);
     }
     if (a === "plus" || a === "minus") {
       state.servings = Math.min(24, Math.max(1, state.servings + (a === "plus" ? 1 : -1)));
@@ -1793,7 +1802,7 @@ function openMenuCook(name) {
   saveProgress();
   saveMenuProgress();
   const saved = menuProgress.get(name);
-  const planned = m.recipes.filter(r => onMenu(r.id)).map(r => r.id);
+  const planned = m.recipes.filter(r => inMenu(r.id, m.name)).map(r => r.id);
   const main = m.recipes.find(r => r.category === "Hauptspeise") || m.recipes[0];
   state.open = null;
   state.panel = null;
