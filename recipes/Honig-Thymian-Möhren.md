@@ -9,8 +9,6 @@ Dazu: Traubensaft-Soße
 
 ## 🛒 Zutaten
 
-> 💡 Beilage zum Tempeh-Wellington. Am Essenstag wärmen die Möhren in den letzten 20 Minuten mit im Ofen auf.
-
 | Menge | Zutat |
 | --- | --- |
 | 800 g | Möhren |

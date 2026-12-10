@@ -1223,12 +1223,30 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .variants__btn:hover { color: var(--ink); }
 .variants__btn[aria-pressed="true"] { background: var(--ink); color: var(--porcelain, #E8EBE3); }
 
-/* "Passt dazu" im Rezeptkopf: kleine Links mit Bild */
-.related { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
+/* "Passt dazu" im Rezeptkopf: zugeklappt, aufgeklappt kleine Links mit Bild */
+.related { margin: 16px 0 0; }
 .related__label {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-3); margin-right: 2px;
+  color: var(--ink-2); user-select: none;
 }
+.related__label::-webkit-details-marker { display: none; }
+.related__label::after {
+  content: ""; width: 6px; height: 6px; margin-left: 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s;
+}
+.related[open] .related__label::after { transform: rotate(45deg) translate(-2px, -1px); }
+.related__label:hover { color: var(--ink); }
+.related__count {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--ink); color: var(--porcelain, #E8EBE3);
+  font-size: 10px; letter-spacing: 0;
+}
+.related__list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+/* Quelle am Ende des Rezepts, unter den Nährwerten */
+.sheet__source { margin: 4px 0 24px; color: var(--ink-2); font-size: 15px; }
+.sheet__source .spec__k { margin-right: 8px; }
 .related__link {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px;

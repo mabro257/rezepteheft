@@ -1378,15 +1378,17 @@ function renderSheet() {
           ${r.kcal ? `<div class="spec__cell"><span class="spec__k">Energie${
             kcalUnit(r.nutritionNote) ? " je " + esc(kcalUnit(r.nutritionNote)) : ""
           }</span><span class="spec__v">${r.kcal} kcal</span></div>` : ""}
-          ${r.source ? `<div class="spec__cell"><span class="spec__k">Quelle</span><span class="spec__v">${esc(r.source)}</span></div>` : ""}
         </div>
-        ${(r.tags || []).length ? `<p class="sheet__tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+        <!-- Tags stehen nur noch auf den Karten und im Filter; Quelle unten
+             unter den Nährwerten. "Passt dazu" ist zugeklappt, um Platz zu sparen. -->
         ${(r.related || []).length ? `
-        <nav class="related" aria-label="Passt dazu">
-          <span class="related__label">Passt dazu</span>
+        <details class="related">
+          <summary class="related__label">Passt dazu <span class="related__count">${r.related.length}</span></summary>
+          <nav class="related__list" aria-label="Passt dazu">
           ${r.related.map(x => `<a class="related__link" href="#/r/${encodeURIComponent(x.id)}" data-related="${esc(x.id)}">
             ${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(x.title)}</span></a>`).join("")}
-        </nav>` : ""}
+          </nav>
+        </details>` : ""}
       </header>
 
       <!-- Mobil stehen Zutaten und Schritte untereinander; die Zubereitung
@@ -1461,6 +1463,8 @@ function renderSheet() {
               <tbody>${r.nutrition.map(n => `<tr><td>${esc(n.label)}</td><td>${esc(n.value)}</td></tr>`).join("")}</tbody>
             </table>
           </div>` : ""}
+
+          ${r.source ? `<p class="sheet__source"><span class="spec__k">Quelle</span> ${esc(r.source)}</p>` : ""}
 
           <section class="feedback" id="feedback">
             <button class="ghost-btn" data-act="feedback-open">Änderung vorschlagen</button>

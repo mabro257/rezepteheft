@@ -9,8 +9,6 @@ Dazu: Traubensaft-Soße, Honig-Thymian-Möhren
 
 ## 🛒 Zutaten
 
-> 💡 Teil eines alkoholfreien Weihnachtsmenüs. Das Ei kommt erst am Essenstag in die Füllung, damit sie nicht mit rohem Ei über Nacht steht.
-
 | Menge | Zutat |
 | --- | --- |
 | **Füllung:** | |

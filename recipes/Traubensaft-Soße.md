@@ -7,8 +7,6 @@ Zubereitungszeit: 30
 
 ## 🛒 Zutaten
 
-> 💡 Alkoholfreie Bratensoße, passt zum Tempeh-Wellington.
-
 | Menge | Zutat |
 | --- | --- |
 | 1 | Zwiebel |

@@ -245,9 +245,12 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   ein Umschalter („Am Vortag vorbereiten“ / „Am selben Tag“). Gewählte
   Variante gehört zum Fortschritt (`progress`), ein Wechsel löscht die Haken
   der Schritte, Kochmodus zählt die aktive Variante. Die Suche kennt alle.
-- **Passt dazu** im Rezeptkopf: Links mit Bild zu verwandten Rezepten (Menü,
-  Teig ↔ Pasta, Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum
-  vorherigen Rezept, dessen Fortschritt bleibt erhalten.
+- **Passt dazu** im Rezeptkopf, standardmäßig zugeklappt (`<details>`, mit
+  Anzahl): Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
+  Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum vorherigen Rezept,
+  dessen Fortschritt bleibt erhalten.
+- Im Rezeptkopf stehen bewusst **keine Tags** (nur auf Karten und im Filter);
+  die **Quelle** steht unten unter den Nährwerten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
 - **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet
 - **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).
