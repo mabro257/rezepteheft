@@ -39417,7 +39417,7 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Maronen (gegart)"
+      "name": "Maronen (gegart und geschält, vakuumverpackt)"
      },
      {
       "amount": {
@@ -39626,7 +39626,7 @@ window.RECIPES = [
      },
      {
       "label": "Zerkleinern",
-      "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
+      "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
       "parts": [
        {
         "type": "amount",
@@ -39746,7 +39746,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " grob hacken."
+        "value": " von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die "
+       },
+       {
+        "type": "item",
+        "value": "Maronen"
+       },
+       {
+        "type": "text",
+        "value": " zu Mus."
        }
       ]
      },
@@ -40036,6 +40044,7 @@ window.RECIPES = [
   ],
   "tips": [
    "Je trockener die Füllung gebraten und je kälter sie eingeschlagen wird, desto knuspriger bleibt der Blätterteig. Kräftiges Anbraten bringt Röstaromen.",
+   "Frische Maronen statt fertiger: etwa 140 g mit Schale auf der gewölbten Seite kreuzweise einritzen, bei 200 °C 20–25 Minuten rösten oder 15–20 Minuten kochen und noch warm schälen, samt der braunen Innenhaut. In ein Küchentuch gewickelt lassen sie sich leichter schälen; abgekühlte kurz wieder erwärmen.",
    "Zum Mitnehmen: eingeschlagen und gekühlt transportieren, erst vor Ort mit Ei bestreichen und backen. Ein Bratenthermometer hilft beim Kern."
   ],
   "nutrition": [
@@ -40152,7 +40161,7 @@ window.RECIPES = [
        },
        {
         "label": "Zerkleinern",
-        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
+        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
         "parts": [
          {
           "type": "amount",
@@ -40272,7 +40281,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " grob hacken."
+          "value": " von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die "
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": " zu Mus."
          }
         ]
        },
@@ -40650,7 +40667,7 @@ window.RECIPES = [
        },
        {
         "label": "Zerkleinern",
-        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.",
+        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
         "parts": [
          {
           "type": "amount",
@@ -40770,7 +40787,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " grob hacken."
+          "value": " von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die "
+         },
+         {
+          "type": "item",
+          "value": "Maronen"
+         },
+         {
+          "type": "text",
+          "value": " zu Mus."
          }
         ]
        },

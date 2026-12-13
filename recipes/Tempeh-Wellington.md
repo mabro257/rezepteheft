@@ -24,7 +24,7 @@ Menü: Weihnachtsmenü
 | 3 Zehen | Knoblauch |
 | 4 | Getrocknete Tomaten |
 | 60 g | Walnüsse |
-| 100 g | Maronen (gegart) |
+| 100 g | Maronen (gegart und geschält, vakuumverpackt) |
 | 40 g | Cranberrys (getrocknet) |
 | 1 EL | Senf (mittelscharf) |
 | 1 TL | Thymian (getrocknet) |
@@ -42,7 +42,7 @@ Menü: Weihnachtsmenü
 **Am Vortag:**
 
 1. **Tempeh würzen:** Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.
-2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.
+2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
 3. **Tempeh braten:** Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.
 4. **Gemüse braten:** Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
 5. **Füllung mischen:** Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken. Rasch abkühlen lassen und abgedeckt kühlen.
@@ -58,7 +58,7 @@ Menü: Weihnachtsmenü
 ## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Tempeh würzen:** Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.
-2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen grob hacken.
+2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
 3. **Tempeh braten:** Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.
 4. **Gemüse braten:** Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
 5. **Füllung mischen:** Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken.
@@ -71,6 +71,7 @@ Menü: Weihnachtsmenü
 ## 💡 Tipps
 
 - Je trockener die Füllung gebraten und je kälter sie eingeschlagen wird, desto knuspriger bleibt der Blätterteig. Kräftiges Anbraten bringt Röstaromen.
+- Frische Maronen statt fertiger: etwa 140 g mit Schale auf der gewölbten Seite kreuzweise einritzen, bei 200 °C 20–25 Minuten rösten oder 15–20 Minuten kochen und noch warm schälen, samt der braunen Innenhaut. In ein Küchentuch gewickelt lassen sie sich leichter schälen; abgekühlte kurz wieder erwärmen.
 - Zum Mitnehmen: eingeschlagen und gekühlt transportieren, erst vor Ort mit Ei bestreichen und backen. Ein Bratenthermometer hilft beim Kern.
 
 ## 📊 Nährwerte (pro 100 g, geschätzt)
