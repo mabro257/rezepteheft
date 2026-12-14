@@ -39626,23 +39626,8 @@ window.RECIPES = [
      },
      {
       "label": "Zerkleinern",
-      "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
+      "text": "Möhre, Staudensellerie und Zwiebel im Zerkleinerer fein hacken. Danach Champignons, Knoblauch und getrocknete Tomaten portionsweise fein hacken und getrennt beiseitestellen. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
       "parts": [
-       {
-        "type": "amount",
-        "qty": 400.0,
-        "qtyTo": null,
-        "unit": "g",
-        "added": true
-       },
-       {
-        "type": "item",
-        "value": "Champignons"
-       },
-       {
-        "type": "text",
-        "value": ", "
-       },
        {
         "type": "amount",
         "qty": 1.0,
@@ -39671,7 +39656,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", "
+        "value": " und "
        },
        {
         "type": "amount",
@@ -39683,6 +39668,21 @@ window.RECIPES = [
        {
         "type": "item",
         "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " im Zerkleinerer fein hacken. Danach "
+       },
+       {
+        "type": "amount",
+        "qty": 400.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Champignons"
        },
        {
         "type": "text",
@@ -39716,7 +39716,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " portionsweise im Zerkleinerer fein hacken. "
+        "value": " portionsweise fein hacken und getrennt beiseitestellen. "
        },
        {
         "type": "amount",
@@ -39793,11 +39793,31 @@ window.RECIPES = [
      },
      {
       "label": "Gemüse braten",
-      "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+      "text": "Möhre, Staudensellerie und Zwiebel im restlichen Olivenöl etwa 5 Minuten anbraten. Dann Champignons, Knoblauch und getrocknete Tomaten zugeben und weitere 8–10 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
       "parts": [
        {
+        "type": "item",
+        "value": "Möhre"
+       },
+       {
         "type": "text",
-        "value": "Das Gemüse im restlichen "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Staudensellerie"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " im restlichen "
        },
        {
         "type": "item",
@@ -39809,8 +39829,41 @@ window.RECIPES = [
        },
        {
         "type": "time",
-        "seconds": 720,
-        "value": "12 Minuten"
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " anbraten. Dann "
+       },
+       {
+        "type": "item",
+        "value": "Champignons"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " und getrocknete "
+       },
+       {
+        "type": "item",
+        "value": "Tomaten"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und weitere "
+       },
+       {
+        "type": "time",
+        "seconds": 480,
+        "value": "8–10 Minuten"
        },
        {
         "type": "text",
@@ -40161,23 +40214,8 @@ window.RECIPES = [
        },
        {
         "label": "Zerkleinern",
-        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
+        "text": "Möhre, Staudensellerie und Zwiebel im Zerkleinerer fein hacken. Danach Champignons, Knoblauch und getrocknete Tomaten portionsweise fein hacken und getrennt beiseitestellen. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
         "parts": [
-         {
-          "type": "amount",
-          "qty": 400.0,
-          "qtyTo": null,
-          "unit": "g",
-          "added": true
-         },
-         {
-          "type": "item",
-          "value": "Champignons"
-         },
-         {
-          "type": "text",
-          "value": ", "
-         },
          {
           "type": "amount",
           "qty": 1.0,
@@ -40206,7 +40244,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", "
+          "value": " und "
          },
          {
           "type": "amount",
@@ -40218,6 +40256,21 @@ window.RECIPES = [
          {
           "type": "item",
           "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " im Zerkleinerer fein hacken. Danach "
+         },
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
          },
          {
           "type": "text",
@@ -40251,7 +40304,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " portionsweise im Zerkleinerer fein hacken. "
+          "value": " portionsweise fein hacken und getrennt beiseitestellen. "
          },
          {
           "type": "amount",
@@ -40328,11 +40381,31 @@ window.RECIPES = [
        },
        {
         "label": "Gemüse braten",
-        "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+        "text": "Möhre, Staudensellerie und Zwiebel im restlichen Olivenöl etwa 5 Minuten anbraten. Dann Champignons, Knoblauch und getrocknete Tomaten zugeben und weitere 8–10 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
         "parts": [
          {
+          "type": "item",
+          "value": "Möhre"
+         },
+         {
           "type": "text",
-          "value": "Das Gemüse im restlichen "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Staudensellerie"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " im restlichen "
          },
          {
           "type": "item",
@@ -40344,8 +40417,41 @@ window.RECIPES = [
          },
          {
           "type": "time",
-          "seconds": 720,
-          "value": "12 Minuten"
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " anbraten. Dann "
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und getrocknete "
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und weitere "
+         },
+         {
+          "type": "time",
+          "seconds": 480,
+          "value": "8–10 Minuten"
          },
          {
           "type": "text",
@@ -40667,23 +40773,8 @@ window.RECIPES = [
        },
        {
         "label": "Zerkleinern",
-        "text": "Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
+        "text": "Möhre, Staudensellerie und Zwiebel im Zerkleinerer fein hacken. Danach Champignons, Knoblauch und getrocknete Tomaten portionsweise fein hacken und getrennt beiseitestellen. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.",
         "parts": [
-         {
-          "type": "amount",
-          "qty": 400.0,
-          "qtyTo": null,
-          "unit": "g",
-          "added": true
-         },
-         {
-          "type": "item",
-          "value": "Champignons"
-         },
-         {
-          "type": "text",
-          "value": ", "
-         },
          {
           "type": "amount",
           "qty": 1.0,
@@ -40712,7 +40803,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", "
+          "value": " und "
          },
          {
           "type": "amount",
@@ -40724,6 +40815,21 @@ window.RECIPES = [
          {
           "type": "item",
           "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " im Zerkleinerer fein hacken. Danach "
+         },
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
          },
          {
           "type": "text",
@@ -40757,7 +40863,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " portionsweise im Zerkleinerer fein hacken. "
+          "value": " portionsweise fein hacken und getrennt beiseitestellen. "
          },
          {
           "type": "amount",
@@ -40834,11 +40940,31 @@ window.RECIPES = [
        },
        {
         "label": "Gemüse braten",
-        "text": "Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
+        "text": "Möhre, Staudensellerie und Zwiebel im restlichen Olivenöl etwa 5 Minuten anbraten. Dann Champignons, Knoblauch und getrocknete Tomaten zugeben und weitere 8–10 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.",
         "parts": [
          {
+          "type": "item",
+          "value": "Möhre"
+         },
+         {
           "type": "text",
-          "value": "Das Gemüse im restlichen "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Staudensellerie"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " im restlichen "
          },
          {
           "type": "item",
@@ -40850,8 +40976,41 @@ window.RECIPES = [
          },
          {
           "type": "time",
-          "seconds": 720,
-          "value": "12 Minuten"
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " anbraten. Dann "
+         },
+         {
+          "type": "item",
+          "value": "Champignons"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und getrocknete "
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und weitere "
+         },
+         {
+          "type": "time",
+          "seconds": 480,
+          "value": "8–10 Minuten"
          },
          {
           "type": "text",

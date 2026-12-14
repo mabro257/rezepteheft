@@ -42,9 +42,9 @@ Menü: Weihnachtsmenü
 **Am Vortag:**
 
 1. **Tempeh würzen:** Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.
-2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
+2. **Zerkleinern:** Möhre, Staudensellerie und Zwiebel im Zerkleinerer fein hacken. Danach Champignons, Knoblauch und getrocknete Tomaten portionsweise fein hacken und getrennt beiseitestellen. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
 3. **Tempeh braten:** Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.
-4. **Gemüse braten:** Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
+4. **Gemüse braten:** Möhre, Staudensellerie und Zwiebel im restlichen Olivenöl etwa 5 Minuten anbraten. Dann Champignons, Knoblauch und getrocknete Tomaten zugeben und weitere 8–10 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
 5. **Füllung mischen:** Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken. Rasch abkühlen lassen und abgedeckt kühlen.
 
 **Am Essenstag:**
@@ -58,9 +58,9 @@ Menü: Weihnachtsmenü
 ## 👨‍🍳 Zubereitung: Am selben Tag
 
 1. **Tempeh würzen:** Tempeh fein zerbröseln und mit Sojasauce, Ahornsirup, Balsamico und Paprikapulver mischen.
-2. **Zerkleinern:** Champignons, Möhre, Staudensellerie, Zwiebel, Knoblauch und getrocknete Tomaten portionsweise im Zerkleinerer fein hacken. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
+2. **Zerkleinern:** Möhre, Staudensellerie und Zwiebel im Zerkleinerer fein hacken. Danach Champignons, Knoblauch und getrocknete Tomaten portionsweise fein hacken und getrennt beiseitestellen. Walnüsse und Maronen von Hand grob hacken, etwa erbsengroß – im Zerkleinerer würden die Maronen zu Mus.
 3. **Tempeh braten:** Die Hälfte von Olivenöl in einer großen Pfanne stark erhitzen, den Tempeh darin goldbraun braten und herausnehmen.
-4. **Gemüse braten:** Das Gemüse im restlichen Olivenöl etwa 12 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
+4. **Gemüse braten:** Möhre, Staudensellerie und Zwiebel im restlichen Olivenöl etwa 5 Minuten anbraten. Dann Champignons, Knoblauch und getrocknete Tomaten zugeben und weitere 8–10 Minuten braten, bis keine Flüssigkeit mehr in der Pfanne ist.
 5. **Füllung mischen:** Tempeh, Walnüsse, Maronen, Cranberrys, Senf und Thymian untermischen und mit Salz und Pfeffer abschmecken.
 6. **Abkühlen:** Die Füllung flach auf einem Teller oder Blech ausbreiten und 30 Minuten abkühlen lassen, am besten im Kühlschrank. Warm würde sie die Hülle durchweichen.
 7. **Binden:** Ei und Semmelbrösel unter die kalte Füllung kneten.
