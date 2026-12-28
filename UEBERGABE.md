@@ -109,7 +109,7 @@ Gang eines Menüs. Alle Rezepte mit demselben Namen bilden das Menü und sind
 automatisch untereinander verknüpft – eine `Dazu:`-Zeile ist dafür nicht
 nötig. Ein Menü mit nur einem Rezept meldet der Build. Aktuell:
 Weihnachtsmenü, Grillabend, Italienischer Abend, Mezze-Abend. Eine
-Schrittgruppe `**Nach dem Essen:**` (Tee, Kaffee) steht in „Menü kochen“ als
+Schrittgruppe `**Nach dem Essen:**` (Tee, Kaffee) steht in „Zusammen kochen“ als
 eigener Abschnitt am Schluss.
 
 Die Felder `Schwierigkeitsgrad` und `Gesundheitswert` (Gesund / Ausgewogen /
@@ -195,7 +195,7 @@ passiert scheinbar nichts. Das ist schon zweimal passiert.
 
 ### 5.4 Frische Zutaten (`fresh_ingredients`)
 
-Grundlage für „Zusammen kochen“ im Essensplan. **Whitelist** statt Ausschlussliste:
+Grundlage für „Passt dazu“ in der Auswahl des Essensplans. **Whitelist** statt Ausschlussliste:
 Nur was in `FRESH_INGREDIENTS` steht, gilt als schnell verderblich — Mehl,
 Nudeln, Kichererbsen, Gewürze und Konserven müssen deshalb nirgends aufgezählt
 werden. Links steht ein gemeinsamer Name, damit Kirschtomaten, Cherrytomaten und
@@ -291,20 +291,15 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
 - **Menüs planen**: Gehört ein Rezept zu einem Menü, steht unter dem Titel
   „Menü Grillabend · 4 Rezepte“ mit „Ganzes Menü einplanen“ (bzw. „Rest
   einplanen“; ist alles geplant, nimmt „Eingeplant ✓“ das Menü wieder heraus)
-  und „Menü kochen“. Im Essensplan steht unter „Geplant“ der Block „Menüs“:
-  eine Karte je Menü, jeder Gang ein Schalter zum einzelnen Ein-/Ausplanen,
-  dazu „Alle/Rest einplanen“, „Entfernen“ und „Menü kochen“. Alles mit
-  Rückgängig. Einträge tragen den Menünamen (`entry.menu`). Geplant wird
-  **je Zusammenhang**: Ein Rezept in zwei Menüs (z. B. Gegrillte Tomaten im
-  Grillabend und im Italienischen Abend) gilt nur in dem Menü als geplant, in
-  dem es angetippt wurde, und kann in beiden (und zusätzlich einzeln) im Plan
-  stehen. „Menü entfernen“ nimmt nur die Einträge dieses Menüs heraus. Der
-  Knopf „Einplanen“ im Rezept betrifft den einzelnen Eintrag; steht das
-  Rezept nur über ein Menü im Plan, heißt er „Einzeln einplanen“.
-- **Menü kochen** (`#/m/<Menüname>`): alle Gänge auf einer Seite als ein
-  Ablauf. Gänge sind Schalter (Standard: die eingeplanten, sonst alle);
-  eine Personenzahl für das ganze Menü skaliert jedes Rezept; „Mit Vortag /
-  Alles am selben Tag“ wählt bei Rezepten mit Varianten die passende.
+  und „Menü kochen“. Das betrifft nur die Mahlzeit dieses Menüs: Ein Rezept in
+  zwei Menüs gilt nur dort als geplant, wo es ausgewählt wurde. Mehr in 6.1.
+- **Zusammen kochen**: alle Gerichte auf einer Seite als ein Ablauf, für eine
+  geplante Mahlzeit (`#/k/<id>`, „Kochen starten“ im Plan) oder ein Menü, das
+  nicht geplant ist (`#/m/<Menüname>`, „Menü kochen“ im Rezept). Gerichte sind
+  Schalter; jedes hat seine **eigene Portionszahl** (Regler bei den Zutaten,
+  oben „Portionen für alle“). Bei einer geplanten Mahlzeit sind es dieselben
+  Zahlen wie im Plan. „Mit Vortag / Alles am selben Tag“ wählt bei Rezepten mit
+  Varianten die passende.
   Reihenfolge: erst „Vorbereiten“ bzw. „Am Vortag“ (Gruppen „Am Vortag“ und
   frühe „Tag N“, früheste zuerst), dann der Essenstag **verschachtelt**
   (`scheduleDay` in app.js): Jeder Schritt bekommt grob Arbeitszeit (aus
@@ -325,8 +320,7 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Kurze Gerichte (bis 25 Min.), deren letzter Schritt „sofort servieren“ sagt,
   kommen ganz zum Schluss und am Stück.
   Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
-  Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
-  Servierfolge. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
+  Zutaten je Gericht zugeklappt, „Reihenfolge beim Servieren“ am Ende. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
   für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.
 - Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
   **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
@@ -349,49 +343,61 @@ Eigener Bereich neben der Rezeptliste, erreichbar über den Knopf oben rechts
 (mobil) bzw. die Navigation in der Seitenleiste (Desktop), eigene Adresse
 `#/plan`.
 
-- Ein Eingabefeld für beides: steht dort der exakte Titel eines Rezepts
-  (`datalist` schlägt alle vor), wird der Eintrag mit dem Rezept verknüpft und
-  im Plan anklickbar. Alles andere wird freier Text („Pizza bestellen").
-- Zwei Haken je Eintrag: *eingekauft* und *gekocht*. **gekocht** ist der
-  Abschluss — der Eintrag wandert sofort ins Archiv, statt abgehakt stehen zu
-  bleiben. Zurück geht es über *Nochmal kochen* (setzt auch *eingekauft*
-  zurück).
+Geplant werden **Mahlzeiten**: ein bis neun Gerichte, die zusammen eingekauft
+und gekocht werden. Zuerst fürs Handy gestaltet, alle Bedienelemente mindestens
+44 px hoch. **Klare Formulierungen, keine Metaphern** (ausdrückliche Vorgabe:
+kein „Tisch decken“, „gegessen“ und Ähnliches).
+
+- **Als Nächstes**: die erste Mahlzeit groß, mit Bild (Gerichte in Reihen,
+  Streifen in der Farbe des Menüs, `STRIPES` in app.js, sonst Safran) und
+  **Portionen je Gericht**. „Portionen für alle“ setzt alle zugleich; bei
+  verschiedenen Zahlen steht dort „–“, der erste Tipp vereinheitlicht auf die
+  häufigste (mit Rückgängig). Voreinstellung ist die Portionszahl des Rezepts.
+- **Leiste am unteren Rand** mit dem nächsten Schritt: „Zutaten an Bring!
+  senden“ → „Kochen starten“ → „Als gekocht markieren“; darunter die
+  Alternative („Direkt kochen“, „Nochmal an Bring! senden“, „Kochansicht
+  öffnen“). Mahlzeiten ohne Rezept: „Als erledigt markieren“. Ein einzelnes
+  Rezept öffnet sich im Kochmodus, mehrere in „Zusammen kochen“. Dass wirklich
+  importiert wurde, weiß die App nicht; der Schritt gilt ab dem Antippen.
+- **Danach**: weitere Mahlzeiten; antippen bietet „Als Nächstes kochen“,
+  „Gerichte ändern“, „Aus dem Plan entfernen“. Sind mindestens zwei Mahlzeiten
+  noch nicht eingekauft, gibt es „Zutaten für N Mahlzeiten an Bring! senden“.
 - **Kein Datum, keine Wochentage.** Ausdrückliche Vorgabe: geplant wird, *was*
   es demnächst gibt, nicht wann. Nicht eigenmächtig Tage einbauen.
-- **Portionen je Eintrag** (`entry.servings`), einstellbar im Plan. Beim
-  Einplanen aus dem Rezept wird die dort gewählte Zahl übernommen; aus dem Plan
-  geöffnet, zeigt das Rezept die geplante.
-- **Zutaten für N Gerichte in Bring! öffnen** übergibt alle offenen, noch nicht
-  eingekauften Rezepte auf einmal (Abschnitt 7). Nur Übergabe, keine eigene
-  Einkaufsliste in der App. *eingekauft* bleibt ein Haken von Hand.
-- **Nach „gekocht“** erscheint ein Hinweis mit *Rückgängig* und *Verbesserung
-  melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich nur für Fehler
-  und Verbesserungen, nicht für „gerne wieder“.
-- **Zuletzt gekocht** steht im Rezeptkopf, Archiv und in der Sortierung „Lange
-  nicht gekocht“, immer relativ („vor 3 Wochen“). Eigener Speicher
-  `gekocht.v1` (`{rezept-id: Zeitpunkt}`), damit es „Nochmal kochen“ und das
-  Entfernen aus dem Archiv übersteht.
-- Ein Rezept kann nur einmal **offen** im Plan stehen, im Archiv beliebig oft.
-- In der Rezeptansicht gibt es *Einplanen* / *Im Essensplan ✓*, in der
-  Rezeptliste tragen geplante Rezepte ein kleines „geplant“ am Titel.
+- **Auswahl** (`#/plan/auswahl`, „+ Planen“ und „Gerichte ändern“): Suche in
+  Titeln und Zutaten, ganze Menüs, Gerichte nach Kategorie. Was nicht in der
+  Sammlung ist, wird als freier Text eingetragen. Unten steht die Auswahl als
+  kleine Bilder, antippen entfernt. Verlassen (auch per Zurück-Geste) verwirft
+  sie, mit Rückgängig. Kommt beim Ändern ein Rezept dazu, beginnt die Mahlzeit
+  wieder beim Einkaufen.
+- **Passt dazu** in der Auswahl: bis zu zwölf Rezepte, die dieselben schnell
+  verderblichen Zutaten nutzen wie Auswahl und Plan (`freshHits`).
+- **Einplanen im Rezept** nimmt die dort eingestellten Portionen. Ist schon
+  etwas geplant, fragt die App: eigene Mahlzeit oder zu einer vorhandenen.
+  „Im Essensplan ✓“ öffnet dieselbe Frage samt Entfernen. In der Rezeptliste
+  tragen geplante Rezepte ein kleines „geplant“ am Titel.
+- **Nach „Als gekocht markieren“** erscheint ein Hinweis mit *Rückgängig* und
+  *Verbesserung melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich
+  nur für Fehler und Verbesserungen, nicht für „gerne wieder“.
+- **Zuletzt gekocht**: die letzten fünf Mahlzeiten, auf Wunsch alle, mit
+  „Erneut planen“. Der Zeitpunkt steht auch im Rezeptkopf und in der Sortierung
+  „Lange nicht gekocht“, immer relativ („vor 3 Wochen“). Eigener Speicher
+  `gekocht.v1` (`{rezept-id: Zeitpunkt}`), damit er das Entfernen übersteht.
 - Entfernen geht ohne Rückfrage, dafür mit *Rückgängig* in einer Meldung.
-- **Zusammen kochen ist Teil des Plans.** Unter den offenen Einträgen stehen
-  die frischen Zutaten aller geplanten Rezepte und bis zu sechs Vorschläge, die
-  dieselben Zutaten aufbrauchen, jeweils mit *+ Einplanen*. Früher war das ein
-  eigener Auswahlmodus in der Rezeptliste, der vom Plan nichts wusste – und
-  dessen Rückmeldung oben erschien, während man unten eine Karte antippte.
 
-**Speicherort:** `localStorage`, Schlüssel `essensplan.v1`, Struktur
-`[{id, recipe|null, title, bought, cooked, cookedAt, menu?, servings?}]`. Das ist eine bewusste
+**Speicherort:** `localStorage`, Schlüssel `essensplan.v2`, Struktur
+`{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}]}` (`set` =
+Menüname, `t` = Titel, `n` = Portionen, freie Texte mit der id `frei:…`). Die
+flache Liste `essensplan.v1` wird beim ersten Öffnen einmal übernommen
+(`fromOldPlan`) und bleibt unverändert liegen. Das ist eine bewusste
 Entscheidung: ohne Server bleibt die App eine rein statische Seite. Preis dafür
 ist, dass der Plan nur auf dem Gerät existiert, auf dem er entsteht. Soll er
 geteilt werden, braucht es eine Netlify Function plus Speicher (z. B. Netlify
 Blobs) — dann ist es keine rein statische Seite mehr.
 
-**Namen im Code:** Der Essensplan heißt durchgehend `menu` (`menuAdd`,
-`menuPatch`, `renderMenu`, `#menuview`), Zusammen kochen darin `menuFresh` /
-`menuSuggestions`. Die früheren `state.plan`, `planbar` und `togglePlan` gibt
-es nicht mehr.
+**Namen im Code:** Daten `plan`, Zeichnen `renderPlan` / `renderPick`,
+Änderungen mit Rückgängig über `changePlan`, Rückfragen über `ask`. `renderMenu`
+aktualisiert Zähler und die sichtbare Ansicht. CSS-Klassen beginnen mit `p-`.
 
 ### 6.2 Neue Rezepte aus der App
 

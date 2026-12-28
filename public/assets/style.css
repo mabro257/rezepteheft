@@ -273,28 +273,6 @@ mark.hit {
 .activechip--all { background: transparent; color: var(--ink-2); border-color: var(--line); }
 .rail__done { display: none; }
 
-/* Zusammen kochen – im Essensplan */
-.menu__fresh { margin: 34px 0 30px; }
-.menu__freshlist { margin: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
-.menu__freshlist span {
-  display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px;
-  background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 999px; color: var(--ink);
-}
-.menu__sugtitle { margin-bottom: 14px; }
-.card__shared {
-  margin: 0; font-family: var(--mono); font-size: 11px; color: var(--basil);
-}
-.card--suggested { border-color: var(--line); }
-.card--suggested .card__top { padding-right: 96px; }
-.plan-btn {
-  position: absolute; top: 12px; right: 12px;
-  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--paper); cursor: pointer;
-  font-family: var(--mono); font-size: 11px; color: var(--ink-2);
-  transition: background .14s, color .14s, border-color .14s;
-}
-.plan-btn:hover { border-color: var(--ink); color: var(--ink); }
-.plan-btn[aria-pressed="true"] { background: var(--saffron); border-color: var(--saffron); color: #fff; }
 
 .toolbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -810,69 +788,161 @@ body.locked { overflow: hidden; }
 .navlist__item[aria-pressed="true"] { background: var(--ink); color: var(--surface-2); }
 .navlist__item[aria-pressed="true"] .pill { background: var(--saffron); color: var(--ink); }
 
-.menu { padding: 34px 40px 110px; min-width: 0; min-height: 78vh; }
+/* ===========================================================
+   Essensplan
+   Grundlage ist das Handy (375 px), breitere Bildschirme
+   erweitern nur. Bedienelemente sind mindestens 44 px hoch.
+   =========================================================== */
+.menu { padding: 34px 40px calc(var(--dock-h, 0px) + 32px); min-width: 0; min-height: 78vh; }
 body.view-plan .main { display: none; }
 body.view-plan .facet { display: none; }
-
-.menu__add {
-  display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px;
-  padding: 16px 18px; margin-bottom: 34px;
-  background: var(--surface-2); border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-}
-.menu__field { display: grid; gap: 7px; flex: 1 1 260px; }
-.menu__field input {
-  width: 100%; padding: 11px 13px;
-  border: 1px solid var(--line); border-radius: var(--radius-sm);
-  background: var(--paper); font-family: var(--display); font-size: 16px;
-}
-.menu__field input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-/* Kursive Zweitschrift sitzt im Fließsatz zu dicht an der Groteske. */
-#menuTitle em { margin: 0 .07em; }
-.menu__n { font-family: var(--mono); color: var(--ink-3); }
-.menu__arch { margin-top: 46px; }
-.menu__empty { color: var(--ink-2); max-width: 46ch; }
-
-.meals { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
 /* Im Plan steht auf dem Knopf "Rezepte" – die Zahl daneben gehört zum Plan
    und wäre dort nur verwirrend. */
 body.view-plan #menuCount { display: none; }
-.meal {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
-  padding: 14px 4px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.meal__title {
-  flex: 1 1 180px;
-  font-family: var(--display); font-size: 18px; font-weight: 600;
-  letter-spacing: -.01em; text-align: left;
-}
-.meal__title--link {
-  border: 0; background: none; padding: 0; cursor: pointer; color: inherit;
-  text-decoration: underline; text-decoration-color: var(--line);
-  text-underline-offset: 4px;
-}
-.meal__title--link:hover { text-decoration-color: var(--ink); }
-.meal__actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
-.meal--bought .meal__title { color: var(--ink-2); }
-.meal--done .meal__title { color: var(--ink-2); text-decoration-color: transparent; }
+#planBody { max-width: 1080px; }
+.menu button { color: inherit; touch-action: manipulation; }
 
-.check {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: var(--mono); font-size: 12.5px; color: var(--ink-2);
-  cursor: pointer; user-select: none;
-}
-.check input { width: 20px; height: 20px; accent-color: var(--ink); cursor: pointer; }
-.check input:checked + span { color: var(--ink); }
+.p-title { font-family: var(--serif-display); font-size: 32px; font-weight: 500; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.p-state { margin: 4px 0 12px; color: var(--ink-2); line-height: 1.4; }
+.p-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.p-head p { margin: 0; font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.p-head--pick { margin-bottom: 14px; }
+.p-head--pick .p-title { font-size: 24px; }
+.menu .ghost-btn { min-height: 44px; font-family: var(--display); font-size: 15px; font-weight: 600; white-space: nowrap; }
 
-.meal__x {
-  display: grid; place-items: center;
-  width: 32px; height: 32px; flex: none;
-  border: 0; border-radius: 50%; background: none;
-  color: var(--ink-3); cursor: pointer;
+/* Bild der Mahlzeit: Gerichte in Reihen, Streifen in der Farbe des Menüs */
+.p-cloth {
+  display: block; padding: 8px 24px; border-radius: 4px;
+  box-shadow: 0 16px 30px -24px rgba(20, 26, 21, .6);
+  background-color: var(--surface-2);
+  background-image: linear-gradient(var(--stripe), var(--stripe)), linear-gradient(var(--stripe), var(--stripe)),
+                    linear-gradient(var(--stripe), var(--stripe)), linear-gradient(var(--stripe), var(--stripe));
+  background-size: 4px 100%, 1px 100%, 4px 100%, 1px 100%;
+  background-position: 7px 0, 14px 0, calc(100% - 7px) 0, calc(100% - 14px) 0;
+  background-repeat: no-repeat;
 }
-.meal__x svg { width: 14px; height: 14px; }
-.meal__x:hover { background: var(--surface); color: var(--ink); }
+.p-row { display: flex; justify-content: center; }
+.p-row + .p-row { margin-top: calc(var(--p) * -.2); }
+.p-plate { position: relative; display: block; flex: none; width: var(--p); height: var(--p); }
+.p-plate img { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; }
+.p-own { border: 1.5px solid var(--ink); border-radius: 50%; }
+.p-plate .p-own { position: absolute; left: 6%; right: 6%; top: 26%; height: 52%; }
+
+.p-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.p-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.p-name { flex: 1; min-width: 0; min-height: 48px; padding: 4px 0; border: 0; background: none; font-size: 17px; line-height: 1.2; text-align: left; cursor: pointer; }
+.p-name small { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-2); }
+.p-all { font-family: var(--display); font-size: 15px; font-weight: 600; }
+.p-num { display: flex; align-items: center; flex: none; font-family: var(--display); font-size: 16px; font-weight: 600; }
+.p-num button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 22px; cursor: pointer; }
+.p-num button:disabled { opacity: .3; cursor: default; }
+.p-num output { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.p-num .p-mix { color: var(--ink-2); }
+.p-link {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none;
+  font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer;
+  text-align: left; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 5px;
+}
+.p-list .p-link { flex: none; min-height: 44px; }
+
+.p-later { margin-top: 32px; }
+.p-later h2, .p-sub { margin-bottom: 10px; font-family: var(--serif-display); font-size: 22px; font-weight: 500; }
+.p-mini {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px;
+  width: 100%; min-height: 84px; margin-bottom: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+}
+.p-mini .p-cloth {
+  display: grid; place-content: center; height: 84px; padding: 4px 12px;
+  background-size: 3px 100%, 1px 100%, 3px 100%, 1px 100%;
+  background-position: 4px 0, 9px 0, calc(100% - 4px) 0, calc(100% - 9px) 0;
+}
+.p-mini b, .p-set b { display: block; font-size: 18px; font-weight: 500; line-height: 1.2; }
+.p-mini small, .p-set small, .p-dish small { font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+
+/* Leiste unten: immer der nächste Schritt, in Daumennähe */
+.p-dock {
+  position: fixed; z-index: 35; left: 0; right: 0; bottom: 0;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.p-dock > div { max-width: 1080px; }
+.p-main, .p-second {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  border: 0; background: none; color: var(--ink); font-family: var(--display); text-decoration: none; cursor: pointer;
+}
+.menu .p-main { min-height: 52px; border-radius: 26px; background: var(--ink); color: var(--surface-2); font-size: 17px; font-weight: 600; }
+.menu .p-main:disabled { background: var(--line); color: var(--ink-2); cursor: default; }
+.p-second { min-height: 44px; font-size: 15px; font-weight: 600; }
+.p-sel { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 8px; padding: 0 18px; }
+.p-sel button { position: relative; flex: none; width: 58px; height: 58px; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: var(--surface-2); cursor: pointer; }
+.p-sel img { display: block; width: 100%; height: 100%; }
+.p-sel button::after {
+  content: "×"; position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--ink); color: var(--surface-2); font: 600 14px/18px var(--display); text-align: center;
+}
+.p-sel i { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; overflow: hidden; font-size: 13px; font-style: normal; line-height: 1.05; }
+
+/* Gerichte auswählen */
+.p-find { width: 100%; min-height: 48px; margin-bottom: 20px; padding: 0 18px; border: 1px solid var(--ink-3); border-radius: 24px; background: var(--surface-2); font-family: var(--body); font-size: 17px; }
+.p-sets, .p-tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; }
+.p-sets { gap: 12px; padding: 4px 18px 20px; scroll-snap-type: x proximity; }
+.p-set { flex: 0 0 172px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; scroll-snap-align: center; }
+.p-set .p-cloth { display: grid; place-content: center; height: 134px; margin-bottom: 8px; padding: 6px 16px; }
+.p-set[aria-pressed="true"] .p-cloth { outline: 2px solid var(--ink); outline-offset: 2px; }
+.p-tabs { position: sticky; top: 0; z-index: 5; gap: 4px; padding-top: 6px; padding-bottom: 6px; background: var(--paper); }
+.p-tabs button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; font-family: var(--display); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.menu .p-tabs [aria-pressed="true"] { background: var(--ink); color: var(--surface-2); }
+.p-dishes { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 28px; }
+.p-dish {
+  display: grid; grid-template-columns: 68px minmax(0, 1fr) 28px; gap: 12px; align-items: center;
+  min-height: 76px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer;
+}
+.p-dish img { display: block; width: 68px; height: 68px; mix-blend-mode: multiply; }
+.p-dish .p-own { width: 56px; height: 40px; margin: auto; }
+.p-dish b { display: block; font-size: 17px; font-weight: 400; line-height: 1.2; }
+.p-dish::after { content: ""; box-sizing: border-box; width: 28px; height: 28px; border: 1.5px solid var(--ink-3); border-radius: 50%; }
+.p-dish[aria-pressed="true"]::after { content: "✓"; border-color: var(--ink); background: var(--ink); color: var(--surface-2); font: 600 16px/25px var(--display); text-align: center; }
+.p-free { width: 100%; min-height: 52px; margin-bottom: 10px; padding: 8px 14px; border: 1px solid var(--ink-3); border-radius: 8px; background: none; font: 600 15px/1.3 var(--display); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+
+/* Auswahl von unten, auf breiten Bildschirmen in der Mitte */
+.ask {
+  width: 100%; max-width: 480px; max-height: 80vh; margin: auto auto 0; overflow-y: auto;
+  padding: 20px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  border: 0; border-radius: 16px 16px 0 0; background: var(--surface-2); color: var(--ink);
+}
+.ask::backdrop { background: rgba(20, 26, 21, .45); }
+.ask h2 { margin-bottom: 12px; font-family: var(--serif-display); font-size: 22px; font-weight: 500; line-height: 1.2; }
+.ask button { display: block; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; font: 600 16px/1.3 var(--display); text-align: left; cursor: pointer; }
+
+/* Hinweis nach "Als gekocht markieren" */
+.cooked {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+  padding: 14px 56px 14px 16px; margin-bottom: 24px;
+  background: var(--surface-2); border: 1px solid var(--ink); border-radius: var(--radius);
+}
+.cooked p { flex: 1 1 260px; margin: 0; font-size: 16px; line-height: 1.45; }
+.cooked__btns { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cooked__x { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.cooked__x svg { width: 14px; height: 14px; }
+
+/* Timer und Meldungen stehen über der Leiste, solange der Plan sichtbar ist */
+body.view-plan:not(.locked) .timers { bottom: calc(12px + var(--dock-h, 0px)); }
+body.view-plan:not(.locked) .toast { bottom: calc(12px + var(--dock-h, 0px) + var(--timers-h, 0px)); }
+
+@media (min-width: 700px) {
+  .p-dishes { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .ask { margin: auto; border-radius: 16px; }
+}
+@media (min-width: 901px) {
+  .p-dock { left: max(var(--rail-w), calc((100vw - 1500px) / 2 + var(--rail-w))); right: max(0px, calc((100vw - 1500px) / 2)); padding-left: 40px; padding-right: 40px; }
+  .p-dock .p-main, .p-dock .p-second { max-width: 480px; }
+  .p-sets { flex-wrap: wrap; }
+}
+@media (min-width: 1180px) {
+  .p-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 56px; align-items: start; }
+  .p-cols .p-later:first-child { margin-top: 0; }
+  .p-cols .p-cloth { max-width: 480px; }
+}
 
 .card__onmenu {
   display: inline-block; vertical-align: middle;
@@ -882,14 +952,10 @@ body.view-plan #menuCount { display: none; }
 }
 
 @media (max-width: 900px) {
-  .menu { padding: 24px 18px 110px; }
+  .menu { padding: 12px 18px calc(var(--dock-h, 0px) + 32px); }
+  .p-tabs { top: 60px; }
   body.view-plan .topbar #filterToggle { visibility: hidden; }
   .navlist { display: none; }
-}
-@media (max-width: 520px) {
-  .meal { padding: 16px 2px; }
-  .meal__actions { width: 100%; margin-left: 0; justify-content: flex-start; }
-  .meal__x { margin-left: auto; }
 }
 
 /* ===========================================================
@@ -914,7 +980,7 @@ body.view-plan #menuCount { display: none; }
   font-size: 14px;
 }
 .toast[hidden] { display: none; }
-.toast span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast span { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
 .toast button {
   flex: none; border: 0; background: none; cursor: pointer;
   color: var(--saffron); font-family: var(--mono); font-size: 12.5px; font-weight: 600;
@@ -1278,22 +1344,7 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 
 .menuline__btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* Essensplan: eine Karte je Menü – Gänge einzeln antippen */
-#menuPresets:not(:empty) { margin: 28px 0 8px; }
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.preset {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--surface-2); color: var(--ink);
-}
-.preset[data-state="all"] { border-color: var(--ink); }
-.preset__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.preset__name { font-family: var(--serif-display, var(--body)); font-size: 17px; font-weight: 600; }
-.preset__count { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
-.preset__dishes, .mcook__dishes { display: flex; flex-wrap: wrap; gap: 6px; }
-.preset__actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.preset__actions .ghost-btn { padding: 6px 12px; font-size: 13px; }
-.preset__cook { margin-left: auto; }
+.mcook__dishes { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* Gang als Schalter: angetippt = im Plan bzw. im Ablauf */
 .dish {
@@ -1353,20 +1404,13 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
   transform: rotate(45deg) translateY(-2px); transition: transform .15s;
 }
 .mcook__ing[open] > summary::after { transform: rotate(-135deg); }
-.mcook__n { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--ink-3); }
+.mcook__n { margin-left: auto; white-space: nowrap; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--ink-3); }
 .mcook__open { margin: 6px 0 14px; padding: 6px 12px; font-size: 13px; }
 .mcook__serve { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 .mcook__serve li { font-family: var(--serif-display, var(--body)); font-size: 16px; font-weight: 600; }
 .mcook__k {
   display: inline-block; min-width: 92px; font-family: var(--mono); font-size: 11px; font-weight: 400;
   letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
-}
-
-/* Eintrag im Plan, der aus einem Menü stammt */
-.meal__menu {
-  display: block; margin-bottom: 1px;
-  font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--ink-3);
 }
 
 /* ===========================================================
@@ -1376,17 +1420,13 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
    (und schmale Fenster) sind Bedienelemente mindestens 40 px hoch.
    =========================================================== */
 .factor { color: #855A00; }
-.check { min-height: 40px; }
-.check input { width: 24px; height: 24px; }
 
 @media (pointer: coarse), (max-width: 900px) {
-  .ghost-btn, .icon-btn, .plan-btn, .dish, .chip, .quickchip, .activechip,
+  .ghost-btn, .icon-btn, .dish, .chip, .quickchip, .activechip,
   .variants__btn, .jump button, .newrecipe__back { min-height: 40px; }
   .sheet__more { min-width: 44px; }
   .select select { min-height: 40px; }
-  .meal__title--link { padding: 6px 0; }
   .stepper button { width: 40px; height: 40px; }
-  .meal__x { width: 40px; height: 40px; }
   .search__clear { width: 36px; height: 36px; }
   .toast button { min-height: 40px; padding: 6px 8px; }
   .timer__btn { min-width: 40px; min-height: 40px; }
@@ -1398,28 +1438,10 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 #nearGrid[hidden] { display: none; }
 #empty:has(+ #nearGrid:not([hidden])) { padding: 8px 0 18px; text-align: left; }
 
-/* ---------- Essensplan: Portionen, Einkauf, gekocht ---------- */
-.meal__servings span { min-width: 62px; text-align: center; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
-.meal__ago, .card__cooked, .sheet__cooked { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+/* ---------- Zuletzt gekocht, Portionen je Gericht ---------- */
+.card__cooked, .sheet__cooked { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
 .card__cooked { margin: 6px 0 0; }
 .sheet__cooked { margin: 8px 0 0; }
-.menu__shop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 34px; }
-.menu__shopnote { margin: 0; font-size: 14px; color: var(--ink-2); }
-.cooked {
-  position: relative;
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
-  padding: 14px 56px 14px 16px; margin-bottom: 24px;
-  background: var(--surface-2); border: 1px solid var(--ink); border-radius: var(--radius);
-}
-.cooked p { flex: 1 1 260px; margin: 0; font-size: 15px; line-height: 1.45; }
-.cooked .meal__x { position: absolute; top: 8px; right: 8px; }
-.cooked__btns { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mcook__portions { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 8px; font-size: 16px; color: var(--ink-2); }
 .nutri__portion { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
-@media (max-width: 520px) {
-  .meal__actions { flex-wrap: wrap; gap: 8px 14px; }
-  /* Oben Portionen und Entfernen, darunter die beiden Haken nebeneinander. */
-  .meal__actions:has(.meal__servings)::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
-  .meal__actions:has(.meal__servings) .meal__x { order: 1; }
-  .meal__actions:has(.meal__servings) .check { order: 3; }
-}
 @media print { .sheet__cooked { display: none; } }

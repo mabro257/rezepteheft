@@ -4288,7 +4288,7 @@ window.RECIPES = [
   "fresh": [
    "Eier",
    "Feta",
-   "Frischkaese",
+   "Frischkäse",
    "Rosmarin",
    "Thymian",
    "Tomaten"
@@ -9466,7 +9466,7 @@ window.RECIPES = [
   "nutritionNote": "pro 100 g",
   "file": "Dattel_Dip.md",
   "fresh": [
-   "Frischkaese",
+   "Frischkäse",
    "Sahne"
   ],
   "menus": [
@@ -17642,7 +17642,7 @@ window.RECIPES = [
   "file": "Gemüsewaffeln_mit_Hüttenkäse.md",
   "fresh": [
    "Eier",
-   "Frischkaese",
+   "Frischkäse",
    "Milch",
    "Zucchini"
   ],
@@ -22268,7 +22268,7 @@ window.RECIPES = [
   "nutritionNote": "pro 100 g, geschätzt",
   "file": "H├╝ttenk├ñsetaler_33810425b94281eebbfbd2e17c90c438.md",
   "fresh": [
-   "Frischkaese",
+   "Frischkäse",
    "Schnittlauch",
    "Tomaten"
   ],
@@ -24447,7 +24447,7 @@ window.RECIPES = [
   "file": "Käsewaffeln.md",
   "fresh": [
    "Eier",
-   "Frischkaese",
+   "Frischkäse",
    "Fruehlingszwiebeln"
   ],
   "portion": {
@@ -37712,7 +37712,7 @@ window.RECIPES = [
    "Koriander",
    "Limette",
    "Mango",
-   "Weisskohl"
+   "Weißkohl"
   ],
   "portion": {
    "label": "Portion",
@@ -49432,7 +49432,7 @@ window.RECIPES = [
   "nutritionNote": "pro 100 g, inkl. Teig, gekocht",
   "file": "Ziegenk├ñse-Ravioli_mit_Waln├╝ssen___Honig_33910425b94281fab45fc5e378187398.md",
   "fresh": [
-   "Frischkaese"
+   "Frischkäse"
   ],
   "stepVariants": [
    {
