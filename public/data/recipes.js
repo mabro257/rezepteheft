@@ -7838,7 +7838,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3",
   "tags": [
    "Meal Prep",
    "Orientalisch",
@@ -7850,37 +7850,37 @@ window.RECIPES = [
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -11715,7 +11715,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7",
   "tags": [
    "Brot & Teig",
    "Frühstück",
@@ -11728,37 +11728,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -18538,7 +18538,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b",
   "tags": [
    "Ofengericht",
    "Orientalisch",
@@ -18549,37 +18549,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -19229,7 +19229,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86",
   "tags": [
    "Orientalisch",
    "Pfannengericht",
@@ -19240,37 +19240,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -26377,7 +26377,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9",
   "tags": [
    "Meal Prep",
    "Orientalisch",
@@ -26388,37 +26388,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -28205,7 +28205,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c",
   "tags": [
    "Orientalisch",
    "Schnell",
@@ -28216,37 +28216,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
     "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b"
    }
   ]
  },
@@ -29787,7 +29787,7 @@ window.RECIPES = [
   "menus": [
    "Mezze-Abend"
   ],
-  "image": "",
+  "image": "bilder/ofenmoehren-mit-kichererbsen-und-aprikosen.jpg?v=08fdc76b",
   "tags": [
    "Meal Prep",
    "Ofengericht",
@@ -29799,37 +29799,37 @@ window.RECIPES = [
     "id": "cremiger-linsendip-mit-berbere",
     "title": "Cremiger Linsendip mit Berbere",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/cremiger-linsendip-mit-berbere.jpg?v=7e3273b3"
    },
    {
     "id": "fladenbrot-mit-zataar",
     "title": "Fladenbrot mit Zataar",
     "category": "Backen",
-    "image": ""
+    "image": "bilder/fladenbrot-mit-zataar.jpg?v=f39f84f7"
    },
    {
     "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
     "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
     "category": "Beilage",
-    "image": ""
+    "image": "bilder/geroesteter-blumenkohl-mit-tahini-und-granatapfel.jpg?v=b3eb6d5b"
    },
    {
     "id": "halloumi-mit-harissa-honig",
     "title": "Halloumi mit Harissa-Honig",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/halloumi-mit-harissa-honig.jpg?v=9c5a6a86"
    },
    {
     "id": "labneh-mit-honig-und-dukkah",
     "title": "Labneh mit Honig und Dukkah",
     "category": "Vorspeise",
-    "image": ""
+    "image": "bilder/labneh-mit-honig-und-dukkah.jpg?v=b65e0af9"
    },
    {
     "id": "minztee-mit-datteln",
     "title": "Minztee mit Datteln",
     "category": "Dessert",
-    "image": ""
+    "image": "bilder/minztee-mit-datteln.jpg?v=e90cc89c"
    }
   ]
  },
