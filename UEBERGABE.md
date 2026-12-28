@@ -1,6 +1,6 @@
 # Rezepte-App — Übergabe und Projektwissen
 
-Stand: 87 Rezepte, live unter `rezepteheft.netlify.app`.
+Stand: 94 Rezepte, live unter `rezepteheft.netlify.app`.
 
 Dieses Dokument richtet sich an jemanden, der das Projekt zum ersten Mal sieht
 und daran weiterarbeiten soll. Es beschreibt nicht nur *was* gebaut ist, sondern
@@ -13,8 +13,15 @@ zurückgebaut würden.
 ## 1. Was das ist
 
 Eine private Rezeptsammlung als statische Website. Keine Datenbank, keine
-Build-Tools, keine Abhängigkeiten außer der Python-Standardbibliothek. Einzige
-Serverfunktion ist das Einreichen neuer Rezepte (Abschnitt 6.2). Quelle der Rezepte sind die Markdown-Dateien in
+Build-Tools, keine Abhängigkeiten außer der Python-Standardbibliothek. Es gibt
+zwei Serverfunktionen: Rezepte und Vorschläge einreichen (6.2, 6.3) und den
+Einkauf für den ganzen Plan ausgeben (Abschnitt 7).
+
+**Bewusst privat:** `noindex` im HTML und als Kopfzeile `X-Robots-Tag`
+(`netlify.toml`) hält Suchmaschinen fern. Kein Verbot in einer `robots.txt`
+ergänzen: Dann dürften Suchmaschinen die Seite nicht lesen und sähen das
+`noindex` nie. Die Seite bleibt über die Adresse für jeden erreichbar – Bring!
+muss die Rezeptseiten lesen können. Quelle der Rezepte sind die Markdown-Dateien in
 `recipes/` im Repository; daraus entstehen die Daten fürs Frontend.
 
 Es gab früher einen Notion-Sync (`sync_notion.py`), der die Dateien aus einer
@@ -54,6 +61,8 @@ lassen, committen, pushen.
 | `public/assets/style.css` | Design-Tokens und Layout |
 | `netlify.toml` | Build-Befehl, Funktionsordner, Cache-Header |
 | `netlify/functions/rezept-einreichen.mjs` | Nimmt neue Rezepte an und legt sie als Pull Request an (6.2) |
+| `netlify/functions/einkauf.mjs` | Gibt mehrere geplante Rezepte als eine Seite für Bring! aus (7) |
+| `gewichte.json` | Gewicht der Bezugsgröße je Rezept, für die Nährwerte pro 100 g (5.7) |
 | `recipes/*.md` | Die Rezepte |
 | `entwuerfe/*.md` | Eingereichte Rezepte, nur in den Pull-Request-Branches, nie auf `main` |
 | `.env.example`, `sync.sh` | Lokaler Sync-Komfort |
@@ -76,7 +85,7 @@ Dazu: Pizza-Soße, Brioche Burger Buns   # optional, verwandte Rezepte
 ## 🛒 Zutaten      (Tabelle | Menge | Zutat |, optional Gruppen via **Name:**)
 ## 👨‍🍳 Zubereitung (nummerierte Liste, optional **Label:** je Schritt)
 ## 💡 Tipps        (Aufzählung)
-## 📊 Nährwerte (pro Portion)
+## 📊 Nährwerte (pro 100 g, geschätzt)
 ```
 
 **Zubereitungsvarianten.** Hat ein Rezept mehrere Wege (vorbereiten oder
@@ -99,7 +108,9 @@ Titel meldet der Build als Hinweis. Eingetragen ist sie am „Grundrezept“
 Gang eines Menüs. Alle Rezepte mit demselben Namen bilden das Menü und sind
 automatisch untereinander verknüpft – eine `Dazu:`-Zeile ist dafür nicht
 nötig. Ein Menü mit nur einem Rezept meldet der Build. Aktuell:
-Weihnachtsmenü, Grillabend, Italienischer Abend.
+Weihnachtsmenü, Grillabend, Italienischer Abend, Mezze-Abend. Eine
+Schrittgruppe `**Nach dem Essen:**` (Tee, Kaffee) steht in „Menü kochen“ als
+eigener Abschnitt am Schluss.
 
 Die Felder `Schwierigkeitsgrad` und `Gesundheitswert` (Gesund / Ausgewogen /
 Genussrezept, „Ernährung“ in der Seitenleiste) gab es früher, beide wurden auf
@@ -220,6 +231,17 @@ half nicht, weil der Tab aus der Sitzung wiederhergestellt wurde. Genau dieser
 Fall ist auf einem Pixel 9 aufgetreten und war von außen nicht als Cache-Problem
 erkennbar.
 
+### 5.7 Nährwerte pro 100 g (`per_100g`)
+
+Angezeigt und sortiert wird überall pro 100 g (Vorgabe von Marcel). Viele ältere
+Dateien nennen die Werte pro Portion, Scheibe oder Stück. `gewichte.json` sagt je
+Rezept-ID, wie viel Gramm diese Bezugsgröße fertig zubereitet wiegt – **aus den
+Zutaten geschätzt**, nicht gewogen. Der Build rechnet um; die alte Angabe steht
+als `recipe.portion` unter der Tabelle („1 Portion wiegt ca. 380 g und hat ca.
+520 kcal“). Zusätze wie „inkl. Reis“ oder „ohne Belag“ bleiben erhalten.
+Neue Rezepte geben die Werte direkt pro 100 g an. Fehlt beides, meldet es der
+Build. Ändern sich die Mengen eines älteren Rezepts, das Gewicht mitprüfen.
+
 ## 6. Das Frontend
 
 Ein einziges IIFE in `app.js`, kein Framework, kein Build-Schritt. Zustand in
@@ -237,13 +259,24 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   erst Kartoffeln, dann Süßkartoffeln). Kleine Synonymliste `SYNONYMS`
   (Nudeln/Pasta/Ravioli, Soße/Sauce …) – bewusst kurz, jeder Eintrag erweitert
   die Treffer. Ohne Treffer schlägt die App ein Wort der Sammlung mit einem
-  Buchstaben Abstand vor („Meintest du Zucchini?“).
+  Buchstaben Abstand vor („Meintest du Zucchini?“). Der erste Buchstabe muss
+  stimmen, sonst wurde aus „Gäste“ „Paste“.
+  **„ohne Aubergine“** schließt Rezepte mit dieser Zutat aus (nur
+  Zutatenliste, Wortanfang/-ende; Sonderfälle in `NOT_ALSO`/`NOT_EXCEPT`, z. B.
+  Käse → Feta, Halloumi …). Eine Zeile sagt, wie viele Rezepte ausgeblendet
+  sind oder dass das Wort in keiner Zutatenliste steht. Das ist keine
+  Allergenprüfung. Enthält kein Rezept alle Wörter, erscheinen die besten
+  Teiltreffer mit „es fehlt: Tofu“ (`nearMisses`). Füllwörter (mit, und, für …)
+  werden übergangen. Vorgabe: Die Suche darf nicht langsamer werden – Zutaten
+  und Titel werden deshalb einmal beim Start in Wörter zerlegt.
 - **Kategorie-Schnellfilter** als Chips direkt unter der Suche, mobil als
   wischbare Leiste
 - **Seitenleiste** mit Tags, Zeit-Regler, Zurücksetzen. Mobil zeigt
   der Knopf die Zahl aktiver Filter („Filter · 2“), unter der Suche stehen sie
   als lösbare Chips, und unten in der Leiste schließt „N Rezepte anzeigen“.
-- **Sortierung** A–Z, Zeit, Kalorien, Anzahl Zutaten
+- **Sortierung** A–Z, Zeit, Kalorien (pro 100 g), Anzahl Zutaten, „Lange nicht
+  gekocht“ (vor mindestens zwei Wochen Gekochtes, Ältestes zuerst; dann nie
+  Gekochtes; zuletzt gerade erst Gekochtes)
 - **Rezeptansicht** als Vollbild-Sheet mit eigener URL (`#/r/<id>`). Mobil nur
   Zurück und Kochmodus in der Leiste, Einplanen / Bring! / Teilen hinter „⋯“;
   Sprungmarken zu Zutaten, Zubereitung, Nährwerten; Bild klein neben dem Titel.
@@ -289,6 +322,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Schienen; das Vorheizen entfällt („Der Ofen ist schon heiß …“). Sonst
   wartet der zweite Gang, bis der Ofen frei ist („Den Ofen jetzt auf …
   umstellen“). Als Ofenzeit zählt nur, was im Ofen gart, nicht Ruhen danach.
+  Kurze Gerichte (bis 25 Min.), deren letzter Schritt „sofort servieren“ sagt,
+  kommen ganz zum Schluss und am Stück.
   Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
   Zutaten je Gang zugeklappt, „Auf den Tisch“ zeigt die
   Servierfolge. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
@@ -297,7 +332,10 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
   Karten und im Filter); die **Quelle** steht unten unter den Nährwerten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
-- **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet
+- **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet.
+  Umgerechnete Mengen werden auf halbe Einheiten gerundet (`roundHalf`; unter
+  einer halben bleiben ¼ und ⅛, g/ml wie bisher). Unveränderte Mengen stehen
+  so da wie im Rezept.
 - **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).
   Haken, Portionen und Kochmodus bleiben pro Rezept für die Sitzung erhalten
   (`progress`), wer zwischendurch ein anderes Rezept ansieht, verliert nichts.
@@ -320,8 +358,19 @@ Eigener Bereich neben der Rezeptliste, erreichbar über den Knopf oben rechts
   zurück).
 - **Kein Datum, keine Wochentage.** Ausdrückliche Vorgabe: geplant wird, *was*
   es demnächst gibt, nicht wann. Nicht eigenmächtig Tage einbauen.
-- Keine Bring!-Kopplung. *eingekauft* ist nur ein Haken; der Bring!-Export
-  bleibt wie gehabt am einzelnen Rezept.
+- **Portionen je Eintrag** (`entry.servings`), einstellbar im Plan. Beim
+  Einplanen aus dem Rezept wird die dort gewählte Zahl übernommen; aus dem Plan
+  geöffnet, zeigt das Rezept die geplante.
+- **Zutaten für N Gerichte in Bring! öffnen** übergibt alle offenen, noch nicht
+  eingekauften Rezepte auf einmal (Abschnitt 7). Nur Übergabe, keine eigene
+  Einkaufsliste in der App. *eingekauft* bleibt ein Haken von Hand.
+- **Nach „gekocht“** erscheint ein Hinweis mit *Rückgängig* und *Verbesserung
+  melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich nur für Fehler
+  und Verbesserungen, nicht für „gerne wieder“.
+- **Zuletzt gekocht** steht im Rezeptkopf, Archiv und in der Sortierung „Lange
+  nicht gekocht“, immer relativ („vor 3 Wochen“). Eigener Speicher
+  `gekocht.v1` (`{rezept-id: Zeitpunkt}`), damit es „Nochmal kochen“ und das
+  Entfernen aus dem Archiv übersteht.
 - Ein Rezept kann nur einmal **offen** im Plan stehen, im Archiv beliebig oft.
 - In der Rezeptansicht gibt es *Einplanen* / *Im Essensplan ✓*, in der
   Rezeptliste tragen geplante Rezepte ein kleines „geplant“ am Titel.
@@ -333,7 +382,7 @@ Eigener Bereich neben der Rezeptliste, erreichbar über den Knopf oben rechts
   dessen Rückmeldung oben erschien, während man unten eine Karte antippte.
 
 **Speicherort:** `localStorage`, Schlüssel `essensplan.v1`, Struktur
-`[{id, recipe|null, title, bought, cooked, cookedAt}]`. Das ist eine bewusste
+`[{id, recipe|null, title, bought, cooked, cookedAt, menu?, servings?}]`. Das ist eine bewusste
 Entscheidung: ohne Server bleibt die App eine rein statische Seite. Preis dafür
 ist, dass der Plan nur auf dem Gerät existiert, auf dem er entsteht. Soll er
 geteilt werden, braucht es eine Netlify Function plus Speicher (z. B. Netlify
@@ -446,8 +495,13 @@ passte nicht zu den übrigen Bildern.
 Die Funktion ruft nur öffentliche Adressen ab (keine lokalen oder internen
 Hosts) und das nur mit gültigem Code, damit sie kein offener Abrufdienst wird.
 
-Noch nicht gebaut: Teilen-Ziel auf Android (Link direkt aus Instagram oder
-Chrome in die App teilen).
+**Teilen an die App (nur Android, App muss installiert sein):** `share_target`
+im Manifest öffnet die App mit `?title=&text=&url=`. `takeShared()` sucht den
+Link (viele Apps schreiben ihn in `text`), räumt die Adresse auf und springt in
+„Aus dem Netz übernehmen“; mit gemerktem Code wird das Rezept sofort geholt.
+Längerer Begleittext landet im Textfeld, falls die Seite nichts hergibt
+(Instagram). Eine schon installierte App übernimmt das neue Manifest erst nach
+einiger Zeit; neu installieren beschleunigt es. iPhones können das nicht.
 
 ### 6.3 Änderungsvorschläge
 
@@ -535,9 +589,15 @@ relativen Pfad nicht auflösen. `build.py` setzt `image` und `canonical` deshalb
 `DEPLOY_PRIME_URL`, sonst `https://rezepteheft.netlify.app`). Beim Umzug auf
 eine andere Domain nichts ändern müssen — Netlify liefert die Variable selbst.
 
-Funktioniert nur auf der öffentlichen Adresse, nicht lokal. Eine aggregierte
-Einkaufsliste über mehrere Rezepte ginge nur mit einer Netlify Function, die die
-Liste serverseitig als Rezeptseite ausgibt — bewusst nicht gebaut.
+Funktioniert nur auf der öffentlichen Adresse, nicht lokal.
+
+**Ganzer Plan auf einmal:** Weil Bring! nur einzelne Rezeptseiten einliest, gibt
+die Funktion `einkauf.mjs` mehrere Rezepte als eine Seite aus:
+`/einkauf/<id>_<portionen>~<id>_<portionen>`. Sie liest `data/recipes.json`,
+rechnet auf die Portionen um, zählt gleiche Zutaten zusammen (TL/EL ineinander,
+sonst nur bei gleicher Einheit), lässt Wasser weg und nimmt bei Bereichen den
+größeren Wert. Gespeichert wird nichts. Die Rundung muss zu `roundHalf()` in
+`app.js` passen.
 
 ## 8. Deployment
 
@@ -586,11 +646,11 @@ command = "python3 build.py"
 
 ## 11. Zahlen zum Stand
 
-- 87 Rezepte: 59 Hauptspeise, 8 Zutat, 7 Backen, 6 Snack, 5 Vorspeise, 1 Beilage, 1 Dessert
-- 14 Tags, häufigste: Pfannengericht 43, Schnell 37, Ofengericht 35, Meal Prep 29, Vegan 26
-- 821 Mengen im Fließtext verknüpft (alle Zubereitungsvarianten mitgezählt)
+- 94 Rezepte: 59 Hauptspeise, 8 Backen, 8 Vorspeise, 8 Zutat, 6 Snack, 3 Beilage, 2 Dessert
+- 14 Tags, häufigste: Pfannengericht 45, Schnell 41, Ofengericht 37, Meal Prep 32, Vegan 30
+- 1000 Mengen im Fließtext verknüpft (alle Zubereitungsvarianten mitgezählt)
 - 13 Rezepte mit zwei Zubereitungen („Am selben Tag“ / „Am Vortag vorbereiten“),
-  3 Menüs, Verknüpfungen über „Passt dazu“ bei rund 45 Rezepten
+  4 Menüs, Verknüpfungen über „Passt dazu“ bei rund 45 Rezepten
 
 28 Rezepte stammen aus dem Pinterest-Abschnitt „Ausprobiert und Lecker :)“
 (lorenabrockmann/essen). Die Pins liefert Pinterests öffentliche Resource-API

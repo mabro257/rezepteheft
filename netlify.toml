@@ -3,8 +3,9 @@
   # Quelle der Rezepte sind die Markdown-Dateien in recipes/. build.py erzeugt
   # daraus die Daten, die Bring!-Seiten und die Cache-Hashes.
   command = "python3 build.py"
-  # Einzige Serverfunktion: neue Rezepte als Pull Request einreichen.
-  # Braucht GITHUB_TOKEN und REZEPT_CODE in den Umgebungsvariablen.
+  # rezept-einreichen: neue Rezepte als Pull Request, Vorschläge als Datei.
+  # einkauf: ganzer Essensplan als eine Seite für Bring!.
+  # Nur die erste braucht GITHUB_TOKEN und REZEPT_CODE in den Umgebungsvariablen.
   functions = "netlify/functions"
 
 [build.environment]
@@ -46,5 +47,9 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # Die Sammlung ist privat gedacht: nicht in Suchmaschinen aufnehmen. Kein
+    # robots.txt-Verbot – sonst dürften Suchmaschinen die Seite nicht lesen und
+    # sähen dieses "noindex" nie. Bring! liest die Rezeptseiten weiterhin.
+    X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

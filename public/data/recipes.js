@@ -7,7 +7,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Instagram Rezept",
-  "kcal": 520,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "Für die Bowl",
@@ -478,27 +478,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 520 kcal"
+    "value": "ca. 135 kcal"
    },
    {
     "label": "Protein",
-    "value": "46 g"
+    "value": "12 g"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "55 g"
+    "value": "14 g"
    },
    {
     "label": "Fett",
-    "value": "10 g"
+    "value": "2,6 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Big_Mac_Bowl__High_Protein__3c410425b94281418097c6f81900ebeb.md",
   "fresh": [
    "Quark",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 380,
+   "kcal": 520
+  },
   "image": "bilder/big-mac-bowl.jpg?v=0556f676",
   "tags": [
    "Bowl & Salat",
@@ -513,7 +518,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 75,
   "source": "Rezeptheft",
-  "kcal": 220,
+  "kcal": 185,
   "ingredientGroups": [
    {
     "name": "",
@@ -688,24 +693,29 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 220 kcal"
+    "value": "ca. 185 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "36g"
+    "value": "30 g"
    },
    {
     "label": "Protein",
-    "value": "8g"
+    "value": "6,7 g"
    },
    {
     "label": "Fett",
-    "value": "5g"
+    "value": "4,2 g"
    }
   ],
-  "nutritionNote": "pro Scheibe, ca. 12 Scheiben",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Blitzbrot_33810425b94281aeae3cd73c59f3d72b.md",
   "fresh": [],
+  "portion": {
+   "label": "Scheibe",
+   "grams": 120,
+   "kcal": 220
+  },
   "image": "bilder/blitzbrot.jpg?v=fbf097c7",
   "tags": [
    "Brot & Teig",
@@ -1376,7 +1386,7 @@ window.RECIPES = [
     "value": "~6 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Blumenkohl_aus_dem_Ofen_in_Tomate-Mozzarella_├╝berb_3c210425b9428122bf93dece3c15139b.md",
   "fresh": [
    "Basilikum",
@@ -1396,7 +1406,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 635,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Curry",
@@ -2014,31 +2024,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 635 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "76g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "15g"
+    "value": "2,5 g"
    },
    {
     "label": "Fett",
-    "value": "29g"
+    "value": "4,8 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "10g"
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro Portion inkl. Reis, geschätzt",
+  "nutritionNote": "pro 100 g, inkl. Reis, geschätzt",
   "file": "Blumenkohl-Curry.md",
   "fresh": [
    "Blumenkohl",
    "Ingwer"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 600,
+   "kcal": 635
+  },
   "image": "bilder/blumenkohl-curry.jpg?v=cdcbb5ae",
   "tags": [
    "Asiatisch",
@@ -2063,7 +2078,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 55,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 650,
+  "kcal": 125,
   "ingredientGroups": [
    {
     "name": "Gemüse",
@@ -2851,26 +2866,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 650 kcal"
+    "value": "ca. 125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "62g"
+    "value": "12 g"
    },
    {
     "label": "Protein",
-    "value": "15g"
+    "value": "2,9 g"
    },
    {
     "label": "Fett",
-    "value": "38g"
+    "value": "7,3 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "16g"
+    "value": "3,1 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Blumenkohl-Curry_vom_Blech.md",
   "fresh": [
    "Blattsalat",
@@ -2881,6 +2896,11 @@ window.RECIPES = [
    "Petersilie",
    "Thymian"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 520,
+   "kcal": 650
+  },
   "image": "bilder/blumenkohl-curry-vom-blech.jpg?v=f98a9bdb",
   "tags": [
    "Ofengericht",
@@ -2902,7 +2922,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Plantiful Heart (plantifulheart.com)",
-  "kcal": 590,
+  "kcal": 235,
   "ingredientGroups": [
    {
     "name": "",
@@ -3268,24 +3288,29 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 590 kcal"
+    "value": "ca. 235 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "55g"
+    "value": "22 g"
    },
    {
     "label": "Protein",
-    "value": "18g"
+    "value": "7,2 g"
    },
    {
     "label": "Fett",
-    "value": "33g"
+    "value": "13 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Bohnen-Frikadellen.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 250,
+   "kcal": 590
+  },
   "image": "bilder/bohnen-frikadellen.jpg?v=2d5c92fc",
   "tags": [
    "Meal Prep",
@@ -3302,7 +3327,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 60,
   "source": "Rezeptheft",
-  "kcal": 290,
+  "kcal": 265,
   "ingredientGroups": [
    {
     "name": "",
@@ -3643,27 +3668,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 290 kcal"
+    "value": "ca. 265 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "48g"
+    "value": "44 g"
    },
    {
     "label": "Protein",
-    "value": "9g"
+    "value": "8,2 g"
    },
    {
     "label": "Fett",
-    "value": "7g"
+    "value": "6,4 g"
    }
   ],
-  "nutritionNote": "pro Brötchen",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Brioche_Burger_Buns_33810425b94281be8058c38fd309c5e5.md",
   "fresh": [
    "Eier",
    "Milch"
   ],
+  "portion": {
+   "label": "Brötchen",
+   "grams": 110,
+   "kcal": 290
+  },
   "image": "bilder/brioche-burger-buns.jpg?v=4e46f866",
   "tags": [
    "Brot & Teig",
@@ -3711,7 +3741,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 75,
   "source": "Oats and Crumbs (oatsandcrumbs.com)",
-  "kcal": 320,
+  "kcal": 95,
   "ingredientGroups": [
    {
     "name": "",
@@ -4234,26 +4264,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 320 kcal"
+    "value": "ca. 95 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "33g"
+    "value": "9,7 g"
    },
    {
     "label": "Protein",
-    "value": "14g"
+    "value": "4,1 g"
    },
    {
     "label": "Fett",
-    "value": "13g"
+    "value": "3,8 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "7g"
+    "value": "2,1 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Bulgur-Spinat-Auflauf_mit_Kichererbsen_und_Feta.md",
   "fresh": [
    "Eier",
@@ -4263,6 +4293,11 @@ window.RECIPES = [
    "Thymian",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 340,
+   "kcal": 320
+  },
   "image": "bilder/bulgur-spinat-auflauf-mit-kichererbsen-und-feta.jpg?v=d716e00a",
   "tags": [
    "Meal Prep",
@@ -4276,7 +4311,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 520,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "",
@@ -4651,22 +4686,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 520 kcal"
+    "value": "ca. 120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "38g"
+    "value": "8,9 g"
    },
    {
     "label": "Protein",
-    "value": "22g"
+    "value": "5,2 g"
    },
    {
     "label": "Fett",
-    "value": "30g"
+    "value": "7,1 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Buntes_Ofengem├╝se_mit_Halloumi_33810425b94281579fa1df1b98761c53.md",
   "fresh": [
    "Avocado",
@@ -4674,6 +4709,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 425,
+   "kcal": 520
+  },
   "image": "bilder/buntes-ofengemuese-mit-halloumi.jpg?v=7e7d4646",
   "tags": [
    "Ofengericht",
@@ -4687,7 +4727,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
-  "kcal": 620,
+  "kcal": 215,
   "ingredientGroups": [
    {
     "name": "",
@@ -5027,28 +5067,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 620 kcal"
+    "value": "ca. 215 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "25 g"
+    "value": "8,6 g"
    },
    {
     "label": "Protein",
-    "value": "17 g"
+    "value": "5,9 g"
    },
    {
     "label": "Fett",
-    "value": "46 g"
+    "value": "16 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Burrata_mit_gegrilltem_Pfirsich_3c110425b94281fd8fe0c8daf2f202db.md",
   "fresh": [
    "Basilikum",
    "Burrata",
    "Pfirsich"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 290,
+   "kcal": 620
+  },
   "image": "bilder/burrata-mit-gegrilltem-pfirsich.jpg?v=20f54c7f",
   "tags": [
    "Grillen",
@@ -5071,7 +5116,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "EDEKA (edeka.de)",
-  "kcal": 685,
+  "kcal": 305,
   "ingredientGroups": [
    {
     "name": "Boden",
@@ -5409,28 +5454,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 685 kcal"
+    "value": "ca. 305 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "43g"
+    "value": "19 g"
    },
    {
     "label": "Protein",
-    "value": "27g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "45g"
+    "value": "20 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Champignon-Käse-Flammkuchen.md",
   "fresh": [
    "Eier",
    "Petersilie",
    "Pilze"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 225,
+   "kcal": 685
+  },
   "image": "bilder/champignon-kaese-flammkuchen.jpg?v=fe6305d0",
   "tags": [
    "Ofengericht",
@@ -5444,7 +5494,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 50,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 710,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "Chili",
@@ -6233,26 +6283,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 710 kcal"
+    "value": "ca. 130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "86g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "24g"
+    "value": "4,4 g"
    },
    {
     "label": "Fett",
-    "value": "28g"
+    "value": "5,2 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "10g"
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Chili-Reispfanne_aus_dem_Ofen.md",
   "fresh": [
    "Paprika",
@@ -6260,6 +6310,11 @@ window.RECIPES = [
    "Rosmarin",
    "Thymian"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 540,
+   "kcal": 710
+  },
   "image": "bilder/chili-reispfanne-aus-dem-ofen.jpg?v=7cc8f61d",
   "tags": [
    "Meal Prep",
@@ -6274,7 +6329,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Carlo",
-  "kcal": 720,
+  "kcal": 145,
   "ingredientGroups": [
    {
     "name": "Mojo Verde",
@@ -6663,22 +6718,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 720 kcal"
+    "value": "ca. 145 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "65g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "26g"
+    "value": "5,2 g"
    },
    {
     "label": "Fett",
-    "value": "38g"
+    "value": "7,6 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Ciabatta-Sandwich_mit_Mojo_Verde_33810425b942816f922ddf7ea8072767.md",
   "fresh": [
    "Avocado",
@@ -6688,6 +6743,11 @@ window.RECIPES = [
    "Thymian",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 500,
+   "kcal": 720
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -6986,7 +7046,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 25,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
-  "kcal": 500,
+  "kcal": 90,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -7384,22 +7444,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 500 kcal"
+    "value": "ca. 90 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "46g"
+    "value": "8,4 g"
    },
    {
     "label": "Protein",
-    "value": "38g"
+    "value": "6,9 g"
    },
    {
     "label": "Fett",
-    "value": "22g"
+    "value": "4 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Couscous-Bowl_mit_Fetacreme.md",
   "fresh": [
    "Feta",
@@ -7409,6 +7469,11 @@ window.RECIPES = [
    "Tofu",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 550,
+   "kcal": 500
+  },
   "image": "bilder/couscous-bowl-mit-fetacreme.jpg?v=060dffe9",
   "tags": [
    "Bowl & Salat",
@@ -7418,13 +7483,415 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "cremiger-linsendip-mit-berbere",
+  "title": "Cremiger Linsendip mit Berbere",
+  "category": "Vorspeise",
+  "servings": 2,
+  "time": 30,
+  "source": "Claude",
+  "kcal": 115,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "100 g",
+       "prefix": "",
+       "qty": 100.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Rote Linsen"
+     },
+     {
+      "amount": {
+       "raw": "1",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Zwiebel (klein)"
+     },
+     {
+      "amount": {
+       "raw": "1 Zehe",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "Zehe",
+       "note": ""
+      },
+      "name": "Knoblauch"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Tomatenmark"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Berbere"
+     },
+     {
+      "amount": {
+       "raw": "300 ml",
+       "prefix": "",
+       "qty": 300.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Gemüsebrühe"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Zitronensaft"
+     },
+     {
+      "amount": {
+       "raw": "nach Bedarf",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Bedarf",
+       "note": ""
+      },
+      "name": "Salz"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 9,
+  "stepGroups": [
+   {
+    "name": "Am Vortag",
+    "items": [
+     {
+      "label": "Gewürze anrösten",
+      "text": "Zwiebel und Knoblauch hacken und im Olivenöl glasig dünsten. Tomatenmark und Berbere zugeben und kurz mitrösten.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zwiebel"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " hacken und im "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " glasig dünsten. "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tomatenmark"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Berbere"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und kurz mitrösten."
+       }
+      ]
+     },
+     {
+      "label": "Linsen garen",
+      "text": "Linsen und Gemüsebrühe zugeben und etwa 15 Minuten köcheln, bis die Linsen zerfallen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 100.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Linsen"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 300.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Gemüsebrühe"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und etwa "
+       },
+       {
+        "type": "time",
+        "seconds": 900,
+        "value": "15 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " köcheln, bis die "
+       },
+       {
+        "type": "item",
+        "value": "Linsen"
+       },
+       {
+        "type": "text",
+        "value": " zerfallen."
+       }
+      ]
+     },
+     {
+      "label": "Pürieren",
+      "text": "Alles fein pürieren und mit Zitronensaft, Salz und nach Geschmack mehr Berbere abschmecken. Abgedeckt in den Kühlschrank stellen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Alles fein pürieren und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " und nach Geschmack mehr "
+       },
+       {
+        "type": "item",
+        "value": "Berbere"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken. Abgedeckt in den Kühlschrank stellen."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Essenstag",
+    "items": [
+     {
+      "label": "Anrichten",
+      "text": "Der Dip wird beim Abkühlen fester: bei Bedarf einen Schuss Wasser unterrühren. In eine Schale füllen und mit etwas Olivenöl beträufeln.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Der Dip wird beim Abkühlen fester: bei Bedarf einen Schuss Wasser unterrühren. In eine Schale füllen und mit etwas "
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " beträufeln."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Berbere ist je nach Mischung deutlich scharf. Erst mit der angegebenen Menge kochen, dann nachwürzen.",
+   "Schmeckt auch frisch gekocht und lauwarm.",
+   "Hält sich abgedeckt im Kühlschrank 3–4 Tage und passt gut aufs Brot."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 115 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 14 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 6 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 3 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "ca. 4 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Cremiger_Linsendip_mit_Berbere.md",
+  "fresh": [
+   "Zitrone"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Meal Prep",
+   "Orientalisch",
+   "Schnell",
+   "Vegan"
+  ],
+  "related": [
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
+  ]
+ },
+ {
   "id": "crispy-reis-bowl-mit-gebackenem-tofu-erdnusssauce",
   "title": "Crispy Reis-Bowl mit gebackenem Tofu & Erdnusssauce",
   "category": "Hauptspeise",
   "servings": 2,
   "time": 40,
   "source": "Instagram Reel",
-  "kcal": 650,
+  "kcal": 75,
   "ingredientGroups": [
    {
     "name": "Knuspriger Reis",
@@ -7966,22 +8433,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 650 kcal"
+    "value": "ca. 75 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 65 g"
+    "value": "ca. 7,6 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 32 g"
+    "value": "ca. 3,8 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 28 g"
+    "value": "ca. 3,3 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Crispy_Reis-Bowl_mit_gebackenem_Tofu___Erdnusssauc_35510425b942810fb7f9dc731bcee9e3.md",
   "fresh": [
    "Avocado",
@@ -7991,6 +8458,11 @@ window.RECIPES = [
    "Tofu",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 850,
+   "kcal": 650
+  },
   "image": "bilder/crispy-reis-bowl-mit-gebackenem-tofu-erdnusssauce.jpg?v=0e02537d",
   "tags": [
    "Asiatisch",
@@ -8409,7 +8881,7 @@ window.RECIPES = [
     "value": "ca. 8 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Crispy_Rice_Salat_3c310425b942811e92ddd6dda0e220e1.md",
   "fresh": [
    "Avocado",
@@ -8443,7 +8915,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Inspiriert von @chopchopems (Instagram)",
-  "kcal": 579,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "",
@@ -8776,27 +9248,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 579 kcal"
+    "value": "ca. 205 kcal"
    },
    {
     "label": "Protein",
-    "value": "32 g"
+    "value": "11 g"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "53 g"
+    "value": "19 g"
    },
    {
     "label": "Fett",
-    "value": "26 g"
+    "value": "9,3 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Crunchy_Honey_BBQ_Halloumi_Burger_3c410425b9428147aabec5d82bd645c1.md",
   "fresh": [
    "Gurke",
    "Halloumi"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 280,
+   "kcal": 579
+  },
   "image": "bilder/crunchy-honey-bbq-halloumi-burger.jpg?v=6da4e2b3",
   "tags": [
    "Burger",
@@ -8986,7 +9463,7 @@ window.RECIPES = [
     "value": "ca. 13 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Dattel_Dip.md",
   "fresh": [
    "Frischkaese",
@@ -9040,7 +9517,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Springlane (springlane.de)",
-  "kcal": 380,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -9505,31 +9982,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 380 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "67g"
+    "value": "18 g"
    },
    {
     "label": "Protein",
-    "value": "9g"
+    "value": "2,5 g"
    },
    {
     "label": "Fett",
-    "value": "7g"
+    "value": "1,9 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "5g"
+    "value": "1,4 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Djuvec-Reis_mit_Gemüse.md",
   "fresh": [
    "Paprika",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 365,
+   "kcal": 380
+  },
   "image": "bilder/djuvec-reis-mit-gemuese.jpg?v=b5f26eab",
   "tags": [
    "Meal Prep",
@@ -9772,7 +10254,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Knuspr-Küche (knuspr.de)",
-  "kcal": 685,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "Curry",
@@ -10249,28 +10731,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 685 kcal"
+    "value": "ca. 130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "62g"
+    "value": "12 g"
    },
    {
     "label": "Protein",
-    "value": "27g"
+    "value": "5,1 g"
    },
    {
     "label": "Fett",
-    "value": "37g"
+    "value": "7 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Erdnussbutter-Curry_mit_Tempeh.md",
   "fresh": [
    "Blattsalat",
    "Ingwer",
    "Limette"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 525,
+   "kcal": 685
+  },
   "image": "bilder/erdnussbutter-curry-mit-tempeh.jpg?v=9a767a3f",
   "tags": [
    "Asiatisch",
@@ -10294,7 +10781,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 5,
   "source": "Rezeptheft",
-  "kcal": 120,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "",
@@ -10425,26 +10912,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "ca. 205 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "4g"
+    "value": "6,9 g"
    },
    {
     "label": "Fett",
-    "value": "8g"
+    "value": "14 g"
    }
   ],
-  "nutritionNote": "pro Portion, 2 EL",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Erdnusssauce_33810425b94281b2810fe2485416c598.md",
   "fresh": [
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 58,
+   "kcal": 120
+  },
   "image": "bilder/erdnusssauce.jpg?v=f916011f",
   "tags": [
    "Asiatisch",
@@ -10479,7 +10971,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Küchengötter (kuechengoetter.de)",
-  "kcal": 685,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "",
@@ -10873,31 +11365,401 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 685 kcal"
+    "value": "ca. 135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "78g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "21g"
+    "value": "4,2 g"
    },
    {
     "label": "Fett",
-    "value": "27g"
+    "value": "5,4 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Farfalle_mit_Brokkolisauce.md",
   "fresh": [
    "Petersilie",
    "Ricotta"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 500,
+   "kcal": 685
+  },
   "image": "bilder/farfalle-mit-brokkolisauce.jpg?v=ea321d60",
   "tags": [
    "Pasta",
    "Schnell"
+  ]
+ },
+ {
+  "id": "fladenbrot-mit-zataar",
+  "title": "Fladenbrot mit Zataar",
+  "category": "Backen",
+  "servings": 2,
+  "time": 40,
+  "source": "Claude",
+  "kcal": 285,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "200 g",
+       "prefix": "",
+       "qty": 200.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Mehl"
+     },
+     {
+      "amount": {
+       "raw": "1½ TL",
+       "prefix": "",
+       "qty": 1.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Backpulver"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Salz"
+     },
+     {
+      "amount": {
+       "raw": "75 g",
+       "prefix": "",
+       "qty": 75.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Griechischer Joghurt"
+     },
+     {
+      "amount": {
+       "raw": "80 ml",
+       "prefix": "",
+       "qty": 80.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Wasser"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "2 TL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Zataar"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 7,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Teig kneten",
+      "text": "Mehl, Backpulver und Salz mischen. Joghurt und Wasser zugeben und alles 2–3 Minuten kneten, bis der Teig glatt ist.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 200.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Mehl"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Backpulver"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " mischen. "
+       },
+       {
+        "type": "amount",
+        "qty": 75.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Joghurt"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 80.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Wasser"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und alles "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2–3 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " kneten, bis der Teig glatt ist."
+       }
+      ]
+     },
+     {
+      "label": "Ruhen lassen",
+      "text": "Teig abgedeckt 20 Minuten ruhen lassen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Teig abgedeckt "
+       },
+       {
+        "type": "time",
+        "seconds": 1200,
+        "value": "20 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " ruhen lassen."
+       }
+      ]
+     },
+     {
+      "label": "Ausrollen",
+      "text": "Teig in 4 Stücke teilen und auf wenig Mehl zu dünnen Fladen ausrollen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Teig in 4 Stücke teilen und auf wenig "
+       },
+       {
+        "type": "item",
+        "value": "Mehl"
+       },
+       {
+        "type": "text",
+        "value": " zu dünnen Fladen ausrollen."
+       }
+      ]
+     },
+     {
+      "label": "In der Pfanne backen",
+      "text": "Eine beschichtete Pfanne ohne Fett stark erhitzen. Die Fladen nacheinander von jeder Seite 2–3 Minuten braten, bis sie Blasen werfen und braune Flecken bekommen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Eine beschichtete Pfanne ohne Fett stark erhitzen. Die Fladen nacheinander von jeder Seite "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2–3 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " braten, bis sie Blasen werfen und braune Flecken bekommen."
+       }
+      ]
+     },
+     {
+      "label": "Bestreichen",
+      "text": "Die heißen Fladen mit Olivenöl bestreichen, mit Zataar bestreuen und in ein Küchentuch gewickelt warm halten.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Die heißen Fladen mit "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " bestreichen, mit "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zataar"
+       },
+       {
+        "type": "text",
+        "value": " bestreuen und in ein Küchentuch gewickelt warm halten."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Zataar erst nach dem Backen daraufgeben: Thymian und Sesam verbrennen in der heißen Pfanne.",
+   "Der Teig klebt leicht. Lieber die Arbeitsfläche bemehlen, als viel Mehl einzukneten, sonst werden die Fladen trocken.",
+   "Übrige Fladen einfrieren und kurz in der heißen Pfanne auftauen."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 285 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 44 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 7 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 9 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Fladenbrot_mit_Zataar.md",
+  "fresh": [
+   "Joghurt"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Brot & Teig",
+   "Frühstück",
+   "Meal Prep",
+   "Orientalisch",
+   "Pfannengericht"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
   ]
  },
  {
@@ -10907,7 +11769,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "KptnCook (kptncook.com)",
-  "kcal": 505,
+  "kcal": 260,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -11347,22 +12209,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 505 kcal"
+    "value": "ca. 260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "46g"
+    "value": "24 g"
    },
    {
     "label": "Protein",
-    "value": "12g"
+    "value": "6,2 g"
    },
    {
     "label": "Fett",
-    "value": "29g"
+    "value": "15 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Flammkuchen_mit_Tomaten_und_Rucola.md",
   "fresh": [
    "Blattsalat",
@@ -11371,6 +12233,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 195,
+   "kcal": 505
+  },
   "image": "bilder/flammkuchen-mit-tomaten-und-rucola.jpg?v=8066c67a",
   "tags": [
    "Brot & Teig",
@@ -11385,7 +12252,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 110,
   "source": "Küchengötter (kuechengoetter.de)",
-  "kcal": 1200,
+  "kcal": 220,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -11897,26 +12764,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 1200 kcal"
+    "value": "ca. 220 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "135g"
+    "value": "25 g"
    },
    {
     "label": "Protein",
-    "value": "29g"
+    "value": "5,3 g"
    },
    {
     "label": "Fett",
-    "value": "55g"
+    "value": "10 g"
    }
   ],
-  "nutritionNote": "pro Portion, 1 Flammkuchen, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Flammkuchen_mit_Ziegenkäse_und_Birne.md",
   "fresh": [
    "Sahne"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 550,
+   "kcal": 1200
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -12588,7 +13460,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 750,
+  "kcal": 215,
   "ingredientGroups": [
    {
     "name": "",
@@ -12835,28 +13707,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 750 kcal"
+    "value": "ca. 215 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "46g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "36g"
+    "value": "10 g"
    },
    {
     "label": "Fett",
-    "value": "46g"
+    "value": "13 g"
    }
   ],
-  "nutritionNote": "pro Burger",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Franz├Âsische_Brie_Burger_33810425b9428176bb9dd3e7b2122794.md",
   "fresh": [
    "Blattsalat",
    "Brie",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Burger",
+   "grams": 350,
+   "kcal": 750
+  },
   "image": "bilder/franzoesische-brie-burger.jpg?v=675379e9",
   "tags": [
    "Burger",
@@ -13258,7 +14135,7 @@ window.RECIPES = [
     "value": "16 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Gegrillte_Avocado_mit_Tomate__Feta___Limette_3c210425b9428147a07be75a05a618ca.md",
   "fresh": [
    "Avocado",
@@ -13304,7 +14181,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
-  "kcal": 560,
+  "kcal": 155,
   "ingredientGroups": [
    {
     "name": "",
@@ -13667,28 +14544,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 560 kcal"
+    "value": "ca. 155 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "10 g"
+    "value": "2,7 g"
    },
    {
     "label": "Protein",
-    "value": "16 g"
+    "value": "4,4 g"
    },
    {
     "label": "Fett",
-    "value": "47 g"
+    "value": "13 g"
    }
   ],
-  "nutritionNote": "pro Portion, ohne Brot, geschätzt",
+  "nutritionNote": "pro 100 g, ohne Brot, geschätzt",
   "file": "Gegrillte_Tomaten_mit_Burrata_3c110425b942811a9cd4c5fee74e9cfc.md",
   "fresh": [
    "Basilikum",
    "Burrata",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 365,
+   "kcal": 560
+  },
   "menus": [
    "Grillabend",
    "Italienischer Abend"
@@ -13740,7 +14622,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 646,
+  "kcal": 85,
   "ingredientGroups": [
    {
     "name": "Masala-Gemüse",
@@ -14244,26 +15126,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 646 kcal"
+    "value": "ca. 85 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "94g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "18g"
+    "value": "2,4 g"
    },
    {
     "label": "Fett",
-    "value": "13g"
+    "value": "1,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "6g"
+    "value": "0,8 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Gemüse-Masala-Bowl_mit_Spinat-Hirse_und_Gurken-Joghurt-Dip.md",
   "fresh": [
    "Blattsalat",
@@ -14272,6 +15154,11 @@ window.RECIPES = [
    "Joghurt",
    "Koriander"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 750,
+   "kcal": 646
+  },
   "image": "bilder/gemuese-masala-bowl-mit-spinat-hirse-und-gurken-joghurt-dip.jpg?v=b6a2062a",
   "tags": [
    "Bowl & Salat",
@@ -14287,7 +15174,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Springlane (springlane.de)",
-  "kcal": 360,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "Basis",
@@ -14946,32 +15833,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 360 kcal"
+    "value": "ca. 120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "43g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "8g"
+    "value": "2,7 g"
    },
    {
     "label": "Fett",
-    "value": "17g"
+    "value": "5,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "4g"
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Gemüse-Paella_mit_Cashewkernen.md",
   "fresh": [
    "Paprika",
    "Petersilie",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 300,
+   "kcal": 360
+  },
   "image": "bilder/gemuese-paella-mit-cashewkernen.jpg?v=d5ae4fc5",
   "tags": [
    "Orientalisch",
@@ -14985,7 +15877,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 55,
   "source": "Gaumenfreundin (gaumenfreundin.de)",
-  "kcal": 690,
+  "kcal": 125,
   "ingredientGroups": [
    {
     "name": "Gemüsesauce",
@@ -15526,32 +16418,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 690 kcal"
+    "value": "ca. 125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "77g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "26g"
+    "value": "4,7 g"
    },
    {
     "label": "Fett",
-    "value": "27g"
+    "value": "4,9 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "7g"
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Gemüselasagne.md",
   "fresh": [
    "Milch",
    "Paprika",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 550,
+   "kcal": 690
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -16279,7 +17176,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Andechser Natur (andechser-natur.de)",
-  "kcal": 430,
+  "kcal": 145,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -16722,26 +17619,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 430 kcal"
+    "value": "ca. 145 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "54g"
+    "value": "18 g"
    },
    {
     "label": "Protein",
-    "value": "19g"
+    "value": "6,4 g"
    },
    {
     "label": "Fett",
-    "value": "13g"
+    "value": "4,4 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "6g"
+    "value": "2 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Gemüsewaffeln_mit_Hüttenkäse.md",
   "fresh": [
    "Eier",
@@ -16749,6 +17646,11 @@ window.RECIPES = [
    "Milch",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 295,
+   "kcal": 430
+  },
   "image": "bilder/gemuesewaffeln-mit-huettenkaese.jpg?v=8820c60d",
   "tags": [
    "Frühstück",
@@ -17304,13 +18206,391 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+  "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+  "category": "Beilage",
+  "servings": 2,
+  "time": 45,
+  "source": "Claude",
+  "kcal": 110,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "350 g",
+       "prefix": "",
+       "qty": 350.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Blumenkohlröschen (1 kleiner Blumenkohl)"
+     },
+     {
+      "amount": {
+       "raw": "1½ EL",
+       "prefix": "",
+       "qty": 1.5,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Baharat"
+     },
+     {
+      "amount": {
+       "raw": "2 EL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Tahini"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Zitronensaft"
+     },
+     {
+      "amount": {
+       "raw": "3 EL",
+       "prefix": "",
+       "qty": 3.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Wasser"
+     },
+     {
+      "amount": {
+       "raw": "½",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Granatapfel"
+     },
+     {
+      "amount": {
+       "raw": "etwas",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "etwas",
+       "note": ""
+      },
+      "name": "Minze"
+     },
+     {
+      "amount": {
+       "raw": "nach Bedarf",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Bedarf",
+       "note": ""
+      },
+      "name": "Salz"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 9,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Ofen vorheizen",
+      "text": "Ofen auf 180 °C Umluft vorheizen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Ofen auf 180 °C Umluft vorheizen."
+       }
+      ]
+     },
+     {
+      "label": "Würzen",
+      "text": "Blumenkohlröschen klein schneiden, mit Olivenöl, Baharat und etwas Salz mischen und mit Abstand auf einem Blech verteilen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 350.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Blumenkohlröschen"
+       },
+       {
+        "type": "text",
+        "value": " klein schneiden, mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.5,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Baharat"
+       },
+       {
+        "type": "text",
+        "value": " und etwas "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " mischen und mit Abstand auf einem Blech verteilen."
+       }
+      ]
+     },
+     {
+      "label": "Rösten",
+      "text": "25–30 Minuten im Ofen rösten, bis die Ränder braun sind.",
+      "parts": [
+       {
+        "type": "time",
+        "seconds": 1500,
+        "value": "25–30 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " im Ofen rösten, bis die Ränder braun sind."
+       }
+      ]
+     },
+     {
+      "label": "Sauce rühren",
+      "text": "Inzwischen Tahini, Zitronensaft, Wasser und eine Prise Salz glatt rühren. Granatapfelkerne auslösen, Minze zupfen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Inzwischen "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Tahini"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 3.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Wasser"
+       },
+       {
+        "type": "text",
+        "value": " und eine Prise "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " glatt rühren. Granatapfelkerne auslösen, "
+       },
+       {
+        "type": "item",
+        "value": "Minze"
+       },
+       {
+        "type": "text",
+        "value": " zupfen."
+       }
+      ]
+     },
+     {
+      "label": "Anrichten",
+      "text": "Den Blumenkohl in eine Schale geben, die Sauce darüberträufeln und mit Granatapfelkernen und Minze bestreuen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Den Blumenkohl in eine Schale geben, die Sauce darüberträufeln und mit Granatapfelkernen und "
+       },
+       {
+        "type": "item",
+        "value": "Minze"
+       },
+       {
+        "type": "text",
+        "value": " bestreuen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Tahini wird beim Rühren erst fest und dann cremig. Wasser löffelweise zugeben, bis die Sauce vom Löffel läuft.",
+   "Den Granatapfel in einer Schüssel mit Wasser auslösen: Die Kerne sinken, die weißen Häutchen schwimmen oben.",
+   "Mit Abstand auf dem Blech röstet der Blumenkohl, dicht gedrängt dämpft er nur."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 110 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 5 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 4 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "ca. 3 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Geroesteter_Blumenkohl_mit_Tahini_und_Granatapfel.md",
+  "fresh": [
+   "Granatapfel",
+   "Minze",
+   "Zitrone"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Ofengericht",
+   "Orientalisch",
+   "Vegan"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
+  ]
+ },
+ {
   "id": "gurken-kichererbsen-bowl-mit-zitronen-tahini-dressing-und-minze",
   "title": "Gurken-Kichererbsen-Bowl mit Zitronen-Tahini-Dressing und Minze",
   "category": "Hauptspeise",
   "servings": 2,
   "time": 15,
   "source": "Claude",
-  "kcal": 790,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -17690,26 +18970,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 790 kcal"
+    "value": "ca. 120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "46 g"
+    "value": "7,1 g"
    },
    {
     "label": "Protein",
-    "value": "32 g"
+    "value": "4,9 g"
    },
    {
     "label": "Fett",
-    "value": "49 g"
+    "value": "7,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 14 g"
+    "value": "ca. 2,2 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Gurken-Kichererbsen-Bowl_mit_Zitronen-Tahini-Dress_3c310425b9428135a1dfcea122e6f24d.md",
   "fresh": [
    "Feta",
@@ -17719,6 +18999,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 650,
+   "kcal": 790
+  },
   "image": "bilder/gurken-kichererbsen-bowl-mit-zitronen-tahini-dressing-und-minze.jpg?v=af515e36",
   "tags": [
    "Bowl & Salat",
@@ -17728,13 +19013,275 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "halloumi-mit-harissa-honig",
+  "title": "Halloumi mit Harissa-Honig",
+  "category": "Vorspeise",
+  "servings": 2,
+  "time": 10,
+  "source": "Claude",
+  "kcal": 355,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "225 g",
+       "prefix": "",
+       "qty": 225.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Halloumi"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1½ EL",
+       "prefix": "",
+       "qty": 1.5,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Honig"
+     },
+     {
+      "amount": {
+       "raw": "½ TL",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Harissa"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Zitronensaft"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 5,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Harissa-Honig rühren",
+      "text": "Honig, Harissa und Zitronensaft in einer kleinen Schale verrühren.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 1.5,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Honig"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Harissa"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": " in einer kleinen Schale verrühren."
+       }
+      ]
+     },
+     {
+      "label": "Halloumi braten",
+      "text": "Halloumi in fingerdicke Scheiben schneiden und trocken tupfen. Im heißen Olivenöl von jeder Seite 2 Minuten braten, bis er goldbraun ist.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 225.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Halloumi"
+       },
+       {
+        "type": "text",
+        "value": " in fingerdicke Scheiben schneiden und trocken tupfen. Im heißen "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " von jeder Seite "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " braten, bis er goldbraun ist."
+       }
+      ]
+     },
+     {
+      "label": "Glasieren",
+      "text": "Pfanne vom Herd nehmen, die Honigmischung darübergeben und die Scheiben einmal darin wenden. Sofort servieren.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Pfanne vom Herd nehmen, die Honigmischung darübergeben und die Scheiben einmal darin wenden. Sofort servieren."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Halloumi zuletzt braten: Beim Abkühlen wird er fest und quietscht.",
+   "Den Honig erst abseits vom Herd zugeben, sonst verbrennt er.",
+   "Harissa gibt es als Paste und als Pulver, beides funktioniert. Die Schärfe schwankt stark, deshalb vorsichtig anfangen."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 355 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 11 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 20 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 26 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Halloumi_mit_Harissa-Honig.md",
+  "fresh": [
+   "Halloumi",
+   "Zitrone"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Orientalisch",
+   "Pfannengericht",
+   "Schnell"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
+  ]
+ },
+ {
   "id": "halloumi-mit-tabbouleh-und-minzjoghurt",
   "title": "Halloumi mit Tabbouleh und Minzjoghurt",
   "category": "Hauptspeise",
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 696,
+  "kcal": 125,
   "ingredientGroups": [
    {
     "name": "Tabbouleh",
@@ -18191,26 +19738,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 696 kcal"
+    "value": "ca. 125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "64g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "37g"
+    "value": "6,6 g"
    },
    {
     "label": "Fett",
-    "value": "31g"
+    "value": "5,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "4g"
+    "value": "0,7 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Halloumi_mit_Tabbouleh_und_Minzjoghurt.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -18221,6 +19768,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 560,
+   "kcal": 696
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -18822,7 +20374,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Inspiriert von @tobias.seitle (Instagram)",
-  "kcal": 620,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Für den Salat",
@@ -19364,26 +20916,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 620 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "75 g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "22 g"
+    "value": "3,8 g"
    },
    {
     "label": "Fett",
-    "value": "21 g"
+    "value": "3,6 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 12 g"
+    "value": "ca. 2,1 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Hokkaido-Kichererbsen-Salat_3c410425b9428175a781cbf0a5f0440d.md",
   "fresh": [
    "Blattsalat",
@@ -19392,6 +20944,11 @@ window.RECIPES = [
    "Petersilie",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 585,
+   "kcal": 620
+  },
   "image": "bilder/hokkaido-kichererbsen-salat.jpg?v=9f064898",
   "tags": [
    "Bowl & Salat",
@@ -20452,7 +22009,7 @@ window.RECIPES = [
     "value": "ca. 0 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Hot_Agave_3c310425b94281aca4ebf9ff1a8e20a3.md",
   "fresh": [],
   "image": "bilder/hot-agave.jpg?v=fab6f15c",
@@ -20482,7 +22039,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 230,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "",
@@ -20693,28 +22250,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 230 kcal"
+    "value": "ca. 135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "22g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "16g"
+    "value": "9,4 g"
    },
    {
     "label": "Fett",
-    "value": "8g"
+    "value": "4,7 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "H├╝ttenk├ñsetaler_33810425b94281eebbfbd2e17c90c438.md",
   "fresh": [
    "Frischkaese",
    "Schnittlauch",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 170,
+   "kcal": 230
+  },
   "image": "bilder/huettenkaesetaler.jpg?v=3a0b29e2",
   "tags": [
    "Meal Prep",
@@ -20729,7 +22291,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 780,
+  "kcal": 195,
   "ingredientGroups": [
    {
     "name": "",
@@ -21080,28 +22642,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 780 kcal"
+    "value": "ca. 195 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "48g"
+    "value": "12 g"
    },
    {
     "label": "Protein",
-    "value": "32g"
+    "value": "8 g"
    },
    {
     "label": "Fett",
-    "value": "48g"
+    "value": "12 g"
    }
   ],
-  "nutritionNote": "pro Burger",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Italian_Burger_33810425b942817f9d83e4e2af1316ef.md",
   "fresh": [
    "Blattsalat",
    "Mozzarella",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Burger",
+   "grams": 400,
+   "kcal": 780
+  },
   "image": "bilder/italian-burger.jpg?v=58e8bd4b",
   "tags": [
    "Burger",
@@ -21137,7 +22704,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 35,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
-  "kcal": 490,
+  "kcal": 65,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -21590,22 +23157,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 490 kcal"
+    "value": "ca. 65 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "35g"
+    "value": "4,7 g"
    },
    {
     "label": "Protein",
-    "value": "39g"
+    "value": "5,3 g"
    },
    {
     "label": "Fett",
-    "value": "20g"
+    "value": "2,7 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Kartoffel-Bowl_mit_Sriracha-Dressing.md",
   "fresh": [
    "Feta",
@@ -21614,6 +23181,11 @@ window.RECIPES = [
    "Petersilie",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 740,
+   "kcal": 490
+  },
   "image": "bilder/kartoffel-bowl-mit-sriracha-dressing.jpg?v=071ee6d2",
   "tags": [
    "Bowl & Salat",
@@ -21628,7 +23200,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Foodlovin (foodlovin.de)",
-  "kcal": 360,
+  "kcal": 70,
   "ingredientGroups": [
    {
     "name": "",
@@ -22247,26 +23819,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 360 kcal"
+    "value": "ca. 70 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "45g"
+    "value": "8,7 g"
    },
    {
     "label": "Protein",
-    "value": "16g"
+    "value": "3,1 g"
    },
    {
     "label": "Fett",
-    "value": "9g"
+    "value": "1,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "12g"
+    "value": "2,3 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Kichererbsen-Tajine.md",
   "fresh": [
    "Ingwer",
@@ -22274,6 +23846,11 @@ window.RECIPES = [
    "Tomaten",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 520,
+   "kcal": 360
+  },
   "image": "bilder/kichererbsen-tajine.jpg?v=f5fc0988",
   "tags": [
    "Meal Prep",
@@ -22297,7 +23874,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 25,
   "source": "Foodwerk (foodwerk-blog.de)",
-  "kcal": 314,
+  "kcal": 260,
   "ingredientGroups": [
    {
     "name": "",
@@ -22555,26 +24132,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 314 kcal"
+    "value": "ca. 260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "37g"
+    "value": "31 g"
    },
    {
     "label": "Protein",
-    "value": "14g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "12g"
+    "value": "10 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Käse-Knoblauch-Zupfbrot.md",
   "fresh": [
    "Petersilie"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 120,
+   "kcal": 314
+  },
   "image": "bilder/kaese-knoblauch-zupfbrot.jpg?v=3cbf516d",
   "tags": [
    "Brot & Teig",
@@ -22590,7 +24172,7 @@ window.RECIPES = [
   "servings": 10,
   "time": 15,
   "source": "15 Minuten Rezepte (15minutenrezepte.de)",
-  "kcal": 71,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "",
@@ -22846,28 +24428,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 71 kcal"
+    "value": "ca. 205 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "3g"
+    "value": "8,6 g"
    },
    {
     "label": "Protein",
-    "value": "5g"
+    "value": "14 g"
    },
    {
     "label": "Fett",
-    "value": "3g"
+    "value": "8,6 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Käsewaffeln.md",
   "fresh": [
    "Eier",
    "Frischkaese",
    "Fruehlingszwiebeln"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 35,
+   "kcal": 71
+  },
   "image": "bilder/kaesewaffeln.jpg?v=f490dd13",
   "tags": [
    "Frühstück",
@@ -22881,7 +24468,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Eat this! (eat-this.org)",
-  "kcal": 345,
+  "kcal": 115,
   "ingredientGroups": [
    {
     "name": "Kürbisfüllung",
@@ -23419,32 +25006,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 345 kcal"
+    "value": "ca. 115 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "43g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "13g"
+    "value": "4,4 g"
    },
    {
     "label": "Fett",
-    "value": "8g"
+    "value": "2,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "6g"
+    "value": "2 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Kürbislasagne_mit_Spinat_und_Salbei.md",
   "fresh": [
    "Blattsalat",
    "Pilze",
    "Quark"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 295,
+   "kcal": 345
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -24190,7 +25782,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Niklas",
-  "kcal": 920,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -24516,26 +26108,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 920 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "115g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "21g"
+    "value": "2,4 g"
    },
    {
     "label": "Fett",
-    "value": "42g"
+    "value": "4,7 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "K├╝rbispasta_33810425b94281c8b031f1cfaee8df38.md",
   "fresh": [
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 890,
+   "kcal": 920
+  },
   "image": "bilder/kuerbispasta.jpg?v=af9a532b",
   "tags": [
    "Asiatisch",
@@ -24558,13 +26155,281 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "labneh-mit-honig-und-dukkah",
+  "title": "Labneh mit Honig und Dukkah",
+  "category": "Vorspeise",
+  "servings": 2,
+  "time": 15,
+  "source": "Claude",
+  "kcal": 230,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "300 g",
+       "prefix": "",
+       "qty": 300.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Griechischer Joghurt (10 % Fett)"
+     },
+     {
+      "amount": {
+       "raw": "¼ TL",
+       "prefix": "",
+       "qty": 0.25,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Salz"
+     },
+     {
+      "amount": {
+       "raw": "1 EL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Honig"
+     },
+     {
+      "amount": {
+       "raw": "1–2 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": 2.0,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Dukkah"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 5,
+  "stepGroups": [
+   {
+    "name": "Am Vortag",
+    "items": [
+     {
+      "label": "Joghurt abtropfen",
+      "text": "Joghurt und Salz verrühren. Ein Sieb mit einem sauberen Küchentuch auslegen, über eine Schüssel hängen und den Joghurt hineingeben. Abgedeckt über Nacht im Kühlschrank abtropfen lassen, mindestens 12 Stunden.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 300.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Joghurt"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 0.25,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " verrühren. Ein Sieb mit einem sauberen Küchentuch auslegen, über eine Schüssel hängen und den "
+       },
+       {
+        "type": "item",
+        "value": "Joghurt"
+       },
+       {
+        "type": "text",
+        "value": " hineingeben. Abgedeckt über Nacht im Kühlschrank abtropfen lassen, mindestens "
+       },
+       {
+        "type": "time",
+        "seconds": 43200,
+        "value": "12 Stunden"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Am Essenstag",
+    "items": [
+     {
+      "label": "Anrichten",
+      "text": "Labneh in eine flache Schale geben und mit dem Löffelrücken glatt streichen, dabei eine Mulde ziehen. Olivenöl und Honig hineinträufeln und mit Dukkah bestreuen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Labneh in eine flache Schale geben und mit dem Löffelrücken glatt streichen, dabei eine Mulde ziehen. "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Honig"
+       },
+       {
+        "type": "text",
+        "value": " hineinträufeln und mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": 2.0,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Dukkah"
+       },
+       {
+        "type": "text",
+        "value": " bestreuen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Je länger der Joghurt abtropft, desto fester wird der Labneh. Nach 24 Stunden ist er so fest wie Frischkäse.",
+   "Hält sich abgedeckt im Kühlschrank etwa 4 Tage. Öl, Honig und Dukkah erst zum Servieren daraufgeben.",
+   "Dukkah ist eine Mischung aus Nüssen, Sesam und Gewürzen. Ersatz: gehackte Haselnüsse, Sesam, Kreuzkümmel und Koriandersamen rösten und grob zerstoßen."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 230 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 7 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 7 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 20 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Labneh_mit_Honig_und_Dukkah.md",
+  "fresh": [
+   "Joghurt"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Meal Prep",
+   "Orientalisch",
+   "Schnell"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
+  ]
+ },
+ {
   "id": "leichtes-tiramisu",
   "title": "Leichtes Tiramisu",
   "category": "Dessert",
   "servings": 2,
   "time": 25,
   "source": "Claude",
-  "kcal": 320,
+  "kcal": 90,
   "ingredientGroups": [
    {
     "name": "",
@@ -24905,28 +26770,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 320 kcal"
+    "value": "ca. 90 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 38 g"
+    "value": "ca. 11 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 22 g"
+    "value": "ca. 6,1 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 6 g"
+    "value": "ca. 1,7 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Leichtes_Tiramisu_33810425b94281eaba63d745192fc37c.md",
   "fresh": [
    "Eier",
    "Joghurt",
    "Quark"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 360,
+   "kcal": 320
+  },
   "menus": [
    "Italienischer Abend"
   ],
@@ -25332,7 +27202,7 @@ window.RECIPES = [
     "value": "ca. 9 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Mant─▒_mit_Tomat-Butter-Sauce_und_Avocado-Joghurtsa_3c310425b94281b4883dcb096cba82a9.md",
   "fresh": [
    "Avocado",
@@ -25353,7 +27223,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 41,
   "source": "Maggi (maggi.de)",
-  "kcal": 365,
+  "kcal": 95,
   "ingredientGroups": [
    {
     "name": "",
@@ -25667,31 +27537,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 365 kcal"
+    "value": "ca. 95 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "38g"
+    "value": "10 g"
    },
    {
     "label": "Protein",
-    "value": "14g"
+    "value": "3,7 g"
    },
    {
     "label": "Fett",
-    "value": "17g"
+    "value": "4,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "3g"
+    "value": "0,8 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Mediterrane_Zucchini-Reis-Pfanne.md",
   "fresh": [
    "Feta",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 375,
+   "kcal": 365
+  },
   "image": "bilder/mediterrane-zucchini-reis-pfanne.jpg?v=5cede1c0",
   "tags": [
    "Pfannengericht"
@@ -25704,7 +27579,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft – Creamy Pasta Heaven",
-  "kcal": 590,
+  "kcal": 85,
   "ingredientGroups": [
    {
     "name": "",
@@ -26077,27 +27952,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 590 kcal"
+    "value": "ca. 85 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "68g"
+    "value": "9,9 g"
    },
    {
     "label": "Protein",
-    "value": "22g"
+    "value": "3,2 g"
    },
    {
     "label": "Fett",
-    "value": "24g"
+    "value": "3,5 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Mie-Nudeln_mit_Erdnuss-So├ƒe_33810425b942816799a1f1939cad4e5e.md",
   "fresh": [
    "Ingwer",
    "Paprika"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 690,
+   "kcal": 590
+  },
   "image": "bilder/mie-nudeln-mit-erdnuss-sosse.jpg?v=7fa208bc",
   "tags": [
    "Asiatisch",
@@ -26108,13 +27988,276 @@ window.RECIPES = [
   ]
  },
  {
+  "id": "minztee-mit-datteln",
+  "title": "Minztee mit Datteln",
+  "category": "Dessert",
+  "servings": 2,
+  "time": 10,
+  "source": "Claude",
+  "kcal": 25,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "½ Bund",
+       "prefix": "",
+       "qty": 0.5,
+       "qtyTo": null,
+       "unit": "Bund",
+       "note": ""
+      },
+      "name": "Minze"
+     },
+     {
+      "amount": {
+       "raw": "2 TL",
+       "prefix": "",
+       "qty": 2.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Grüntee"
+     },
+     {
+      "amount": {
+       "raw": "500 ml",
+       "prefix": "",
+       "qty": 500.0,
+       "qtyTo": null,
+       "unit": "ml",
+       "note": ""
+      },
+      "name": "Wasser"
+     },
+     {
+      "amount": {
+       "raw": "nach Geschmack",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Geschmack",
+       "note": ""
+      },
+      "name": "Zucker"
+     },
+     {
+      "amount": {
+       "raw": "6",
+       "prefix": "",
+       "qty": 6.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Datteln"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 5,
+  "stepGroups": [
+   {
+    "name": "Nach dem Essen",
+    "items": [
+     {
+      "label": "Tee ziehen lassen",
+      "text": "Wasser aufkochen und einige Minuten auf etwa 80 °C abkühlen lassen. Grüntee damit übergießen, 2 Minuten ziehen lassen und abgießen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 500.0,
+        "qtyTo": null,
+        "unit": "ml",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Wasser"
+       },
+       {
+        "type": "text",
+        "value": " aufkochen und einige Minuten auf etwa 80 °C abkühlen lassen. "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Grüntee"
+       },
+       {
+        "type": "text",
+        "value": " damit übergießen, "
+       },
+       {
+        "type": "time",
+        "seconds": 120,
+        "value": "2 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " ziehen lassen und abgießen."
+       }
+      ]
+     },
+     {
+      "label": "Minze zugeben",
+      "text": "Minze und Zucker in die Kanne geben und 5 Minuten ziehen lassen.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 0.5,
+        "qtyTo": null,
+        "unit": "Bund",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Minze"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zucker"
+       },
+       {
+        "type": "text",
+        "value": " in die Kanne geben und "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " ziehen lassen."
+       }
+      ]
+     },
+     {
+      "label": "Servieren",
+      "text": "Tee in kleine Gläser füllen und die Datteln dazu reichen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Tee in kleine Gläser füllen und die "
+       },
+       {
+        "type": "amount",
+        "qty": 6.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Datteln"
+       },
+       {
+        "type": "text",
+        "value": " dazu reichen."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Kochendes Wasser macht Grüntee bitter, deshalb kurz abkühlen lassen.",
+   "Ohne Koffein: den Grüntee weglassen und die Minze 8 Minuten ziehen lassen.",
+   "Datteln mit einer Walnuss oder etwas Tahini füllen, wenn es mehr nach Dessert schmecken soll."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 25 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 6 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 0,3 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 0,1 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Minztee_mit_Datteln.md",
+  "fresh": [
+   "Minze"
+  ],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Orientalisch",
+   "Schnell",
+   "Vegan"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+    "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+    "category": "Beilage",
+    "image": ""
+   }
+  ]
+ },
+ {
   "id": "naan-ohne-hefe",
   "title": "Naan ohne Hefe",
   "category": "Backen",
   "servings": 3,
   "time": 25,
   "source": "Kichererb.se (kichererb.se)",
-  "kcal": 170,
+  "kcal": 255,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -26364,26 +28507,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 170 kcal"
+    "value": "ca. 255 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "31g"
+    "value": "46 g"
    },
    {
     "label": "Protein",
-    "value": "5g"
+    "value": "7,5 g"
    },
    {
     "label": "Fett",
-    "value": "1g"
+    "value": "1,5 g"
    }
   ],
-  "nutritionNote": "pro Fladen, ohne Öl zum Bestreichen, geschätzt",
+  "nutritionNote": "pro 100 g, ohne Öl zum Bestreichen, geschätzt",
   "file": "Naan_ohne_Hefe.md",
   "fresh": [
    "Joghurt"
   ],
+  "portion": {
+   "label": "Fladen",
+   "grams": 67,
+   "kcal": 170
+  },
   "image": "bilder/naan-ohne-hefe.jpg?v=ba51461e",
   "tags": [
    "Brot & Teig",
@@ -26432,7 +28580,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Rezeptheft",
-  "kcal": 420,
+  "kcal": 170,
   "ingredientGroups": [
    {
     "name": "",
@@ -26904,27 +29052,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 420 kcal"
+    "value": "ca. 170 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "82g"
+    "value": "33 g"
    },
    {
     "label": "Protein",
-    "value": "12g"
+    "value": "4,8 g"
    },
    {
     "label": "Fett",
-    "value": "4g"
+    "value": "1,6 g"
    }
   ],
-  "nutritionNote": "pro Pizza, ohne Belag",
+  "nutritionNote": "pro 100 g, ohne Belag, geschätzt",
   "file": "Neapolitanische_Pizza_33810425b94281ee96f0cea0318122ed.md",
   "fresh": [
    "Basilikum",
    "Mozzarella"
   ],
+  "portion": {
+   "label": "Pizza",
+   "grams": 248,
+   "kcal": 420
+  },
   "menus": [
    "Italienischer Abend"
   ],
@@ -26968,7 +29121,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Sonntags ist Kaffeezeit (sonntagsistkaffeezeit.de)",
-  "kcal": 840,
+  "kcal": 215,
   "ingredientGroups": [
    {
     "name": "",
@@ -27301,22 +29454,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 840 kcal"
+    "value": "ca. 215 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "76g"
+    "value": "19 g"
    },
    {
     "label": "Protein",
-    "value": "33g"
+    "value": "8,4 g"
    },
    {
     "label": "Fett",
-    "value": "42g"
+    "value": "11 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Ofen-Tortellini.md",
   "fresh": [
    "Mozzarella",
@@ -27324,11 +29477,360 @@ window.RECIPES = [
    "Schnittlauch",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 395,
+   "kcal": 840
+  },
   "image": "bilder/ofen-tortellini.jpg?v=5d33c277",
   "tags": [
    "Italienisch",
    "Ofengericht",
    "Pasta"
+  ]
+ },
+ {
+  "id": "ofenmoehren-mit-kichererbsen-und-aprikosen",
+  "title": "Ofenmöhren mit Kichererbsen und Aprikosen",
+  "category": "Beilage",
+  "servings": 2,
+  "time": 45,
+  "source": "Claude",
+  "kcal": 140,
+  "ingredientGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "amount": {
+       "raw": "3",
+       "prefix": "",
+       "qty": 3.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Möhren (ca. 250 g)"
+     },
+     {
+      "amount": {
+       "raw": "130 g",
+       "prefix": "",
+       "qty": 130.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Kichererbsen (abgetropft)"
+     },
+     {
+      "amount": {
+       "raw": "1½ EL",
+       "prefix": "",
+       "qty": 1.5,
+       "qtyTo": null,
+       "unit": "EL",
+       "note": ""
+      },
+      "name": "Olivenöl"
+     },
+     {
+      "amount": {
+       "raw": "1 TL",
+       "prefix": "",
+       "qty": 1.0,
+       "qtyTo": null,
+       "unit": "TL",
+       "note": ""
+      },
+      "name": "Ras el Hanout"
+     },
+     {
+      "amount": {
+       "raw": "5",
+       "prefix": "",
+       "qty": 5.0,
+       "qtyTo": null,
+       "unit": "",
+       "note": ""
+      },
+      "name": "Aprikosen (getrocknet)"
+     },
+     {
+      "amount": {
+       "raw": "nach Bedarf",
+       "prefix": "",
+       "qty": null,
+       "qtyTo": null,
+       "unit": "nach Bedarf",
+       "note": ""
+      },
+      "name": "Salz"
+     }
+    ]
+   }
+  ],
+  "ingredientNotes": [],
+  "ingredientCount": 6,
+  "stepGroups": [
+   {
+    "name": "",
+    "items": [
+     {
+      "label": "Ofen vorheizen",
+      "text": "Ofen auf 180 °C Umluft vorheizen.",
+      "parts": [
+       {
+        "type": "text",
+        "value": "Ofen auf 180 °C Umluft vorheizen."
+       }
+      ]
+     },
+     {
+      "label": "Vorbereiten",
+      "text": "Möhren in fingerdicke Stifte schneiden. Kichererbsen mit einem Küchentuch gut trocken tupfen. Aprikosen in Streifen schneiden.",
+      "parts": [
+       {
+        "type": "amount",
+        "qty": 3.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " in fingerdicke Stifte schneiden. "
+       },
+       {
+        "type": "amount",
+        "qty": 130.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Kichererbsen"
+       },
+       {
+        "type": "text",
+        "value": " mit einem Küchentuch gut trocken tupfen. "
+       },
+       {
+        "type": "amount",
+        "qty": 5.0,
+        "qtyTo": null,
+        "unit": "",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Aprikosen"
+       },
+       {
+        "type": "text",
+        "value": " in Streifen schneiden."
+       }
+      ]
+     },
+     {
+      "label": "Würzen",
+      "text": "Möhren und Kichererbsen auf einem Blech mit Olivenöl, Ras el Hanout und etwas Salz mischen und verteilen.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Kichererbsen"
+       },
+       {
+        "type": "text",
+        "value": " auf einem Blech mit "
+       },
+       {
+        "type": "amount",
+        "qty": 1.5,
+        "qtyTo": null,
+        "unit": "EL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Olivenöl"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "TL",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Ras el Hanout"
+       },
+       {
+        "type": "text",
+        "value": " und etwas "
+       },
+       {
+        "type": "item",
+        "value": "Salz"
+       },
+       {
+        "type": "text",
+        "value": " mischen und verteilen."
+       }
+      ]
+     },
+     {
+      "label": "Rösten",
+      "text": "25 Minuten im Ofen rösten, bis die Möhren weich sind und die Kichererbsen knusprig werden.",
+      "parts": [
+       {
+        "type": "time",
+        "seconds": 1500,
+        "value": "25 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " im Ofen rösten, bis die "
+       },
+       {
+        "type": "item",
+        "value": "Möhren"
+       },
+       {
+        "type": "text",
+        "value": " weich sind und die "
+       },
+       {
+        "type": "item",
+        "value": "Kichererbsen"
+       },
+       {
+        "type": "text",
+        "value": " knusprig werden."
+       }
+      ]
+     },
+     {
+      "label": "Aprikosen zugeben",
+      "text": "Aprikosen untermischen und alles weitere 5 Minuten im Ofen rösten. In einer Schale anrichten.",
+      "parts": [
+       {
+        "type": "item",
+        "value": "Aprikosen"
+       },
+       {
+        "type": "text",
+        "value": " untermischen und alles weitere "
+       },
+       {
+        "type": "time",
+        "seconds": 300,
+        "value": "5 Minuten"
+       },
+       {
+        "type": "text",
+        "value": " im Ofen rösten. In einer Schale anrichten."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tips": [
+   "Nur trockene Kichererbsen werden knusprig. Nasse dämpfen auf dem Blech.",
+   "Aprikosen erst zum Schluss dazugeben, sie verbrennen schnell.",
+   "Schmeckt auch lauwarm oder am nächsten Tag kalt als Salat."
+  ],
+  "nutrition": [
+   {
+    "label": "Kalorien",
+    "value": "ca. 140 kcal"
+   },
+   {
+    "label": "Kohlenhydrate",
+    "value": "ca. 17 g"
+   },
+   {
+    "label": "Protein",
+    "value": "ca. 4 g"
+   },
+   {
+    "label": "Fett",
+    "value": "ca. 5 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "ca. 5 g"
+   }
+  ],
+  "nutritionNote": "pro 100 g, geschätzt",
+  "file": "Ofenmoehren_mit_Kichererbsen_und_Aprikosen.md",
+  "fresh": [],
+  "menus": [
+   "Mezze-Abend"
+  ],
+  "image": "",
+  "tags": [
+   "Meal Prep",
+   "Ofengericht",
+   "Orientalisch",
+   "Vegan"
+  ],
+  "related": [
+   {
+    "id": "cremiger-linsendip-mit-berbere",
+    "title": "Cremiger Linsendip mit Berbere",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "fladenbrot-mit-zataar",
+    "title": "Fladenbrot mit Zataar",
+    "category": "Backen",
+    "image": ""
+   },
+   {
+    "id": "geroesteter-blumenkohl-mit-tahini-und-granatapfel",
+    "title": "Gerösteter Blumenkohl mit Tahini und Granatapfel",
+    "category": "Beilage",
+    "image": ""
+   },
+   {
+    "id": "halloumi-mit-harissa-honig",
+    "title": "Halloumi mit Harissa-Honig",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "labneh-mit-honig-und-dukkah",
+    "title": "Labneh mit Honig und Dukkah",
+    "category": "Vorspeise",
+    "image": ""
+   },
+   {
+    "id": "minztee-mit-datteln",
+    "title": "Minztee mit Datteln",
+    "category": "Dessert",
+    "image": ""
+   }
   ]
  },
  {
@@ -27678,7 +30180,7 @@ window.RECIPES = [
     "value": "~17 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "One_Pot_Pasta_Asian_Style_3c210425b9428122bb17f0c0c3b6ccfc.md",
   "fresh": [
    "Paprika",
@@ -27702,7 +30204,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 20,
   "source": "Bianca Zapatka (biancazapatka.com)",
-  "kcal": 580,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "",
@@ -28301,31 +30803,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 580 kcal"
+    "value": "ca. 120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "76g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "30g"
+    "value": "6,3 g"
    },
    {
     "label": "Fett",
-    "value": "8g"
+    "value": "1,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "14g"
+    "value": "2,9 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "One-Pot_Taco-Pasta.md",
   "fresh": [
    "Fruehlingszwiebeln",
    "Petersilie"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 475,
+   "kcal": 580
+  },
   "image": "bilder/one-pot-taco-pasta.jpg?v=7470bea9",
   "tags": [
    "Meal Prep",
@@ -28342,7 +30849,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Rezeptheft",
-  "kcal": 560,
+  "kcal": 75,
   "ingredientGroups": [
    {
     "name": "",
@@ -28891,22 +31398,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 560 kcal"
+    "value": "ca. 75 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "62g"
+    "value": "8,3 g"
    },
    {
     "label": "Protein",
-    "value": "22g"
+    "value": "2,9 g"
    },
    {
     "label": "Fett",
-    "value": "24g"
+    "value": "3,2 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Orientalische_Bulgur-Feta-Pfanne_33810425b94281379f64df6db3da3af8.md",
   "fresh": [
    "Feta",
@@ -28917,6 +31424,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 750,
+   "kcal": 560
+  },
   "image": "bilder/orientalische-bulgur-feta-pfanne.jpg?v=9632e3cf",
   "tags": [
    "Meal Prep",
@@ -29609,7 +32121,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft",
-  "kcal": 540,
+  "kcal": 85,
   "ingredientGroups": [
    {
     "name": "",
@@ -29922,28 +32434,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 540 kcal"
+    "value": "ca. 85 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "72g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "22g"
+    "value": "3,4 g"
    },
    {
     "label": "Fett",
-    "value": "16g"
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Orzo_Risotto_33810425b94281bba9cbc07bef2524df.md",
   "fresh": [
    "Mozzarella",
    "Schnittlauch",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 650,
+   "kcal": 540
+  },
   "image": "bilder/orzo-risotto.jpg?v=aa99326f",
   "tags": [
    "Italienisch",
@@ -29959,7 +32476,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 45,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 395,
+  "kcal": 75,
   "ingredientGroups": [
    {
     "name": "",
@@ -30575,31 +33092,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 395 kcal"
+    "value": "ca. 75 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "57g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "17g"
+    "value": "3,2 g"
    },
    {
     "label": "Fett",
-    "value": "8g"
+    "value": "1,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "11g"
+    "value": "2,1 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Paprika-Kartoffel-Topf_mit_Linsen.md",
   "fresh": [
    "Paprika",
    "Petersilie"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 535,
+   "kcal": 395
+  },
   "image": "bilder/paprika-kartoffel-topf-mit-linsen.jpg?v=0d1a8635",
   "tags": [
    "Meal Prep",
@@ -30817,7 +33339,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 50,
   "source": "Inspiriert von @chateau.briand (Instagram)",
-  "kcal": 450,
+  "kcal": 100,
   "ingredientGroups": [
    {
     "name": "Für die Kartoffeln",
@@ -31268,26 +33790,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 450 kcal"
+    "value": "ca. 100 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "68 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "8 g"
+    "value": "1,7 g"
    },
    {
     "label": "Fett",
-    "value": "15 g"
+    "value": "3,3 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Patatas_Bravas_mit_rauchiger_Bravas-Sauce_3c410425b942810ca814c7c51c9b80bb.md",
   "fresh": [
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 460,
+   "kcal": 450
+  },
   "image": "bilder/patatas-bravas-mit-rauchiger-bravas-sauce.jpg?v=abf48f2b",
   "tags": [
    "Ofengericht",
@@ -31302,7 +33829,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 10,
   "source": "Rezeptheft",
-  "kcal": 180,
+  "kcal": 515,
   "ingredientGroups": [
    {
     "name": "",
@@ -31436,27 +33963,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 180 kcal"
+    "value": "ca. 515 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "4g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "5g"
+    "value": "14 g"
    },
    {
     "label": "Fett",
-    "value": "16g"
+    "value": "46 g"
    }
   ],
-  "nutritionNote": "pro Portion, 2 EL",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Pistazien-Pesto_33810425b9428125bb9acedcdadd700c.md",
   "fresh": [
    "Basilikum",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 35,
+   "kcal": 180
+  },
   "image": "bilder/pistazien-pesto.jpg?v=055b3c9b",
   "tags": [
    "Italienisch",
@@ -31478,7 +34010,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 10,
   "source": "Rezeptheft",
-  "kcal": 20,
+  "kcal": 35,
   "ingredientGroups": [
    {
     "name": "",
@@ -31603,26 +34135,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 20 kcal"
+    "value": "ca. 35 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "3g"
+    "value": "5 g"
    },
    {
     "label": "Protein",
-    "value": "1g"
+    "value": "1,7 g"
    },
    {
     "label": "Fett",
-    "value": "1g"
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro Portion, 2 EL",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Pizza-So├ƒe_33810425b942817e8398f04b651084b1.md",
   "fresh": [
    "Basilikum"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 60,
+   "kcal": 20
+  },
   "image": "bilder/pizza-sosse.jpg?v=c0e6358e",
   "tags": [
    "Schnell",
@@ -31644,7 +34181,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 160,
+  "kcal": 180,
   "ingredientGroups": [
    {
     "name": "",
@@ -31762,26 +34299,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 160 kcal"
+    "value": "ca. 180 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "26g"
+    "value": "29 g"
    },
    {
     "label": "Protein",
-    "value": "11g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "1g"
+    "value": "1,1 g"
    }
   ],
-  "nutritionNote": "pro Stange",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Protein-Quarkstangen_33810425b94281c9b324efe0c5020ec7.md",
   "fresh": [
    "Quark"
   ],
+  "portion": {
+   "label": "Stange",
+   "grams": 90,
+   "kcal": 160
+  },
   "image": "bilder/protein-quarkstangen.jpg?v=d1738d8c",
   "tags": [
    "Frühstück",
@@ -32323,7 +34865,7 @@ window.RECIPES = [
     "value": "3 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Pulled_Pork_aus_Austernpilzen_3c410425b9428130835ec56f0d77517e.md",
   "fresh": [
    "Pilze"
@@ -32357,7 +34899,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Rezeptheft",
-  "kcal": 650,
+  "kcal": 230,
   "ingredientGroups": [
    {
     "name": "",
@@ -32555,24 +35097,29 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 650 kcal"
+    "value": "ca. 230 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "72g"
+    "value": "25 g"
    },
    {
     "label": "Protein",
-    "value": "18g"
+    "value": "6,3 g"
    },
    {
     "label": "Fett",
-    "value": "30g"
+    "value": "11 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Quartals-Quesadillas_33810425b94281e99672e01e6892c0ae.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 285,
+   "kcal": 650
+  },
   "image": "bilder/quartals-quesadillas.jpg?v=c4318dcf",
   "tags": [
    "Pfannengericht",
@@ -32586,16 +35133,16 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "Claude",
-  "kcal": 680,
+  "kcal": 260,
   "ingredientGroups": [
    {
     "name": "Füllung",
     "items": [
      {
       "amount": {
-       "raw": "250 g",
+       "raw": "500 g",
        "prefix": "",
-       "qty": 250.0,
+       "qty": 500.0,
        "qtyTo": null,
        "unit": "g",
        "note": ""
@@ -32604,9 +35151,9 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "40 g",
+       "raw": "80 g",
        "prefix": "",
-       "qty": 40.0,
+       "qty": 80.0,
        "qtyTo": null,
        "unit": "g",
        "note": ""
@@ -32615,20 +35162,31 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "1",
+       "raw": "70 g",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 70.0,
+       "qtyTo": null,
+       "unit": "g",
+       "note": ""
+      },
+      "name": "Pistazien, gehackt"
+     },
+     {
+      "amount": {
+       "raw": "2",
+       "prefix": "",
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "",
        "note": ""
       },
-      "name": "Bio-Zitrone (Abrieb)"
+      "name": "Bio-Zitronen (Abrieb)"
      },
      {
       "amount": {
-       "raw": "1 TL",
+       "raw": "2 TL",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "TL",
        "note": ""
@@ -32637,20 +35195,20 @@ window.RECIPES = [
      },
      {
       "amount": {
-       "raw": "1 Prise",
+       "raw": "2 Prisen",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
-       "unit": "Prise",
+       "unit": "Prisen",
        "note": ""
       },
       "name": "Muskatnuss, frisch gerieben"
      },
      {
       "amount": {
-       "raw": "1 TL",
+       "raw": "2 TL",
        "prefix": "",
-       "qty": 1.0,
+       "qty": 2.0,
        "qtyTo": null,
        "unit": "TL",
        "note": ""
@@ -32745,18 +35303,18 @@ window.RECIPES = [
   "ingredientNotes": [
    "💡 Nudelteig: vgl. Eiernudelteig (ca. 200 g Mehl für ~20 Ravioli)"
   ],
-  "ingredientCount": 13,
+  "ingredientCount": 14,
   "stepGroups": [
    {
     "name": "",
     "items": [
      {
       "label": "Füllung vorbereiten",
-      "text": "Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
+      "text": "Ricotta, Parmesan, 70 g gehackte Pistazien, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
       "parts": [
        {
         "type": "amount",
-        "qty": 250.0,
+        "qty": 500.0,
         "qtyTo": null,
         "unit": "g",
         "added": true
@@ -32771,7 +35329,7 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 40.0,
+        "qty": 80.0,
         "qtyTo": null,
         "unit": "g",
         "added": true
@@ -32782,11 +35340,30 @@ window.RECIPES = [
        },
        {
         "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 70.0,
+        "qtyTo": null,
+        "unit": "g",
+        "added": false
+       },
+       {
+        "type": "text",
+        "value": " gehackte "
+       },
+       {
+        "type": "item",
+        "value": "Pistazien"
+       },
+       {
+        "type": "text",
         "value": ", Zitronenabrieb, "
        },
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 2.0,
         "qtyTo": null,
         "unit": "TL",
         "added": true
@@ -32801,7 +35378,7 @@ window.RECIPES = [
        },
        {
         "type": "amount",
-        "qty": 1.0,
+        "qty": 2.0,
         "qtyTo": null,
         "unit": "TL",
         "added": true
@@ -32882,7 +35459,7 @@ window.RECIPES = [
      },
      {
       "label": "Braune Butter",
-      "text": "In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.",
+      "text": "In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche 30 g Pistazien kurz in der braunen Butter schwenken.",
       "parts": [
        {
         "type": "text",
@@ -32909,14 +35486,18 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. "
+        "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche "
        },
        {
         "type": "amount",
         "qty": 30.0,
         "qtyTo": null,
         "unit": "g",
-        "added": true
+        "added": false
+       },
+       {
+        "type": "text",
+        "value": " "
        },
        {
         "type": "item",
@@ -32967,27 +35548,11 @@ window.RECIPES = [
      },
      {
       "label": "Anrichten",
-      "text": "Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.",
+      "text": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem Thymian und optional extra Parmesan garnieren.",
       "parts": [
        {
         "type": "text",
-        "value": "Ravioli auf vorgewärmten Tellern anrichten, braune "
-       },
-       {
-        "type": "item",
-        "value": "Butter"
-       },
-       {
-        "type": "text",
-        "value": " mit "
-       },
-       {
-        "type": "item",
-        "value": "Pistazien"
-       },
-       {
-        "type": "text",
-        "value": " darüber, frischen "
+        "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
        },
        {
         "type": "item",
@@ -33020,22 +35585,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 680 kcal"
+    "value": "ca. 260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 65 g"
+    "value": "ca. 16 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 24 g"
+    "value": "ca. 11 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 35 g"
+    "value": "ca. 16 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, inkl. Teig, gekocht, geschätzt",
   "file": "Ricotta-Ravioli_mit_brauner_Butter__Pistazien___Ho_33910425b94281c6af46cba2ef4c4e39.md",
   "fresh": [
    "Ricotta",
@@ -33051,11 +35616,11 @@ window.RECIPES = [
       "items": [
        {
         "label": "Füllung vorbereiten",
-        "text": "Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
+        "text": "Ricotta, Parmesan, 70 g gehackte Pistazien, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
         "parts": [
          {
           "type": "amount",
-          "qty": 250.0,
+          "qty": 500.0,
           "qtyTo": null,
           "unit": "g",
           "added": true
@@ -33070,7 +35635,7 @@ window.RECIPES = [
          },
          {
           "type": "amount",
-          "qty": 40.0,
+          "qty": 80.0,
           "qtyTo": null,
           "unit": "g",
           "added": true
@@ -33081,11 +35646,30 @@ window.RECIPES = [
          },
          {
           "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 70.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " gehackte "
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
           "value": ", Zitronenabrieb, "
          },
          {
           "type": "amount",
-          "qty": 1.0,
+          "qty": 2.0,
           "qtyTo": null,
           "unit": "TL",
           "added": true
@@ -33100,7 +35684,7 @@ window.RECIPES = [
          },
          {
           "type": "amount",
-          "qty": 1.0,
+          "qty": 2.0,
           "qtyTo": null,
           "unit": "TL",
           "added": true
@@ -33181,7 +35765,7 @@ window.RECIPES = [
        },
        {
         "label": "Braune Butter",
-        "text": "In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.",
+        "text": "In einer Edelstahlpfanne Butter bei Stufe 6–7 schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche 30 g Pistazien kurz in der braunen Butter schwenken.",
         "parts": [
          {
           "type": "text",
@@ -33208,14 +35792,18 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. "
+          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche "
          },
          {
           "type": "amount",
           "qty": 30.0,
           "qtyTo": null,
           "unit": "g",
-          "added": true
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " "
          },
          {
           "type": "item",
@@ -33266,27 +35854,11 @@ window.RECIPES = [
        },
        {
         "label": "Anrichten",
-        "text": "Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.",
+        "text": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem Thymian und optional extra Parmesan garnieren.",
         "parts": [
          {
           "type": "text",
-          "value": "Ravioli auf vorgewärmten Tellern anrichten, braune "
-         },
-         {
-          "type": "item",
-          "value": "Butter"
-         },
-         {
-          "type": "text",
-          "value": " mit "
-         },
-         {
-          "type": "item",
-          "value": "Pistazien"
-         },
-         {
-          "type": "text",
-          "value": " darüber, frischen "
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
          },
          {
           "type": "item",
@@ -33318,11 +35890,11 @@ window.RECIPES = [
       "items": [
        {
         "label": "Füllung vorbereiten",
-        "text": "Ricotta, Parmesan, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
+        "text": "Ricotta, Parmesan, 70 g gehackte Pistazien, Zitronenabrieb, Zitronensaft, Muskat und Thymian in einer Schüssel vermengen. Mit Salz und Pfeffer abschmecken. Die Masse sollte fest genug sein, um nicht zu verlaufen.",
         "parts": [
          {
           "type": "amount",
-          "qty": 250.0,
+          "qty": 500.0,
           "qtyTo": null,
           "unit": "g",
           "added": true
@@ -33337,7 +35909,7 @@ window.RECIPES = [
          },
          {
           "type": "amount",
-          "qty": 40.0,
+          "qty": 80.0,
           "qtyTo": null,
           "unit": "g",
           "added": true
@@ -33348,11 +35920,30 @@ window.RECIPES = [
          },
          {
           "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 70.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " gehackte "
+         },
+         {
+          "type": "item",
+          "value": "Pistazien"
+         },
+         {
+          "type": "text",
           "value": ", Zitronenabrieb, "
          },
          {
           "type": "amount",
-          "qty": 1.0,
+          "qty": 2.0,
           "qtyTo": null,
           "unit": "TL",
           "added": true
@@ -33367,7 +35958,7 @@ window.RECIPES = [
          },
          {
           "type": "amount",
-          "qty": 1.0,
+          "qty": 2.0,
           "qtyTo": null,
           "unit": "TL",
           "added": true
@@ -33463,7 +36054,7 @@ window.RECIPES = [
        },
        {
         "label": "Braune Butter",
-        "text": "In einer Edelstahlpfanne Butter bei mittlerer bis hoher Hitze schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Pistazien kurz in der braunen Butter schwenken.",
+        "text": "In einer Edelstahlpfanne Butter bei mittlerer bis hoher Hitze schmelzen. Weitererhitzen bis die Butter schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche 30 g Pistazien kurz in der braunen Butter schwenken.",
         "parts": [
          {
           "type": "text",
@@ -33490,14 +36081,18 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. "
+          "value": " schäumt und sich goldbraune Flocken am Boden bilden. Sofort vom Herd nehmen. Restliche "
          },
          {
           "type": "amount",
           "qty": 30.0,
           "qtyTo": null,
           "unit": "g",
-          "added": true
+          "added": false
+         },
+         {
+          "type": "text",
+          "value": " "
          },
          {
           "type": "item",
@@ -33548,27 +36143,11 @@ window.RECIPES = [
        },
        {
         "label": "Anrichten",
-        "text": "Ravioli auf vorgewärmten Tellern anrichten, braune Butter mit Pistazien darüber, frischen Thymian und optional extra Parmesan garnieren.",
+        "text": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem Thymian und optional extra Parmesan garnieren.",
         "parts": [
          {
           "type": "text",
-          "value": "Ravioli auf vorgewärmten Tellern anrichten, braune "
-         },
-         {
-          "type": "item",
-          "value": "Butter"
-         },
-         {
-          "type": "text",
-          "value": " mit "
-         },
-         {
-          "type": "item",
-          "value": "Pistazien"
-         },
-         {
-          "type": "text",
-          "value": " darüber, frischen "
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
          },
          {
           "type": "item",
@@ -33615,7 +36194,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 65,
   "source": "Rezeptheft",
-  "kcal": 80,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "",
@@ -33897,27 +36476,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 80 kcal"
+    "value": "ca. 135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "10g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "1g"
+    "value": "1,7 g"
    },
    {
     "label": "Fett",
-    "value": "3g"
+    "value": "5 g"
    }
   ],
-  "nutritionNote": "pro Portion, ca. 2 EL",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Rotweinzwiebeln_33810425b94281eba2d5c0aff6290029.md",
   "fresh": [
    "Rosmarin",
    "Thymian"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 60,
+   "kcal": 80
+  },
   "image": "bilder/rotweinzwiebeln.jpg?v=51266733",
   "tags": [
    "Pfannengericht"
@@ -33944,7 +36528,7 @@ window.RECIPES = [
   "servings": 7,
   "time": 105,
   "source": "Inspiriert von @http://eleni.fit_ (Instagram)",
-  "kcal": 220,
+  "kcal": 260,
   "ingredientGroups": [
    {
     "name": "",
@@ -34315,26 +36899,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 220 kcal"
+    "value": "ca. 260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "37 g"
+    "value": "44 g"
    },
    {
     "label": "Protein",
-    "value": "8 g"
+    "value": "9,4 g"
    },
    {
     "label": "Fett",
-    "value": "5 g"
+    "value": "5,9 g"
    }
   ],
-  "nutritionNote": "pro Brötchen, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Skyr_Schokobr├Âtchen_3c410425b94281e2b650e8a784d1bfde.md",
   "fresh": [
    "Joghurt"
   ],
+  "portion": {
+   "label": "Brötchen",
+   "grams": 85,
+   "kcal": 220
+  },
   "image": "bilder/skyr-schokobroetchen.jpg?v=61649570",
   "tags": [
    "Brot & Teig",
@@ -34349,7 +36938,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
-  "kcal": 580,
+  "kcal": 95,
   "ingredientGroups": [
    {
     "name": "Für den Burger",
@@ -35095,26 +37684,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 580 kcal"
+    "value": "ca. 95 kcal"
    },
    {
     "label": "Eiweiß",
-    "value": "ca. 26 g"
+    "value": "ca. 4,3 g"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 38 g"
+    "value": "ca. 6,3 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 34 g"
+    "value": "ca. 5,7 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 4 g"
+    "value": "ca. 0,7 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Smoky_Halloumi_Burger_33910425b9428154bdf9c23c3d2ab59a.md",
   "fresh": [
    "Blattsalat",
@@ -35125,6 +37714,11 @@ window.RECIPES = [
    "Mango",
    "Weisskohl"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 600,
+   "kcal": 580
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -35970,7 +38564,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 80,
   "source": "Marry Kotter (marrykotter.de)",
-  "kcal": 530,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Salat",
@@ -36622,26 +39216,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 530 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "58g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "13g"
+    "value": "2,5 g"
    },
    {
     "label": "Fett",
-    "value": "27g"
+    "value": "5,3 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "5g"
+    "value": "1 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Sommerlicher_Couscous-Salat.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -36654,6 +39248,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 510,
+   "kcal": 530
+  },
   "image": "bilder/sommerlicher-couscous-salat.jpg?v=73e115b3",
   "tags": [
    "Bowl & Salat",
@@ -36669,7 +39268,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 30,
   "source": "Vegan Heaven (veganheaven.de)",
-  "kcal": 510,
+  "kcal": 100,
   "ingredientGroups": [
    {
     "name": "Füllung",
@@ -37215,26 +39814,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 510 kcal"
+    "value": "ca. 100 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "45g"
+    "value": "8,7 g"
    },
    {
     "label": "Protein",
-    "value": "19g"
+    "value": "3,7 g"
    },
    {
     "label": "Fett",
-    "value": "26g"
+    "value": "5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "10g"
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Sommerrollen_mit_Erdnusssauce.md",
   "fresh": [
    "Avocado",
@@ -37243,6 +39842,11 @@ window.RECIPES = [
    "Mango",
    "Tofu"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 520,
+   "kcal": 510
+  },
   "image": "bilder/sommerrollen-mit-erdnusssauce.jpg?v=ada013f7",
   "tags": [
    "Asiatisch",
@@ -37266,7 +39870,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 195,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "",
@@ -37513,24 +40117,29 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 195 kcal"
+    "value": "ca. 205 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "39g"
+    "value": "41 g"
    },
    {
     "label": "Protein",
-    "value": "6g"
+    "value": "6,2 g"
    },
    {
     "label": "Fett",
-    "value": "1g"
+    "value": "1 g"
    }
   ],
-  "nutritionNote": "pro Brötchen",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Sonntagsbr├Âtchen_33810425b94281efaf91e7b26e7911d3.md",
   "fresh": [],
+  "portion": {
+   "label": "Brötchen",
+   "grams": 96,
+   "kcal": 195
+  },
   "image": "bilder/sonntagsbroetchen.jpg?v=4f386846",
   "tags": [
    "Brot & Teig",
@@ -37547,7 +40156,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Claude",
-  "kcal": 240,
+  "kcal": 90,
   "ingredientGroups": [
    {
     "name": "Für die Wedges",
@@ -37853,32 +40462,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 240 kcal"
+    "value": "ca. 90 kcal"
    },
    {
     "label": "Eiweiß",
-    "value": "ca. 3 g"
+    "value": "ca. 1,1 g"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 32 g"
+    "value": "ca. 12 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 11 g"
+    "value": "ca. 4,1 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 4 g"
+    "value": "ca. 1,5 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "S├╝├ƒkartoffel-Wedges_mit_Limetten-Koriander-Dip_33910425b94281cd8ebef0628dd516e5.md",
   "fresh": [
    "Koriander",
    "Limette",
    "Sahne"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 270,
+   "kcal": 240
+  },
   "image": "bilder/suesskartoffel-wedges-mit-limetten-koriander-dip.jpg?v=8e2770e7",
   "tags": [
    "Ofengericht"
@@ -37923,7 +40537,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 45,
   "source": "EDEKA (edeka.de)",
-  "kcal": 781,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Würzsauce (Tare)",
@@ -38626,27 +41240,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 781 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "99g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "21g"
+    "value": "2,8 g"
    },
    {
     "label": "Fett",
-    "value": "33g"
+    "value": "4,3 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Tantanmen-Ramen_mit_veganem_Hack.md",
   "fresh": [
    "Fruehlingszwiebeln",
    "Ingwer"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 760,
+   "kcal": 781
+  },
   "image": "bilder/tantanmen-ramen-mit-veganem-hack.jpg?v=7c54b354",
   "tags": [
    "Asiatisch",
@@ -38662,7 +41281,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Tämptästic (taemptaestic.de)",
-  "kcal": 850,
+  "kcal": 150,
   "ingredientGroups": [
    {
     "name": "",
@@ -39235,28 +41854,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 850 kcal"
+    "value": "ca. 150 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "98g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "35g"
+    "value": "6,2 g"
    },
    {
     "label": "Fett",
-    "value": "35g"
+    "value": "6,2 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Tempeh_mit_Erdnuss-Karotten_und_Reis.md",
   "fresh": [
    "Fruehlingszwiebeln",
    "Ingwer",
    "Pilze"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 565,
+   "kcal": 850
+  },
   "image": "bilder/tempeh-mit-erdnuss-karotten-und-reis.jpg?v=a2dd8463",
   "tags": [
    "Asiatisch",
@@ -41283,7 +43907,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 150,
   "source": "Tämptästic (taemptaestic.de)",
-  "kcal": 280,
+  "kcal": 245,
   "ingredientGroups": [
    {
     "name": "",
@@ -41727,26 +44351,31 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 280 kcal"
+    "value": "ca. 245 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "11g"
+    "value": "9,6 g"
    },
    {
     "label": "Protein",
-    "value": "19g"
+    "value": "17 g"
    },
    {
     "label": "Fett",
-    "value": "18g"
+    "value": "16 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Tempehspieße_vom_Grill.md",
   "fresh": [
    "Rosmarin"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 115,
+   "kcal": 280
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -42314,7 +44943,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 1019,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Korianderreis",
@@ -42954,22 +45583,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 1019 kcal"
+    "value": "ca. 105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "111g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "29g"
+    "value": "3 g"
    },
    {
     "label": "Fett",
-    "value": "47g"
+    "value": "4,8 g"
    }
   ],
-  "nutritionNote": "pro Portion",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Tikka-Masala-Curry_mit_Blumenkohl_und_Kichererbsen.md",
   "fresh": [
    "Blumenkohl",
@@ -42979,6 +45608,11 @@ window.RECIPES = [
    "Petersilie",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 975,
+   "kcal": 1019
+  },
   "image": "bilder/tikka-masala-curry-mit-blumenkohl-und-kichererbsen.jpg?v=8e8478d3",
   "tags": [
    "Orientalisch",
@@ -44178,7 +46812,7 @@ window.RECIPES = [
     "value": "ca. 3 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Tzatziki-Nudelsalat_3c310425b94281928eb1df6ab08faddb.md",
   "fresh": [
    "Dill",
@@ -44201,7 +46835,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 60,
   "source": "Bianca Zapatka (biancazapatka.com)",
-  "kcal": 925,
+  "kcal": 150,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -44953,22 +47587,22 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 925 kcal"
+    "value": "ca. 150 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "140g"
+    "value": "23 g"
    },
    {
     "label": "Protein",
-    "value": "25g"
+    "value": "4 g"
    },
    {
     "label": "Fett",
-    "value": "19g"
+    "value": "3,1 g"
    }
   ],
-  "nutritionNote": "pro Portion, 2 Gözleme, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Türkische_Gözleme.md",
   "fresh": [
    "Blattsalat",
@@ -44976,6 +47610,11 @@ window.RECIPES = [
    "Paprika",
    "Petersilie"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 620,
+   "kcal": 925
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -46488,7 +49127,7 @@ window.RECIPES = [
     "value": "ca. 3 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Vegane_Chicken_Wings_aus_Blumenkohl_3c310425b94281a8a7e1fda677b0cd78.md",
   "fresh": [
    "Blumenkohl",
@@ -47141,7 +49780,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Eigenes Rezept",
-  "kcal": 1080,
+  "kcal": 255,
   "ingredientGroups": [
    {
     "name": "",
@@ -47452,28 +50091,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 1080 kcal"
+    "value": "ca. 255 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "72 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "28 g"
+    "value": "6,7 g"
    },
    {
     "label": "Fett",
-    "value": "74 g"
+    "value": "18 g"
    }
   ],
-  "nutritionNote": "pro Portion, geschätzt",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Zitronenpasta_mit_Pinienkernen_und_Basilikum.md",
   "fresh": [
    "Basilikum",
    "Sahne",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 420,
+   "kcal": 1080
+  },
   "image": "bilder/zitronenpasta-mit-pinienkernen-basilikum.jpg?v=31bb117f",
   "tags": [
    "Italienisch",
@@ -47880,7 +50524,7 @@ window.RECIPES = [
     "value": "~9 g"
    }
   ],
-  "nutritionNote": "pro 100g",
+  "nutritionNote": "pro 100 g",
   "file": "Zucchini-Parmesan-Pasta_mit_Halloumi_und_Pinienker_3c210425b942817fbdd3cccad50a92e4.md",
   "fresh": [
    "Halloumi",
@@ -47901,7 +50545,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 50,
   "source": "Rezeptheft – von Claudia",
-  "kcal": 210,
+  "kcal": 230,
   "ingredientGroups": [
    {
     "name": "",
@@ -48021,27 +50665,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 210 kcal"
+    "value": "ca. 230 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "34g"
+    "value": "37 g"
    },
    {
     "label": "Protein",
-    "value": "9g"
+    "value": "9,9 g"
    },
    {
     "label": "Fett",
-    "value": "4g"
+    "value": "4,4 g"
    }
   ],
-  "nutritionNote": "pro Scheibe, ca. 12 Scheiben",
+  "nutritionNote": "pro 100 g, geschätzt",
   "file": "Zwiebelbrot_33810425b942810ba824e2935ca28b21.md",
   "fresh": [
    "Eier",
    "Quark"
   ],
+  "portion": {
+   "label": "Scheibe",
+   "grams": 91,
+   "kcal": 210
+  },
   "image": "bilder/zwiebelbrot.jpg?v=68088afe",
   "tags": [
    "Brot & Teig",

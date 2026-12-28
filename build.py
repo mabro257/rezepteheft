@@ -233,6 +233,50 @@ def parse_nutrition(lines):
     return rows
 
 
+# --------------------------------------------------------- Nährwerte pro 100 g
+# Angezeigt und sortiert wird überall pro 100 g. Viele Rezepte nennen ihre Werte
+# aber pro Portion, Scheibe oder Stück. gewichte.json sagt, wie schwer diese
+# Bezugsgröße fertig zubereitet ungefähr ist (Gramm, aus den Zutaten geschätzt).
+# Neue Rezepte geben ihre Nährwerte direkt pro 100 g an und brauchen dort
+# keinen Eintrag.
+WEIGHTS = json.loads((ROOT / "gewichte.json").read_text(encoding="utf-8"))
+PER_100 = re.compile(r"100\s*g\b", re.I)
+
+
+def per_100g(recipe):
+    """Rechnet Nährwerte und kcal auf 100 g um; die alte Angabe bleibt als
+    recipe["portion"] erhalten ('1 Portion, ca. 380 g: 520 kcal')."""
+    note = recipe["nutritionNote"]
+    if not recipe["nutrition"]:
+        return
+    if PER_100.search(note):
+        recipe["nutritionNote"] = re.sub(r"100g", "100 g", note)
+        return
+    grams = WEIGHTS.get(recipe["id"])
+    if not grams:
+        return  # validate() meldet das
+
+    def scale(m):
+        v = float(m.group(1).replace(",", ".")) * 100 / grams
+        unit = m.group(2)
+        if unit == "kcal":
+            v = round(v / 5) * 5
+        num = str(round(v)) if v >= 9.95 or unit == "kcal" else f"{v:.1f}".rstrip("0").rstrip(".")
+        return f"{num.replace('.', ',')} {unit}"
+
+    unit = re.match(r"pro\s+([\wäöüÄÖÜß]+)", note)
+    recipe["portion"] = {"label": unit.group(1) if unit else "Portion",
+                         "grams": grams, "kcal": recipe["kcal"]}
+    for row in recipe["nutrition"]:
+        row["value"] = re.sub(r"(\d+(?:[.,]\d+)?)\s*(kcal|g)\b", scale, row["value"])
+    if recipe["kcal"]:
+        recipe["kcal"] = round(recipe["kcal"] * 100 / grams / 5) * 5
+    # Zusätze wie "inkl. Reis" oder "ohne Belag" gehören weiter dazu.
+    extra = re.search(r"\b(?:inkl\.|ohne)\s[^,]+", note)
+    recipe["nutritionNote"] = ", ".join(
+        ["pro 100 g"] + ([extra.group(0).strip()] if extra else []) + ["geschätzt"])
+
+
 # Mengenangaben ohne Zahl – gewollt, keine Fehler
 NO_QUANTITY = ("nach Bedarf", "nach Geschmack", "nach Belieben", "etwas", "optional", "")
 
@@ -257,6 +301,8 @@ def validate(r):
         w.append("keine Zubereitungsschritte erkannt – nummerierte Liste '1. ...' prüfen")
     if not r["nutrition"]:
         w.append("keine Nährwerte")
+    elif not PER_100.search(r["nutritionNote"]):
+        w.append("Nährwerte nicht pro 100 g – so angeben oder das Gewicht in gewichte.json eintragen")
     for g in r["ingredientGroups"]:
         for it in g["items"]:
             a = it["amount"]
@@ -851,6 +897,7 @@ def parse_file(path):
         "file": path.name,
         "fresh": fresh_ingredients(ingredients),
     }
+    per_100g(recipe)
     if len(variants) > 1:
         recipe["stepVariants"] = variants
     # "Dazu: Traubensaft-Soße, Honig-Thymian-Möhren" – verwandte Rezepte
@@ -935,6 +982,7 @@ def write_recipe_pages(recipes):
             data["image"] = f"{SITE_URL}/{r['image'].split('?')[0]}"
         if r["kcal"]:
             data["nutrition"] = {"@type": "NutritionInformation",
+                                 "servingSize": "100 g",
                                  "calories": f"{r['kcal']} kcal"}
         data = {k: v for k, v in data.items() if v}
 
@@ -943,6 +991,7 @@ def write_recipe_pages(recipes):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{esc_html(r['title'])}</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">

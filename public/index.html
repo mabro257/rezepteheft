@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Rezepte</title>
 <meta name="description" content="Persönliche Rezeptsammlung – suchen, filtern, kochen.">
 <meta name="theme-color" content="#141A15">
@@ -15,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5cb5a14440">
+<link rel="stylesheet" href="assets/style.css?v=165119b63c">
 </head>
 <body>
 
@@ -85,6 +86,7 @@
             <option value="time">Zeit aufsteigend</option>
             <option value="kcal">Kalorien aufsteigend</option>
             <option value="ingredients">Wenigste Zutaten</option>
+            <option value="lange">Lange nicht gekocht</option>
           </select>
         </label>
       </div>
@@ -92,9 +94,13 @@
 
     <section class="drafts" id="drafts" aria-label="Eingereichte Rezepte" hidden></section>
 
+    <p class="search-note" id="searchNote" role="status" hidden></p>
+
     <section class="grid" id="grid" aria-live="polite"></section>
 
     <p class="empty" id="empty" hidden>Kein Rezept passt zu dieser Kombination. Suchbegriff kürzen oder einen Filter lösen.</p>
+    <!-- Beste Teiltreffer, wenn kein Rezept alle Suchwörter enthält -->
+    <section class="grid" id="nearGrid" hidden></section>
   </main>
 
   <!-- Essensplan: eigener Bereich, wird statt der Rezeptliste eingeblendet -->
@@ -107,7 +113,7 @@
       <label class="menu__field">
         <span class="facet__title">Gericht eintragen</span>
         <input type="text" id="menuInput" list="recipeNames" required
-               placeholder="Rezept auswählen oder frei eintippen">
+               placeholder="Rezept oder freier Text">
       </label>
       <datalist id="recipeNames"></datalist>
       <button type="submit" class="ghost-btn">Hinzufügen</button>
@@ -127,7 +133,7 @@
 <div class="timers" id="timers" aria-live="polite" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="data/recipes.js?v=8c360dd7e4"></script>
-<script src="assets/app.js?v=ad38a4c625"></script>
+<script src="data/recipes.js?v=9f54ea0fd6"></script>
+<script src="assets/app.js?v=0660ba2f15"></script>
 </body>
 </html>

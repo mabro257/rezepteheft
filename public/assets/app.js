@@ -16,6 +16,8 @@ function fold(text) {
     .replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
 }
 
+const words = text => fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
 /* Alle Schrittgruppen eines Rezepts – bei Zubereitungsvarianten aus allen
    Varianten, damit die Suche auch Wörter aus der zweiten Fassung findet. */
 const allStepGroups = r => r.stepVariants ? r.stepVariants.flatMap(v => v.stepGroups) : r.stepGroups;
@@ -37,6 +39,9 @@ RECIPES.forEach(r => {
     title: fold(r.title),
     tags: fold([r.category, ...(r.tags || [])].join(" ")),
     ingredients: r.ingredientGroups.flatMap(g => g.items.map(i => i.name)),
+    // Einmal beim Start zerlegt statt bei jedem Tastendruck.
+    titleWords: words(r.title),
+    ingredientWords: r.ingredientGroups.flatMap(g => g.items.flatMap(i => words(i.name))),
     steps: fold(allStepGroups(r).flatMap(g => g.items.map(s => s.label + " " + s.text)).join(" ")),
   };
 });
@@ -70,6 +75,8 @@ const store = {
 const state = {
   q: "",
   terms: [],           // Suchwörter, gefaltet – alle müssen passen
+  not: [],             // ausgeschlossene Zutaten ("ohne Aubergine"), gefaltet
+  typed: {},           // gefaltetes Wort -> so, wie es eingetippt wurde
   cat: null,
   maxTime: 120,
   tags: new Set(),
@@ -101,9 +108,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 /* ---------- Mengen formatieren ---------- */
 const FRACS = [[.125, "⅛"], [.25, "¼"], [.333, "⅓"], [.5, "½"], [.667, "⅔"], [.75, "¾"]];
 
-function fmtQty(v, unit) {
+/* Umgerechnete Mengen auf halbe Einheiten runden: "1⅓ Prisen" oder "0,83
+   Zwiebeln" misst niemand ab. Unter einer halben Einheit bleiben ¼ und ⅛
+   stehen – aus ⅛ TL Chili soll kein halber werden. Ab 10 Stück nur ganze. */
+function roundHalf(v, unit) {
+  if (/^Prise/i.test(unit || "")) return Math.max(.5, Math.round(v * 2) / 2);
+  if (v < .19) return .125;
+  if (v < .375) return .25;
+  return v >= 10 ? Math.round(v) : Math.round(v * 2) / 2;
+}
+
+/* scaled: Menge ist umgerechnet. Unveränderte Mengen stehen so da wie im
+   Rezept (⅓ Würfel Hefe bleibt ⅓). */
+function fmtQty(v, unit, scaled) {
   if (v == null) return "";
   const metric = /^(g|kg|ml|l)$/i.test(unit || "");
+  if (scaled && !metric) v = roundHalf(v, unit);
   if (metric) {
     if (v >= 100) v = Math.round(v / 5) * 5;
     else if (v >= 10) v = Math.round(v);
@@ -116,14 +136,21 @@ function fmtQty(v, unit) {
   return (Math.round(r * 100) / 100).toString().replace(".", ",");
 }
 
+/* Menge oder Bereich ("1–2"); fallen beide Enden nach dem Runden zusammen,
+   steht die Zahl nur einmal da. */
+function qtyText(qty, qtyTo, unit, factor) {
+  const scaled = Math.abs(factor - 1) > .001;
+  const from = fmtQty(qty * factor, unit, scaled);
+  const to = qtyTo != null ? fmtQty(qtyTo * factor, unit, scaled) : from;
+  return from === to ? from : `${from}–${to}`;
+}
+
 function amountText(a, factor) {
   const f = factor || 1;
   const parts = [];
   if (a.prefix) parts.push(esc(a.prefix));
   if (a.qty != null) {
-    let q = fmtQty(a.qty * f, a.unit);
-    if (a.qtyTo != null) q += "–" + fmtQty(a.qtyTo * f, a.unit);
-    parts.push(`<em>${q}</em>`);
+    parts.push(`<em>${qtyText(a.qty, a.qtyTo, a.unit, f)}</em>`);
   }
   if (a.unit) parts.push(esc(a.unit));
   let out = parts.join(" ");
@@ -135,25 +162,6 @@ function amountText(a, factor) {
    'text' bleibt wie es ist, 'amount' wird mit dem Portionsfaktor gerechnet.
    'added' heißt: die Menge stand nicht im Originaltext, sondern kommt aus der
    Zutatenliste – sie braucht deshalb ein Leerzeichen zum folgenden Wort. */
-/* Die Nährwerte beziehen sich je nach Rezept auf eine Portion, 100 g oder ein
-   Stück. Ohne diesen Zusatz stünden auf zwei Karten nebeneinander "150 kcal"
-   und "780 kcal", die nichts miteinander zu tun haben. */
-const KCAL_UNITS = [
-  [/pro portion/i, "Portion"],
-  [/pro 100\s*g/i, "100 g"],
-  [/pro burger/i, "Burger"],
-  [/pro pizza/i, "Pizza"],
-  [/pro br(ö|oe)tchen/i, "Brötchen"],
-  [/pro scheibe/i, "Scheibe"],
-  [/pro stange/i, "Stange"],
-  [/pro st(ü|ue)ck/i, "Stück"],
-];
-
-function kcalUnit(note) {
-  const hit = KCAL_UNITS.find(([re]) => re.test(note || ""));
-  return hit ? hit[1] : "";
-}
-
 function stepText(step, factor) {
   const parts = step.parts || [{ type: "text", value: step.text }];
   return parts.map(p => {
@@ -161,8 +169,7 @@ function stepText(step, factor) {
     if (p.type === "item") return `<span class="step__item">${esc(p.value)}</span>`;
     if (p.type === "time") return `<span class="step__time" role="button" tabindex="0"
       data-seconds="${p.seconds}" title="Timer starten">${esc(p.value)}</span>`;
-    let q = fmtQty(p.qty * factor, p.unit);
-    if (p.qtyTo != null) q += "–" + fmtQty(p.qtyTo * factor, p.unit);
+    const q = qtyText(p.qty, p.qtyTo, p.unit, factor);
     const label = p.unit ? `${q}\u202F${esc(p.unit)}` : q;
     return `<span class="step__amt">${label}</span>${p.added ? " " : ""}`;
   }).join("");
@@ -213,17 +220,16 @@ function alts(term) {
   return group ? [term, ...group.filter(x => x !== term)] : [term];
 }
 
-const words = text => fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const startsWord = (text, t) => words(text).some(w => w.startsWith(t));
+const startsWord = (list, t) => list.some(w => w.startsWith(t));
 
 /* Ein ganzes Wort zählt mehr als ein Wortteil: "kartoffel" soll die
    Kartoffeln der Patatas Bravas vor der Süßkartoffel im Titel finden. */
 function termScore(r, t) {
-  if (startsWord(r.title, t)) return 120;
+  if (startsWord(r.find.titleWords, t)) return 120;
   if (r.find.tags.includes(t)) return 50;
-  if (r.find.ingredients.some(n => startsWord(n, t))) return 60;
+  if (startsWord(r.find.ingredientWords, t)) return 60;
   if (r.find.title.includes(t)) return 30;
-  if (r.find.ingredients.some(n => fold(n).includes(t))) return 20;
+  if (r.find.ingredientWords.some(w => w.includes(t))) return 20;
   if (r.find.steps.includes(t)) return 8;
   return r.search.includes(t) ? 2 : 0;
 }
@@ -235,11 +241,11 @@ function score(r) {
 const termIn = (text, t) => alts(t).some(a => fold(text).includes(a));
 
 /* Wo kommt das Wort vor? Nur für Wörter, die nicht schon im Titel stehen. */
-function hitHint(r) {
+function hitHint(r, missing = []) {
   const ings = [], tags = [], other = [];
   const add = (list, v) => { if (!list.includes(v)) list.push(v); };
   state.terms.forEach(t => {
-    if (termIn(r.title, t)) return;
+    if (missing.includes(t) || termIn(r.title, t)) return;
     const ing = r.find.ingredients.find(n => termIn(n, t));
     const tag = (r.tags || []).find(x => termIn(x, t));
     if (ing) add(ings, mark(ing));
@@ -298,33 +304,70 @@ function correction(term) {
   const max = term.length >= 8 ? 2 : 1;
   let best = null, bestD = max + 1;
   vocab().forEach((original, w) => {
+    // Beim ersten Buchstaben vertippt sich kaum jemand: sonst wird aus "Gäste" "Paste".
+    if (w[0] !== term[0]) return;
     const d = distance(term, w, max);
     if (d < bestD) { best = original; bestD = d; }
   });
   return best;
 }
 
-function renderEmpty(count) {
-  const host = $("#empty");
-  if (!host) return;
-  host.hidden = count > 0;
-  if (count > 0) return;
-  const fixes = state.terms.map(t => ({ t, fix: correction(t) })).filter(x => x.fix);
-  if (!fixes.length) {
-    host.textContent = "Kein Rezept passt zu dieser Kombination. Suchbegriff kürzen oder einen Filter lösen.";
-    return;
+/* ---------- "ohne Aubergine" ----------
+   Schließt Rezepte aus, in deren Zutatenliste das Wort steht. Schritte und
+   Tipps zählen nicht: "schmeckt auch mit Aubergine" ist kein Grund. Verglichen
+   werden Wortanfang und Wortende ("Zwiebel" trifft Frühlingszwiebel), nicht die
+   Wortmitte – sonst träfe "Reis" die Preiselbeeren. */
+const NOT_ALSO = {
+  ei: ["eigelb", "eiweiss"],
+  nuss: ["walnuss", "haselnuss", "mandel", "pistazie", "cashew"],
+  pilz: ["champignon", "krauterseitling"],
+  kase: ["feta", "parmesan", "mozzarella", "halloumi", "cheddar", "burrata", "ricotta", "brie", "gouda"],
+};
+const NOT_EXCEPT = {
+  nuss: /^muskat/, milch: /^(kokos|mandel|soja|hafer|pflanzen)/, butter: /^(erdnuss|mandel)/, erbs: /^kicher/, hefe: /^hefeflocken/,
+};
+const notCache = new Map();
+function notTest(term) {
+  if (!notCache.has(term)) {
+    const stem = term === "eier" ? "ei" : term.length >= 5 ? term.replace(/(en|n|e|s)$/, "") : term;
+    const ends = stem.length <= 3
+      ? new RegExp(`^${stem}(er)?$`)
+      : new RegExp(`^${stem}|${stem}(e|n|en|er|s)?$`);
+    const also = NOT_ALSO[stem] || [], except = NOT_EXCEPT[stem];
+    notCache.set(term, w => (ends.test(w) && !(except && except.test(w))) || also.some(a => w.startsWith(a)));
   }
-  const fixed = state.terms.map(t => fixes.find(x => x.t === t)?.fix || t).join(" ");
-  host.innerHTML = `Nichts gefunden. Meintest du <button type="button" class="empty__fix">${esc(fixed)}</button>?`;
-  host.querySelector("button").onclick = () => {
-    const input = $("#search");
-    input.value = fixed;
-    setQuery(fixed);
-  };
+  return notCache.get(term);
+}
+const contains = (r, term) => r.find.ingredientWords.some(notTest(term));
+
+const FILLERS = new Set(["mit", "und", "oder", "fur", "aus", "vom", "im", "in", "dem", "der", "die", "das"]);
+
+/* Eingabe zerlegen: gesuchte Wörter, ausgeschlossene Zutaten, Füllwörter raus. */
+function parseQuery(raw) {
+  const terms = [], not = [], typed = {}, fillers = [];
+  let excluding = false;
+  raw.split(/[^\p{L}\p{N}-]+/u).filter(Boolean).forEach((word, i, all) => {
+    const t = fold(word).replace(/[^\p{L}\p{N}-]/gu, "");
+    if (!t) return;
+    typed[t] = word[0].toUpperCase() + word.slice(1);
+    if (t === "ohne") { excluding = true; return; }
+    if (excluding) {
+      if (t === "und" || t === "oder") return;
+      not.push(t);
+      // "ohne Pilze und Eier": nur ein "und" führt den Ausschluss fort.
+      excluding = /^(und|oder)$/i.test(all[i + 1] || "");
+      return;
+    }
+    (FILLERS.has(t) ? fillers : terms).push(t);
+  });
+  return { terms: terms.length || not.length ? terms : fillers, not, typed };
 }
 
-function matches(r) {
-  if (state.terms.length && !state.terms.every(t => alts(t).some(a => r.search.includes(a)))) return false;
+const hasTerm = (r, t) => alts(t).some(a => r.search.includes(a));
+
+/* Filter ohne die Suchwörter: Ausschluss, Kategorie, Zeit, Tags. */
+function allowed(r) {
+  if (state.not.some(t => contains(r, t))) return false;
   if (state.cat && r.category !== state.cat) return false;
   // Am Anschlag (120) heißt der Regler "beliebig" – dann zählen auch längere Rezepte.
   if (state.maxTime < 120 && r.time > state.maxTime) return false;
@@ -332,12 +375,71 @@ function matches(r) {
   return true;
 }
 
+const matches = r => state.terms.every(t => hasTerm(r, t)) && allowed(r);
+
+/* Passt kein Rezept zu allen Wörtern, sind die am nächsten dran, denen am
+   wenigsten fehlt. */
+function nearMisses() {
+  if (state.terms.length < 2) return [];
+  const list = RECIPES.filter(allowed)
+    .map(r => ({ r, missing: state.terms.filter(t => !hasTerm(r, t)) }))
+    .filter(x => x.missing.length < state.terms.length);
+  const least = Math.min(...list.map(x => x.missing.length));
+  return list.filter(x => x.missing.length === least)
+    .map(x => ({ ...x, score: score(x.r) }))
+    .sort((a, b) => b.score - a.score || a.r.title.localeCompare(b.r.title, "de"))
+    .slice(0, 6);
+}
+
+function renderEmpty(count) {
+  const host = $("#empty"), grid = $("#nearGrid");
+  if (!host) return;
+  host.hidden = count > 0;
+  if (grid) { grid.hidden = true; grid.innerHTML = ""; }
+  if (count > 0) return;
+  const fixes = state.terms.map(t => ({ t, fix: correction(t) })).filter(x => x.fix);
+  // Ein Tippfehler ist kein fehlendes Wort: erst die Korrektur anbieten.
+  const near = grid && !fixes.length ? nearMisses() : [];
+  const fixed = [
+    ...state.terms.map(t => fixes.find(x => x.t === t)?.fix || state.typed[t] || t),
+    ...state.not.map(t => "ohne " + (state.typed[t] || t)),
+  ].join(" ");
+  host.innerHTML =
+    (fixes.length ? `Nichts gefunden. Meintest du <button type="button" class="empty__fix">${esc(fixed)}</button>?`
+      : near.length ? "Kein Rezept enthält alles."
+      : "Kein Rezept passt zu dieser Kombination. Suchbegriff kürzen oder einen Filter lösen.") +
+    (near.length ? " Am nächsten dran:" : "");
+  const fix = host.querySelector("button");
+  if (fix) fix.onclick = () => {
+    $("#search").value = fixed;
+    setQuery(fixed);
+  };
+  if (near.length) {
+    near.forEach(x => grid.append(card(x.r, x.missing)));
+    grid.hidden = false;
+  }
+}
+
+/* Sagt, was "ohne …" bewirkt hat – oder dass das Wort in keiner Zutatenliste
+   steht. Sonst sähe "ohne Gluten" nach einem geprüften Ergebnis aus. */
+function renderSearchNote() {
+  set("#searchNote", n => {
+    n.hidden = !state.not.length;
+    n.textContent = state.not.map(t => {
+      const hidden = RECIPES.filter(r => contains(r, t)).length, name = state.typed[t] || t;
+      return hidden ? `Ohne ${name}: ${hidden} ${hidden === 1 ? "Rezept" : "Rezepte"} ausgeblendet.`
+        : `„${name}“ steht in keiner Zutatenliste, danach kann die Suche nicht filtern.`;
+    }).join(" ");
+  });
+}
+
 function sorted(list) {
   const by = {
     title: (a, b) => a.title.localeCompare(b.title, "de"),
     time: (a, b) => a.time - b.time || a.title.localeCompare(b.title, "de"),
     kcal: (a, b) => (a.kcal ?? 1e9) - (b.kcal ?? 1e9),
-    ingredients: (a, b) => a.ingredientCount - b.ingredientCount
+    ingredients: (a, b) => a.ingredientCount - b.ingredientCount,
+    lange: (a, b) => cookedRank(a) - cookedRank(b) || a.title.localeCompare(b.title, "de"),
   };
   const base = by[state.sort] || by.title;
   if (!state.terms.length) return [...list].sort(base);
@@ -378,26 +480,28 @@ function renderFacets() {
   });
 }
 
-function card(r) {
+function card(r, missing = []) {
   const c = el("article", "card");
   c.style.setProperty("--accent", accent(r.category));
   c.tabIndex = 0;
   c.setAttribute("role", "button");
+  const hint = state.terms.length ? hitHint(r, missing) : "";
   c.innerHTML = `
     ${r.image ? `<figure class="card__figure"><img src="${esc(r.image)}" alt="" loading="lazy" decoding="async"></figure>` : ""}
     <div class="card__top">
       <span class="card__cat">${esc(r.category)}</span>
    </div>
     <h3 class="card__title">${mark(r.title)}${onMenu(r.id) ? ` <span class="card__onmenu">geplant</span>` : ""}</h3>
-    ${state.terms.length && hitHint(r) ? `<p class="card__hit">${hitHint(r)}</p>` : ""}
+    ${hint ? `<p class="card__hit">${hint}</p>` : ""}
+    ${missing.length ? `<p class="card__missing">es fehlt: ${missing.map(t => esc(state.typed[t] || t)).join(", ")}</p>` : ""}
     ${(r.tags || []).length ? `<p class="card__tags">${r.tags.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
     <p class="card__spec">
       <span>${r.time} min</span><span class="card__sep">/</span>
       <span>${r.servings} Port.</span><span class="card__sep">/</span>
       <span>${r.ingredientCount} Zutaten</span>
-      ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal${
-        kcalUnit(r.nutritionNote) ? `<span class="card__per">/${esc(kcalUnit(r.nutritionNote))}</span>` : ""}</span>` : ""}
-    </p>`;
+      ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal<span class="card__per">/100 g</span></span>` : ""}
+    </p>
+    ${state.sort === "lange" && lastCooked(r.id) ? `<p class="card__cooked">zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}`;
   c.onclick = () => openRecipe(r.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRecipe(r.id); } };
   return c;
@@ -469,6 +573,7 @@ function render() {
   set("#timeOut", n => { n.textContent = state.maxTime >= 120 ? "beliebig" : `${state.maxTime} min`; });
   renderActiveFilters(list.length);
   renderEmpty(hits);
+  renderSearchNote();
   renderDrafts(shownDrafts);
 }
 
@@ -491,6 +596,43 @@ const saveMenu = () => store.set(MENU_KEY, menu);
 const menuOpen = () => menu.filter(e => !e.cooked);
 const menuDone = () => menu.filter(e => e.cooked).sort((a, b) => (b.cookedAt || 0) - (a.cookedAt || 0));
 const onMenu = id => menu.some(e => !e.cooked && e.recipe === id);
+const recipeOf = e => RECIPES.find(r => r.id === e.recipe);
+/* Portionen eines Eintrags; ohne eigene Angabe die des Rezepts. */
+const entryServings = e => e.servings || recipeOf(e)?.servings || 1;
+
+/* Wann ein Rezept zuletzt gekocht wurde. Eigener Speicher statt Archiv: Dort
+   verschwindet ein Eintrag mit "Nochmal kochen" oder beim Entfernen. */
+const COOKED_KEY = "gekocht.v1";
+let cookedLog = store.get(COOKED_KEY, null);
+if (!cookedLog || typeof cookedLog !== "object") {
+  cookedLog = {};
+  menu.forEach(e => { if (e.cooked && e.recipe) cookedLog[e.recipe] = Math.max(cookedLog[e.recipe] || 0, e.cookedAt || 0); });
+  store.set(COOKED_KEY, cookedLog);
+}
+const lastCooked = id => cookedLog[id] || 0;
+function setLastCooked(id, at) {
+  if (!id) return;
+  if (at) cookedLog[id] = at; else delete cookedLog[id];
+  store.set(COOKED_KEY, cookedLog);
+}
+const DAY = 864e5;
+const daysAgo = at => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / DAY);
+function fmtAgo(at) {
+  const d = daysAgo(at);
+  if (d <= 0) return "heute";
+  if (d === 1) return "gestern";
+  if (d < 14) return `vor ${d} Tagen`;
+  if (d < 61) return `vor ${Math.round(d / 7)} Wochen`;
+  if (d < 365) return `vor ${Math.round(d / 30.4)} Monaten`;
+  return "vor über einem Jahr";
+}
+/* "Lange nicht gekocht": was vor mindestens zwei Wochen dran war (Ältestes
+   zuerst), dann nie Gekochtes, zuletzt gerade erst Gekochtes. */
+function cookedRank(r) {
+  const at = lastCooked(r.id);
+  if (!at) return 1e15;
+  return daysAgo(at) >= 14 ? at : 2e15 + at;
+}
 /* Offener Eintrag eines Rezepts in genau einem Zusammenhang: in einem Menü
    (Name) oder einzeln (ohne Menü). Steht ein Rezept in zwei Menüs, wird es
    für jedes Menü getrennt geplant – es gilt nur dort als geplant, wo es
@@ -501,7 +643,7 @@ const inMenu = (id, menuName) => !!planEntry(id, menuName);
 // Knopf im Rezept: steht es nur über ein Menü im Plan, heißt er "Einzeln einplanen".
 const planLabel = r => inMenu(r.id, null) ? "Im Essensplan ✓" : onMenu(r.id) ? "Einzeln einplanen" : "Einplanen";
 
-function menuAdd(title, recipeId, menuName) {
+function menuAdd(title, recipeId, menuName, servings) {
   title = String(title || "").trim();
   if (!title) return false;
   /* Dasselbe Rezept nicht zweimal im selben Zusammenhang führen; in einem
@@ -516,6 +658,7 @@ function menuAdd(title, recipeId, menuName) {
     cookedAt: null,
   };
   if (menuName) entry.menu = menuName;
+  if (recipeId && servings) entry.servings = servings;
   menu.push(entry);
   saveMenu();
   return entry;
@@ -717,10 +860,18 @@ function renderMenuSuggest() {
 function mealRow(e, archived) {
   const label = e.menu ? `<span class="meal__menu">${esc(e.menu)}</span>` : "";
   const name = e.recipe
-    ? `<button class="meal__title meal__title--link" data-open="${esc(e.recipe)}">${label}${esc(e.title)}</button>`
+    ? `<button class="meal__title meal__title--link" data-open="${esc(e.recipe)}" data-entry="${e.id}">${label}${esc(e.title)}</button>`
     : `<span class="meal__title">${label}${esc(e.title)}</span>`;
+  const n = entryServings(e);
+  const portions = e.recipe && !archived ? `
+      <div class="stepper meal__servings" role="group" aria-label="Portionen">
+        <button data-less="${e.id}" aria-label="Weniger Portionen" ${n <= 1 ? "disabled" : ""}>−</button>
+        <span>${n} Port.</span>
+        <button data-more="${e.id}" aria-label="Mehr Portionen" ${n >= 24 ? "disabled" : ""}>+</button>
+      </div>` : "";
   const checks = archived ? `
-      <button class="ghost-btn" data-again="${e.id}">Nochmal kochen</button>` : `
+      ${e.cookedAt ? `<span class="meal__ago">${fmtAgo(e.cookedAt)}</span>` : ""}
+      <button class="ghost-btn" data-again="${e.id}">Nochmal kochen</button>` : `${portions}
       <label class="check"><input type="checkbox" data-bought="${e.id}"${e.bought ? " checked" : ""}><span>eingekauft</span></label>
       <label class="check"><input type="checkbox" data-cooked="${e.id}"><span>gekocht</span></label>`;
   return `<li class="meal${archived ? " meal--done" : ""}${e.bought && !archived ? " meal--bought" : ""}">
@@ -731,6 +882,66 @@ function mealRow(e, archived) {
   </li>`;
 }
 
+/* Alles auf einmal einkaufen: die offenen, noch nicht eingekauften Rezepte
+   mit ihren Portionen. Die Liste stellt /einkauf/… zusammen (Netlify-Funktion),
+   Bring! holt sie dort ab wie ein einzelnes Rezept. Einträge ohne Rezept haben
+   keine Zutaten. */
+const toBuy = () => menuOpen().filter(e => !e.bought && e.recipe && recipeOf(e));
+
+function shopLink(list) {
+  const page = new URL("einkauf/" + list.map(e => `${e.recipe}_${entryServings(e)}`).join("~"),
+    location.href.split(/[?#]/)[0]).href;
+  return "https://api.getbring.com/rest/bringrecipes/deeplink?" + new URLSearchParams({
+    url: page, source: "web", baseQuantity: "1", requestedQuantity: "1",
+  });
+}
+
+function shopBox() {
+  const list = toBuy();
+  if (!list.length) return "";
+  const rest = menuOpen().length - list.length;
+  return `<div class="menu__shop">
+    <a class="ghost-btn bring" href="${esc(shopLink(list))}" target="_blank" rel="noopener">${
+      list.length === 1 ? "Zutaten in Bring! öffnen" : `Zutaten für ${list.length} Gerichte in Bring! öffnen`}</a>
+    ${rest ? `<p class="menu__shopnote">Ohne schon Eingekauftes und Einträge ohne Rezept.</p>` : ""}
+  </div>`;
+}
+
+/* Direkt nach "gekocht": Rückgängig und der Weg zum Vorschlag, solange man
+   noch weiß, was nicht gepasst hat. Nur Fehler und Verbesserungen – kein
+   "gerne wieder", das wäre nur Rauschen in den Vorschlägen. */
+let justCooked = null;   // { id, before } – Eintrag und vorheriger Zeitpunkt
+
+function cookedBox() {
+  const e = justCooked && menu.find(x => x.id === justCooked.id && x.cooked);
+  if (!e) return "";
+  return `<div class="cooked" role="status">
+    <p><strong>${esc(e.title)}</strong> ist gekocht.${e.recipe && recipeOf(e) ? " Stimmte etwas nicht oder geht etwas besser?" : ""}</p>
+    <div class="cooked__btns">
+      ${e.recipe && recipeOf(e) ? `<button type="button" class="ghost-btn" data-improve="${esc(e.recipe)}">Verbesserung melden</button>` : ""}
+      <button type="button" class="ghost-btn" data-uncook="${e.id}">Rückgängig</button>
+      <button type="button" class="meal__x" data-cookedok aria-label="Hinweis schließen">${ICON_CLOSE}</button>
+    </div>
+  </div>`;
+}
+
+function markCooked(id) {
+  const e = menu.find(x => x.id === id);
+  if (!e) return;
+  const now = Date.now();
+  justCooked = { id, before: lastCooked(e.recipe) };
+  setLastCooked(e.recipe, now);
+  menuPatch(id, { cooked: true, cookedAt: now });
+}
+
+function openFeedback(id) {
+  justCooked = null;
+  openRecipe(id);
+  const sheet = $("#sheet");
+  sheet.querySelector('[data-act="feedback-open"]')?.click();
+  sheet.querySelector("#feedback")?.scrollIntoView({ block: "start" });
+}
+
 function renderMenu() {
   const openHost = $("#menuOpen"), doneHost = $("#menuArchive");
   const n = menuOpen().length;
@@ -739,10 +950,10 @@ function renderMenu() {
   if (!openHost || !doneHost) return;
 
   const list = menuOpen();
-  openHost.innerHTML = list.length
+  openHost.innerHTML = cookedBox() + (list.length
     ? `<h2 class="block__title">Geplant <span class="menu__n">${list.length}</span></h2>
-       <ul class="meals">${list.map(e => mealRow(e, false)).join("")}</ul>`
-    : `<p class="menu__empty">Noch nichts geplant. Oben ein Rezept auswählen oder frei eintippen – der Plan bleibt auf diesem Gerät.</p>`;
+       <ul class="meals">${list.map(e => mealRow(e, false)).join("")}</ul>${shopBox()}`
+    : `<p class="menu__empty">Noch nichts geplant. Oben ein Rezept auswählen oder frei eintippen – der Plan bleibt auf diesem Gerät.</p>`);
 
   renderMenuSuggest();
   renderMenuPresets();
@@ -759,13 +970,33 @@ function renderMenu() {
   /* "gekocht" ist der Abschluss: der Eintrag wandert ins Archiv, statt in der
      Liste als abgehakt stehen zu bleiben. */
   host.querySelectorAll("[data-cooked]").forEach(b =>
-    b.onchange = () => menuPatch(b.dataset.cooked, { cooked: true, cookedAt: Date.now() }));
+    b.onchange = () => markCooked(b.dataset.cooked));
+  host.querySelectorAll("[data-uncook]").forEach(b => b.onclick = () => {
+    const e = menu.find(x => x.id === b.dataset.uncook);
+    setLastCooked(e?.recipe, justCooked?.before);
+    justCooked = null;
+    menuPatch(b.dataset.uncook, { cooked: false, cookedAt: null });
+  });
+  host.querySelectorAll("[data-improve]").forEach(b =>
+    b.onclick = () => openFeedback(b.dataset.improve));
+  host.querySelectorAll("[data-cookedok]").forEach(b =>
+    b.onclick = () => { justCooked = null; renderMenu(); });
+  // Portionen je Eintrag; der Fokus bleibt auf dem Knopf, obwohl neu gezeichnet wird.
+  [["less", -1], ["more", 1]].forEach(([k, step]) => host.querySelectorAll(`[data-${k}]`).forEach(b =>
+    b.onclick = () => {
+      const id = b.dataset[k], e = menu.find(x => x.id === id);
+      menuPatch(id, { servings: Math.min(24, Math.max(1, entryServings(e) + step)) });
+      host.querySelector(`[data-${k}="${id}"]`)?.focus();
+    }));
   host.querySelectorAll("[data-again]").forEach(b =>
     b.onclick = () => menuPatch(b.dataset.again, { cooked: false, cookedAt: null, bought: false }));
   host.querySelectorAll("[data-del]").forEach(b =>
     b.onclick = () => menuRemove(b.dataset.del));
   host.querySelectorAll("[data-open]").forEach(b =>
-    b.onclick = () => openRecipe(b.dataset.open));
+    b.onclick = () => {
+      const e = menu.find(x => x.id === b.dataset.entry);
+      openRecipe(b.dataset.open, e && !e.cooked ? entryServings(e) : 0);
+    });
 }
 
 /* =========================================================================
@@ -1421,7 +1652,8 @@ function saveProgress() {
   });
 }
 
-function openRecipe(id) {
+/* servings: Portionen aus dem Essensplan, sonst die zuletzt eingestellten. */
+function openRecipe(id, servings) {
   const r = RECIPES.find(x => x.id === id);
   if (!r) return;
   saveProgress();
@@ -1431,7 +1663,7 @@ function openRecipe(id) {
   state.open = id;
   state.panel = null;
   state.variant = saved ? saved.variant || 0 : 0;
-  state.servings = saved ? saved.servings : (r.servings || 1);
+  state.servings = servings || (saved ? saved.servings : (r.servings || 1));
   state.checkedIng = saved ? new Set(saved.checkedIng) : new Set();
   state.checkedStep = saved ? new Set(saved.checkedStep) : new Set();
   state.cook = saved ? saved.cook : false;
@@ -1499,6 +1731,7 @@ function renderSheet() {
              Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
+        ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
         ${MENUS.filter(m => (r.menus || []).includes(m.name)).map(m => {
           const n = menuPlannedCount(m), all = n === m.recipes.length;
           return `
@@ -1593,6 +1826,7 @@ function renderSheet() {
               ${r.nutritionNote ? `<caption>${esc(r.nutritionNote)}</caption>` : ""}
               <tbody>${r.nutrition.map(n => `<tr><td>${esc(n.label)}</td><td>${esc(n.value)}</td></tr>`).join("")}</tbody>
             </table>
+            ${r.portion ? `<p class="nutri__portion">1 ${esc(r.portion.label)} wiegt ca. ${r.portion.grams} g und hat ca. ${r.portion.kcal} kcal.</p>` : ""}
           </div>` : ""}
 
           ${r.source ? `<p class="sheet__source"><span class="spec__k">Quelle</span> ${esc(r.source)}</p>` : ""}
@@ -1600,7 +1834,7 @@ function renderSheet() {
           <section class="feedback" id="feedback">
             <button class="ghost-btn" data-act="feedback-open">Änderung vorschlagen</button>
             <form class="feedback__form" id="feedbackForm" hidden>
-              <p class="feedback__intro">Was stimmt nicht oder fehlt? Geht direkt an Marcel.</p>
+              <p class="feedback__intro">Fehler gefunden oder eine Idee, wie es besser wird? Geht direkt an Marcel.</p>
               <label class="feedback__field">
                 <span>Worum geht es?</span>
                 <select name="art">
@@ -1698,7 +1932,7 @@ function renderSheet() {
        bleiben unberührt. */
     if (a === "menu") {
       const open = planEntry(r.id, null);
-      open ? menuRemove(open.id) : menuAdd(r.title, r.id);
+      open ? menuRemove(open.id) : menuAdd(r.title, r.id, null, state.servings);
       renderMenu();
       b.setAttribute("aria-pressed", String(inMenu(r.id, null)));
       b.textContent = planLabel(r);
@@ -1809,7 +2043,7 @@ function openMenuCook(name) {
   state.menuCook = saved || {
     name,
     dishes: planned.length ? planned : m.recipes.map(r => r.id),
-    persons: main.servings || 4,
+    persons: planEntry(main.id, m.name)?.servings || main.servings || 4,
     // Vorbereiten am Vortag, wenn ein Gang das ohnehin als Standard vorsieht.
     ahead: m.recipes.some(r => VORTAG.test(r.stepVariants?.[0]?.name || "")),
     checked: new Set(), ing: new Set(), cook: false,
@@ -1832,19 +2066,21 @@ function menuCookPlan(c, m) {
   };
   const order = [...dishes].sort((a, b) =>
     (WAITS.has(b.category) - WAITS.has(a.category)) || (b.time || 0) - (a.time || 0));
-  const before = [], day = [];
+  const before = [], day = [], after = [];
   order.forEach(r => {
     const gs = groupsOf(r);
     const days = gs.map(g => /^Tag (\d+)/i.exec(g.name || "")).filter(Boolean).map(x => +x[1]);
     const last = days.length ? Math.max(...days) : 0;
     gs.forEach((g, gi) => {
+      // Tee, Kaffee …: kommt erst nach dem Essen und bleibt aus dem Zeitplan heraus.
+      if (/^Nach dem Essen/i.test(g.name || "")) { after.push({ r, g, gi, ahead: 0 }); return; }
       const t = /^Tag (\d+)/i.exec(g.name || "");
       const ahead = VORTAG.test(g.name || "") ? 1 : t ? last - +t[1] : 0;
       (ahead > 0 ? before : day).push({ r, g, gi, ahead });
     });
   });
   before.sort((a, b) => b.ahead - a.ahead);
-  return { dishes, before, day };
+  return { dishes, before, day, after };
 }
 
 /* ---------- Verschachteln am Essenstag ----------
@@ -1910,6 +2146,11 @@ function scheduleDay(day) {
   const sum = list => list.reduce((n, st) => n + st.t.active + st.t.wait, 0);
   const D = [...byDish.values()].map(d => ({ ...d, i: 0, waiting: false, cold: WAITS.has(d.r.category), len: sum(d.steps) }));
   const longest = Math.max(0, ...D.map(d => d.len));
+  /* Kurze Gerichte, die sofort auf den Tisch müssen (gebratener Halloumi),
+     kommen ganz zum Schluss und am Stück – sonst werden sie kalt, während ein
+     anderer Gang dazwischenfunkt. */
+  D.forEach(d => { d.last = d.len <= 25 && /sofort servieren/i.test(d.steps[d.steps.length - 1]?.s.text || ""); });
+  const held = (d, left) => d.last && left.some(o => !o.last);
   D.forEach(d => { d.readyAt = d.cold ? 0 : Math.max(0, longest - d.len - 5); });
 
   /* Es gibt einen Backofen. Gänge mit ähnlicher Temperatur (±20 °C) teilen
@@ -1932,8 +2173,8 @@ function scheduleDay(day) {
   for (let guard = 0; guard < 500; guard++) {
     const left = D.filter(d => d.i < d.steps.length);
     if (!left.length) break;
-    const ready = left.filter(d => (d.readyAt <= t || (d.waiting && d.steps[d.i].t.parallel)) && !ovenFreeAt(d));
-    if (!ready.length) { t = Math.min(...left.map(d => Math.max(d.readyAt, ovenFreeAt(d)))); continue; }
+    const ready = left.filter(d => !held(d, left) && (d.readyAt <= t || (d.waiting && d.steps[d.i].t.parallel)) && !ovenFreeAt(d));
+    if (!ready.length) { t = Math.min(...left.filter(d => !held(d, left)).map(d => Math.max(d.readyAt, ovenFreeAt(d)))); continue; }
     const resumed = ready.filter(d => d.waiting && d.readyAt <= t).sort((a, b) => a.readyAt - b.readyAt)[0];
     const pick = resumed || (cur && ready.includes(cur) ? cur
       : ready.sort((a, b) => (b.cold - a.cold) || sum(b.steps.slice(b.i)) - sum(a.steps.slice(a.i)))[0]);
@@ -1991,9 +2232,9 @@ function renderMenuCook() {
   sheet.hidden = false;
   sheet.classList.toggle("cook", c.cook);
   sheet.style.setProperty("--accent", "var(--ink)");
-  const { dishes, before, day } = menuCookPlan(c, m);
+  const { dishes, before, day, after } = menuCookPlan(c, m);
   const factor = r => r.servings ? c.persons / r.servings : 1;
-  const total = before.concat(day).reduce((n, x) => n + x.g.items.length, 0);
+  const total = before.concat(day, after).reduce((n, x) => n + x.g.items.length, 0);
   const done = [...c.checked].filter(k => dishes.some(r => k.startsWith(r.id + "|"))).length;
   const canAhead = m.recipes.some(r => (r.stepVariants || []).some(v => VORTAG.test(v.name)));
 
@@ -2133,6 +2374,7 @@ function renderMenuCook() {
             <h2 class="block__title">Ablauf</h2>
             ${phase("Vorbereiten", before)}
             ${dayPhase(before.length ? "Am Essenstag" : "Kochen", day)}
+            ${phase("Nach dem Essen", after)}
           </div>
           ${dishes.length > 1 ? `
           <div class="block">
@@ -2413,7 +2655,7 @@ function releaseWakeLock() { try { wakeLock?.release(); } catch {} wakeLock = nu
 let searchTimer;
 const setQuery = raw => {
   state.q = fold(raw.trim());
-  state.terms = state.q.split(/\s+/).filter(Boolean);
+  Object.assign(state, parseQuery(raw));
   render();
 };
 $("#search").addEventListener("input", e => {
@@ -2496,6 +2738,27 @@ function openFromHash() {
   return false;
 }
 
+/* Teilen-Ziel auf Android (share_target im Manifest): Ein Link aus Chrome oder
+   Instagram landet als ?title=&text=&url= hier. Viele Apps schreiben den Link
+   in "text" statt "url". Mit gemerktem Zugangscode wird das Rezept sofort
+   geholt, sonst fragt die App erst nach dem Code. */
+function takeShared() {
+  const p = new URLSearchParams(location.search);
+  if (!["title", "text", "url"].some(k => p.has(k))) return false;
+  history.replaceState({}, "", location.pathname);
+  const text = p.get("text") || "";
+  const url = ((p.get("url") || "").match(/https?:\/\/[^\s<>"]+/) || text.match(/https?:\/\/[^\s<>"]+/) || [""])[0];
+  const rest = text.replace(url, "").trim();
+  if (!url && !rest) return false;
+  formDraft = url
+    // Längerer Begleittext ist meist das Rezept selbst (Instagram).
+    ? { step: "link", url, ...(rest.length > 80 ? { text: rest } : {}) }
+    : { step: "text", text: rest, title: (p.get("title") || "").slice(0, 120) };
+  openForm();
+  if (url && newStep === "link") $("#newRecipeForm").requestSubmit();
+  return true;
+}
+
 window.addEventListener("popstate", () => {
   if (openFromHash()) return;
   if (state.open || state.panel || state.menuCook) closeRecipe(true);
@@ -2508,7 +2771,7 @@ window.addEventListener("popstate", () => {
    auseinander. Deshalb beim Aufruf alle Eingaben ausdrücklich auf Standard
    setzen, damit garantiert kein Filter aktiv ist. */
 function resetFilters() {
-  state.q = ""; state.terms = []; state.cat = null; state.maxTime = 120; state.sort = "title";
+  state.q = ""; state.terms = []; state.not = []; state.typed = {}; state.cat = null; state.maxTime = 120; state.sort = "title";
   state.tags.clear();
   set("#search", n => { n.value = ""; });
   set("#timeRange", n => { n.value = 120; });
@@ -2524,6 +2787,6 @@ set("#recipeNames", n => {
 render();
 renderMenu();
 setView(location.hash === "#/plan" ? "plan" : "list", true);
-openFromHash();
+if (!takeShared()) openFromHash();
 
 })();
