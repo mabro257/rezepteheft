@@ -3,4 +3,4 @@
    Zugriffsregeln (supabase/schema.sql). Hier niemals einen geheimen Schlüssel
    ("sb_secret_…" oder "service_role") eintragen.
    Solange url leer ist, gibt es in der App keine Anmeldung. */
-window.KONTO = { url: "", key: "" };
+window.KONTO = { url: "https://qipxisdlccnzphpjwrji.supabase.co", key: "sb_publishable_mPLwG95s_sjkY00kfW6Idg_GfnfuVxI" };
