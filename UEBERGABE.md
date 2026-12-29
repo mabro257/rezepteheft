@@ -334,8 +334,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Zutaten je Gericht zugeklappt, „Reihenfolge beim Servieren“ am Ende. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
   für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.
 - Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
-  **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen auf
-  Karten und im Filter); die **Quelle** steht unten unter den Nährwerten.
+  **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen im
+  Filter); die **Quelle** steht unten unter den Nährwerten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
 - **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet.
   Umgerechnete Mengen werden auf halbe Einheiten gerundet (`roundHalf`; unter
@@ -617,8 +617,11 @@ Tinte mit einem Safran-Akzent – die Oberfläche folgt dem:
   in **Newsreader 600/700** (`--serif-display`). Bedienelemente bleiben in
   Bricolage Grotesque (`--display`), Metadaten in IBM Plex Mono.
 - Mobile Kopfzeile in Tinte mit Logo, Browserleiste dunkel (`theme-color`).
-- Karten mit Haarlinie statt farbigem Balken, Kategorie als kleiner Punkt,
-  Tags als kursive Unterzeile („Bowl & Salat · Ofengericht“).
+- Kompakte Karten mit Haarlinie: Bild links, rechts Titel und Angaben.
+  **Ohne Kategorie und Tags** (auf Wunsch entfernt), beides bleibt als Filter.
+  Angemeldet stehen am Ende der Angaben kleine Symbole (`cardMarks`): Sterne für
+  die Bewertung (3 = Sehr gut, bei mehreren Personen der Durchschnitt) und ein
+  Kalender mit Haken, wenn das Gericht vorgeschlagen werden darf.
 - Doppelte Linie über der Liste, „+ Rezept“ als dunkler Hauptknopf.
 - Safran nur für aktive Zustände, „geplant“ und Suchtreffer.
 - **Minuten-Timer:** Zeit als fetter Fließtext, dahinter ein kleines rundes

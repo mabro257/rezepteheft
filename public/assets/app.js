@@ -481,29 +481,40 @@ function renderFacets() {
   });
 }
 
+/* Kleine Symbole am Ende der Angabenzeile, nur mit Anmeldung: Bewertung
+   (bei mehreren Personen der Durchschnitt) und Freigabe für Vorschläge. */
+const AUTO_ICON = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="11.2" rx="2"/><path d="M5 1.5v3M11 1.5v3M5.2 9.4l2 2 3.8-4"/></svg>`;
+function cardMarks(id) {
+  if (!signedIn()) return "";
+  const l = allRatings(id), n = l.length ? Math.round(l.reduce((a, b) => a + b) / l.length) : 0;
+  return (n ? `<span class="card__stars" role="img" aria-label="Bewertung: ${ratingText(id)}" title="${ratingText(id)}">${"★".repeat(n)}${"☆".repeat(3 - n)}</span>` : "") +
+    (plan.auto[id] ? `<span class="card__auto" role="img" aria-label="In automatischen Vorschlägen" title="In automatischen Vorschlägen">${AUTO_ICON}</span>` : "");
+}
+const refreshMarks = () => document.querySelectorAll(".card[data-id]").forEach(c => {
+  c.querySelector(".card__marks").innerHTML = cardMarks(c.dataset.id);
+});
+
 function card(r, missing = []) {
   const c = el("article", "card");
-  c.style.setProperty("--accent", accent(r.category));
+  c.dataset.id = r.id;
   c.tabIndex = 0;
   c.setAttribute("role", "button");
   const hint = state.terms.length ? hitHint(r, missing) : "";
   c.innerHTML = `
     ${r.image ? `<figure class="card__figure"><img src="${esc(r.image)}" alt="" loading="lazy" decoding="async"></figure>` : ""}
-    <div class="card__top">
-      <span class="card__cat">${esc(r.category)}</span>
-   </div>
+    <div class="card__body">
     <h3 class="card__title">${mark(r.title)}${onPlan(r.id) ? ` <span class="card__onmenu">geplant</span>` : ""}</h3>
     ${hint ? `<p class="card__hit">${hint}</p>` : ""}
     ${missing.length ? `<p class="card__missing">es fehlt: ${missing.map(t => esc(state.typed[t] || t)).join(", ")}</p>` : ""}
-    ${(r.tags || []).length ? `<p class="card__tags">${r.tags.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
     <p class="card__spec">
       <span>${r.time} min</span><span class="card__sep">/</span>
       <span>${r.servings} Port.</span><span class="card__sep">/</span>
       <span>${r.ingredientCount} Zutaten</span>
       ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal<span class="card__per">/100 g</span></span>` : ""}
+      <span class="card__marks">${cardMarks(r.id)}</span>
     </p>
     ${state.sort === "lange" && lastCooked(r.id) ? `<p class="card__cooked">zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
-    ${state.sort === "bewertung" && ratingText(r.id) ? `<p class="card__cooked">${ratingText(r.id)}</p>` : ""}`;
+    </div>`;
   c.onclick = () => openRecipe(r.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRecipe(r.id); } };
   return c;
@@ -654,7 +665,7 @@ if (!Array.isArray(plan.menus)) plan.menus = [];
 if (!plan.ratings || typeof plan.ratings !== "object") plan.ratings = {};
 if (!plan.auto || typeof plan.auto !== "object") plan.auto = {};
 const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings, auto: s.auto });
-const savePlan = () => { store.set(PLAN_KEY, plan); queueSync(); };
+const savePlan = () => { store.set(PLAN_KEY, plan); refreshMarks(); queueSync(); };
 const onPlan = id => plan.meals.some(m => m.items.some(i => i.id === id));
 
 /* Wann ein Rezept zuletzt gekocht wurde. Eigener Speicher statt "Zuletzt
@@ -1693,7 +1704,7 @@ function applyState(s) {
 /* { email, session: { access, refresh, until }, household, code, members, base, version } */
 let konto = store.get(KONTO_KEY, null) || {};
 if (konto.base) konto.base = cleanState(konto.base);
-const saveKonto = () => { store.set(KONTO_KEY, konto); showRatingSort(); };
+const saveKonto = () => { store.set(KONTO_KEY, konto); showRatingSort(); refreshMarks(); };
 /* "Beste Bewertung" gibt es nur mit Anmeldung. Entfernt statt versteckt, weil
    Safari versteckte Einträge trotzdem anzeigt. */
 const ratingOption = $('#sort option[value="bewertung"]');
@@ -1991,21 +2002,16 @@ const splitLines = s => String(s || "").split(/\r?\n/)
 
 function draftCard(d) {
   const c = el("article", "card card--draft");
-  c.style.setProperty("--accent", accent(d.category));
   c.tabIndex = 0;
   c.setAttribute("role", "button");
-  c.innerHTML = `
-    <div class="card__top">
-      <span class="card__cat">${esc(d.category)}</span>
-      <span class="card__draft">${d.status === "sent" ? "Entwurf" : "Nicht gesendet"}</span>
-    </div>
-    <h3 class="card__title">${mark(d.title)}</h3>
+  c.innerHTML = `<div class="card__body">
+    <h3 class="card__title">${mark(d.title)} <span class="card__draft">${d.status === "sent" ? "Entwurf" : "Nicht gesendet"}</span></h3>
     <p class="card__spec">
       ${d.time ? `<span>${d.time} min</span><span class="card__sep">/</span>` : ""}
       ${d.servings ? `<span>${d.servings} Port.</span><span class="card__sep">/</span>` : ""}
       <span>${d.ingredients.length ? `${d.ingredients.length} Zutaten`
         : d.photos?.length ? (d.photos.length === 1 ? "als Foto" : `${d.photos.length} Fotos`) : "als Text eingefügt"}</span>
-    </p>`;
+    </p></div>`;
   c.onclick = () => openDraft(d.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDraft(d.id); } };
   return c;
