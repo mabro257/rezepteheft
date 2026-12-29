@@ -160,7 +160,7 @@ Zwei weitere Schutzmaßnahmen im Frontend: Beim Aufruf werden alle Filtereingabe
 
 ## Nährwerte
 
-Alle 49 Rezepte haben Nährwerte. Wo sie in der Quelle fehlten, wurden sie aus den Zutatenmengen geschätzt und sind im Tabellentitel als solche gekennzeichnet ("pro Portion, geschätzt"). Die Bezugsgröße steht immer dabei, weil sie sich zwischen den Rezepten unterscheidet — mal pro Portion, mal pro 100 g, mal pro Stück.
+Alle Nährwerte berechnet `build.py` aus der Zutatenliste, mit den Werten je Zutat aus `naehrwerte.txt`. Angezeigt wird pro 100 g und je Portion. Fehlt eine Zutat in der Tabelle, meldet das der Build und zeigt so lange die Angabe aus der Rezeptdatei.
 
 ## Änderungsvorschläge von Nutzern
 

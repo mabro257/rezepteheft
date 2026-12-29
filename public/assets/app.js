@@ -1412,7 +1412,7 @@ function suggestScore(r, chosen) {
   const rated = allRatings(r.id), at = lastCooked(r.id), days = at ? daysAgo(at) : 0;
   let s = rated.length ? rated.reduce((a, b) => a + b) / rated.length : 2;
   s += !at ? .5 : days < 14 ? -4 : Math.min(1.5, days / 60);
-  if (suggest.light) s += Math.max(-3, Math.min(.5, (600 - kcalGuess(r)) / 100));
+  if (suggest.light) s += Math.max(-3, Math.min(.5, (700 - kcalGuess(r)) / 100));
   chosen.forEach(o => { s -= .8 * (r.tags || []).filter(t => KIND.has(t) && (o.tags || []).includes(t)).length; });
   const fresh = new Set(plan.meals.flatMap(m => m.items).map(recipeOf).concat(chosen).flatMap(o => o?.fresh || []));
   s += Math.min(1, .5 * (r.fresh || []).filter(f => fresh.has(f)).length);

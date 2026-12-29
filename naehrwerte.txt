@@ -1,0 +1,242 @@
+# Nährwerte und Gewichte je Zutat. build.py berechnet daraus alle Nährwerte.
+#
+# Aufbau:  Muster | kcal  Kohlenhydrate  Eiweiß  Fett  Ballaststoffe | Gewichte
+#   Muster     regulärer Ausdruck, gesucht im Namen der Zutat (Groß-/Kleinschreibung
+#              egal). Es zählt die ERSTE passende Zeile – Genaueres steht weiter oben.
+#   Werte      je 100 g, so wie die Zutat im Rezept steht (Nudeln und Reis trocken,
+#              Dosenware abgetropft). Übliche Durchschnittswerte.
+#   Gewichte   Gramm je Einheit, essbarer Anteil. # = Stück, ? = "etwas" oder
+#              "nach Bedarf" JE PORTION. Was fehlt, nimmt den Wert aus der Zeile
+#              "Standard" (EL 15, TL 5, ml 1 ...).
+
+# --- ohne nennenswerte Nährwerte
+^(feines )?(meer|rauch|pommes-)?salz | 0 0 0 0 0 | TL=5 EL=15 ?=0
+^(kaltes |lauwarmes |heißes |kaltes leitungs|kaltes )?(leitungs)?wasser | 0 0 0 0 0 | Glas=200 ?=0
+^gewürzgurkenwasser | 10 2 0 0 0 |
+^gemüsebrüh(e)?pulver | 200 25 10 7 2 | EL=10 TL=4
+^(heiße )?gemüsebrühe | 4 0.5 0.2 0.1 0 |
+^backpulver | 100 25 0 0 0 | TL=4 Päckchen=16
+^vanilleextrakt | 60 13 0 0 0 | TL=4
+^grüntee | 0 0 0 0 0 | TL=2
+^espresso | 2 0.3 0.1 0 0 |
+
+# --- Gewürze und Kräuter
+^basilikum & olivenöl | 600 2 1 66 1 | ?=6
+paprikapulver|^paprika edelsüß | 320 35 14 13 21 | EL=7 TL=2.5 ?=1
+knoblauchpulver | 330 64 17 1 9 | TL=3
+^(getrockneter |italienische kräuter|kräuter der provence|majoran|oregano|rosmarin|thymian.*getrocknet) | 280 40 10 7 38 | EL=4 TL=1.3 ?=0.5
+^(frischer )?thymian|^salbei | 60 7 4 1.5 8 | Zweig=1 Zweige=1 TL=1 ?=0.5
+^(baharat|bbq-gewürz|berbere|cayenne|chili \(|chili$|chiliflocken|chilipulver|cumin|currypulver|gewürze|grillgewürz|harissa-gewürz|koriander \(gemahlen|kreuzkümmel|kurkuma|muskat|pfeffer|schwarzer pfeffer|ras el|zataar|zimt|ingwer \(gemahlen) | 320 40 12 11 22 | EL=7 TL=2.5 Prise=0.3 ?=0.5
+^dukkah | 550 15 18 45 12 | TL=4
+^harissa|^sambal | 90 8 2 5 4 | EL=15 TL=5
+^(frische[rs]? |glatte )?(petersilie|basilikum|koriander|minze|dill|schnittlauch) | 40 4 3.5 0.7 4 | Bund=30 Handvoll=15 Stiele=3 Stielen=3 Stängel=3 EL=4 ?=3
+^kresse | 38 2.5 4 0.7 3.5 | Beet=20
+
+# --- Öle, Butter, Mayonnaise
+^knoblauchöl|^(kokos|raps|sesam|sonnenblumen|pflanzen|erdnuss|oliven)?öl\b | 884 0 0 100 0 | EL=12 TL=4 ml=0.92 ?=4
+chili-?öl | 700 8 2 73 3 | EL=12 TL=4 ?=3
+^butter | 741 0.7 0.7 82 0 | EL=12 TL=4 ?=3
+^fettarme mayonnaise | 280 10 1 26 0 |
+^mayo|^aioli | 700 3 1.2 76 0 | EL=15
+pesto | 480 6 5 48 2 |
+
+# --- Milchprodukte und Eier
+^kokosmilch | 180 3 1.8 18 0.5 | Dose=400
+^(ungesüßte )?mandelmilch | 14 0.3 0.5 1.1 0.3 |
+^ungesüßte pflanzenmilch|^sojadrink | 35 0.5 3.4 1.9 0.6 |
+^milch \(1,5 | 47 4.8 3.4 1.5 0 |
+^milch | 64 4.8 3.3 3.5 0 |
+^kochsahne | 165 4.5 2.8 15 0 |
+^sahne oder crème | 300 3 2.4 31 0 |
+^sahne | 300 3.2 2.4 31 0 |
+^crème fraîche | 292 2.6 2.4 30 0 | ?=30
+^schmand | 240 3.5 2.7 24 0 |
+^saure sahne | 117 3.6 3.1 10 0 |
+^(hüttenkäse|körniger frischkäse) | 98 2.7 12.5 4 0 |
+^frischkäse | 250 3 6 24 0 |
+^ziegen(frisch)?käse | 260 1.5 16 21 0 |
+^veganer quark | 75 2.5 7 3.5 1.5 |
+^magerquark | 67 4 12 0.2 0 |
+^quark | 105 3.5 11 5 0 |
+^skyr | 63 4 11 0.2 0 |
+^sojajoghurt | 50 2 4 2.3 1 |
+^griechischer joghurt \(0 | 57 4 10 0.2 0 |
+^griechischer joghurt|^joghurt \(griechisch | 120 4 6 9.5 0 |
+^(natur)?joghurt | 66 4.7 3.8 3.5 0 |
+^fettreduzierter halloumi | 240 2 25 15 0 | Blöcke=225
+^halloumi | 320 2 22 25 0 | Block=225 Packung=225
+^veganer feta | 250 8 3 23 2 |
+^feta | 265 1.5 16.5 21.5 0 | ?=30
+^burrata | 240 1.5 13 20 0 |
+^büffelmozzarella | 260 1 14 22 0 | Kugeln=125
+^mozzarella | 250 1.5 18.5 19 0 | Kugel=125 Kugeln=125
+^parmesan | 395 0 35 28 0 | ?=10
+^veganer reibekäse | 280 20 1 22 2 | Handvoll=30
+^reibekäse light | 260 1 30 15 0 |
+^(reibekäse|streukäse) | 330 1.5 25 25 0 | ?=40
+^(cheddar|hartkäse) | 405 0.5 25 34 0 |
+^brie | 340 0.5 20 29 0 | ?=40
+^ricotta | 150 3.5 9.5 11 0 |
+^eiweiß | 48 0.7 11 0.2 0 | #=35
+^ei\b.*größe m|^eier.*größe m | 137 1 12.5 9.3 0 | #=52
+^eier.*größe l | 137 1 12.5 9.3 0 | #=58
+^ei(er)?\b | 137 1 12.5 9.3 0 | #=55
+
+# --- Mehl, Teig, Brot
+^kichererbsenmehl | 370 52 21 6 11 |
+^roggenmehl | 325 65 8 1.2 10 |
+^dinkelmehl | 348 69 12 1.5 4 | EL=10
+^(weizen)?mehl | 343 71 10 1 3.5 | EL=10 ?=5
+^hartweizengrie(ß|ss) | 350 70 12 1.2 4 | ?=5
+^speisestärke | 350 86 0.3 0.1 0.5 | EL=10 TL=3
+^(panko|semmelbrösel) | 360 72 11 2.5 4 | EL=7
+^haferflocken | 370 59 13.5 7 10 | EL=8
+^frischhefe|^frische hefe | 105 11 13 1.5 6 | Würfel=42
+^blätterteig | 380 36 5.5 24 1.5 | Rollen=275
+^tarteteig | 410 42 6 24 2 |
+^brötchenteig | 260 46 8 4 2.5 | Dose=400
+^eiernudelteig | 294 46.5 10.5 7 2 |
+^bandnudeln \(frisch | 294 46.5 10.5 7 2 |
+^brioche burger buns | 270 41 9.5 7 2.5 | #=105
+^brioche buns | 320 48 9 10 2.5 | #=80
+^burger-brötchen | 275 48 9 5 3 | #=75
+^ciabatta | 260 50 9 2.5 3 | #=100
+^geröstetes brot | 260 50 9 2.5 3 | ?=0
+^wraps | 310 51 8 7.5 3 | #=62
+^löffelbiskuits | 390 80 8 4 1 | #=8
+^reispapier | 340 82 3 0.5 1 | #=10
+^nachos | 490 60 7 24 5 | ?=20
+maischips | 500 62 6.5 25 4 |
+
+# --- Nudeln, Reis, Getreide (trocken)
+^tortellini | 270 38 11 7.5 3 |
+^tk-mantı | 230 38 9 4.5 2.5 |
+^(ramen|mie)-nudeln | 350 71 11 1.5 3 |
+^lasagneplatten | 355 71 12.5 1.5 3 | #=18
+^(farfalle|fusilli|makkaroni|orzo|tortiglioni|bandnudeln|kurze nudeln) | 355 71 12.5 1.5 3 |
+^uncle bens | 160 30 3.5 2.5 2 | Packung=220
+^risottoreis | 350 78 7 0.6 1.2 |
+\w*reis\b | 350 78 7.5 0.7 1.3 | Tasse=180
+^bulgur | 345 69 11 1.5 10 |
+couscous | 355 71 12.5 1.2 5 |
+^hirse | 355 69 11 4 4 |
+
+# --- Hülsenfrüchte, Tofu, Fleischersatz
+^kichererbsen | 125 17 7 2.2 6 | Dose=240
+^(kidneybohnen|schwarze bohnen|bohnen) | 105 14 7.5 0.6 7 | Dose=240
+^rote linsen | 340 52 25 1.6 11 |
+^berglinsen | 325 48 24 1.5 13 |
+^edamame | 125 5 11.5 5.5 5 | Handvoll=50 Hände=50
+^räuchertofu | 175 1.5 17.5 11 1 | Block=200
+^(natur)?tofu | 130 1.5 14 7.5 1 | Block=200
+^tempeh | 185 5 19 9.5 6 |
+^sonnenblumenhack | 323 12 54 2.2 20 | Packung=76
+^soja-hack | 148 7.6 20 2.8 6.4 |
+^(veggie-)?hack | 200 7 17 11 5 |
+^burger patties | 210 9 17 11.5 4 | #=113
+^vegane hähnchen | 170 5 22 6 5 |
+
+# --- Nüsse, Samen, Kastanien
+^erdnuss(mus|butter) | 620 13 26 51 7 | EL=18
+^tahin | 630 8 21 56 9 | EL=18
+^erdnüsse | 610 12 26 50 8 |
+^cashew | 575 30 18 44 4 |
+^walnu|^walnüsse | 690 7 15 65 6.5 |
+^pistazien | 590 17 21 47 10 | EL=9
+^pinienkerne | 680 8 15 65 5 | EL=9
+^kürbiskerne | 580 6 30 48 6 | ?=5
+^kernemischung | 580 11 23 47 8 |
+^sesam | 600 9 20 52 11 | EL=9 TL=3 ?=3
+^maronen | 170 34 2.5 2 6 |
+
+# --- Süßes
+^agavendicksaft | 300 75 0 0 0 | EL=20 TL=7
+^ahornsirup | 265 66 0 0.1 0 | EL=20 TL=7 ml=1.3
+^honig | 325 81 0.4 0 0 | EL=20 TL=7
+^(brauner |puder|rohr)?zucker\b | 400 100 0 0 0 | EL=12 TL=4 ?=4 Prise=0.5
+^\(zuckerfreie\) zartbitter | 480 30 7 38 14 |
+^dunkle schokolade|^zartbitterschokolade | 560 40 8 40 10 |
+^kakao | 380 14 21 21 30 |
+datteln | 285 65 2 0.4 8 | #=8
+^aprikosen | 245 48 4 0.5 9 | #=7
+^cranberrys | 330 78 0.2 1.2 5 |
+^preiselbeeren | 180 44 0.3 0.3 1.5 | ?=20
+^apfelmark | 48 10.5 0.3 0.2 2 | EL=17
+^traubensaft | 68 16 0.3 0.1 0 |
+
+# --- Soßen, Pasten, Essig, Wein
+^sojasauce | 65 6 8 0 0 | EL=16 TL=6 ml=1.1
+^misopaste | 200 25 12 6 5 | EL=18
+^worcester | 80 19 0.5 0 0 |
+^bbq-sauce | 165 38 0.8 0.4 0.8 | ml=1.15
+^ketchup | 55 11 1.3 0.1 1 | EL=17
+^sriracha | 110 22 2 1 2 | EL=16 TL=5 ?=5
+senf | 100 6 6 5 4 | EL=15 TL=5 TL_gestrichen=5
+^(rote |gelbe )?currypaste | 130 13 3 7 5 | EL=18 TL=6
+^tikka-masala | 170 14 3 11 4 | EL=18
+^ajvar | 90 6 1.3 6 3 | EL=18
+^tomatenmark | 85 14 4.5 0.4 4 | EL=18 TL=6 Tube=200
+^pizzasauce | 35 5 1.3 0.9 1.4 | EL=18
+^hefeflocken | 350 25 48 6 20 | EL=5
+balsamico | 90 17 0.5 0 0 | EL=15
+essig | 20 0.6 0 0 0 | Spritzer=3
+^rotwein \w*|^rotwein$ | 30 2.5 0.1 0 0 |
+^weißwein | 30 2.5 0.1 0 0 |
+
+# --- Obst
+^avocado|^reife avocado | 165 1.8 1.9 16 6.5 | #=150
+zitronenabrieb|bio-zitronen? \(abrieb\) | 47 5 1.5 0.3 10 | #=3 ?=0.5
+^(bio-)?(frischer )?(zitrone|limette)\w*saft|^frischer zitronensaft | 25 3 0.4 0.2 0.1 | Spritzer=3 ?=3
+^(bio-)?zitrone | 28 3.2 0.5 0.3 0.4 | #=45
+^(bio-)?limette | 28 3 0.5 0.2 0.3 | #=30
+^orange | 45 9 0.8 0.2 1 | #=33
+^granatapfel | 75 15 1.2 0.8 3.5 | #=140 EL=12 ?=15
+mango | 62 13 0.7 0.4 1.7 | #=200
+pfirsich | 42 9 0.9 0.2 1.8 | #=130
+^birne | 55 12 0.5 0.2 3 | #=130
+
+# --- Gemüse
+^röstzwiebeln | 580 40 6 44 5 |
+^rotweinzwiebeln | 110 13 0.8 3.5 1.2 | ?=30
+^frühlingszwiebel | 32 4 1.8 0.4 2.2 | #=20 ?=10
+^schalotte | 42 7.5 1.5 0.2 2 | #=30
+^gemüsezwiebel | 33 6.5 1.2 0.2 1.8 | #=220
+^zwiebel \(groß | 36 7 1.2 0.2 1.8 | #=120
+^zwiebel \(klein | 36 7 1.2 0.2 1.8 | #=55
+^(rote )?zwiebel | 36 7 1.2 0.2 1.8 | #=85
+^knoblauch | 140 28 6 0.3 3 | #=4 Zehe=4 Zehen=4
+^getrocknete tomaten | 200 11 4.5 14 6 | Dose=180 #=8
+^(cherry|cocktail|kirsch)tomaten | 21 3.2 1 0.3 1.4 | #=14 Handvoll=80 ?=50
+^geschälte san-marzano | 22 3.5 1.2 0.2 1.2 | Dose=400
+^(passierte|gehackte|stückige|geschälte|dosen)\s?tomaten|^tomaten \((gehackt|stückig) | 24 4 1.3 0.2 1.3 | Dose=400
+^tomate \(groß | 19 2.8 0.9 0.2 1.2 | #=180
+^tomate | 19 2.8 0.9 0.2 1.2 | #=110
+^(gemüse \(z) | 25 4 1.2 0.3 2 | ?=80
+^grüne paprika | 22 3 1.1 0.3 2.2 | #=150
+^(rote )?paprika | 33 5.5 1.1 0.4 2.2 | #=150
+^(rote )?chilischote|^jalapeño | 35 5 1.9 0.4 2 | #=12
+^aubergine | 20 2.6 1.1 0.2 2.8 | #=280
+^zucchini \(klein | 20 2.2 1.6 0.3 1.1 | #=200
+^zucchini | 20 2.2 1.6 0.3 1.1 | #=230
+^gewürzgurken | 20 3.5 0.7 0.2 1 |
+gurke | 13 1.9 0.7 0.1 0.6 | #=380
+^karotten \(klein | 37 6.8 0.8 0.2 3 | #=60
+^(karotte|möhre) | 37 6.8 0.8 0.2 3 | #=90 große=130
+^staudensellerie | 17 2.2 1 0.2 1.6 | Stange=50
+^radieschen | 15 2.1 1 0.1 1.6 | #=10
+^rotkohl | 27 4 1.4 0.2 2.3 | Handvoll=40
+^weißkohl | 26 4.2 1.3 0.2 2.8 | Kopf=1000
+^mini-pak | 14 1.5 1.5 0.2 1.2 | #=130
+^brokkoli | 32 2.7 3.3 0.4 3 |
+blumenkohl | 25 2.8 2.3 0.3 2.6 | #=600
+süßkartoffel | 88 18.5 1.5 0.2 3 | #=250
+^kartoffel | 73 15.5 2 0.1 1.8 | #=75
+kürbis | 55 10 1.6 0.4 2.2 | #=750
+^(erbsen|gefrorene erbsen) | 78 10.5 5.7 0.6 5.2 |
+^maiskölbchen | 27 3 2.2 0.3 2.3 |
+^mais | 85 15 2.8 1.5 2.5 | Dose=285 ?=30
+^champignons | 22 0.8 3.2 0.3 1.6 |
+^austernpilze | 30 3 3 0.4 3 |
+(spinat|^rucola|salat\b) | 22 1.2 2.6 0.4 2 | Packung=100 Handvoll=25 ?=15
+^(frischer )?ingwer | 65 11 1.5 0.8 2.5 | #=12 cm=8 EL=12 ?=3
+^(schwarze )?oliven | 180 2 1.2 18 3 | #=4 ?=20

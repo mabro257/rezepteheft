@@ -233,48 +233,108 @@ def parse_nutrition(lines):
     return rows
 
 
-# --------------------------------------------------------- Nährwerte pro 100 g
-# Angezeigt und sortiert wird überall pro 100 g. Viele Rezepte nennen ihre Werte
-# aber pro Portion, Scheibe oder Stück. gewichte.json sagt, wie schwer diese
-# Bezugsgröße fertig zubereitet ungefähr ist (Gramm, aus den Zutaten geschätzt).
-# Neue Rezepte geben ihre Nährwerte direkt pro 100 g an und brauchen dort
-# keinen Eintrag.
-WEIGHTS = json.loads((ROOT / "gewichte.json").read_text(encoding="utf-8"))
-PER_100 = re.compile(r"100\s*g\b", re.I)
+# ------------------------------------------------- Nährwerte aus den Zutaten
+# Alle Nährwerte werden aus der Zutatenliste berechnet, damit sie zu den Mengen
+# passen und untereinander vergleichbar sind. naehrwerte.txt liefert Werte und
+# Gewichte je Zutat, naehrwerte_rezepte.json, was nicht in der Zutatenliste
+# steht (Kochwasser, Garverlust). Die Tabelle in der Rezeptdatei gilt nur noch,
+# wenn eine Zutat unbekannt ist – validate() meldet das.
+UNIT_GRAMS = {"g": 1, "kg": 1000, "ml": 1, "l": 1000, "EL": 15, "TL": 5, "Prise": 0.3,
+              "Prisen": 0.3, "Spritzer": 3, "Handvoll": 15, "Bund": 30}
+PIECE_UNITS = {"", "Stk.", "Stück", "große", "mittelgroße"}
+OPEN_AMOUNT = {"nach Bedarf", "etwas", "optional", "nach Belieben", "nach Geschmack"}
 
 
-def per_100g(recipe):
-    """Rechnet Nährwerte und kcal auf 100 g um; die alte Angabe bleibt als
-    recipe["portion"] erhalten ('1 Portion, ca. 380 g: 520 kcal')."""
+def load_foods():
+    foods = []
+    for line in (ROOT / "naehrwerte.txt").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        pattern, values, grams = line.rsplit(" |", 2)
+        foods.append((re.compile(pattern.strip(), re.I), [float(v) for v in values.split()],
+                      {k: float(v) for k, v in (g.split("=") for g in grams.split())}))
+    return foods
+
+
+FOODS = load_foods()
+RECIPE_FACTS = json.loads((ROOT / "naehrwerte_rezepte.json").read_text(encoding="utf-8"))
+
+
+def food_of(name):
+    return next((f for f in FOODS if f[0].search(name)), None)
+
+
+def grams_of(item, food, servings):
+    """Gramm einer Zutat im ganzen Rezept oder None, wenn das Gewicht fehlt."""
+    a, grams = item["amount"], food[2]
+    unit = re.sub(r"^gute[rn]?\s+", "", a["unit"])
+    if a["qty"] is None:
+        if unit not in OPEN_AMOUNT:
+            return None
+        if "?" not in grams and food[1][0] > 100:
+            return None
+        return grams.get("?", 0) * servings
+    qty = (a["qty"] + (a["qtyTo"] or a["qty"])) / 2
+    if unit in ("g", "kg"):
+        return qty * UNIT_GRAMS[unit]
+    # "2 mittelgroße (~600 g)" und "Paprika (ca. 400 g)" nennen das Gesamtgewicht.
+    # Bei Dosen zählt das Abtropfgewicht aus der Tabelle.
+    if unit != "Dose":
+        m = re.search(r"\([^)]*?(\d+)(?:\s*[–-]\s*(\d+))?\s*g\b", a["note"] + " " + item["name"])
+        if m:
+            return (int(m.group(1)) + int(m.group(2) or m.group(1))) / 2
+    else:
+        m = re.search(r"\((\d+)\s*g(?:\s+Abtropfgewicht)?\)", a["note"])
+        if m:
+            return qty * int(m.group(1))
+    key = unit.split()[0] if unit else "#"
+    each = grams.get(key, UNIT_GRAMS.get(key))
+    if each is None and (unit in PIECE_UNITS):
+        each = grams.get("#")
+    return None if each is None else qty * each
+
+
+def compute_nutrition(recipe):
+    """Setzt nutrition, kcal (je 100 g) und portion aus den Zutaten."""
+    facts = RECIPE_FACTS.get(recipe["id"], {})
+    servings = recipe["servings"] or 1
+    fixed = facts.get("mengen", {})
+    total, weight, unknown = [0.0] * 5, facts.get("wasser", 0), []
+    items = [(it["name"], it) for g in recipe["ingredientGroups"] for it in g["items"]]
+    items += [(name, None) for name in facts.get("extra", {})]
+    recipe["_grams"] = []
+    for name, item in items:
+        food = food_of(name)
+        grams = (None if not food else facts["extra"][name] if item is None
+                 else fixed[name] if name in fixed else grams_of(item, food, servings))
+        if grams is None:
+            unknown.append(name)
+            continue
+        weight += grams
+        total = [t + v * grams / 100 for t, v in zip(total, food[1])]
+        recipe["_grams"].append((name, grams, food[1][0] * grams / 100))
     note = recipe["nutritionNote"]
-    if not recipe["nutrition"]:
+    if unknown or not weight:
+        recipe["_unknownFood"] = unknown
         return
-    if PER_100.search(note):
-        recipe["nutritionNote"] = re.sub(r"100g", "100 g", note)
-        return
-    grams = WEIGHTS.get(recipe["id"])
-    if not grams:
-        return  # validate() meldet das
+    ready = weight * (1 - facts.get("verlust", 0.1))
+    per = [v * 100 / ready for v in total]
 
-    def scale(m):
-        v = float(m.group(1).replace(",", ".")) * 100 / grams
-        unit = m.group(2)
-        if unit == "kcal":
-            v = round(v / 5) * 5
-        num = str(round(v)) if v >= 9.95 or unit == "kcal" else f"{v:.1f}".rstrip("0").rstrip(".")
-        return f"{num.replace('.', ',')} {unit}"
+    def grams_text(v):
+        text = f"{v:.1f}".replace(".", ",") if v < 9.95 else str(round(v))
+        return text + " g"
 
-    unit = re.match(r"pro\s+([\wäöüÄÖÜß]+)", note)
-    recipe["portion"] = {"label": unit.group(1) if unit else "Portion",
-                         "grams": grams, "kcal": recipe["kcal"]}
-    for row in recipe["nutrition"]:
-        row["value"] = re.sub(r"(\d+(?:[.,]\d+)?)\s*(kcal|g)\b", scale, row["value"])
-    if recipe["kcal"]:
-        recipe["kcal"] = round(recipe["kcal"] * 100 / grams / 5) * 5
-    # Zusätze wie "inkl. Reis" oder "ohne Belag" gehören weiter dazu.
-    extra = re.search(r"\b(?:inkl\.|ohne)\s[^,]+", note)
-    recipe["nutritionNote"] = ", ".join(
-        ["pro 100 g"] + ([extra.group(0).strip()] if extra else []) + ["geschätzt"])
+    recipe["kcal"] = round(per[0] / 5) * 5
+    recipe["nutrition"] = [{"label": "Kalorien", "value": f"{recipe['kcal']} kcal"}] + [
+        {"label": label, "value": grams_text(v)}
+        for label, v in zip(("Kohlenhydrate", "Protein", "Fett", "Ballaststoffe"), per[1:])]
+    recipe["portion"] = {"label": facts.get("einheit", "Portion"),
+                         "grams": round(ready / servings / 5) * 5,
+                         "kcal": round(total[0] / servings / 10) * 10}
+    # Zusätze wie "inkl. Reis" oder "ohne Brot" gehören weiter dazu.
+    extra = re.search(r"\b(?:(?:inkl\.|ohne)\s[^,]+|roh\b)", note)
+    extra = facts.get("zusatz", extra.group(0).strip() if extra else "")
+    recipe["nutritionNote"] = ", ".join(x for x in ("pro 100 g", extra, "aus den Zutaten berechnet") if x)
 
 
 # Mengenangaben ohne Zahl – gewollt, keine Fehler
@@ -299,10 +359,8 @@ def validate(r):
         w.append("keine Zutaten erkannt – Tabellenform '| Menge | Zutat |' prüfen")
     if not r["stepGroups"]:
         w.append("keine Zubereitungsschritte erkannt – nummerierte Liste '1. ...' prüfen")
-    if not r["nutrition"]:
-        w.append("keine Nährwerte")
-    elif not PER_100.search(r["nutritionNote"]):
-        w.append("Nährwerte nicht pro 100 g – so angeben oder das Gewicht in gewichte.json eintragen")
+    for name in r.pop("_unknownFood", []):
+        w.append(f"Nährwerte nicht berechnet: '{name}' oder seine Einheit fehlt in naehrwerte.txt")
     for g in r["ingredientGroups"]:
         for it in g["items"]:
             a = it["amount"]
@@ -897,7 +955,7 @@ def parse_file(path):
         "file": path.name,
         "fresh": fresh_ingredients(ingredients),
     }
-    per_100g(recipe)
+    compute_nutrition(recipe)
     if len(variants) > 1:
         recipe["stepVariants"] = variants
     # "Dazu: Traubensaft-Soße, Honig-Thymian-Möhren" – verwandte Rezepte
@@ -1112,6 +1170,13 @@ def main():
     link_related(recipes)
     extra_warnings = {r["id"]: r.pop("_warnings", []) for r in recipes}
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    unknown = {r["id"]: r.pop("_unknownFood", []) for r in recipes}
+    grams = {r["id"]: r.pop("_grams", []) for r in recipes}
+    if "--naehrwerte" in os.sys.argv:   # Rechenweg je Rezept zum Nachprüfen
+        for r in recipes:
+            print(f"\n{r['title']} ({r['servings']} Portionen): {r.get('portion')}")
+            for name, g, kcal in grams[r["id"]]:
+                print(f"  {g:6.0f} g {kcal:6.0f} kcal  {name}")
     payload = json.dumps(recipes, ensure_ascii=False, indent=1)
     OUT.write_text(
         "// Automatisch erzeugt von build.py – nicht manuell bearbeiten.\n"
@@ -1126,6 +1191,7 @@ def main():
 
     issues = 0
     for r in recipes:
+        r["_unknownFood"] = unknown[r["id"]]
         warnings = validate(r) + extra_warnings.get(r["id"], [])
         flag = "!" if warnings else " "
         print(f"{flag} {r['title'][:38]:40s} {r['category'][:12]:13s} "

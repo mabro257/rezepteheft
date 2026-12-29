@@ -7,7 +7,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Instagram Rezept",
-  "kcal": 135,
+  "kcal": 95,
   "ingredientGroups": [
    {
     "name": "Für die Bowl",
@@ -478,22 +478,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 135 kcal"
-   },
-   {
-    "label": "Protein",
-    "value": "12 g"
+    "value": "95 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "14 g"
+    "value": "11 g"
+   },
+   {
+    "label": "Protein",
+    "value": "8,4 g"
    },
    {
     "label": "Fett",
-    "value": "2,6 g"
+    "value": "1,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Big_Mac_Bowl__High_Protein__3c410425b94281418097c6f81900ebeb.md",
   "fresh": [
    "Quark",
@@ -501,8 +505,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 380,
-   "kcal": 520
+   "grams": 280,
+   "kcal": 270
   },
   "image": "bilder/big-mac-bowl.jpg?v=0556f676",
   "tags": [
@@ -518,7 +522,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 75,
   "source": "Rezeptheft",
-  "kcal": 185,
+  "kcal": 235,
   "ingredientGroups": [
    {
     "name": "",
@@ -693,28 +697,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 185 kcal"
+    "value": "235 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "30 g"
+    "value": "38 g"
    },
    {
     "label": "Protein",
-    "value": "6,7 g"
+    "value": "8,6 g"
    },
    {
     "label": "Fett",
-    "value": "4,2 g"
+    "value": "4,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Blitzbrot_33810425b94281aeae3cd73c59f3d72b.md",
   "fresh": [],
   "portion": {
-   "label": "Scheibe",
-   "grams": 120,
-   "kcal": 220
+   "label": "Portion",
+   "grams": 180,
+   "kcal": 420
   },
   "image": "bilder/blitzbrot.jpg?v=fbf097c7",
   "tags": [
@@ -739,7 +747,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "",
-  "kcal": 150,
+  "kcal": 165,
   "ingredientGroups": [
    {
     "name": "",
@@ -1371,28 +1379,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "~150 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "~6 g"
-   },
-   {
-    "label": "Fett",
-    "value": "~11 g"
+    "value": "165 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "~6 g"
+    "value": "9,6 g"
+   },
+   {
+    "label": "Protein",
+    "value": "6,8 g"
+   },
+   {
+    "label": "Fett",
+    "value": "11 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Blumenkohl_aus_dem_Ofen_in_Tomate-Mozzarella_├╝berb_3c210425b9428122bf93dece3c15139b.md",
   "fresh": [
    "Basilikum",
    "Blumenkohl",
    "Mozzarella"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 510,
+   "kcal": 850
+  },
   "image": "bilder/blumenkohl-aus-dem-ofen-in-tomate-mozzarella-ueberbacken.jpg?v=0c7c9671",
   "tags": [
    "Italienisch",
@@ -1406,7 +1423,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 105,
+  "kcal": 115,
   "ingredientGroups": [
    {
     "name": "Curry",
@@ -2024,26 +2041,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "115 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "2,5 g"
+    "value": "2,7 g"
    },
    {
     "label": "Fett",
-    "value": "4,8 g"
+    "value": "5,3 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,7 g"
+    "value": "1,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, inkl. Reis, geschätzt",
+  "nutritionNote": "pro 100 g, inkl. Reis, aus den Zutaten berechnet",
   "file": "Blumenkohl-Curry.md",
   "fresh": [
    "Blumenkohl",
@@ -2051,8 +2068,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 600,
-   "kcal": 635
+   "grams": 555,
+   "kcal": 640
   },
   "image": "bilder/blumenkohl-curry.jpg?v=cdcbb5ae",
   "tags": [
@@ -2866,7 +2883,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 125 kcal"
+    "value": "125 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -2874,18 +2891,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "2,9 g"
+    "value": "3,4 g"
    },
    {
     "label": "Fett",
-    "value": "7,3 g"
+    "value": "6,9 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "3,1 g"
+    "value": "3,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Blumenkohl-Curry_vom_Blech.md",
   "fresh": [
    "Blattsalat",
@@ -2899,7 +2916,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 520,
-   "kcal": 650
+   "kcal": 660
   },
   "image": "bilder/blumenkohl-curry-vom-blech.jpg?v=f98a9bdb",
   "tags": [
@@ -2922,7 +2939,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Plantiful Heart (plantifulheart.com)",
-  "kcal": 235,
+  "kcal": 230,
   "ingredientGroups": [
    {
     "name": "",
@@ -3288,7 +3305,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 235 kcal"
+    "value": "230 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -3296,20 +3313,24 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "7,2 g"
+    "value": "7,6 g"
    },
    {
     "label": "Fett",
-    "value": "13 g"
+    "value": "11 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "6,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Bohnen-Frikadellen.md",
   "fresh": [],
   "portion": {
    "label": "Portion",
-   "grams": 250,
-   "kcal": 590
+   "grams": 235,
+   "kcal": 550
   },
   "image": "bilder/bohnen-frikadellen.jpg?v=2d5c92fc",
   "tags": [
@@ -3327,7 +3348,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 60,
   "source": "Rezeptheft",
-  "kcal": 265,
+  "kcal": 295,
   "ingredientGroups": [
    {
     "name": "",
@@ -3668,7 +3689,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 265 kcal"
+    "value": "295 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -3676,14 +3697,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "8,2 g"
+    "value": "10 g"
    },
    {
     "label": "Fett",
-    "value": "6,4 g"
+    "value": "8,2 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Brioche_Burger_Buns_33810425b94281be8058c38fd309c5e5.md",
   "fresh": [
    "Eier",
@@ -3691,8 +3716,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Brötchen",
-   "grams": 110,
-   "kcal": 290
+   "grams": 115,
+   "kcal": 340
   },
   "image": "bilder/brioche-burger-buns.jpg?v=4e46f866",
   "tags": [
@@ -3741,7 +3766,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 75,
   "source": "Oats and Crumbs (oatsandcrumbs.com)",
-  "kcal": 95,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -4264,26 +4289,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 95 kcal"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "9,7 g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "4,1 g"
+    "value": "5,1 g"
    },
    {
     "label": "Fett",
-    "value": "3,8 g"
+    "value": "4,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "2,1 g"
+    "value": "2,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Bulgur-Spinat-Auflauf_mit_Kichererbsen_und_Feta.md",
   "fresh": [
    "Eier",
@@ -4296,7 +4321,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 340,
-   "kcal": 320
+   "kcal": 360
   },
   "image": "bilder/bulgur-spinat-auflauf-mit-kichererbsen-und-feta.jpg?v=d716e00a",
   "tags": [
@@ -4311,7 +4336,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 120,
+  "kcal": 180,
   "ingredientGroups": [
    {
     "name": "",
@@ -4686,22 +4711,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "180 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,9 g"
+    "value": "8,7 g"
    },
    {
     "label": "Protein",
-    "value": "5,2 g"
+    "value": "7,4 g"
    },
    {
     "label": "Fett",
-    "value": "7,1 g"
+    "value": "12 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Buntes_Ofengem├╝se_mit_Halloumi_33810425b94281579fa1df1b98761c53.md",
   "fresh": [
    "Avocado",
@@ -4711,8 +4740,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 425,
-   "kcal": 520
+   "grams": 405,
+   "kcal": 720
   },
   "image": "bilder/buntes-ofengemuese-mit-halloumi.jpg?v=7e7d4646",
   "tags": [
@@ -4727,7 +4756,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
-  "kcal": 215,
+  "kcal": 190,
   "ingredientGroups": [
    {
     "name": "",
@@ -5067,22 +5096,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 215 kcal"
+    "value": "190 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,6 g"
+    "value": "9,1 g"
    },
    {
     "label": "Protein",
-    "value": "5,9 g"
+    "value": "6,5 g"
    },
    {
     "label": "Fett",
-    "value": "16 g"
+    "value": "14 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Burrata_mit_gegrilltem_Pfirsich_3c110425b94281fd8fe0c8daf2f202db.md",
   "fresh": [
    "Basilikum",
@@ -5091,8 +5124,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 290,
-   "kcal": 620
+   "grams": 280,
+   "kcal": 530
   },
   "image": "bilder/burrata-mit-gegrilltem-pfirsich.jpg?v=20f54c7f",
   "tags": [
@@ -5116,7 +5149,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "EDEKA (edeka.de)",
-  "kcal": 305,
+  "kcal": 335,
   "ingredientGroups": [
    {
     "name": "Boden",
@@ -5454,22 +5487,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 305 kcal"
+    "value": "335 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "19 g"
+    "value": "21 g"
    },
    {
     "label": "Protein",
-    "value": "12 g"
+    "value": "10 g"
    },
    {
     "label": "Fett",
-    "value": "20 g"
+    "value": "23 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Champignon-Käse-Flammkuchen.md",
   "fresh": [
    "Eier",
@@ -5478,8 +5515,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 225,
-   "kcal": 685
+   "grams": 220,
+   "kcal": 730
   },
   "image": "bilder/champignon-kaese-flammkuchen.jpg?v=fe6305d0",
   "tags": [
@@ -5494,7 +5531,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 50,
   "source": "Knusperstübchen (knusperstuebchen.net)",
-  "kcal": 130,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "Chili",
@@ -6283,26 +6320,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 130 kcal"
+    "value": "135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "16 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "4,4 g"
+    "value": "4,6 g"
    },
    {
     "label": "Fett",
-    "value": "5,2 g"
+    "value": "4,8 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,9 g"
+    "value": "2,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Chili-Reispfanne_aus_dem_Ofen.md",
   "fresh": [
    "Paprika",
@@ -6312,8 +6349,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 540,
-   "kcal": 710
+   "grams": 550,
+   "kcal": 730
   },
   "image": "bilder/chili-reispfanne-aus-dem-ofen.jpg?v=7cc8f61d",
   "tags": [
@@ -6329,7 +6366,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Carlo",
-  "kcal": 145,
+  "kcal": 225,
   "ingredientGroups": [
    {
     "name": "Mojo Verde",
@@ -6718,22 +6755,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 145 kcal"
+    "value": "225 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "18 g"
    },
    {
     "label": "Protein",
-    "value": "5,2 g"
+    "value": "7,0 g"
    },
    {
     "label": "Fett",
-    "value": "7,6 g"
+    "value": "13 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "4,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Ciabatta-Sandwich_mit_Mojo_Verde_33810425b942816f922ddf7ea8072767.md",
   "fresh": [
    "Avocado",
@@ -6745,8 +6786,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 500,
-   "kcal": 720
+   "grams": 510,
+   "kcal": 1140
   },
   "stepVariants": [
    {
@@ -7046,7 +7087,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 25,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
-  "kcal": 90,
+  "kcal": 115,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -7444,22 +7485,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 90 kcal"
+    "value": "115 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,4 g"
+    "value": "8,0 g"
    },
    {
     "label": "Protein",
-    "value": "6,9 g"
+    "value": "7,5 g"
    },
    {
     "label": "Fett",
-    "value": "4 g"
+    "value": "5,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Couscous-Bowl_mit_Fetacreme.md",
   "fresh": [
    "Feta",
@@ -7471,8 +7516,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 550,
-   "kcal": 500
+   "grams": 540,
+   "kcal": 630
   },
   "image": "bilder/couscous-bowl-mit-fetacreme.jpg?v=060dffe9",
   "tags": [
@@ -7489,7 +7534,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Claude",
-  "kcal": 115,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "",
@@ -7811,30 +7856,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 115 kcal"
+    "value": "120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 14 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 6 g"
+    "value": "6,6 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 3 g"
+    "value": "3,5 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 4 g"
+    "value": "3,1 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Cremiger_Linsendip_mit_Berbere.md",
   "fresh": [
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 205,
+   "kcal": 250
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -7891,7 +7941,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Instagram Reel",
-  "kcal": 75,
+  "kcal": 160,
   "ingredientGroups": [
    {
     "name": "Knuspriger Reis",
@@ -8433,22 +8483,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 75 kcal"
+    "value": "160 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 7,6 g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 3,8 g"
+    "value": "7,9 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 3,3 g"
+    "value": "7,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Crispy_Reis-Bowl_mit_gebackenem_Tofu___Erdnusssauc_35510425b942810fb7f9dc731bcee9e3.md",
   "fresh": [
    "Avocado",
@@ -8460,8 +8514,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 850,
-   "kcal": 650
+   "grams": 800,
+   "kcal": 1270
   },
   "image": "bilder/crispy-reis-bowl-mit-gebackenem-tofu-erdnusssauce.jpg?v=0e02537d",
   "tags": [
@@ -8487,7 +8541,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 50,
   "source": "Eigenes Rezept",
-  "kcal": 155,
+  "kcal": 160,
   "ingredientGroups": [
    {
     "name": "",
@@ -8866,22 +8920,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 155 kcal (geschätzt)"
+    "value": "160 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 15 g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 7 g"
+    "value": "7,9 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 8 g"
+    "value": "7,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Crispy_Rice_Salat_3c310425b942811e92ddd6dda0e220e1.md",
   "fresh": [
    "Avocado",
@@ -8891,6 +8949,11 @@ window.RECIPES = [
    "Tofu",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 405,
+   "kcal": 650
+  },
   "image": "bilder/crispy-rice-salat.jpg?v=8eab356e",
   "tags": [
    "Asiatisch",
@@ -8915,7 +8978,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Inspiriert von @chopchopems (Instagram)",
-  "kcal": 205,
+  "kcal": 250,
   "ingredientGroups": [
    {
     "name": "",
@@ -9248,22 +9311,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 205 kcal"
-   },
-   {
-    "label": "Protein",
-    "value": "11 g"
+    "value": "250 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "19 g"
+    "value": "25 g"
+   },
+   {
+    "label": "Protein",
+    "value": "14 g"
    },
    {
     "label": "Fett",
-    "value": "9,3 g"
+    "value": "10 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Crunchy_Honey_BBQ_Halloumi_Burger_3c410425b9428147aabec5d82bd645c1.md",
   "fresh": [
    "Gurke",
@@ -9271,8 +9338,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 280,
-   "kcal": 579
+   "grams": 265,
+   "kcal": 660
   },
   "image": "bilder/crunchy-honey-bbq-halloumi-burger.jpg?v=6da4e2b3",
   "tags": [
@@ -9301,7 +9368,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 10,
   "source": "http://rezeptwelt.de (angepasst)",
-  "kcal": 230,
+  "kcal": 260,
   "ingredientGroups": [
    {
     "name": "",
@@ -9448,27 +9515,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 230 kcal (geschätzt)"
+    "value": "260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 22 g"
+    "value": "24 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 5 g"
+    "value": "3,7 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 13 g"
+    "value": "16 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Dattel_Dip.md",
   "fresh": [
    "Frischkäse",
    "Sahne"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 100,
+   "kcal": 260
+  },
   "menus": [
    "Grillabend"
   ],
@@ -9517,7 +9593,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Springlane (springlane.de)",
-  "kcal": 105,
+  "kcal": 110,
   "ingredientGroups": [
    {
     "name": "",
@@ -9982,26 +10058,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "110 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "18 g"
+    "value": "19 g"
    },
    {
     "label": "Protein",
-    "value": "2,5 g"
+    "value": "3,0 g"
    },
    {
     "label": "Fett",
-    "value": "1,9 g"
+    "value": "2,0 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,4 g"
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Djuvec-Reis_mit_Gemüse.md",
   "fresh": [
    "Paprika",
@@ -10009,8 +10085,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 365,
-   "kcal": 380
+   "grams": 360,
+   "kcal": 390
   },
   "image": "bilder/djuvec-reis-mit-gemuese.jpg?v=b5f26eab",
   "tags": [
@@ -10025,7 +10101,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
-  "kcal": 275,
+  "kcal": 290,
   "ingredientGroups": [
    {
     "name": "",
@@ -10179,43 +10255,36 @@ window.RECIPES = [
   ],
   "nutrition": [
    {
-    "label": "Energie",
-    "value": "ca. 275 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "ca. 10 g"
+    "label": "Kalorien",
+    "value": "290 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 46 g"
+    "value": "45 g"
    },
    {
-    "label": "davon Zucker",
-    "value": "ca. 0,5 g"
+    "label": "Protein",
+    "value": "11 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 5 g"
-   },
-   {
-    "label": "davon gesättigte Fettsäuren",
-    "value": "ca. 1 g"
+    "value": "7,1 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 2 g"
-   },
-   {
-    "label": "Salz",
-    "value": "ca. 0,5 g"
+    "value": "2,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, roh",
+  "nutritionNote": "pro 100 g, roh, aus den Zutaten berechnet",
   "file": "Eiernudelteig.md",
   "fresh": [
    "Eier"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 355,
+   "kcal": 1040
+  },
   "image": "bilder/eiernudelteig.jpg?v=5846f97e",
   "tags": [
    "Brot & Teig"
@@ -10254,7 +10323,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Knuspr-Küche (knuspr.de)",
-  "kcal": 130,
+  "kcal": 165,
   "ingredientGroups": [
    {
     "name": "Curry",
@@ -10731,22 +10800,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 130 kcal"
+    "value": "165 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "12 g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "5,1 g"
+    "value": "6,5 g"
    },
    {
     "label": "Fett",
-    "value": "7 g"
+    "value": "9,7 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Erdnussbutter-Curry_mit_Tempeh.md",
   "fresh": [
    "Blattsalat",
@@ -10755,8 +10828,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 525,
-   "kcal": 685
+   "grams": 505,
+   "kcal": 840
   },
   "image": "bilder/erdnussbutter-curry-mit-tempeh.jpg?v=9a767a3f",
   "tags": [
@@ -10781,7 +10854,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 5,
   "source": "Rezeptheft",
-  "kcal": 205,
+  "kcal": 265,
   "ingredientGroups": [
    {
     "name": "",
@@ -10912,30 +10985,34 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 205 kcal"
+    "value": "265 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "14 g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "6,9 g"
+    "value": "7,9 g"
    },
    {
     "label": "Fett",
-    "value": "14 g"
+    "value": "18 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Erdnusssauce_33810425b94281b2810fe2485416c598.md",
   "fresh": [
    "Zitrone"
   ],
   "portion": {
    "label": "Portion",
-   "grams": 58,
-   "kcal": 120
+   "grams": 60,
+   "kcal": 170
   },
   "image": "bilder/erdnusssauce.jpg?v=f916011f",
   "tags": [
@@ -11365,22 +11442,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 135 kcal"
+    "value": "135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "16 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "4,2 g"
+    "value": "4,5 g"
    },
    {
     "label": "Fett",
-    "value": "5,4 g"
+    "value": "5,2 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Farfalle_mit_Brokkolisauce.md",
   "fresh": [
    "Petersilie",
@@ -11388,8 +11469,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 500,
-   "kcal": 685
+   "grams": 485,
+   "kcal": 650
   },
   "image": "bilder/farfalle-mit-brokkolisauce.jpg?v=ea321d60",
   "tags": [
@@ -11404,7 +11485,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
-  "kcal": 285,
+  "kcal": 290,
   "ingredientGroups": [
    {
     "name": "",
@@ -11692,26 +11773,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 285 kcal"
+    "value": "290 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 44 g"
+    "value": "43 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 7 g"
+    "value": "7,3 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 9 g"
+    "value": "9,7 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Fladenbrot_mit_Zataar.md",
   "fresh": [
    "Joghurt"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 175,
+   "kcal": 510
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -11769,7 +11859,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "KptnCook (kptncook.com)",
-  "kcal": 260,
+  "kcal": 255,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -12209,11 +12299,11 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 260 kcal"
+    "value": "255 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "24 g"
+    "value": "23 g"
    },
    {
     "label": "Protein",
@@ -12222,9 +12312,13 @@ window.RECIPES = [
    {
     "label": "Fett",
     "value": "15 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Flammkuchen_mit_Tomaten_und_Rucola.md",
   "fresh": [
    "Blattsalat",
@@ -12236,7 +12330,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 195,
-   "kcal": 505
+   "kcal": 500
   },
   "image": "bilder/flammkuchen-mit-tomaten-und-rucola.jpg?v=8066c67a",
   "tags": [
@@ -12252,7 +12346,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 110,
   "source": "Küchengötter (kuechengoetter.de)",
-  "kcal": 220,
+  "kcal": 215,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -12764,7 +12858,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 220 kcal"
+    "value": "215 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -12772,14 +12866,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "5,3 g"
+    "value": "5,2 g"
    },
    {
     "label": "Fett",
     "value": "10 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Flammkuchen_mit_Ziegenkäse_und_Birne.md",
   "fresh": [
    "Sahne"
@@ -12787,7 +12885,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 550,
-   "kcal": 1200
+   "kcal": 1190
   },
   "stepVariants": [
    {
@@ -13460,7 +13558,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 215,
+  "kcal": 265,
   "ingredientGroups": [
    {
     "name": "",
@@ -13707,22 +13805,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 215 kcal"
+    "value": "265 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "21 g"
    },
    {
     "label": "Protein",
-    "value": "10 g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "13 g"
+    "value": "14 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Franz├Âsische_Brie_Burger_33810425b9428176bb9dd3e7b2122794.md",
   "fresh": [
    "Blattsalat",
@@ -13730,9 +13832,9 @@ window.RECIPES = [
    "Zitrone"
   ],
   "portion": {
-   "label": "Burger",
-   "grams": 350,
-   "kcal": 750
+   "label": "Portion",
+   "grams": 300,
+   "kcal": 780
   },
   "image": "bilder/franzoesische-brie-burger.jpg?v=675379e9",
   "tags": [
@@ -13768,7 +13870,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Claude",
-  "kcal": 175,
+  "kcal": 185,
   "ingredientGroups": [
    {
     "name": "",
@@ -14120,22 +14222,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 175 kcal"
+    "value": "185 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "4 g"
+    "value": "2,6 g"
    },
    {
     "label": "Protein",
-    "value": "4 g"
+    "value": "4,0 g"
    },
    {
     "label": "Fett",
-    "value": "16 g"
+    "value": "17 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gegrillte_Avocado_mit_Tomate__Feta___Limette_3c210425b9428147a07be75a05a618ca.md",
   "fresh": [
    "Avocado",
@@ -14144,6 +14250,11 @@ window.RECIPES = [
    "Limette",
    "Tomaten"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 345,
+   "kcal": 630
+  },
   "menus": [
    "Grillabend"
   ],
@@ -14181,7 +14292,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
-  "kcal": 155,
+  "kcal": 140,
   "ingredientGroups": [
    {
     "name": "",
@@ -14544,22 +14655,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 155 kcal"
+    "value": "140 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "2,7 g"
+    "value": "3,7 g"
    },
    {
     "label": "Protein",
-    "value": "4,4 g"
+    "value": "5,2 g"
    },
    {
     "label": "Fett",
-    "value": "13 g"
+    "value": "11 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, ohne Brot, geschätzt",
+  "nutritionNote": "pro 100 g, ohne Brot, aus den Zutaten berechnet",
   "file": "Gegrillte_Tomaten_mit_Burrata_3c110425b942811a9cd4c5fee74e9cfc.md",
   "fresh": [
    "Basilikum",
@@ -14568,8 +14683,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 365,
-   "kcal": 560
+   "grams": 345,
+   "kcal": 470
   },
   "menus": [
    "Grillabend",
@@ -14622,7 +14737,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 85,
+  "kcal": 75,
   "ingredientGroups": [
    {
     "name": "Masala-Gemüse",
@@ -15126,26 +15241,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 85 kcal"
+    "value": "75 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "2,4 g"
+    "value": "3,1 g"
    },
    {
     "label": "Fett",
-    "value": "1,7 g"
+    "value": "2,2 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "0,8 g"
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gemüse-Masala-Bowl_mit_Spinat-Hirse_und_Gurken-Joghurt-Dip.md",
   "fresh": [
    "Blattsalat",
@@ -15156,8 +15271,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 750,
-   "kcal": 646
+   "grams": 725,
+   "kcal": 550
   },
   "image": "bilder/gemuese-masala-bowl-mit-spinat-hirse-und-gurken-joghurt-dip.jpg?v=b6a2062a",
   "tags": [
@@ -15833,7 +15948,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "120 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -15841,18 +15956,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "2,7 g"
+    "value": "2,8 g"
    },
    {
     "label": "Fett",
-    "value": "5,7 g"
+    "value": "6,0 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,3 g"
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gemüse-Paella_mit_Cashewkernen.md",
   "fresh": [
    "Paprika",
@@ -15861,8 +15976,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 300,
-   "kcal": 360
+   "grams": 325,
+   "kcal": 400
   },
   "image": "bilder/gemuese-paella-mit-cashewkernen.jpg?v=d5ae4fc5",
   "tags": [
@@ -16418,26 +16533,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 125 kcal"
+    "value": "125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "14 g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "4,7 g"
+    "value": "5,0 g"
    },
    {
     "label": "Fett",
-    "value": "4,9 g"
+    "value": "5,4 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,3 g"
+    "value": "1,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gemüselasagne.md",
   "fresh": [
    "Milch",
@@ -16446,8 +16561,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 550,
-   "kcal": 690
+   "grams": 555,
+   "kcal": 680
   },
   "stepVariants": [
    {
@@ -17176,7 +17291,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Andechser Natur (andechser-natur.de)",
-  "kcal": 145,
+  "kcal": 155,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -17619,26 +17734,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 145 kcal"
+    "value": "155 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "18 g"
+    "value": "20 g"
    },
    {
     "label": "Protein",
-    "value": "6,4 g"
+    "value": "7,6 g"
    },
    {
     "label": "Fett",
-    "value": "4,4 g"
+    "value": "4,1 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "2 g"
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gemüsewaffeln_mit_Hüttenkäse.md",
   "fresh": [
    "Eier",
@@ -17648,7 +17763,7 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 295,
+   "grams": 280,
    "kcal": 430
   },
   "image": "bilder/gemuesewaffeln-mit-huettenkaese.jpg?v=8820c60d",
@@ -17665,7 +17780,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
-  "kcal": 120,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "",
@@ -18170,26 +18285,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "~120 kcal"
+    "value": "130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "~14 g"
+    "value": "14 g"
    },
    {
-    "label": "Eiweiß",
-    "value": "~4 g"
+    "label": "Protein",
+    "value": "3,4 g"
    },
    {
     "label": "Fett",
-    "value": "~5 g"
+    "value": "6,0 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "~3 g"
+    "value": "4,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Ger├Âstete_S├╝├ƒkartoffel-Bowl_mit_Kichererbsen___Tah_36110425b94281bcb42dc4b998daa348.md",
   "fresh": [
    "Avocado",
@@ -18198,6 +18313,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 635,
+   "kcal": 840
+  },
   "image": "bilder/geroestete-suesskartoffel-bowl-mit-kichererbsen-tahini-zitronen-dressing.jpg?v=99136c7f",
   "tags": [
    "Bowl & Salat",
@@ -18212,7 +18332,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
-  "kcal": 110,
+  "kcal": 125,
   "ingredientGroups": [
    {
     "name": "",
@@ -18509,32 +18629,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 110 kcal"
+    "value": "125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 5 g"
+    "value": "5,7 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 4 g"
+    "value": "3,9 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 8 g"
+    "value": "9,2 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 3 g"
+    "value": "3,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Geroesteter_Blumenkohl_mit_Tahini_und_Granatapfel.md",
   "fresh": [
    "Granatapfel",
    "Minze",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 215,
+   "kcal": 270
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -18590,7 +18715,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Claude",
-  "kcal": 120,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -18970,26 +19095,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "7,1 g"
+    "value": "6,0 g"
    },
    {
     "label": "Protein",
-    "value": "4,9 g"
+    "value": "5,8 g"
    },
    {
     "label": "Fett",
-    "value": "7,5 g"
+    "value": "8,6 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 2,2 g"
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Gurken-Kichererbsen-Bowl_mit_Zitronen-Tahini-Dress_3c310425b9428135a1dfcea122e6f24d.md",
   "fresh": [
    "Feta",
@@ -19001,8 +19126,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 650,
-   "kcal": 790
+   "grams": 580,
+   "kcal": 750
   },
   "image": "bilder/gurken-kichererbsen-bowl-mit-zitronen-tahini-dressing-und-minze.jpg?v=af515e36",
   "tags": [
@@ -19205,27 +19330,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 355 kcal"
+    "value": "355 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 11 g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 20 g"
+    "value": "19 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 26 g"
+    "value": "26 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Halloumi_mit_Harissa-Honig.md",
   "fresh": [
    "Halloumi",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 130,
+   "kcal": 460
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -19281,7 +19415,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 125,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "Tabbouleh",
@@ -19738,7 +19872,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 125 kcal"
+    "value": "135 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -19746,18 +19880,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "6,6 g"
+    "value": "6,3 g"
    },
    {
     "label": "Fett",
-    "value": "5,5 g"
+    "value": "6,9 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "0,7 g"
+    "value": "1,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Halloumi_mit_Tabbouleh_und_Minzjoghurt.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -19771,7 +19905,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 560,
-   "kcal": 696
+   "kcal": 750
   },
   "stepVariants": [
    {
@@ -20374,7 +20508,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Inspiriert von @tobias.seitle (Instagram)",
-  "kcal": 105,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "Für den Salat",
@@ -20916,26 +21050,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "3,8 g"
+    "value": "5,2 g"
    },
    {
     "label": "Fett",
-    "value": "3,6 g"
+    "value": "4,9 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 2,1 g"
+    "value": "3,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Hokkaido-Kichererbsen-Salat_3c410425b9428175a781cbf0a5f0440d.md",
   "fresh": [
    "Blattsalat",
@@ -20946,8 +21080,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 585,
-   "kcal": 620
+   "grams": 550,
+   "kcal": 710
   },
   "image": "bilder/hokkaido-kichererbsen-salat.jpg?v=9f064898",
   "tags": [
@@ -20963,7 +21097,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
-  "kcal": 120,
+  "kcal": 110,
   "ingredientGroups": [
    {
     "name": "",
@@ -21310,24 +21444,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "110 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "12g"
+    "value": "10 g"
    },
    {
     "label": "Protein",
-    "value": "1,5g"
+    "value": "1,6 g"
    },
    {
     "label": "Fett",
-    "value": "7g"
+    "value": "5,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Honig-Thymian-Möhren.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 180,
+   "kcal": 200
+  },
   "stepVariants": [
    {
     "name": "Am Vortag vorbereiten",
@@ -21795,7 +21938,7 @@ window.RECIPES = [
   "servings": 10,
   "time": 15,
   "source": "Eigenes Rezept",
-  "kcal": 300,
+  "kcal": 280,
   "ingredientGroups": [
    {
     "name": "",
@@ -21994,24 +22137,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 300 kcal (geschätzt)"
+    "value": "280 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 75 g"
+    "value": "69 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 0 g"
+    "value": "0,2 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 0 g"
+    "value": "0,2 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Hot_Agave_3c310425b94281aca4ebf9ff1a8e20a3.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 25,
+   "kcal": 80
+  },
   "image": "bilder/hot-agave.jpg?v=fab6f15c",
   "tags": [
    "Schnell",
@@ -22039,7 +22191,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 135,
+  "kcal": 125,
   "ingredientGroups": [
    {
     "name": "",
@@ -22250,22 +22402,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 135 kcal"
+    "value": "125 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "9,4 g"
+    "value": "9,3 g"
    },
    {
     "label": "Fett",
-    "value": "4,7 g"
+    "value": "2,6 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "H├╝ttenk├ñsetaler_33810425b94281eebbfbd2e17c90c438.md",
   "fresh": [
    "Frischkäse",
@@ -22274,8 +22430,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 170,
-   "kcal": 230
+   "grams": 175,
+   "kcal": 220
   },
   "image": "bilder/huettenkaesetaler.jpg?v=3a0b29e2",
   "tags": [
@@ -22291,7 +22447,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 195,
+  "kcal": 300,
   "ingredientGroups": [
    {
     "name": "",
@@ -22642,22 +22798,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 195 kcal"
+    "value": "300 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "12 g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "8 g"
+    "value": "10 g"
    },
    {
     "label": "Fett",
-    "value": "12 g"
+    "value": "21 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,1 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Italian_Burger_33810425b942817f9d83e4e2af1316ef.md",
   "fresh": [
    "Blattsalat",
@@ -22665,9 +22825,9 @@ window.RECIPES = [
    "Zitrone"
   ],
   "portion": {
-   "label": "Burger",
-   "grams": 400,
-   "kcal": 780
+   "label": "Portion",
+   "grams": 415,
+   "kcal": 1240
   },
   "image": "bilder/italian-burger.jpg?v=58e8bd4b",
   "tags": [
@@ -22704,7 +22864,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 35,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
-  "kcal": 65,
+  "kcal": 100,
   "ingredientGroups": [
    {
     "name": "Bowl",
@@ -23157,22 +23317,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 65 kcal"
+    "value": "100 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "4,7 g"
+    "value": "7,0 g"
    },
    {
     "label": "Protein",
-    "value": "5,3 g"
+    "value": "7,8 g"
    },
    {
     "label": "Fett",
-    "value": "2,7 g"
+    "value": "4,5 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Kartoffel-Bowl_mit_Sriracha-Dressing.md",
   "fresh": [
    "Feta",
@@ -23183,8 +23347,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 740,
-   "kcal": 490
+   "grams": 720,
+   "kcal": 730
   },
   "image": "bilder/kartoffel-bowl-mit-sriracha-dressing.jpg?v=071ee6d2",
   "tags": [
@@ -23200,7 +23364,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Foodlovin (foodlovin.de)",
-  "kcal": 70,
+  "kcal": 75,
   "ingredientGroups": [
    {
     "name": "",
@@ -23819,26 +23983,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 70 kcal"
+    "value": "75 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,7 g"
+    "value": "9,5 g"
    },
    {
     "label": "Protein",
-    "value": "3,1 g"
+    "value": "3,6 g"
    },
    {
     "label": "Fett",
-    "value": "1,7 g"
+    "value": "1,8 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "2,3 g"
+    "value": "2,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Kichererbsen-Tajine.md",
   "fresh": [
    "Ingwer",
@@ -23848,8 +24012,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 520,
-   "kcal": 360
+   "grams": 505,
+   "kcal": 370
   },
   "image": "bilder/kichererbsen-tajine.jpg?v=f5fc0988",
   "tags": [
@@ -23874,7 +24038,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 25,
   "source": "Foodwerk (foodwerk-blog.de)",
-  "kcal": 260,
+  "kcal": 320,
   "ingredientGroups": [
    {
     "name": "",
@@ -24132,11 +24296,11 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 260 kcal"
+    "value": "320 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "31 g"
+    "value": "39 g"
    },
    {
     "label": "Protein",
@@ -24144,10 +24308,14 @@ window.RECIPES = [
    },
    {
     "label": "Fett",
-    "value": "10 g"
+    "value": "12 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Käse-Knoblauch-Zupfbrot.md",
   "fresh": [
    "Petersilie"
@@ -24155,7 +24323,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 120,
-   "kcal": 314
+   "kcal": 390
   },
   "image": "bilder/kaese-knoblauch-zupfbrot.jpg?v=3cbf516d",
   "tags": [
@@ -24172,7 +24340,7 @@ window.RECIPES = [
   "servings": 10,
   "time": 15,
   "source": "15 Minuten Rezepte (15minutenrezepte.de)",
-  "kcal": 205,
+  "kcal": 245,
   "ingredientGroups": [
    {
     "name": "",
@@ -24428,7 +24596,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 205 kcal"
+    "value": "245 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -24440,10 +24608,14 @@ window.RECIPES = [
    },
    {
     "label": "Fett",
-    "value": "8,6 g"
+    "value": "17 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Käsewaffeln.md",
   "fresh": [
    "Eier",
@@ -24452,8 +24624,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 35,
-   "kcal": 71
+   "grams": 40,
+   "kcal": 100
   },
   "image": "bilder/kaesewaffeln.jpg?v=f490dd13",
   "tags": [
@@ -24468,7 +24640,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Eat this! (eat-this.org)",
-  "kcal": 115,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "Kürbisfüllung",
@@ -25006,26 +25178,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 115 kcal"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "15 g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "4,4 g"
+    "value": "4,2 g"
    },
    {
     "label": "Fett",
-    "value": "2,7 g"
+    "value": "3,1 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "2 g"
+    "value": "2,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Kürbislasagne_mit_Spinat_und_Salbei.md",
   "fresh": [
    "Blattsalat",
@@ -25034,8 +25206,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 295,
-   "kcal": 345
+   "grams": 280,
+   "kcal": 300
   },
   "stepVariants": [
    {
@@ -25782,7 +25954,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Niklas",
-  "kcal": 105,
+  "kcal": 150,
   "ingredientGroups": [
    {
     "name": "",
@@ -26108,30 +26280,34 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "150 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "2,4 g"
+    "value": "3,8 g"
    },
    {
     "label": "Fett",
-    "value": "4,7 g"
+    "value": "6,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "K├╝rbispasta_33810425b94281c8b031f1cfaee8df38.md",
   "fresh": [
    "Zitrone"
   ],
   "portion": {
    "label": "Portion",
-   "grams": 890,
-   "kcal": 920
+   "grams": 835,
+   "kcal": 1240
   },
   "image": "bilder/kuerbispasta.jpg?v=af9a532b",
   "tags": [
@@ -26161,7 +26337,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Claude",
-  "kcal": 230,
+  "kcal": 245,
   "ingredientGroups": [
    {
     "name": "",
@@ -26354,26 +26530,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 230 kcal"
+    "value": "245 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 7 g"
+    "value": "8,8 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 7 g"
+    "value": "9,0 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 20 g"
+    "value": "20 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Labneh_mit_Honig_und_Dukkah.md",
   "fresh": [
    "Joghurt"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 105,
+   "kcal": 260
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -26429,7 +26614,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Claude",
-  "kcal": 90,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "",
@@ -26770,22 +26955,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 90 kcal"
+    "value": "120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 11 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 6,1 g"
+    "value": "8,2 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 1,7 g"
+    "value": "2,1 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Leichtes_Tiramisu_33810425b94281eaba63d745192fc37c.md",
   "fresh": [
    "Eier",
@@ -26795,7 +26984,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 360,
-   "kcal": 320
+   "kcal": 430
   },
   "menus": [
    "Italienischer Abend"
@@ -27187,22 +27376,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 165 kcal (geschätzt)"
+    "value": "165 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 15 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 6 g"
+    "value": "5,6 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 9 g"
+    "value": "7,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,1 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Mant─▒_mit_Tomat-Butter-Sauce_und_Avocado-Joghurtsa_3c310425b94281b4883dcb096cba82a9.md",
   "fresh": [
    "Avocado",
@@ -27210,6 +27403,11 @@ window.RECIPES = [
    "Minze",
    "Petersilie"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 640,
+   "kcal": 1040
+  },
   "image": "bilder/manti-mit-tomat-butter-sauce-und-avocado-joghurtsauce.jpg?v=f90d1fae",
   "tags": [
    "Pasta",
@@ -27223,7 +27421,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 41,
   "source": "Maggi (maggi.de)",
-  "kcal": 95,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -27537,15 +27735,15 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 95 kcal"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "10 g"
+    "value": "12 g"
    },
    {
     "label": "Protein",
-    "value": "3,7 g"
+    "value": "4,3 g"
    },
    {
     "label": "Fett",
@@ -27553,10 +27751,10 @@ window.RECIPES = [
    },
    {
     "label": "Ballaststoffe",
-    "value": "0,8 g"
+    "value": "0,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Mediterrane_Zucchini-Reis-Pfanne.md",
   "fresh": [
    "Feta",
@@ -27564,8 +27762,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 375,
-   "kcal": 365
+   "grams": 345,
+   "kcal": 370
   },
   "image": "bilder/mediterrane-zucchini-reis-pfanne.jpg?v=5cede1c0",
   "tags": [
@@ -27579,7 +27777,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft – Creamy Pasta Heaven",
-  "kcal": 85,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "",
@@ -27952,22 +28150,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 85 kcal"
+    "value": "135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "9,9 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "3,2 g"
+    "value": "4,7 g"
    },
    {
     "label": "Fett",
-    "value": "3,5 g"
+    "value": "5,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Mie-Nudeln_mit_Erdnuss-So├ƒe_33810425b942816799a1f1939cad4e5e.md",
   "fresh": [
    "Ingwer",
@@ -27975,8 +28177,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 690,
-   "kcal": 590
+   "grams": 650,
+   "kcal": 870
   },
   "image": "bilder/mie-nudeln-mit-erdnuss-sosse.jpg?v=7fa208bc",
   "tags": [
@@ -27994,7 +28196,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 10,
   "source": "Claude",
-  "kcal": 25,
+  "kcal": 30,
   "ingredientGroups": [
    {
     "name": "",
@@ -28182,26 +28384,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 25 kcal"
+    "value": "30 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 6 g"
+    "value": "6,9 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 0,3 g"
+    "value": "0,3 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 0,1 g"
+    "value": "0,1 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Minztee_mit_Datteln.md",
   "fresh": [
    "Minze"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 290,
+   "kcal": 90
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -28257,7 +28468,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 25,
   "source": "Kichererb.se (kichererb.se)",
-  "kcal": 255,
+  "kcal": 235,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -28507,11 +28718,11 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 255 kcal"
+    "value": "235 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "46 g"
+    "value": "47 g"
    },
    {
     "label": "Protein",
@@ -28519,18 +28730,22 @@ window.RECIPES = [
    },
    {
     "label": "Fett",
-    "value": "1,5 g"
+    "value": "1,2 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, ohne Öl zum Bestreichen, geschätzt",
+  "nutritionNote": "pro 100 g, ohne Öl zum Bestreichen, aus den Zutaten berechnet",
   "file": "Naan_ohne_Hefe.md",
   "fresh": [
    "Joghurt"
   ],
   "portion": {
    "label": "Fladen",
-   "grams": 67,
-   "kcal": 170
+   "grams": 65,
+   "kcal": 160
   },
   "image": "bilder/naan-ohne-hefe.jpg?v=ba51461e",
   "tags": [
@@ -28580,7 +28795,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Rezeptheft",
-  "kcal": 170,
+  "kcal": 235,
   "ingredientGroups": [
    {
     "name": "",
@@ -29052,31 +29267,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 170 kcal"
+    "value": "235 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "33 g"
+    "value": "36 g"
    },
    {
     "label": "Protein",
-    "value": "4,8 g"
+    "value": "8,5 g"
    },
    {
     "label": "Fett",
-    "value": "1,6 g"
+    "value": "5,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, ohne Belag, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Neapolitanische_Pizza_33810425b94281ee96f0cea0318122ed.md",
   "fresh": [
    "Basilikum",
    "Mozzarella"
   ],
   "portion": {
-   "label": "Pizza",
-   "grams": 248,
-   "kcal": 420
+   "label": "Portion",
+   "grams": 345,
+   "kcal": 820
   },
   "menus": [
    "Italienischer Abend"
@@ -29121,7 +29340,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Sonntags ist Kaffeezeit (sonntagsistkaffeezeit.de)",
-  "kcal": 215,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "",
@@ -29454,22 +29673,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 215 kcal"
+    "value": "205 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "19 g"
+    "value": "18 g"
    },
    {
     "label": "Protein",
-    "value": "8,4 g"
+    "value": "8,5 g"
    },
    {
     "label": "Fett",
     "value": "11 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Ofen-Tortellini.md",
   "fresh": [
    "Mozzarella",
@@ -29479,8 +29702,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 395,
-   "kcal": 840
+   "grams": 400,
+   "kcal": 810
   },
   "image": "bilder/ofen-tortellini.jpg?v=5d33c277",
   "tags": [
@@ -29496,7 +29719,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
-  "kcal": 140,
+  "kcal": 130,
   "ingredientGroups": [
    {
     "name": "",
@@ -29762,28 +29985,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 140 kcal"
+    "value": "130 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 17 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 4 g"
+    "value": "3,3 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 5 g"
+    "value": "5,6 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 5 g"
+    "value": "4,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Ofenmoehren_mit_Kichererbsen_und_Aprikosen.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 195,
+   "kcal": 250
+  },
   "menus": [
    "Mezze-Abend"
   ],
@@ -29840,7 +30068,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "",
-  "kcal": 140,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -30165,22 +30393,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "~140 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "~4 g"
-   },
-   {
-    "label": "Fett",
-    "value": "~6 g"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "~17 g"
+    "value": "15 g"
+   },
+   {
+    "label": "Protein",
+    "value": "3,4 g"
+   },
+   {
+    "label": "Fett",
+    "value": "3,5 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "One_Pot_Pasta_Asian_Style_3c210425b9428122bb17f0c0c3b6ccfc.md",
   "fresh": [
    "Paprika",
@@ -30188,6 +30420,11 @@ window.RECIPES = [
    "Zitrone",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 445,
+   "kcal": 470
+  },
   "image": "bilder/one-pot-pasta-asian-style.jpg?v=f24d4773",
   "tags": [
    "Asiatisch",
@@ -30204,7 +30441,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 20,
   "source": "Bianca Zapatka (biancazapatka.com)",
-  "kcal": 120,
+  "kcal": 110,
   "ingredientGroups": [
    {
     "name": "",
@@ -30803,15 +31040,15 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal"
+    "value": "110 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "16 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "6,3 g"
+    "value": "5,9 g"
    },
    {
     "label": "Fett",
@@ -30819,10 +31056,10 @@ window.RECIPES = [
    },
    {
     "label": "Ballaststoffe",
-    "value": "2,9 g"
+    "value": "3,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "One-Pot_Taco-Pasta.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -30830,8 +31067,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 475,
-   "kcal": 580
+   "grams": 465,
+   "kcal": 510
   },
   "image": "bilder/one-pot-taco-pasta.jpg?v=7470bea9",
   "tags": [
@@ -30849,7 +31086,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Rezeptheft",
-  "kcal": 75,
+  "kcal": 140,
   "ingredientGroups": [
    {
     "name": "",
@@ -31398,22 +31635,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 75 kcal"
+    "value": "140 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,3 g"
+    "value": "15 g"
    },
    {
     "label": "Protein",
-    "value": "2,9 g"
+    "value": "4,8 g"
    },
    {
     "label": "Fett",
-    "value": "3,2 g"
+    "value": "6,0 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Orientalische_Bulgur-Feta-Pfanne_33810425b94281379f64df6db3da3af8.md",
   "fresh": [
    "Feta",
@@ -31426,8 +31667,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 750,
-   "kcal": 560
+   "grams": 690,
+   "kcal": 960
   },
   "image": "bilder/orientalische-bulgur-feta-pfanne.jpg?v=9632e3cf",
   "tags": [
@@ -31443,7 +31684,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Claude",
-  "kcal": 142,
+  "kcal": 145,
   "ingredientGroups": [
    {
     "name": "",
@@ -32078,27 +32319,27 @@ window.RECIPES = [
   ],
   "nutrition": [
    {
-    "label": "Energie",
-    "value": "ca. 142 kcal"
+    "label": "Kalorien",
+    "value": "145 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "22 g"
+    "value": "21 g"
    },
    {
-    "label": "Eiweiß",
-    "value": "6 g"
+    "label": "Protein",
+    "value": "5,1 g"
    },
    {
     "label": "Fett",
-    "value": "4 g"
+    "value": "4,1 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "3 g"
+    "value": "3,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Orientalische_Couscous-Pfanne_33c10425b94281d9a41eecdaa5f30321.md",
   "fresh": [
    "Feta",
@@ -32107,6 +32348,11 @@ window.RECIPES = [
    "Petersilie",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 680,
+   "kcal": 980
+  },
   "image": "bilder/orientalische-couscous-pfanne.jpg?v=35fb2a7a",
   "tags": [
    "Meal Prep",
@@ -32121,7 +32367,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft",
-  "kcal": 85,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "",
@@ -32434,22 +32680,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 85 kcal"
+    "value": "120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "11 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "3,4 g"
+    "value": "5,6 g"
    },
    {
     "label": "Fett",
-    "value": "2,5 g"
+    "value": "3,4 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Orzo_Risotto_33810425b94281bba9cbc07bef2524df.md",
   "fresh": [
    "Mozzarella",
@@ -32458,8 +32708,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 650,
-   "kcal": 540
+   "grams": 630,
+   "kcal": 770
   },
   "image": "bilder/orzo-risotto.jpg?v=aa99326f",
   "tags": [
@@ -33092,7 +33342,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 75 kcal"
+    "value": "75 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -33100,18 +33350,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "3,2 g"
+    "value": "3,6 g"
    },
    {
     "label": "Fett",
-    "value": "1,5 g"
+    "value": "1,6 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "2,1 g"
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Paprika-Kartoffel-Topf_mit_Linsen.md",
   "fresh": [
    "Paprika",
@@ -33120,7 +33370,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 535,
-   "kcal": 395
+   "kcal": 410
   },
   "image": "bilder/paprika-kartoffel-topf-mit-linsen.jpg?v=0d1a8635",
   "tags": [
@@ -33136,7 +33386,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Rezeptheft",
-  "kcal": 235,
+  "kcal": 230,
   "ingredientGroups": [
    {
     "name": "",
@@ -33292,24 +33542,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 235 kcal"
+    "value": "230 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "48 g"
+    "value": "47 g"
    },
    {
     "label": "Protein",
-    "value": "8 g"
+    "value": "7,3 g"
    },
    {
     "label": "Fett",
-    "value": "1 g"
+    "value": "0,7 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, roh, geschätzt",
+  "nutritionNote": "pro 100 g, roh, aus den Zutaten berechnet",
   "file": "Pasta-Teig_mit_Hartweizengriess_33810425b94280f4b663fd04f539cb4f.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 300,
+   "kcal": 690
+  },
   "image": "bilder/pasta-teig-mit-hartweizengriess.jpg?v=5846f97e",
   "tags": [
    "Brot & Teig",
@@ -33339,7 +33598,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 50,
   "source": "Inspiriert von @chateau.briand (Instagram)",
-  "kcal": 100,
+  "kcal": 120,
   "ingredientGroups": [
    {
     "name": "Für die Kartoffeln",
@@ -33790,30 +34049,34 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 100 kcal"
+    "value": "120 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "15 g"
+    "value": "16 g"
    },
    {
     "label": "Protein",
-    "value": "1,7 g"
+    "value": "2,4 g"
    },
    {
     "label": "Fett",
-    "value": "3,3 g"
+    "value": "4,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Patatas_Bravas_mit_rauchiger_Bravas-Sauce_3c410425b942810ca814c7c51c9b80bb.md",
   "fresh": [
    "Zitrone"
   ],
   "portion": {
    "label": "Portion",
-   "grams": 460,
-   "kcal": 450
+   "grams": 410,
+   "kcal": 490
   },
   "image": "bilder/patatas-bravas-mit-rauchiger-bravas-sauce.jpg?v=abf48f2b",
   "tags": [
@@ -33829,7 +34092,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 10,
   "source": "Rezeptheft",
-  "kcal": 515,
+  "kcal": 495,
   "ingredientGroups": [
    {
     "name": "",
@@ -33963,22 +34226,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 515 kcal"
+    "value": "495 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "11 g"
+    "value": "8,6 g"
    },
    {
     "label": "Protein",
-    "value": "14 g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "46 g"
+    "value": "45 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "4,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Pistazien-Pesto_33810425b9428125bb9acedcdadd700c.md",
   "fresh": [
    "Basilikum",
@@ -33986,8 +34253,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 35,
-   "kcal": 180
+   "grams": 110,
+   "kcal": 530
   },
   "image": "bilder/pistazien-pesto.jpg?v=055b3c9b",
   "tags": [
@@ -34135,29 +34402,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 35 kcal"
+    "value": "35 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "5 g"
+    "value": "3,4 g"
    },
    {
     "label": "Protein",
-    "value": "1,7 g"
+    "value": "1,3 g"
    },
    {
     "label": "Fett",
-    "value": "1,7 g"
+    "value": "1,4 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,3 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Pizza-So├ƒe_33810425b942817e8398f04b651084b1.md",
   "fresh": [
    "Basilikum"
   ],
   "portion": {
    "label": "Portion",
-   "grams": 60,
+   "grams": 70,
    "kcal": 20
   },
   "image": "bilder/pizza-sosse.jpg?v=c0e6358e",
@@ -34181,7 +34452,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 40,
   "source": "Rezeptheft",
-  "kcal": 180,
+  "kcal": 200,
   "ingredientGroups": [
    {
     "name": "",
@@ -34299,30 +34570,34 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 180 kcal"
+    "value": "200 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "29 g"
+    "value": "33 g"
    },
    {
     "label": "Protein",
-    "value": "12 g"
+    "value": "14 g"
    },
    {
     "label": "Fett",
-    "value": "1,1 g"
+    "value": "0,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Protein-Quarkstangen_33810425b94281c9b324efe0c5020ec7.md",
   "fresh": [
    "Quark"
   ],
   "portion": {
    "label": "Stange",
-   "grams": 90,
-   "kcal": 160
+   "grams": 85,
+   "kcal": 170
   },
   "image": "bilder/protein-quarkstangen.jpg?v=d1738d8c",
   "tags": [
@@ -34338,7 +34613,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "Claude",
-  "kcal": 65,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -34850,26 +35125,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 65 kcal"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "7 g"
+    "value": "11 g"
    },
    {
     "label": "Protein",
-    "value": "2 g"
+    "value": "3,9 g"
    },
    {
     "label": "Fett",
-    "value": "3 g"
+    "value": "4,4 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,6 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Pulled_Pork_aus_Austernpilzen_3c410425b9428130835ec56f0d77517e.md",
   "fresh": [
    "Pilze"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 315,
+   "kcal": 330
+  },
   "image": "bilder/pulled-pork-aus-austernpilzen.jpg?v=bb4a5627",
   "tags": [
    "Grillen",
@@ -34899,7 +35183,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Rezeptheft",
-  "kcal": 230,
+  "kcal": 280,
   "ingredientGroups": [
    {
     "name": "",
@@ -35097,28 +35381,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 230 kcal"
+    "value": "280 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "25 g"
+    "value": "31 g"
    },
    {
     "label": "Protein",
-    "value": "6,3 g"
+    "value": "8,1 g"
    },
    {
     "label": "Fett",
-    "value": "11 g"
+    "value": "13 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Quartals-Quesadillas_33810425b94281e99672e01e6892c0ae.md",
   "fresh": [],
   "portion": {
    "label": "Portion",
-   "grams": 285,
-   "kcal": 650
+   "grams": 270,
+   "kcal": 750
   },
   "image": "bilder/quartals-quesadillas.jpg?v=c4318dcf",
   "tags": [
@@ -35585,28 +35873,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 260 kcal"
+    "value": "260 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 16 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 11 g"
+    "value": "11 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 16 g"
+    "value": "16 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, inkl. Teig, gekocht, geschätzt",
+  "nutritionNote": "pro 100 g, inkl. Teig, aus den Zutaten berechnet",
   "file": "Ricotta-Ravioli_mit_brauner_Butter__Pistazien___Ho_33910425b94281c6af46cba2ef4c4e39.md",
   "fresh": [
    "Ricotta",
    "Thymian",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 615,
+   "kcal": 1600
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -36194,7 +36491,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 65,
   "source": "Rezeptheft",
-  "kcal": 135,
+  "kcal": 105,
   "ingredientGroups": [
    {
     "name": "",
@@ -36476,22 +36773,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 135 kcal"
+    "value": "105 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "17 g"
+    "value": "14 g"
    },
    {
     "label": "Protein",
-    "value": "1,7 g"
+    "value": "1,6 g"
    },
    {
     "label": "Fett",
-    "value": "5 g"
+    "value": "3,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Rotweinzwiebeln_33810425b94281eba2d5c0aff6290029.md",
   "fresh": [
    "Rosmarin",
@@ -36499,8 +36800,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 60,
-   "kcal": 80
+   "grams": 140,
+   "kcal": 150
   },
   "image": "bilder/rotweinzwiebeln.jpg?v=51266733",
   "tags": [
@@ -36528,7 +36829,7 @@ window.RECIPES = [
   "servings": 7,
   "time": 105,
   "source": "Inspiriert von @http://eleni.fit_ (Instagram)",
-  "kcal": 260,
+  "kcal": 255,
   "ingredientGroups": [
    {
     "name": "",
@@ -36899,22 +37200,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 260 kcal"
+    "value": "255 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "44 g"
+    "value": "42 g"
    },
    {
     "label": "Protein",
-    "value": "9,4 g"
+    "value": "10 g"
    },
    {
     "label": "Fett",
-    "value": "5,9 g"
+    "value": "4,8 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,8 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Skyr_Schokobr├Âtchen_3c410425b94281e2b650e8a784d1bfde.md",
   "fresh": [
    "Joghurt"
@@ -36938,7 +37243,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
-  "kcal": 95,
+  "kcal": 180,
   "ingredientGroups": [
    {
     "name": "Für den Burger",
@@ -37684,26 +37989,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 95 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "ca. 4,3 g"
+    "value": "180 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 6,3 g"
+    "value": "13 g"
+   },
+   {
+    "label": "Protein",
+    "value": "7,1 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 5,7 g"
+    "value": "11 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 0,7 g"
+    "value": "1,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Smoky_Halloumi_Burger_33910425b9428154bdf9c23c3d2ab59a.md",
   "fresh": [
    "Blattsalat",
@@ -37716,8 +38021,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 600,
-   "kcal": 580
+   "grams": 605,
+   "kcal": 1090
   },
   "stepVariants": [
    {
@@ -38564,7 +38869,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 80,
   "source": "Marry Kotter (marrykotter.de)",
-  "kcal": 105,
+  "kcal": 145,
   "ingredientGroups": [
    {
     "name": "Salat",
@@ -39216,7 +39521,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "145 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -39224,18 +39529,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "2,5 g"
+    "value": "5,6 g"
    },
    {
     "label": "Fett",
-    "value": "5,3 g"
+    "value": "8,3 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1 g"
+    "value": "1,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Sommerlicher_Couscous-Salat.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -39250,8 +39555,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 510,
-   "kcal": 530
+   "grams": 515,
+   "kcal": 740
   },
   "image": "bilder/sommerlicher-couscous-salat.jpg?v=73e115b3",
   "tags": [
@@ -39814,26 +40119,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 100 kcal"
+    "value": "100 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "8,7 g"
+    "value": "7,7 g"
    },
    {
     "label": "Protein",
-    "value": "3,7 g"
+    "value": "4,4 g"
    },
    {
     "label": "Fett",
-    "value": "5 g"
+    "value": "5,6 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "1,9 g"
+    "value": "2,1 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Sommerrollen_mit_Erdnusssauce.md",
   "fresh": [
    "Avocado",
@@ -39845,7 +40150,7 @@ window.RECIPES = [
   "portion": {
    "label": "Portion",
    "grams": 520,
-   "kcal": 510
+   "kcal": 530
   },
   "image": "bilder/sommerrollen-mit-erdnusssauce.jpg?v=ada013f7",
   "tags": [
@@ -39870,7 +40175,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 30,
   "source": "Rezeptheft",
-  "kcal": 205,
+  "kcal": 230,
   "ingredientGroups": [
    {
     "name": "",
@@ -40117,28 +40422,32 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 205 kcal"
+    "value": "230 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "41 g"
+    "value": "48 g"
    },
    {
     "label": "Protein",
-    "value": "6,2 g"
+    "value": "6,7 g"
    },
    {
     "label": "Fett",
-    "value": "1 g"
+    "value": "0,7 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Sonntagsbr├Âtchen_33810425b94281efaf91e7b26e7911d3.md",
   "fresh": [],
   "portion": {
    "label": "Brötchen",
-   "grams": 96,
-   "kcal": 195
+   "grams": 95,
+   "kcal": 220
   },
   "image": "bilder/sonntagsbroetchen.jpg?v=4f386846",
   "tags": [
@@ -40156,7 +40465,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Claude",
-  "kcal": 90,
+  "kcal": 150,
   "ingredientGroups": [
    {
     "name": "Für die Wedges",
@@ -40462,26 +40771,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 90 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "ca. 1,1 g"
+    "value": "150 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 12 g"
+    "value": "19 g"
+   },
+   {
+    "label": "Protein",
+    "value": "2,2 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 4,1 g"
+    "value": "6,8 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 1,5 g"
+    "value": "3,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "S├╝├ƒkartoffel-Wedges_mit_Limetten-Koriander-Dip_33910425b94281cd8ebef0628dd516e5.md",
   "fresh": [
    "Koriander",
@@ -40490,8 +40799,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 270,
-   "kcal": 240
+   "grams": 260,
+   "kcal": 390
   },
   "image": "bilder/suesskartoffel-wedges-mit-limetten-koriander-dip.jpg?v=8e2770e7",
   "tags": [
@@ -40537,7 +40846,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 45,
   "source": "EDEKA (edeka.de)",
-  "kcal": 105,
+  "kcal": 115,
   "ingredientGroups": [
    {
     "name": "Würzsauce (Tare)",
@@ -41240,22 +41549,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "115 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "13 g"
+    "value": "12 g"
    },
    {
     "label": "Protein",
-    "value": "2,8 g"
+    "value": "5,1 g"
    },
    {
     "label": "Fett",
-    "value": "4,3 g"
+    "value": "4,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tantanmen-Ramen_mit_veganem_Hack.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -41263,8 +41576,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 760,
-   "kcal": 781
+   "grams": 715,
+   "kcal": 830
   },
   "image": "bilder/tantanmen-ramen-mit-veganem-hack.jpg?v=7c54b354",
   "tags": [
@@ -41281,7 +41594,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Tämptästic (taemptaestic.de)",
-  "kcal": 150,
+  "kcal": 160,
   "ingredientGroups": [
    {
     "name": "",
@@ -41854,22 +42167,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 150 kcal"
+    "value": "160 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "17 g"
+    "value": "18 g"
    },
    {
     "label": "Protein",
-    "value": "6,2 g"
+    "value": "7,0 g"
    },
    {
     "label": "Fett",
-    "value": "6,2 g"
+    "value": "6,1 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tempeh_mit_Erdnuss-Karotten_und_Reis.md",
   "fresh": [
    "Fruehlingszwiebeln",
@@ -41878,7 +42195,7 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 565,
+   "grams": 540,
    "kcal": 850
   },
   "image": "bilder/tempeh-mit-erdnuss-karotten-und-reis.jpg?v=a2dd8463",
@@ -41895,7 +42212,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 150,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
-  "kcal": 290,
+  "kcal": 295,
   "ingredientGroups": [
    {
     "name": "Füllung",
@@ -42727,27 +43044,36 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 290 kcal"
+    "value": "295 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "26g"
+    "value": "25 g"
    },
    {
     "label": "Protein",
-    "value": "9g"
+    "value": "8,4 g"
    },
    {
     "label": "Fett",
-    "value": "18g"
+    "value": "17 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tempeh-Wellington.md",
   "fresh": [
    "Eier",
    "Pilze"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 355,
+   "kcal": 1050
+  },
   "stepVariants": [
    {
     "name": "Am Vortag vorbereiten",
@@ -43907,7 +44233,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 150,
   "source": "Tämptästic (taemptaestic.de)",
-  "kcal": 245,
+  "kcal": 155,
   "ingredientGroups": [
    {
     "name": "",
@@ -44351,29 +44677,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 245 kcal"
+    "value": "155 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "9,6 g"
+    "value": "6,3 g"
    },
    {
     "label": "Protein",
-    "value": "17 g"
+    "value": "12 g"
    },
    {
     "label": "Fett",
-    "value": "16 g"
+    "value": "8,9 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "4,4 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tempehspieße_vom_Grill.md",
   "fresh": [
    "Rosmarin"
   ],
   "portion": {
    "label": "Portion",
-   "grams": 115,
+   "grams": 180,
    "kcal": 280
   },
   "stepVariants": [
@@ -44943,7 +45273,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
-  "kcal": 105,
+  "kcal": 100,
   "ingredientGroups": [
    {
     "name": "Korianderreis",
@@ -45583,7 +45913,7 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 105 kcal"
+    "value": "100 kcal"
    },
    {
     "label": "Kohlenhydrate",
@@ -45591,14 +45921,18 @@ window.RECIPES = [
    },
    {
     "label": "Protein",
-    "value": "3 g"
+    "value": "2,7 g"
    },
    {
     "label": "Fett",
-    "value": "4,8 g"
+    "value": "4,4 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tikka-Masala-Curry_mit_Blumenkohl_und_Kichererbsen.md",
   "fresh": [
    "Blumenkohl",
@@ -45610,8 +45944,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 975,
-   "kcal": 1019
+   "grams": 965,
+   "kcal": 950
   },
   "image": "bilder/tikka-masala-curry-mit-blumenkohl-und-kichererbsen.jpg?v=8e8478d3",
   "tags": [
@@ -45635,7 +45969,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
-  "kcal": 100,
+  "kcal": 90,
   "ingredientGroups": [
    {
     "name": "",
@@ -45982,24 +46316,33 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 100 kcal"
+    "value": "90 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "15g"
+    "value": "13 g"
    },
    {
     "label": "Protein",
-    "value": "1g"
+    "value": "1,3 g"
    },
    {
     "label": "Fett",
-    "value": "3,5g"
+    "value": "3,4 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "0,9 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Traubensaft-Soße.md",
   "fresh": [],
+  "portion": {
+   "label": "Portion",
+   "grams": 110,
+   "kcal": 100
+  },
   "stepVariants": [
    {
     "name": "Am Vortag vorbereiten",
@@ -46450,7 +46793,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "http://fr.de (angepasst)",
-  "kcal": 120,
+  "kcal": 135,
   "ingredientGroups": [
    {
     "name": "",
@@ -46797,22 +47140,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 120 kcal (geschätzt)"
+    "value": "135 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 16 g"
+    "value": "17 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 5 g"
+    "value": "5,0 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 3 g"
+    "value": "5,3 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Tzatziki-Nudelsalat_3c310425b94281928eb1df6ab08faddb.md",
   "fresh": [
    "Dill",
@@ -46822,6 +47169,11 @@ window.RECIPES = [
    "Tomaten",
    "Zitrone"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 465,
+   "kcal": 630
+  },
   "image": "bilder/tzatziki-nudelsalat.jpg?v=b8eb91df",
   "tags": [
    "Pasta",
@@ -46835,7 +47187,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 60,
   "source": "Bianca Zapatka (biancazapatka.com)",
-  "kcal": 150,
+  "kcal": 205,
   "ingredientGroups": [
    {
     "name": "Teig",
@@ -47587,22 +47939,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 150 kcal"
+    "value": "205 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "23 g"
+    "value": "25 g"
    },
    {
     "label": "Protein",
-    "value": "4 g"
+    "value": "7,7 g"
    },
    {
     "label": "Fett",
-    "value": "3,1 g"
+    "value": "7,7 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,7 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Türkische_Gözleme.md",
   "fresh": [
    "Blattsalat",
@@ -47612,8 +47968,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 620,
-   "kcal": 925
+   "grams": 555,
+   "kcal": 1130
   },
   "stepVariants": [
    {
@@ -48623,7 +48979,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 60,
   "source": "http://veganheaven.de (angepasst)",
-  "kcal": 130,
+  "kcal": 195,
   "ingredientGroups": [
    {
     "name": "",
@@ -49112,22 +49468,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 130 kcal (geschätzt)"
+    "value": "195 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 20 g"
+    "value": "20 g"
    },
    {
     "label": "Protein",
-    "value": "ca. 4 g"
+    "value": "4,7 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 3 g"
+    "value": "10 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "3,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Vegane_Chicken_Wings_aus_Blumenkohl_3c310425b94281a8a7e1fda677b0cd78.md",
   "fresh": [
    "Blumenkohl",
@@ -49135,6 +49495,11 @@ window.RECIPES = [
    "Koriander",
    "Limette"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 620,
+   "kcal": 1230
+  },
   "image": "bilder/vegane-chicken-wings-aus-blumenkohl.jpg?v=decf777f",
   "tags": [
    "Ofengericht",
@@ -49148,7 +49513,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 75,
   "source": "Claude",
-  "kcal": 240,
+  "kcal": 290,
   "ingredientGroups": [
    {
     "name": "Für die Füllung",
@@ -49397,43 +49762,36 @@ window.RECIPES = [
   ],
   "nutrition": [
    {
-    "label": "Energie",
-    "value": "ca. 240 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "ca. 10 g"
+    "label": "Kalorien",
+    "value": "290 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "ca. 22 g"
+    "value": "23 g"
    },
    {
-    "label": "davon Zucker",
-    "value": "ca. 2 g"
+    "label": "Protein",
+    "value": "13 g"
    },
    {
     "label": "Fett",
-    "value": "ca. 11 g"
-   },
-   {
-    "label": "davon gesättigte Fettsäuren",
-    "value": "ca. 5 g"
+    "value": "16 g"
    },
    {
     "label": "Ballaststoffe",
-    "value": "ca. 1,5 g"
-   },
-   {
-    "label": "Salz",
-    "value": "ca. 0,5 g"
+    "value": "1,5 g"
    }
   ],
-  "nutritionNote": "pro 100 g, inkl. Teig, gekocht",
+  "nutritionNote": "pro 100 g, inkl. Teig, aus den Zutaten berechnet",
   "file": "Ziegenk├ñse-Ravioli_mit_Waln├╝ssen___Honig_33910425b94281fab45fc5e378187398.md",
   "fresh": [
    "Frischkäse"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 420,
+   "kcal": 1220
+  },
   "stepVariants": [
    {
     "name": "Am selben Tag",
@@ -49780,7 +50138,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Eigenes Rezept",
-  "kcal": 255,
+  "kcal": 335,
   "ingredientGroups": [
    {
     "name": "",
@@ -50091,22 +50449,26 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 255 kcal"
+    "value": "335 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "17 g"
+    "value": "22 g"
    },
    {
     "label": "Protein",
-    "value": "6,7 g"
+    "value": "9,8 g"
    },
    {
     "label": "Fett",
-    "value": "18 g"
+    "value": "23 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,2 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Zitronenpasta_mit_Pinienkernen_und_Basilikum.md",
   "fresh": [
    "Basilikum",
@@ -50115,8 +50477,8 @@ window.RECIPES = [
   ],
   "portion": {
    "label": "Portion",
-   "grams": 420,
-   "kcal": 1080
+   "grams": 345,
+   "kcal": 1160
   },
   "image": "bilder/zitronenpasta-mit-pinienkernen-basilikum.jpg?v=31bb117f",
   "tags": [
@@ -50147,7 +50509,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "",
-  "kcal": 185,
+  "kcal": 240,
   "ingredientGroups": [
    {
     "name": "",
@@ -50509,28 +50871,37 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "~185 kcal"
-   },
-   {
-    "label": "Eiweiß",
-    "value": "~8 g"
-   },
-   {
-    "label": "Fett",
-    "value": "~13 g"
+    "value": "240 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "~9 g"
+    "value": "14 g"
+   },
+   {
+    "label": "Protein",
+    "value": "9,8 g"
+   },
+   {
+    "label": "Fett",
+    "value": "16 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "1,1 g"
    }
   ],
-  "nutritionNote": "pro 100 g",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Zucchini-Parmesan-Pasta_mit_Halloumi_und_Pinienker_3c210425b942817fbdd3cccad50a92e4.md",
   "fresh": [
    "Halloumi",
    "Sahne",
    "Zucchini"
   ],
+  "portion": {
+   "label": "Portion",
+   "grams": 625,
+   "kcal": 1480
+  },
   "image": "bilder/zucchini-parmesan-pasta-mit-halloumi-und-pinienkernen.jpg?v=d353b541",
   "tags": [
    "Pasta",
@@ -50545,7 +50916,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 50,
   "source": "Rezeptheft – von Claudia",
-  "kcal": 230,
+  "kcal": 275,
   "ingredientGroups": [
    {
     "name": "",
@@ -50665,31 +51036,35 @@ window.RECIPES = [
   "nutrition": [
    {
     "label": "Kalorien",
-    "value": "ca. 230 kcal"
+    "value": "275 kcal"
    },
    {
     "label": "Kohlenhydrate",
-    "value": "37 g"
+    "value": "38 g"
    },
    {
     "label": "Protein",
-    "value": "9,9 g"
+    "value": "11 g"
    },
    {
     "label": "Fett",
-    "value": "4,4 g"
+    "value": "7,6 g"
+   },
+   {
+    "label": "Ballaststoffe",
+    "value": "2,0 g"
    }
   ],
-  "nutritionNote": "pro 100 g, geschätzt",
+  "nutritionNote": "pro 100 g, aus den Zutaten berechnet",
   "file": "Zwiebelbrot_33810425b942810ba824e2935ca28b21.md",
   "fresh": [
    "Eier",
    "Quark"
   ],
   "portion": {
-   "label": "Scheibe",
-   "grams": 91,
-   "kcal": 210
+   "label": "Portion",
+   "grams": 140,
+   "kcal": 380
   },
   "image": "bilder/zwiebelbrot.jpg?v=68088afe",
   "tags": [

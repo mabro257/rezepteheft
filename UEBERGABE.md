@@ -65,7 +65,7 @@ lassen, committen, pushen.
 | `netlify.toml` | Build-Befehl, Funktionsordner, Cache-Header |
 | `netlify/functions/rezept-einreichen.mjs` | Nimmt neue Rezepte an und legt sie als Pull Request an (6.2) |
 | `netlify/functions/einkauf.mjs` | Gibt mehrere geplante Rezepte als eine Seite für Bring! aus (7) |
-| `gewichte.json` | Gewicht der Bezugsgröße je Rezept, für die Nährwerte pro 100 g (5.7) |
+| `naehrwerte.txt`, `naehrwerte_rezepte.json` | Nährwerte und Gewichte je Zutat, Besonderheiten je Rezept (5.7) |
 | `recipes/*.md` | Die Rezepte |
 | `entwuerfe/*.md` | Eingereichte Rezepte, nur in den Pull-Request-Branches, nie auf `main` |
 | `.env.example`, `sync.sh` | Lokaler Sync-Komfort |
@@ -234,16 +234,23 @@ half nicht, weil der Tab aus der Sitzung wiederhergestellt wurde. Genau dieser
 Fall ist auf einem Pixel 9 aufgetreten und war von außen nicht als Cache-Problem
 erkennbar.
 
-### 5.7 Nährwerte pro 100 g (`per_100g`)
+### 5.7 Nährwerte aus den Zutaten (`compute_nutrition`)
 
-Angezeigt und sortiert wird überall pro 100 g (Vorgabe von Marcel). Viele ältere
-Dateien nennen die Werte pro Portion, Scheibe oder Stück. `gewichte.json` sagt je
-Rezept-ID, wie viel Gramm diese Bezugsgröße fertig zubereitet wiegt – **aus den
-Zutaten geschätzt**, nicht gewogen. Der Build rechnet um; die alte Angabe steht
-als `recipe.portion` unter der Tabelle („1 Portion wiegt ca. 380 g und hat ca.
-520 kcal“). Zusätze wie „inkl. Reis“ oder „ohne Belag“ bleiben erhalten.
-Neue Rezepte geben die Werte direkt pro 100 g an. Fehlt beides, meldet es der
-Build. Ändern sich die Mengen eines älteren Rezepts, das Gewicht mitprüfen.
+Alle Nährwerte **berechnet der Build aus der Zutatenliste** (Vorgabe von Marcel),
+nicht mehr die Tabelle in der Rezeptdatei. Angezeigt und sortiert wird pro 100 g
+fertiges Gericht, darunter steht der Wert je Portion.
+
+- `naehrwerte.txt`: Werte je 100 g und Gewicht je Einheit für jede Zutat. Die
+  erste passende Zeile gilt, Genaueres steht deshalb weiter oben.
+- `naehrwerte_rezepte.json`: nur, was nicht in der Zutatenliste steht –
+  aufgenommenes Kochwasser, Garverlust, Teig aus einem anderen Rezept, Brötchen
+  statt Portion. Kochwasser und Garverlust ändern nur den Wert je 100 g, nicht
+  die Kalorien je Portion.
+- „nach Bedarf“ und „etwas“ zählen mit einer üblichen Menge je Portion (`?` in
+  der Tabelle). „Dazu“-Rezepte zählen nicht mit.
+- Neues Rezept: Meldet der Build „Nährwerte nicht berechnet“, fehlt die Zutat
+  oder ihre Einheit in `naehrwerte.txt`. Bis dahin gilt die Tabelle der Datei.
+- Rechenweg je Rezept ansehen: `python build.py --naehrwerte`.
 
 ## 6. Das Frontend
 
@@ -682,7 +689,7 @@ command = "python3 build.py"
 - **Lebensmittelmarken** stehen noch in drei Rezepten („Uncle Bens Reis
   Mexican", „LikeHack", „Vegeta"). Gerätemarken sind entfernt, Lebensmittel
   bewusst nicht.
-- **Nährwerte** sind teils geschätzt und als solche gekennzeichnet.
+- **Nährwerte** sind mit üblichen Durchschnittswerten berechnet (5.7).
 
 ## 10. Arbeitsanweisungen für Folgechats
 
