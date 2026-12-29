@@ -919,10 +919,9 @@ body.view-plan #menuCount { display: none; }
 .rate button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink); font: 600 14px/1.2 var(--display); white-space: nowrap; cursor: pointer; }
 .rate button + button { border-left: 1px solid var(--line); }
 .rate button[aria-pressed="true"] { background: var(--ink); color: var(--surface-2); }
-.sheet__rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; }
-.rate__label, .rate__other { font-size: 15px; color: var(--ink-2); }
-.rate__label { flex-basis: 100%; }
-.sheet.cook .sheet__rate { display: none; }
+.sheet__own p { margin: 16px 0 6px; font-size: 16px; }
+.sheet__own > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.rate__other { font-size: 15px; color: var(--ink-2); }
 .cooked__rate { flex: 1 1 100%; display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .cooked__rate li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; font-size: 16px; }
 .p-links { display: flex; flex-wrap: wrap; gap: 0 24px; }

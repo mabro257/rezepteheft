@@ -596,7 +596,8 @@ function render() {
      meals: [{ id, set?, step, items: [{ id, t, n? }] }],   set = Menüname
      past:  [{ …, at }],                                    neueste zuerst
      menus: [{ id, set, step: 0, items }],                  eigene Menüs, set = Name
-     ratings: { "<Rezept>|<Person>": 1 bis 3 },             Person = E-Mail, ohne Konto leer
+     ratings: { "<Rezept>|<Person>": 1 bis 3 },             Person = E-Mail des Kontos
+     auto: { "<Rezept>": 1 },                               für automatische Vorschläge freigegeben
    }
    step: 0 geplant, 1 Zutaten an Bring! gesendet, 2 Kochen gestartet.
    Freie Texte haben eine id mit "frei:" und keine Portionen (n).
@@ -651,7 +652,8 @@ if (!plan || !Array.isArray(plan.meals) || !Array.isArray(plan.past)) {
 }
 if (!Array.isArray(plan.menus)) plan.menus = [];
 if (!plan.ratings || typeof plan.ratings !== "object") plan.ratings = {};
-const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings });
+if (!plan.auto || typeof plan.auto !== "object") plan.auto = {};
+const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings, auto: s.auto });
 const savePlan = () => { store.set(PLAN_KEY, plan); queueSync(); };
 const onPlan = id => plan.meals.some(m => m.items.some(i => i.id === id));
 
@@ -692,26 +694,41 @@ function cookedRank(r) {
 }
 
 /* ---------- Bewertung ----------
-   Drei Stufen, jede Person für sich. Ein zweiter Tipp nimmt sie zurück. */
-const RATINGS = [[3, "Sehr gut"], [2, "Gut"], [1, "Nicht nochmal"]];
+   Nur mit Anmeldung. Drei Stufen, jede Person für sich; ein zweiter Tipp nimmt
+   sie zurück. */
+const RATINGS = [[3, "Sehr gut"], [2, "Gut"], [1, "Solide"]];
 const me = () => konto.email || "";
 const myRating = id => plan.ratings[`${id}|${me()}`] || 0;
 /* Nur wer aktuell zum Haushalt gehört, zählt. */
 const otherRatings = id => (konto.members || []).filter(p => p !== me())
   .map(p => [p, plan.ratings[`${id}|${p}`]]).filter(x => x[1]);
-const allRatings = id => [myRating(id), ...otherRatings(id).map(x => x[1])].filter(Boolean);
+const allRatings = id => !signedIn() ? [] : [myRating(id), ...otherRatings(id).map(x => x[1])].filter(Boolean);
 const ratingLabel = n => RATINGS.find(x => x[0] === n)?.[1] || "";
 const ratingText = id => [...new Set(allRatings(id))].sort((a, b) => b - a).map(ratingLabel).join(" / ");
-/* Reihenfolge: gut Bewertetes, dann Unbewertetes, zuletzt "Nicht nochmal". */
+/* Bestes zuerst, Unbewertetes am Ende. */
 function ratingRank(r) {
   const l = allRatings(r.id);
-  return l.length ? -l.reduce((a, b) => a + b) / l.length : -1.5;
+  return l.length ? -l.reduce((a, b) => a + b) / l.length : 0;
 }
 const rateButtons = (id, title) => `<span class="rate" role="group" aria-label="Deine Bewertung: ${esc(title)}">${
   RATINGS.map(([n, label]) => `<button type="button" data-rate="${esc(id)}" data-n="${n}" aria-pressed="${myRating(id) === n}">${label}</button>`).join("")}</span>`;
+
+/* Nur freigegebene Gerichte kommen später in die automatische Planung.
+   Gilt für den ganzen Haushalt; ohne Angabe: Nein. */
+const autoButtons = r => `<span class="rate" role="group" aria-label="In automatische Vorschläge aufnehmen">${
+  [["1", "Ja"], ["", "Nein"]].map(([v, label]) => `<button type="button" data-auto="${esc(r.id)}" data-v="${v}" aria-pressed="${!!plan.auto[r.id] === !!v}">${label}</button>`).join("")}</span>`;
+
 document.addEventListener("click", e => {
+  const a = e.target.closest("[data-auto]");
+  if (a) {
+    const id = a.dataset.auto;
+    if (a.dataset.v) plan.auto[id] = 1; else delete plan.auto[id];
+    savePlan();
+    document.querySelectorAll(`[data-auto="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", String(!!x.dataset.v === !!plan.auto[id])));
+    return;
+  }
   const b = e.target.closest("[data-rate]");
-  if (!b) return;
+  if (!b || !signedIn()) return;
   const id = b.dataset.rate, key = `${id}|${me()}`, n = Number(b.dataset.n);
   if (plan.ratings[key] === n) delete plan.ratings[key]; else plan.ratings[key] = n;
   savePlan();
@@ -944,8 +961,8 @@ let allPast = false;
 function cookedBox() {
   if (!justCooked) return "";
   return `<div class="cooked" role="status">
-    <p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. Wie war es?</p>
-    <ul class="cooked__rate">${cookable(justCooked.meal).map(i => `<li><span>${esc(titleOf(i))}</span>${rateButtons(i.id, titleOf(i))}</li>`).join("")}</ul>
+    <p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. ${signedIn() ? "Wie war es?" : "Stimmte etwas nicht oder geht etwas besser?"}</p>
+    ${!signedIn() ? "" : `<ul class="cooked__rate">${cookable(justCooked.meal).map(i => `<li><span>${esc(titleOf(i))}</span>${rateButtons(i.id, titleOf(i))}</li>`).join("")}</ul>`}
     <div class="cooked__btns">
       <button type="button" class="ghost-btn" data-improve>Verbesserung melden</button>
       <button type="button" class="ghost-btn" data-uncook>Rückgängig</button>
@@ -1418,6 +1435,7 @@ function cleanState(x) {
     past: list(x?.past, true),
     menus: list(x?.menus, false).filter(m => m.set),
     ratings: flat(x?.ratings, (k, v) => /^[^|]+\|[^|]*$/.test(k) && k.length < 400 && [1, 2, 3].includes(v)),
+    auto: flat(x?.auto, (k, v) => k.length < 200 && v === 1),
     cooked: flat(x?.cooked, (k, v) => typeof v === "number" && v > 0),
   };
 }
@@ -1460,6 +1478,7 @@ function mergeStates(base, mine, theirs) {
     past,
     menus: mergeList(base.menus, mine.menus, theirs.menus),
     ratings: mergeMap(base.ratings, mine.ratings, theirs.ratings),
+    auto: mergeMap(base.auto, mine.auto, theirs.auto),
     cooked: mergeMap(base.cooked, mine.cooked, theirs.cooked),
   });
 }
@@ -1481,6 +1500,7 @@ function joinStates(mine, theirs) {
   return cleanState({
     meals: add(mine.meals, theirs.meals).filter(m => !done.has(m.id)),
     past, cooked, menus: add(mine.menus, theirs.menus), ratings: { ...own, ...theirs.ratings },
+    auto: { ...mine.auto, ...theirs.auto },
   });
 }
 
@@ -1501,7 +1521,16 @@ function applyState(s) {
 /* { email, session: { access, refresh, until }, household, code, members, base, version } */
 let konto = store.get(KONTO_KEY, null) || {};
 if (konto.base) konto.base = cleanState(konto.base);
-const saveKonto = () => store.set(KONTO_KEY, konto);
+const saveKonto = () => { store.set(KONTO_KEY, konto); showRatingSort(); };
+/* "Beste Bewertung" gibt es nur mit Anmeldung. Entfernt statt versteckt, weil
+   Safari versteckte Einträge trotzdem anzeigt. */
+const ratingOption = $('#sort option[value="bewertung"]');
+function showRatingSort() {
+  if (konto.session) { if (!ratingOption.isConnected) $('#sort option[value="lange"]').before(ratingOption); return; }
+  ratingOption.remove();
+  if (state.sort === "bewertung") { state.sort = "title"; $("#sort").value = "title"; }
+}
+showRatingSort();
 const signedIn = () => !!konto.session;
 let syncState = "";          // "", "offline" oder "error"
 let syncTimer = null, syncing = false, syncAgain = false;
@@ -1589,9 +1618,9 @@ async function syncPlan() {
       if ($("#planAsk").open) { queueSync(1000); return; }
       if (row) {
         const theirs = cleanState(row.data);
-        /* Eine noch offene ältere App-Fassung speichert ohne Menüs und
-           Bewertungen. Das heißt nicht, dass jemand sie gelöscht hat. */
-        const known = konto.base && cleanState({ menus: konto.base.menus, ratings: konto.base.ratings, ...row.data });
+        /* Eine noch offene ältere App-Fassung speichert ohne die neueren Felder.
+           Das heißt nicht, dass jemand deren Inhalt gelöscht hat. */
+        const known = konto.base && cleanState({ ...konto.base, ...row.data });
         const merged = konto.base ? mergeStates(konto.base, localState(), known) : joinStates(localState(), theirs);
         konto.base = theirs;
         konto.version = row.version;
@@ -1627,12 +1656,6 @@ async function login(email, password) {
   if (konto.email !== mail) konto = {};
   kontoRun++;
   Object.assign(konto, { email: mail, session: toSession(d) });
-  // Ohne Konto abgegebene Bewertungen gehören ab jetzt zu diesem.
-  Object.entries(plan.ratings).filter(([k]) => k.endsWith("|")).forEach(([k, n]) => {
-    delete plan.ratings[k];
-    plan.ratings[k + mail] ||= n;
-  });
-  store.set(PLAN_KEY, plan);
   saveKonto();
   setHousehold(await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }));
   await syncPlan();
@@ -2496,8 +2519,6 @@ function renderSheet() {
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
         ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
-        <div class="sheet__rate"><span class="rate__label">Deine Bewertung</span>${rateButtons(r.id, r.title)}${
-          otherRatings(r.id).map(([p, n]) => `<span class="rate__other">${esc(p.split("@")[0])}: ${ratingLabel(n)}</span>`).join("")}</div>
         ${allMenus().filter(m => m.recipes.includes(r)).map(m => {
           const n = setPlanned(m), all = n === m.recipes.length;
           return `
@@ -2593,6 +2614,16 @@ function renderSheet() {
               <tbody>${r.nutrition.map(n => `<tr><td>${esc(n.label)}</td><td>${esc(n.value)}</td></tr>`).join("")}</tbody>
             </table>
             ${r.portion ? `<p class="nutri__portion">1 ${esc(r.portion.label)} wiegt ca. ${r.portion.grams} g und hat ca. ${r.portion.kcal} kcal.</p>` : ""}
+          </div>` : ""}
+
+          ${signedIn() ? `
+          <div class="block sheet__own">
+            <h2 class="block__title">Bewertung und Planung</h2>
+            <p>Deine Bewertung</p>
+            <div>${rateButtons(r.id, r.title)}${otherRatings(r.id).map(([p, n]) =>
+              `<span class="rate__other">${esc(p.split("@")[0])}: ${ratingLabel(n)}</span>`).join("")}</div>
+            <p>In automatische Vorschläge aufnehmen</p>
+            <div>${autoButtons(r)}<span class="rate__other">Gilt für alle in eurem Haushalt</span></div>
           </div>` : ""}
 
           ${r.source ? `<p class="sheet__source"><span class="spec__k">Quelle</span> ${esc(r.source)}</p>` : ""}

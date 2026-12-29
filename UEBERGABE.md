@@ -279,8 +279,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   als lösbare Chips, und unten in der Leiste schließt „N Rezepte anzeigen“.
 - **Sortierung** A–Z, Zeit, Kalorien (pro 100 g), Anzahl Zutaten, „Lange nicht
   gekocht“ (vor mindestens zwei Wochen Gekochtes, Ältestes zuerst; dann nie
-  Gekochtes; zuletzt gerade erst Gekochtes), „Beste Bewertung“ (gut Bewertetes,
-  dann Unbewertetes, zuletzt „Nicht nochmal“)
+  Gekochtes; zuletzt gerade erst Gekochtes), „Beste Bewertung“ (nur angemeldet;
+  Unbewertetes am Ende)
 - **Rezeptansicht** als Vollbild-Sheet mit eigener URL (`#/r/<id>`). Mobil nur
   Zurück und Kochmodus in der Leiste, Einplanen / Bring! / Teilen hinter „⋯“;
   Sprungmarken zu Zutaten, Zubereitung, Nährwerten; Bild klein neben dem Titel.
@@ -380,11 +380,15 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   etwas geplant, fragt die App: eigene Mahlzeit oder zu einer vorhandenen.
   „Im Essensplan ✓“ öffnet dieselbe Frage samt Entfernen. In der Rezeptliste
   tragen geplante Rezepte ein kleines „geplant“ am Titel.
-- **Bewertung** in drei Stufen (Sehr gut / Gut / Nicht nochmal), jede Person für
-  sich, ein zweiter Tipp nimmt sie zurück. Abgeben auf der Rezeptseite und direkt
-  nach „Als gekocht markieren“. Die Rezeptseite nennt auch die Bewertung der
-  anderen im Haushalt. Schlüssel `<rezept-id>|<E-Mail>`, ohne Konto leer; beim
-  Anmelden werden sie dem Konto zugeordnet.
+- **Bewertung** nur mit Anmeldung, in drei Stufen (Sehr gut / Gut / Solide), jede
+  Person für sich, ein zweiter Tipp nimmt sie zurück. Abgeben unter dem Rezept
+  („Bewertung und Planung“) und direkt nach „Als gekocht markieren“. Unter dem
+  Rezept steht auch die Bewertung der anderen im Haushalt. Schlüssel
+  `<rezept-id>|<E-Mail>`.
+- **In automatische Vorschläge aufnehmen** (Ja/Nein, `plan.auto`), ebenfalls unter
+  dem Rezept und nur mit Anmeldung, gilt für den Haushalt. Ohne Angabe: Nein. Die
+  automatische Planung selbst gibt es noch nicht; sie darf nur freigegebene
+  Gerichte verwenden (ausdrückliche Vorgabe).
 - **Eigene Menüs**: „Als Menü speichern“ bei jeder Mahlzeit ab zwei Rezepten, auch
   bei schon gekochten. Gespeichert werden Rezepte und Portionen, keine freien
   Texte. Eigene Menüs stehen in der Auswahl zuerst und verhalten sich überall wie
@@ -403,7 +407,7 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
 
 **Speicherort:** `localStorage`, Schlüssel `essensplan.v2`, Struktur
 `{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}], menus: [{id,
-set, step: 0, items}], ratings: {"rezept|person": 1–3}}` (`set` =
+set, step: 0, items}], ratings: {"rezept|person": 1–3}, auto: {rezept: 1}}` (`set` =
 Menüname, `t` = Titel, `n` = Portionen, freie Texte mit der id `frei:…`). Die
 flache Liste `essensplan.v1` wird beim ersten Öffnen einmal übernommen
 (`fromOldPlan`) und bleibt unverändert liegen. Ohne Anmeldung bleibt der
