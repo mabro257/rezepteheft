@@ -1037,7 +1037,7 @@ def stamp_assets():
     """
     index = ROOT / "public" / "index.html"
     html = index.read_text(encoding="utf-8")
-    for rel in ("assets/style.css", "assets/app.js", "data/recipes.js"):
+    for rel in ("assets/style.css", "assets/config.js", "assets/app.js", "data/recipes.js"):
         path = ROOT / "public" / rel
         if not path.exists():
             continue

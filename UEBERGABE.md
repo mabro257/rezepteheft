@@ -12,7 +12,8 @@ zurückgebaut würden.
 
 ## 1. Was das ist
 
-Eine private Rezeptsammlung als statische Website. Keine Datenbank, keine
+Eine private Rezeptsammlung als statische Website (Ausnahme: der freiwillige
+gemeinsame Essensplan liegt in Supabase, 6.1). Für die Rezepte keine Datenbank, keine
 Build-Tools, keine Abhängigkeiten außer der Python-Standardbibliothek. Es gibt
 zwei Serverfunktionen: Rezepte und Vorschläge einreichen (6.2, 6.3) und den
 Einkauf für den ganzen Plan ausgeben (Abschnitt 7).
@@ -58,6 +59,8 @@ lassen, committen, pushen.
 | `build.py` | Parser und Regelwerk. Erzeugt Daten, Bring!-Seiten und Cache-Hashes. ~900 Zeilen, der inhaltliche Kern des Projekts |
 | `public/index.html` | Statisches Grundgerüst, alles Weitere rendert JavaScript |
 | `public/assets/app.js` | Filter, Suche, Rezeptansicht, Portionsrechner, Planungsmodus, Feedback |
+| `public/assets/config.js` | Öffentliche Zugangsdaten zum Supabase-Projekt (6.1), leer = keine Anmeldung |
+| `supabase/schema.sql` | Tabellen, Zugriffsregeln und Funktionen für den gemeinsamen Plan |
 | `public/assets/style.css` | Design-Tokens und Layout |
 | `netlify.toml` | Build-Befehl, Funktionsordner, Cache-Header |
 | `netlify/functions/rezept-einreichen.mjs` | Nimmt neue Rezepte an und legt sie als Pull Request an (6.2) |
@@ -389,11 +392,35 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
 `{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}]}` (`set` =
 Menüname, `t` = Titel, `n` = Portionen, freie Texte mit der id `frei:…`). Die
 flache Liste `essensplan.v1` wird beim ersten Öffnen einmal übernommen
-(`fromOldPlan`) und bleibt unverändert liegen. Das ist eine bewusste
-Entscheidung: ohne Server bleibt die App eine rein statische Seite. Preis dafür
-ist, dass der Plan nur auf dem Gerät existiert, auf dem er entsteht. Soll er
-geteilt werden, braucht es eine Netlify Function plus Speicher (z. B. Netlify
-Blobs) — dann ist es keine rein statische Seite mehr.
+(`fromOldPlan`) und bleibt unverändert liegen. Ohne Anmeldung bleibt der
+Plan auf dem Gerät, mit Anmeldung siehe „Konto“.
+
+**Konto und gemeinsamer Plan** (Supabase, seit Dezember 2026). Freiwillig; die
+Rezepte bleiben ohne Anmeldung lesbar. Ein Konto gehört zu genau einem
+Haushalt, ein Haushalt hat genau einen Plan samt „Zuletzt gekocht“.
+
+- **Einrichtung:** `supabase/schema.sql` im SQL Editor ausführen, Adresse und
+  öffentlichen Schlüssel (`sb_publishable_…`) in `public/assets/config.js`
+  eintragen. Solange dort nichts steht, zeigt die App keine Anmeldung. **Nie**
+  einen geheimen Schlüssel eintragen, die Datei ist öffentlich.
+- **Konten nur durch Marcel**, im Supabase-Dashboard unter Authentication →
+  Users mit „Auto Confirm“. Die freie Registrierung muss abgeschaltet sein. So
+  braucht es keinen Mailversand. Ein vergessenes Passwort setzt Marcel dort neu;
+  ändern kann es jede Person selbst.
+- **Haushalt:** Beim ersten Anmelden entsteht ein eigener. Mit dem Code aus dem
+  Konto einer anderen Person tritt man ihrem bei, die eigenen Mahlzeiten kommen
+  dazu.
+- **Abgleich** (`syncPlan`): Gespeichert wird immer zuerst auf dem Gerät, dann
+  auf dem Server; ohne Verbindung wird es nachgeholt. Neues holt die App beim
+  Öffnen und alle 20 Sekunden, solange sie sichtbar ist. Gleichzeitige
+  Änderungen werden je Mahlzeit zusammengeführt (`mergeStates`); ändern zwei
+  dieselbe Mahlzeit, gilt die zuletzt übertragene.
+- **Schutz:** Jedes Konto erreicht nur den Plan des eigenen Haushalts (Row Level
+  Security). Daten vom Server laufen durch `cleanState`.
+- **Pause:** Kostenlose Supabase-Projekte pausieren bei geringer Nutzung über
+  sieben Tage. Der Plan bleibt dann auf den Geräten nutzbar; im Dashboard wieder
+  starten.
+- Bewusst **nicht** gewünscht: eigene Notizen am Rezept.
 
 **Namen im Code:** Daten `plan`, Zeichnen `renderPlan` / `renderPick`,
 Änderungen mit Rückgängig über `changePlan`, Rückfragen über `ask`. `renderMenu`

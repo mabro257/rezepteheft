@@ -587,8 +587,8 @@ function render() {
    bestellen"). Kein Datum, keine Wochentage: geplant wird, was es demnächst
    gibt, nicht wann. Die erste Mahlzeit ist die nächste.
 
-   Gespeichert wird allein im Browser dieses Geräts. Das ist bewusst so: ohne
-   Server bleibt die App eine reine statische Seite.
+   Gespeichert wird im Browser dieses Geräts. Wer angemeldet ist, gleicht den
+   Plan zusätzlich mit seinem Haushalt ab (Abschnitt "Konto").
 
    plan = {
      meals: [{ id, set?, step, items: [{ id, t, n? }] }],   set = Menüname
@@ -645,7 +645,7 @@ if (!plan || !Array.isArray(plan.meals) || !Array.isArray(plan.past)) {
   plan = fromOldPlan(store.get(OLD_PLAN_KEY, []));
   store.set(PLAN_KEY, plan);
 }
-const savePlan = () => store.set(PLAN_KEY, plan);
+const savePlan = () => { store.set(PLAN_KEY, plan); queueSync(); };
 const onPlan = id => plan.meals.some(m => m.items.some(i => i.id === id));
 
 /* Wann ein Rezept zuletzt gekocht wurde. Eigener Speicher statt "Zuletzt
@@ -718,11 +718,18 @@ function refreshPlan() {
 /* Änderung speichern und mit Rückgängig melden. Entfernt wird ohne Rückfrage,
    ein Fehltipper soll aber nichts kosten. */
 function changePlan(change, message) {
-  const before = JSON.stringify(plan);
+  const before = localState();
   change();
+  const after = localState();
   savePlan();
   refreshPlan();
-  toast(message, "Rückgängig", () => { plan = JSON.parse(before); savePlan(); refreshPlan(); });
+  toast(message, "Rückgängig", () => {
+    // Nur diese Änderung zurücknehmen, nicht, was inzwischen von anderen kam.
+    const s = mergeStates(after, before, localState());
+    plan = { meals: s.meals, past: s.past };
+    savePlan();
+    refreshPlan();
+  });
 }
 
 /* ---------- Auswahl von unten ("Was möchtest du tun?") ---------- */
@@ -905,7 +912,7 @@ function renderPlan() {
   const planBtn = `<button type="button" class="ghost-btn" data-new>+ Planen</button>`;
   if (!m) {
     host.innerHTML = `${cookedBox()}<h1 class="p-title">Noch nichts geplant</h1>
-      <p class="p-state">Wähle einzelne Gerichte oder ein ganzes Menü. Der Plan bleibt auf diesem Gerät.</p>${pastSection()}`;
+      <p class="p-state">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>${pastSection()}`;
     dock.innerHTML = `<div><button type="button" class="p-main" data-new>Gericht oder Menü planen</button></div>`;
     return;
   }
@@ -1021,6 +1028,7 @@ function planClick(e) {
       ["Aus der Liste entfernen", () => changePlan(() => { plan.past = plan.past.filter(o => o !== x); }, `${mealName(x)} entfernt`)],
     ]);
   }
+  else if ("konto" in d) openKonto();
   else if ("allpast" in d) { allPast = true; renderMenu(); }
 }
 function planAgain(id) {
@@ -1244,7 +1252,7 @@ function renderMenu() {
   const n = plan.meals.length;
   ["#menuCount", "#menuCountRail"].forEach(sel => set(sel, x => { x.textContent = n; x.hidden = n === 0; }));
   if (state.view !== "plan") return;
-  if (draft) renderPick(); else { renderPlan(); measureDock(); }
+  if (draft) renderPick(); else { renderPlan(); renderKontoLine(); measureDock(); }
 }
 
 set("#menuview", n => n.addEventListener("click", e => draft ? pickClick(e) : planClick(e)));
@@ -1256,6 +1264,369 @@ window.addEventListener("resize", () => {
   lastWidth = window.innerWidth;
   if (!draft) renderMenu(); else measureDock();
 });
+
+/* =========================================================================
+   Konto und gemeinsamer Plan
+
+   Freiwillig: Ohne Anmeldung bleibt der Plan auf diesem Gerät. Angemeldet
+   teilen sich alle Geräte und alle Personen eines Haushalts einen Plan.
+   Gespeichert wird immer zuerst hier, danach auf dem Server (Supabase, siehe
+   supabase/schema.sql). Fehlt die Verbindung, läuft alles weiter und wird
+   später nachgeholt.
+
+   Haben zwei Geräte gleichzeitig geändert, wird je Mahlzeit zusammengeführt:
+   "base" ist der zuletzt gemeinsame Stand, daran zeigt sich, wer was geändert
+   hat. Haben beide dieselbe Mahlzeit geändert, gilt die eigene Änderung.
+   ========================================================================= */
+const SERVER = window.KONTO || {};      // Adresse und öffentlicher Schlüssel, assets/config.js
+const KONTO_KEY = "konto.v1";
+const SYNC_EVERY = 20000;
+
+/* Nur bekannte Felder in fester Reihenfolge – so lassen sich Stände als Text
+   vergleichen, und vom Server kommt nichts Unerwartetes in die Seite. */
+function cleanState(x) {
+  const num = (v, min, max) => Math.min(max, Math.max(min, Math.round(Number(v)) || min));
+  const meal = (m, past) => {
+    if (!m || !/^m\d+$/.test(m.id) || !Array.isArray(m.items)) return null;
+    const items = m.items.filter(i => i && typeof i.id === "string" && i.id).slice(0, MAX_DISHES).map(i => {
+      const o = { id: i.id.slice(0, 200), t: String(i.t || i.id).slice(0, 200) };
+      if (i.n) o.n = num(i.n, 1, MAX_PORTIONS);
+      return o;
+    });
+    if (!items.length) return null;
+    const o = { id: m.id };
+    if (m.set) o.set = String(m.set).slice(0, 80);
+    o.step = num(m.step, 0, 2);
+    o.items = items;
+    if (past) o.at = num(m.at, 0, 1e14);
+    return o;
+  };
+  const list = (l, past) => (Array.isArray(l) ? l : []).map(m => meal(m, past)).filter(Boolean);
+  const log = x?.cooked && typeof x.cooked === "object" ? x.cooked : {};
+  return {
+    meals: list(x?.meals, false),
+    past: list(x?.past, true),
+    cooked: Object.fromEntries(Object.keys(log).sort().filter(k => Number(log[k]) > 0).map(k => [k, Number(log[k])])),
+  };
+}
+const sameState = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+function mergeList(base, mine, theirs) {
+  const map = l => new Map(l.map(m => [m.id, JSON.stringify(m)]));
+  const ids = l => l.map(m => m.id);
+  const B = map(base), M = map(mine), T = map(theirs);
+  const same = (a, b) => a.join() === b.join();
+  const common = l => ids(l).filter(id => B.has(id) && M.has(id) && T.has(id));
+  /* Reihenfolge: Hat nur eine Seite etwas verschoben, gilt ihre. */
+  const first = same(ids(theirs), ids(base)) ? mine
+    : same(ids(mine), ids(base)) ? theirs
+    : same(common(mine), common(base)) ? theirs : mine;
+  const out = [];
+  new Set([...ids(first), ...ids(mine), ...ids(theirs)]).forEach(id => {
+    const b = B.get(id), m = M.get(id), t = T.get(id);
+    const x = m === t || m !== b && t === b ? m : m === b ? t : m || t;
+    if (x) out.push(JSON.parse(x));
+  });
+  return out;
+}
+
+function mergeStates(base, mine, theirs) {
+  const past = mergeList(base.past, mine.past, theirs.past).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const done = new Set(past.map(m => m.id));
+  const cooked = {};
+  new Set([...Object.keys(mine.cooked), ...Object.keys(theirs.cooked)]).forEach(k => {
+    const v = mine.cooked[k] === base.cooked[k] ? theirs.cooked[k] : mine.cooked[k];
+    if (v) cooked[k] = v;
+  });
+  return cleanState({
+    // Eine Seite hat sie gekocht, die andere noch geändert: gekocht gilt.
+    meals: mergeList(base.meals, mine.meals, theirs.meals).filter(m => !done.has(m.id)),
+    past, cooked,
+  });
+}
+
+/* Erstes Zusammenführen ohne gemeinsamen Stand: alles behalten, Gleiches nur
+   einmal. */
+function joinStates(mine, theirs) {
+  const key = m => m.items.map(i => i.id).sort().join() + "|" + (m.at ? new Date(m.at).toDateString() : "");
+  const add = (a, b) => {
+    const seen = new Set(b.flatMap(m => [m.id, key(m)]));
+    return b.concat(a.filter(m => !seen.has(m.id) && !seen.has(key(m))));
+  };
+  const past = add(mine.past, theirs.past).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const done = new Set(past.map(m => m.id));
+  const cooked = { ...theirs.cooked };
+  Object.entries(mine.cooked).forEach(([k, v]) => { cooked[k] = Math.max(v, cooked[k] || 0); });
+  return cleanState({ meals: add(mine.meals, theirs.meals).filter(m => !done.has(m.id)), past, cooked });
+}
+
+const localState = () => cleanState({ ...plan, cooked: cookedLog });
+function applyState(s) {
+  if (sameState(s, localState())) return;
+  plan = { meals: s.meals, past: s.past };
+  cookedLog = s.cooked;
+  store.set(PLAN_KEY, plan);
+  store.set(COOKED_KEY, cookedLog);
+  /* Offene Rezepte und die Auswahl bleiben unberührt, dort wird gerade gelesen
+     oder getippt. Sie holen sich den neuen Stand beim Schließen. */
+  if (draft || state.open || state.panel || state.menuCook) return;
+  renderMenu();
+  if (state.view === "list") render();
+}
+
+/* { email, session: { access, refresh, until }, household, code, members, base, version } */
+let konto = store.get(KONTO_KEY, null) || {};
+const saveKonto = () => store.set(KONTO_KEY, konto);
+const signedIn = () => !!konto.session;
+let syncState = "";          // "", "offline" oder "error"
+let syncTimer = null, syncing = false, syncAgain = false;
+let kontoRun = 0;            // steigt bei An- und Abmeldung: laufende Anfragen verfallen
+
+class ServerError extends Error {
+  constructor(status, body) { super(body?.message || body?.msg || String(status)); this.status = status; this.code = body?.code; }
+}
+async function request(path, { method = "GET", body, token, headers = {} } = {}) {
+  const res = await fetch(SERVER.url + path, {
+    method,
+    headers: {
+      apikey: SERVER.key,
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...headers,
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+    signal: AbortSignal.timeout?.(12000),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new ServerError(res.status, data);
+  return data;
+}
+const toSession = d => ({ access: d.access_token, refresh: d.refresh_token, until: Date.now() + (d.expires_in || 3600) * 1000 });
+
+/* Jeder Erneuerungsschlüssel gilt einmal. Deshalb erneuert immer nur ein Tab,
+   die anderen übernehmen dessen Ergebnis. */
+async function refreshSession(old) {
+  const work = async () => {
+    const stored = store.get(KONTO_KEY, null)?.session;
+    if (stored && stored.access !== old && stored.until > Date.now() + 60000) { konto.session = stored; return; }
+    const run = kontoRun;
+    try {
+      const d = await request("/auth/v1/token?grant_type=refresh_token",
+        { method: "POST", body: { refresh_token: (stored || konto.session).refresh } });
+      if (run === kontoRun) { konto.session = toSession(d); saveKonto(); }
+    } catch (e) {
+      // Endgültig abgelaufen. Plan und gemeinsamer Stand bleiben fürs nächste Anmelden.
+      if (run === kontoRun && e instanceof ServerError && [400, 401, 403].includes(e.status)) { konto.session = null; saveKonto(); }
+      throw e;
+    }
+  };
+  return navigator.locks ? navigator.locks.request("konto-refresh", work) : work();
+}
+async function call(path, options) {
+  if (!konto.session) throw new ServerError(401);
+  if (konto.session.until < Date.now() + 60000) await refreshSession(konto.session.access);
+  const token = konto.session.access;
+  try { return await request(path, { ...options, token }); }
+  catch (e) {
+    if (e.status !== 401) throw e;
+    await refreshSession(token);
+    return request(path, { ...options, token: konto.session.access });
+  }
+}
+
+function setHousehold(h) {
+  if (konto.household !== h.id) { konto.base = null; konto.version = -1; }
+  Object.assign(konto, { household: h.id, code: h.code, members: h.members || [] });
+  saveKonto();
+}
+
+function queueSync(ms = 500) {
+  if (!SERVER.url || !signedIn()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncPlan, ms);
+}
+
+async function syncPlan() {
+  if (!SERVER.url || !signedIn()) return;
+  // Eine offene Rückfrage bezieht sich auf den angezeigten Plan.
+  if ($("#planAsk").open) { queueSync(1000); return; }
+  if (syncing) { syncAgain = true; return; }
+  syncing = true;
+  const run = kontoRun;
+  const check = () => { if (run !== kontoRun) throw new Error("abgelöst"); };
+  try {
+    for (let i = 0; i < 6; i++) {
+      if (!konto.household) { const h = await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }); check(); setHousehold(h); }
+      const mine = `/rest/v1/plans?household_id=eq.${konto.household}`;
+      const [row] = await call(`${mine}&version=neq.${konto.version}&select=data,version`);
+      check();
+      if ($("#planAsk").open) { queueSync(1000); return; }
+      if (row) {
+        const theirs = cleanState(row.data);
+        const merged = konto.base ? mergeStates(konto.base, localState(), theirs) : joinStates(localState(), theirs);
+        konto.base = theirs;
+        konto.version = row.version;
+        applyState(merged);
+        saveKonto();
+        // Neuer Stand von außen: Vielleicht ist gerade jemand beigetreten.
+        if ((konto.members || []).length < 2) { const h = await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }); check(); setHousehold(h); }
+      }
+      const local = localState();
+      if (konto.base && sameState(local, konto.base)) break;
+      const [saved] = konto.base ? await call(`${mine}&version=eq.${konto.version}&select=version`,
+        { method: "PATCH", body: { data: local }, headers: { Prefer: "return=representation" } }) : [];
+      check();
+      if (saved) { konto.base = local; konto.version = saved.version; saveKonto(); }
+      // Weder neuer Stand noch Speichern möglich: Haushalt hat gewechselt.
+      else if (!row) { const h = await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }); check(); setHousehold(h); }
+    }
+    syncState = "";
+  } catch (e) {
+    if (run === kontoRun) syncState = e instanceof ServerError ? "error" : "offline";
+  } finally {
+    syncing = false;
+    renderKontoLine();
+    if (syncAgain) { syncAgain = false; queueSync(); }
+  }
+}
+
+async function login(email, password) {
+  const d = await request("/auth/v1/token?grant_type=password", { method: "POST", body: { email, password } });
+  const mail = d.user?.email || email;
+  // Der Plan eines anderen Kontos gehört nicht in dieses.
+  if (konto.household && konto.email !== mail) clearLocalPlan();
+  if (konto.email !== mail) konto = {};
+  kontoRun++;
+  Object.assign(konto, { email: mail, session: toSession(d) });
+  saveKonto();
+  setHousehold(await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }));
+  await syncPlan();
+}
+function clearLocalPlan() {
+  konto = {};
+  justCooked = null;
+  applyState(cleanState({}));
+}
+async function logout() {
+  await syncPlan();
+  const open = !konto.base || !sameState(localState(), konto.base);
+  const leave = () => {
+    const token = konto.session?.access;
+    kontoRun++;
+    $("#toast").hidden = true;
+    clearLocalPlan();
+    saveKonto();
+    renderMenu();
+    if (token) request("/auth/v1/logout?scope=local", { method: "POST", token }).catch(() => {});
+    toast("Abgemeldet. Der Plan bleibt im Konto gespeichert.");
+  };
+  $("#konto").close();
+  if (open) ask("Einige Änderungen sind noch nicht übertragen und gehen beim Abmelden verloren.", [["Trotzdem abmelden", leave]]);
+  else leave();
+}
+
+/* ---------- Anzeige ---------- */
+function kontoText() {
+  if (!konto.session) return konto.household ? ["Anmeldung abgelaufen", "Neu anmelden"] : ["Der Plan ist nur auf diesem Gerät.", "Anmelden und teilen"];
+  if (syncState) return [syncState === "offline" ? "Keine Verbindung. Änderungen werden später übertragen." : "Abgleich gerade nicht möglich. Die App versucht es weiter.", "Konto"];
+  const n = (konto.members || []).length;
+  return [n > 1 ? `Gemeinsamer Plan mit ${n} Personen` : "Der Plan ist auf allen deinen Geräten.", "Konto"];
+}
+function renderKontoLine() {
+  if (!SERVER.url || draft) return;
+  let host = $("#kontoLine");
+  if (!host) { host = el("p", "p-konto"); host.id = "kontoLine"; $("#planBody").append(host); }
+  const [text, action] = kontoText();
+  host.innerHTML = `<span>${esc(text)}</span><button type="button" class="p-link" data-konto>${action}</button>`;
+}
+
+const kontoField = (label, attrs) => `<label class="newrecipe__field"><span>${label}</span><input ${attrs}></label>`;
+function openKonto(view) {
+  const d = $("#konto");
+  const status = `<p class="konto__status" role="status"></p>`;
+  const close = `<button type="button" data-k="close">Schließen</button>`;
+  const head = t => `<h2 id="kontoTitle">${t}</h2>`;
+  if (!signedIn()) d.innerHTML = `<form data-form="login">${head("Anmelden")}
+      <p>Mit einem Konto ist dein Plan auf allen Geräten gleich, und ihr könnt gemeinsam planen. Konten gibt es auf Einladung.</p>
+      ${kontoField("E-Mail", `name="email" type="email" autocomplete="username" required value="${esc(konto.email || "")}"`)}
+      ${kontoField("Passwort", `name="password" type="password" autocomplete="current-password" required`)}
+      ${status}<button class="konto__main">Anmelden</button></form>${close}`;
+  else if (view === "join") d.innerHTML = `<form data-form="join">${head("Haushalt beitreten")}
+      <p>Den Code findet die andere Person in ihrem Konto. Deine geplanten Mahlzeiten kommen zum gemeinsamen Plan dazu.</p>
+      ${kontoField("Code", `name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="20"`)}
+      ${status}<button class="konto__main">Beitreten</button></form><button type="button" data-k="back">Zurück</button>`;
+  else if (view === "password") d.innerHTML = `<form data-form="password">${head("Passwort ändern")}
+      <input type="email" autocomplete="username" value="${esc(konto.email)}" hidden>
+      ${kontoField("Neues Passwort", `name="password" type="password" autocomplete="new-password" required minlength="10"`)}
+      <p>Mindestens 10 Zeichen.</p>
+      ${status}<button class="konto__main">Speichern</button></form><button type="button" data-k="back">Zurück</button>`;
+  else {
+    const others = (konto.members || []).filter(m => m !== konto.email);
+    d.innerHTML = `${head("Konto")}<p>Angemeldet als ${esc(konto.email)}.<br>${others.length
+        ? `Gemeinsamer Plan mit ${esc(others.join(", "))}.` : "Der Plan gehört bisher nur dir."}</p>
+      <p>Code zum Beitreten: <strong class="konto__code">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</strong></p>
+      <button type="button" data-k="copy">Code kopieren</button>
+      <button type="button" data-k="join">Anderem Haushalt beitreten</button>
+      <button type="button" data-k="password">Passwort ändern</button>
+      <button type="button" data-k="logout">Abmelden</button>${close}`;
+  }
+  if (!d.open) d.showModal();
+}
+
+const KONTO_ACTIONS = {
+  login: f => login(f.email.trim(), f.password).then(() => toast("Angemeldet")),
+  join: async f => {
+    await syncPlan();
+    setHousehold(await call("/rest/v1/rpc/join_household", { method: "POST", body: { p_code: f.code } }));
+    await syncPlan();
+    toast("Ihr plant jetzt gemeinsam");
+  },
+  password: f => call("/auth/v1/user", { method: "PUT", body: { password: f.password } }).then(() => toast("Passwort geändert")),
+};
+function kontoError(form, e) {
+  if (!(e instanceof ServerError)) return "Keine Verbindung. Bitte später nochmal versuchen.";
+  if (e.status === 429) return "Zu viele Versuche. Bitte kurz warten.";
+  if (form === "login" && e.status === 400) return "E-Mail oder Passwort stimmt nicht.";
+  if (form === "join" && e.code === "P0002") return "Diesen Code gibt es nicht.";
+  if (form === "password" && e.status === 422) return "Dieses Passwort wird nicht angenommen. Bitte ein anderes wählen.";
+  return "Hat nicht geklappt. Bitte später nochmal versuchen.";
+}
+
+if (SERVER.url) {
+  const d = $("#konto");
+  d.addEventListener("click", e => {
+    const k = e.target.closest("[data-k]")?.dataset.k;
+    const box = d.getBoundingClientRect();
+    const beside = e.target === d && (e.clientY < box.top || e.clientY > box.bottom || e.clientX < box.left || e.clientX > box.right);
+    if (beside || k === "close") d.close();
+    else if (k === "back") openKonto();
+    else if (k === "join" || k === "password") openKonto(k);
+    else if (k === "logout") logout();
+    else if (k === "copy") navigator.clipboard.writeText(konto.code).then(() => { e.target.textContent = "Code kopiert"; }, () => {});
+  });
+  d.addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, kind = form.dataset.form, b = form.querySelector(".konto__main"), s = form.querySelector(".konto__status");
+    b.disabled = true;
+    s.textContent = "Einen Moment …";
+    try {
+      await KONTO_ACTIONS[kind](Object.fromEntries(new FormData(form)));
+      d.close();
+      renderMenu();
+    } catch (err) {
+      s.textContent = kontoError(kind, err);
+      b.disabled = false;
+    }
+  });
+  /* Änderungen der anderen holen, solange die App sichtbar ist. */
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") queueSync(0); });
+  window.addEventListener("online", () => queueSync(0));
+  setInterval(() => { if (document.visibilityState === "visible") queueSync(0); }, SYNC_EVERY);
+  // Beim Öffnen prüfen, wer zum Haushalt gehört, und abgleichen.
+  if (signedIn()) call("/rest/v1/rpc/my_household", { method: "POST", body: {} })
+    .then(setHousehold, () => {}).then(() => { renderKontoLine(); queueSync(0); });
+}
 
 /* =========================================================================
    Neue Rezepte
@@ -2990,7 +3361,7 @@ document.addEventListener("visibilitychange", () => {
 
 document.addEventListener("keydown", e => {
   if (e.key === "/" && state.view === "list" && !e.target.closest?.("input, textarea")) { e.preventDefault(); $("#search").focus(); }
-  if (e.key === "Escape" && !$("#planAsk").open && (state.open || state.panel || state.menuCook)) closeRecipe();
+  if (e.key === "Escape" && !$("dialog[open]") && (state.open || state.panel || state.menuCook)) closeRecipe();
 });
 
 /* Adresse → Ansicht: Rezept, Entwurf oder das Formular für ein neues Rezept. */
