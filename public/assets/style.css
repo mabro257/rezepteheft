@@ -914,6 +914,24 @@ body.view-plan #menuCount { display: none; }
 .ask h2 { margin-bottom: 12px; font-family: var(--serif-display); font-size: 22px; font-weight: 500; line-height: 1.2; }
 .ask button { display: block; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; font: 600 16px/1.3 var(--display); text-align: left; cursor: pointer; }
 
+/* Bewertung */
+.rate { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.rate button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--ink); font: 600 14px/1.2 var(--display); white-space: nowrap; cursor: pointer; }
+.rate button + button { border-left: 1px solid var(--line); }
+.rate button[aria-pressed="true"] { background: var(--ink); color: var(--surface-2); }
+.sheet__rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; }
+.rate__label, .rate__other { font-size: 15px; color: var(--ink-2); }
+.rate__label { flex-basis: 100%; }
+.sheet.cook .sheet__rate { display: none; }
+.cooked__rate { flex: 1 1 100%; display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cooked__rate li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; font-size: 16px; }
+.p-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.ask form { display: grid; gap: 14px; margin-bottom: 14px; }
+.ask form h2 { margin: 0; }
+.ask input { min-height: 48px; font-size: 16px; }
+.ask .konto__status { margin: 0; color: var(--ember); font-size: 16px; }
+.ask .konto__main { border: 0; border-radius: 26px; background: var(--ink); color: var(--surface-2); text-align: center; }
+
 /* Konto */
 .p-konto { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 32px 0 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.3; color: var(--ink-2); }
 .p-konto .p-link { flex: none; }

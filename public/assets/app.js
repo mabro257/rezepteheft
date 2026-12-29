@@ -439,6 +439,7 @@ function sorted(list) {
     time: (a, b) => a.time - b.time || a.title.localeCompare(b.title, "de"),
     kcal: (a, b) => (a.kcal ?? 1e9) - (b.kcal ?? 1e9),
     ingredients: (a, b) => a.ingredientCount - b.ingredientCount,
+    bewertung: (a, b) => ratingRank(a) - ratingRank(b) || a.title.localeCompare(b.title, "de"),
     lange: (a, b) => cookedRank(a) - cookedRank(b) || a.title.localeCompare(b.title, "de"),
   };
   const base = by[state.sort] || by.title;
@@ -501,7 +502,8 @@ function card(r, missing = []) {
       <span>${r.ingredientCount} Zutaten</span>
       ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal<span class="card__per">/100 g</span></span>` : ""}
     </p>
-    ${state.sort === "lange" && lastCooked(r.id) ? `<p class="card__cooked">zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}`;
+    ${state.sort === "lange" && lastCooked(r.id) ? `<p class="card__cooked">zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
+    ${state.sort === "bewertung" && ratingText(r.id) ? `<p class="card__cooked">${ratingText(r.id)}</p>` : ""}`;
   c.onclick = () => openRecipe(r.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRecipe(r.id); } };
   return c;
@@ -593,6 +595,8 @@ function render() {
    plan = {
      meals: [{ id, set?, step, items: [{ id, t, n? }] }],   set = Menüname
      past:  [{ …, at }],                                    neueste zuerst
+     menus: [{ id, set, step: 0, items }],                  eigene Menüs, set = Name
+     ratings: { "<Rezept>|<Person>": 1 bis 3 },             Person = E-Mail, ohne Konto leer
    }
    step: 0 geplant, 1 Zutaten an Bring! gesendet, 2 Kochen gestartet.
    Freie Texte haben eine id mit "frei:" und keine Portionen (n).
@@ -645,6 +649,9 @@ if (!plan || !Array.isArray(plan.meals) || !Array.isArray(plan.past)) {
   plan = fromOldPlan(store.get(OLD_PLAN_KEY, []));
   store.set(PLAN_KEY, plan);
 }
+if (!Array.isArray(plan.menus)) plan.menus = [];
+if (!plan.ratings || typeof plan.ratings !== "object") plan.ratings = {};
+const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings });
 const savePlan = () => { store.set(PLAN_KEY, plan); queueSync(); };
 const onPlan = id => plan.meals.some(m => m.items.some(i => i.id === id));
 
@@ -684,6 +691,33 @@ function cookedRank(r) {
   return daysAgo(at) >= 14 ? at : 2e15 + at;
 }
 
+/* ---------- Bewertung ----------
+   Drei Stufen, jede Person für sich. Ein zweiter Tipp nimmt sie zurück. */
+const RATINGS = [[3, "Sehr gut"], [2, "Gut"], [1, "Nicht nochmal"]];
+const me = () => konto.email || "";
+const myRating = id => plan.ratings[`${id}|${me()}`] || 0;
+/* Nur wer aktuell zum Haushalt gehört, zählt. */
+const otherRatings = id => (konto.members || []).filter(p => p !== me())
+  .map(p => [p, plan.ratings[`${id}|${p}`]]).filter(x => x[1]);
+const allRatings = id => [myRating(id), ...otherRatings(id).map(x => x[1])].filter(Boolean);
+const ratingLabel = n => RATINGS.find(x => x[0] === n)?.[1] || "";
+const ratingText = id => [...new Set(allRatings(id))].sort((a, b) => b - a).map(ratingLabel).join(" / ");
+/* Reihenfolge: gut Bewertetes, dann Unbewertetes, zuletzt "Nicht nochmal". */
+function ratingRank(r) {
+  const l = allRatings(r.id);
+  return l.length ? -l.reduce((a, b) => a + b) / l.length : -1.5;
+}
+const rateButtons = (id, title) => `<span class="rate" role="group" aria-label="Deine Bewertung: ${esc(title)}">${
+  RATINGS.map(([n, label]) => `<button type="button" data-rate="${esc(id)}" data-n="${n}" aria-pressed="${myRating(id) === n}">${label}</button>`).join("")}</span>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rate]");
+  if (!b) return;
+  const id = b.dataset.rate, key = `${id}|${me()}`, n = Number(b.dataset.n);
+  if (plan.ratings[key] === n) delete plan.ratings[key]; else plan.ratings[key] = n;
+  savePlan();
+  document.querySelectorAll(`[data-rate="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.n) === myRating(id))));
+});
+
 /* ---------- Menüs ("Menü: Grillabend" im Rezeptkopf der Datei) ----------
    Ein Menü ist nur ein Name, den mehrere Rezepte tragen. */
 const COURSE_ORDER = ["Vorspeise", "Snack", "Hauptspeise", "Beilage", "Zutat", "Backen", "Dessert"];
@@ -698,7 +732,22 @@ const MENUS = (() => {
     name, recipes: list.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, "de")),
   })).sort((a, b) => a.name.localeCompare(b.name, "de"));
 })();
-const menuOf = name => MENUS.find(m => m.name === name);
+/* Eigene Menüs zuerst. Haben zwei Personen gleichzeitig denselben Namen
+   vergeben, bekommt das zweite eine Nummer. */
+function ownMenus() {
+  const names = new Set(MENUS.map(m => m.name));
+  return plan.menus.map(x => {
+    let name = x.set;
+    for (let i = 2; names.has(name); i++) name = `${x.set} (${i})`;
+    names.add(name);
+    const items = x.items.filter(recipeOf);
+    return { id: x.id, name, items, recipes: items.map(recipeOf) };
+  }).filter(m => m.recipes.length);
+}
+const allMenus = () => [...ownMenus(), ...MENUS];
+const menuOf = name => name ? allMenus().find(m => m.name === name) : undefined;
+/* Eigene Menüs merken sich die Portionen, die übrigen nehmen die des Rezepts. */
+const menuItems = s => s.recipes.map((r, i) => recipeItem(r, s.items?.[i].n));
 const STRIPES = {
   "Mezze-Abend": "--ember", "Grillabend": "--plum",
   "Italienischer Abend": "--basil", "Weihnachtsmenü": "--slate",
@@ -725,8 +774,7 @@ function changePlan(change, message) {
   refreshPlan();
   toast(message, "Rückgängig", () => {
     // Nur diese Änderung zurücknehmen, nicht, was inzwischen von anderen kam.
-    const s = mergeStates(after, before, localState());
-    plan = { meals: s.meals, past: s.past };
+    plan = planFrom(mergeStates(after, before, localState()));
     savePlan();
     refreshPlan();
   });
@@ -745,6 +793,60 @@ function ask(title, options) {
     options[b?.dataset.i]?.[1]();
   };
   d.showModal();
+}
+
+/* Wie ask, aber mit einem Namensfeld. check gibt einen Fehlertext zurück. */
+function askName(title, value, check, save) {
+  const d = $("#planAsk");
+  d.innerHTML = `<form><h2 id="planAskTitle">${esc(title)}</h2>
+    <label class="newrecipe__field"><span>Name</span><input name="name" autocomplete="off" maxlength="40" required value="${esc(value)}"></label>
+    <p class="konto__status" role="status"></p><button class="konto__main">Speichern</button></form>
+    <button type="button" data-cancel>Abbrechen</button>`;
+  d.onclick = e => { if (e.target.closest("[data-cancel]")) d.close(); };
+  d.querySelector("form").onsubmit = e => {
+    e.preventDefault();
+    const name = e.target.elements.name.value.trim().replace(/\s+/g, " ");
+    const error = name ? check(name) : "Bitte einen Namen eintragen.";
+    if (error) { d.querySelector(".konto__status").textContent = error; return; }
+    d.close();
+    save(name);
+  };
+  d.showModal();
+}
+
+/* ---------- Eigene Menüs ---------- */
+const sameName = (a, b) => a.toLocaleLowerCase("de") === b.toLocaleLowerCase("de");
+const nameTaken = except => name => allMenus().some(m => m.id !== (except || 0) && sameName(m.name, name))
+  ? "Ein Menü mit diesem Namen gibt es schon." : "";
+const dishKey = list => list.map(x => x.id).sort().join();
+/* Anbieten, solange es kein Menü mit genau diesen Gerichten gibt. */
+const canSaveMenu = m => cookable(m).length > 1 && !allMenus().some(s => dishKey(s.recipes) === dishKey(cookable(m)));
+function saveAsMenu(m) {
+  const items = cookable(m).map(i => recipeItem(recipeOf(i), portionsOf(i)));
+  const create = () => askName("Als Menü speichern", "", nameTaken(), name => changePlan(() => {
+    plan.menus.push({ id: newId(), set: name, step: 0, items });
+    m.set = name;
+  }, `Menü „${name}“ gespeichert`));
+  const own = ownMenus().find(x => x.name === m.set);
+  if (!own) { create(); return; }
+  ask("Als Menü speichern", [
+    [`„${own.name}“ aktualisieren`, () => changePlan(() => { plan.menus.find(x => x.id === own.id).items = items; }, `„${own.name}“ aktualisiert`)],
+    ["Neues Menü anlegen", create],
+  ]);
+}
+function manageMenus() {
+  const list = ownMenus();
+  if (list.length === 1) manageMenu(list[0]);
+  else ask("Eigene Menüs", list.map(m => [m.name, () => manageMenu(m)]));
+}
+function manageMenu(m) {
+  ask(m.name, [
+    ["Umbenennen", () => askName("Menü umbenennen", m.name, nameTaken(m.id), name => changePlan(() => {
+      plan.menus.find(x => x.id === m.id).set = name;
+      plan.meals.concat(draft || []).forEach(x => { if (x.set === m.name) x.set = name; });
+    }, `Menü heißt jetzt „${name}“`))],
+    ["Löschen", () => changePlan(() => { plan.menus = plan.menus.filter(x => x.id !== m.id); }, `Menü „${m.name}“ gelöscht`)],
+  ]);
 }
 
 /* ---------- Aus dem Rezept heraus planen ---------- */
@@ -800,11 +902,11 @@ function toggleWholeMenu(name) {
     }, `${name} aus dem Plan entfernt`);
     return;
   }
-  const rest = s.recipes.filter(r => !m?.items.some(i => i.id === r.id));
+  const rest = menuItems(s).filter(x => !m?.items.some(i => i.id === x.id));
   if ((m?.items.length || 0) + rest.length > MAX_DISHES) { toast(`Höchstens ${MAX_DISHES} Gerichte je Mahlzeit`); return; }
   changePlan(() => {
-    if (m) { m.items.push(...rest.map(r => recipeItem(r))); m.step = 0; }
-    else plan.meals.push({ id: newId(), set: name, step: 0, items: rest.map(r => recipeItem(r)) });
+    if (m) { m.items.push(...rest); m.step = 0; }
+    else plan.meals.push({ id: newId(), set: name, step: 0, items: rest });
   }, `${name}: ${dishCount(rest.length)} eingeplant`);
 }
 
@@ -842,7 +944,8 @@ let allPast = false;
 function cookedBox() {
   if (!justCooked) return "";
   return `<div class="cooked" role="status">
-    <p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. Stimmte etwas nicht oder geht etwas besser?</p>
+    <p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. Wie war es?</p>
+    <ul class="cooked__rate">${cookable(justCooked.meal).map(i => `<li><span>${esc(titleOf(i))}</span>${rateButtons(i.id, titleOf(i))}</li>`).join("")}</ul>
     <div class="cooked__btns">
       <button type="button" class="ghost-btn" data-improve>Verbesserung melden</button>
       <button type="button" class="ghost-btn" data-uncook>Rückgängig</button>
@@ -932,7 +1035,8 @@ function renderPlan() {
         ${m.items.map(i => `<li><button type="button" class="p-name" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
           recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}
       </ul>
-      <button type="button" class="p-link" data-edit>Gerichte ändern</button>
+      <div class="p-links"><button type="button" class="p-link" data-edit>Gerichte ändern</button>${
+        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}</div>
     </section>
     <div>
       ${rest.length ? `<section class="p-later"><h2>Danach</h2>${rest.map(x => `
@@ -970,6 +1074,7 @@ function planClick(e) {
   const later = () => setTimeout(refreshPlan, 0);   // der Link braucht sein Element noch
   if ("new" in d) openPick();
   else if ("edit" in d) openPick(m);
+  else if ("savemenu" in d) saveAsMenu(m);
   else if ("shop" in d) { if (!m.step) { m.step = 1; savePlan(); } later(); }
   else if ("shopall" in d) {
     plan.meals.forEach(x => { if (!x.step && cookable(x).length) x.step = 1; });
@@ -1016,6 +1121,7 @@ function planClick(e) {
         window.scrollTo(0, 0);
       }],
       ["Gerichte ändern", () => openPick(x)],
+      ...(canSaveMenu(x) ? [["Als Menü speichern", () => saveAsMenu(x)]] : []),
       ["Aus dem Plan entfernen", () => changePlan(() => { plan.meals = plan.meals.filter(o => o !== x); }, `${mealName(x)} entfernt`)],
     ]);
   }
@@ -1025,6 +1131,7 @@ function planClick(e) {
     ask(mealName(x), [
       ...cookable(x).map(i => [`Rezept öffnen${x.items.length > 1 ? `: ${titleOf(i)}` : ""}`, () => openRecipe(i.id, portionsOf(i))]),
       ["Erneut planen", () => planAgain(x.id)],
+      ...(canSaveMenu(x) ? [["Als Menü speichern", () => saveAsMenu(x)]] : []),
       ["Aus der Liste entfernen", () => changePlan(() => { plan.past = plan.past.filter(o => o !== x); }, `${mealName(x)} entfernt`)],
     ]);
   }
@@ -1102,13 +1209,13 @@ function toggleSet(name) {
   const s = menuOf(name);
   if (setPicked(s)) {
     // Was auch zu einem anderen ausgewählten Menü gehört, bleibt.
-    const keep = new Set(MENUS.filter(o => o !== s && setPicked(o)).flatMap(o => o.recipes.map(r => r.id)));
+    const keep = new Set(allMenus().filter(o => o.name !== name && setPicked(o)).flatMap(o => o.recipes.map(r => r.id)));
     draft.items = draft.items.filter(i => keep.has(i.id) || !s.recipes.some(r => r.id === i.id));
     if (draft.set === name) delete draft.set;
     return;
   }
   const empty = !draft.items.length;
-  if (addToDraft(s.recipes.map(r => recipeItem(r))) && empty) draft.set = name;
+  if (addToDraft(menuItems(s)) && empty) draft.set = name;
 }
 
 /* "Passt dazu": Rezepte, die dieselben schnell verderblichen Zutaten nutzen wie
@@ -1141,7 +1248,7 @@ function pickHits(q) {
 
 const dishRow = (r, note) => `<button type="button" class="p-dish" data-pick="${esc(r.id)}" aria-pressed="${inDraft(r.id)}">
   ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async">` : `<span class="p-own"></span>`}
-  <span><b>${esc(r.title)}</b><small>${note ? esc(note) : r.time ? `${r.time} Min.` : ""}</small></span></button>`;
+  <span><b>${esc(r.title)}</b><small>${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id)].filter(Boolean).join(" · ")}</small></span></button>`;
 
 function renderPick() {
   $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">${draft.id ? "Gerichte ändern" : "Gerichte auswählen"}</h1>
@@ -1162,10 +1269,11 @@ function renderPickHits() {
       <div class="p-dishes">${pickHits(q).map(r => dishRow(r)).join("")}</div>`;
     return;
   }
-  $("#pickHits").innerHTML = `${MENUS.length ? `<h2 class="p-sub">Menüs</h2><div class="p-sets">${MENUS.map(s => `
+  $("#pickHits").innerHTML = `${`<h2 class="p-sub">Menüs</h2><div class="p-sets">${allMenus().map(s => `
       <button type="button" class="p-set" data-set="${esc(s.name)}" aria-pressed="${setPicked(s)}">
         ${mealPicture({ set: s.name, items: s.recipes.map(r => recipeItem(r)) }, 138, 118)}
-        <b>${esc(s.name)}</b><small>${setPicked(s) ? "ausgewählt" : dishCount(s.recipes.length)}</small></button>`).join("")}</div>` : ""}
+        <b>${esc(s.name)}</b><small>${setPicked(s) ? "ausgewählt" : dishCount(s.recipes.length)}</small></button>`).join("")}</div>`}${
+      ownMenus().length ? `<button type="button" class="p-link" data-manage>Eigene Menüs verwalten</button>` : ""}
     <h2 class="p-sub">Einzelne Gerichte</h2><div class="p-tabs" id="pickTabs"></div><div id="pickList"></div>`;
   renderPickTabs();
   renderPickList();
@@ -1221,6 +1329,7 @@ function pickClick(e) {
   const d = b.dataset;
   if ("cancel" in d) history.back();
   else if ("save" in d) savePick();
+  else if ("manage" in d) manageMenus();
   else if (d.set) { toggleSet(d.set); syncPick(); }
   else if (d.pick) {
     if (inDraft(d.pick)) draft.items = draft.items.filter(i => i.id !== d.pick);
@@ -1302,11 +1411,14 @@ function cleanState(x) {
     return o;
   };
   const list = (l, past) => (Array.isArray(l) ? l : []).map(m => meal(m, past)).filter(Boolean);
-  const log = x?.cooked && typeof x.cooked === "object" ? x.cooked : {};
+  const flat = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {})
+    .filter(([k, v]) => ok(k, v)).sort((a, b) => a[0] < b[0] ? -1 : 1));
   return {
     meals: list(x?.meals, false),
     past: list(x?.past, true),
-    cooked: Object.fromEntries(Object.keys(log).sort().filter(k => Number(log[k]) > 0).map(k => [k, Number(log[k])])),
+    menus: list(x?.menus, false).filter(m => m.set),
+    ratings: flat(x?.ratings, (k, v) => /^[^|]+\|[^|]*$/.test(k) && k.length < 400 && [1, 2, 3].includes(v)),
+    cooked: flat(x?.cooked, (k, v) => typeof v === "number" && v > 0),
   };
 }
 const sameState = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1330,18 +1442,25 @@ function mergeList(base, mine, theirs) {
   return out;
 }
 
+function mergeMap(base, mine, theirs) {
+  const out = {};
+  new Set([...Object.keys(mine), ...Object.keys(theirs)]).forEach(k => {
+    const v = mine[k] === base[k] ? theirs[k] : mine[k];
+    if (v) out[k] = v;
+  });
+  return out;
+}
+
 function mergeStates(base, mine, theirs) {
   const past = mergeList(base.past, mine.past, theirs.past).sort((a, b) => (b.at || 0) - (a.at || 0));
   const done = new Set(past.map(m => m.id));
-  const cooked = {};
-  new Set([...Object.keys(mine.cooked), ...Object.keys(theirs.cooked)]).forEach(k => {
-    const v = mine.cooked[k] === base.cooked[k] ? theirs.cooked[k] : mine.cooked[k];
-    if (v) cooked[k] = v;
-  });
   return cleanState({
     // Eine Seite hat sie gekocht, die andere noch geändert: gekocht gilt.
     meals: mergeList(base.meals, mine.meals, theirs.meals).filter(m => !done.has(m.id)),
-    past, cooked,
+    past,
+    menus: mergeList(base.menus, mine.menus, theirs.menus),
+    ratings: mergeMap(base.ratings, mine.ratings, theirs.ratings),
+    cooked: mergeMap(base.cooked, mine.cooked, theirs.cooked),
   });
 }
 
@@ -1357,13 +1476,18 @@ function joinStates(mine, theirs) {
   const done = new Set(past.map(m => m.id));
   const cooked = { ...theirs.cooked };
   Object.entries(mine.cooked).forEach(([k, v]) => { cooked[k] = Math.max(v, cooked[k] || 0); });
-  return cleanState({ meals: add(mine.meals, theirs.meals).filter(m => !done.has(m.id)), past, cooked });
+  // Aus einem früheren Haushalt kommen nur die eigenen Bewertungen mit.
+  const own = Object.fromEntries(Object.entries(mine.ratings).filter(([k]) => k.endsWith("|" + me())));
+  return cleanState({
+    meals: add(mine.meals, theirs.meals).filter(m => !done.has(m.id)),
+    past, cooked, menus: add(mine.menus, theirs.menus), ratings: { ...own, ...theirs.ratings },
+  });
 }
 
 const localState = () => cleanState({ ...plan, cooked: cookedLog });
 function applyState(s) {
   if (sameState(s, localState())) return;
-  plan = { meals: s.meals, past: s.past };
+  plan = planFrom(s);
   cookedLog = s.cooked;
   store.set(PLAN_KEY, plan);
   store.set(COOKED_KEY, cookedLog);
@@ -1376,6 +1500,7 @@ function applyState(s) {
 
 /* { email, session: { access, refresh, until }, household, code, members, base, version } */
 let konto = store.get(KONTO_KEY, null) || {};
+if (konto.base) konto.base = cleanState(konto.base);
 const saveKonto = () => store.set(KONTO_KEY, konto);
 const signedIn = () => !!konto.session;
 let syncState = "";          // "", "offline" oder "error"
@@ -1464,7 +1589,10 @@ async function syncPlan() {
       if ($("#planAsk").open) { queueSync(1000); return; }
       if (row) {
         const theirs = cleanState(row.data);
-        const merged = konto.base ? mergeStates(konto.base, localState(), theirs) : joinStates(localState(), theirs);
+        /* Eine noch offene ältere App-Fassung speichert ohne Menüs und
+           Bewertungen. Das heißt nicht, dass jemand sie gelöscht hat. */
+        const known = konto.base && cleanState({ menus: konto.base.menus, ratings: konto.base.ratings, ...row.data });
+        const merged = konto.base ? mergeStates(konto.base, localState(), known) : joinStates(localState(), theirs);
         konto.base = theirs;
         konto.version = row.version;
         applyState(merged);
@@ -1499,6 +1627,12 @@ async function login(email, password) {
   if (konto.email !== mail) konto = {};
   kontoRun++;
   Object.assign(konto, { email: mail, session: toSession(d) });
+  // Ohne Konto abgegebene Bewertungen gehören ab jetzt zu diesem.
+  Object.entries(plan.ratings).filter(([k]) => k.endsWith("|")).forEach(([k, n]) => {
+    delete plan.ratings[k];
+    plan.ratings[k + mail] ||= n;
+  });
+  store.set(PLAN_KEY, plan);
   saveKonto();
   setHousehold(await call("/rest/v1/rpc/my_household", { method: "POST", body: {} }));
   await syncPlan();
@@ -2362,7 +2496,9 @@ function renderSheet() {
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
         ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
-        ${MENUS.filter(m => (r.menus || []).includes(m.name)).map(m => {
+        <div class="sheet__rate"><span class="rate__label">Deine Bewertung</span>${rateButtons(r.id, r.title)}${
+          otherRatings(r.id).map(([p, n]) => `<span class="rate__other">${esc(p.split("@")[0])}: ${ratingLabel(n)}</span>`).join("")}</div>
+        ${allMenus().filter(m => m.recipes.includes(r)).map(m => {
           const n = setPlanned(m), all = n === m.recipes.length;
           return `
         <div class="menuline">
@@ -2673,7 +2809,7 @@ function openCook(source, hash) {
   state.menuCook = menuProgress.get(hash) || {
     ...source, hash,
     off: new Set(),      // hier abgewählte Gerichte
-    n: {},               // Portionen, solange nichts geplant ist
+    n: Object.fromEntries((m.items || []).map(i => [i.id, i.n])), // Portionen, solange nichts geplant ist
     openIng: new Set(),  // aufgeklappte Zutaten
     // Vorbereiten am Vortag, wenn ein Gang das ohnehin als Standard vorsieht.
     ahead: m.recipes.some(r => VORTAG.test(r.stepVariants?.[0]?.name || "")),
@@ -3369,7 +3505,7 @@ function openFromHash() {
   const m = location.hash.match(/^#\/r\/(.+)$/);
   if (m) { openRecipe(decodeURIComponent(m[1])); return true; }
   const mc = location.hash.match(/^#\/m\/(.+)$/);
-  if (mc && MENUS.some(x => x.name === decodeURIComponent(mc[1]))) { openMenuCook(decodeURIComponent(mc[1])); return true; }
+  if (mc && menuOf(decodeURIComponent(mc[1]))) { openMenuCook(decodeURIComponent(mc[1])); return true; }
   const k = location.hash.match(/^#\/k\/(.+)$/);
   if (k && plan.meals.some(m => m.id === k[1])) { openMealCook(k[1]); return true; }
   const e = location.hash.match(/^#\/e\/(.+)$/);

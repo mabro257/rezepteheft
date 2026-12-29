@@ -279,7 +279,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   als lösbare Chips, und unten in der Leiste schließt „N Rezepte anzeigen“.
 - **Sortierung** A–Z, Zeit, Kalorien (pro 100 g), Anzahl Zutaten, „Lange nicht
   gekocht“ (vor mindestens zwei Wochen Gekochtes, Ältestes zuerst; dann nie
-  Gekochtes; zuletzt gerade erst Gekochtes)
+  Gekochtes; zuletzt gerade erst Gekochtes), „Beste Bewertung“ (gut Bewertetes,
+  dann Unbewertetes, zuletzt „Nicht nochmal“)
 - **Rezeptansicht** als Vollbild-Sheet mit eigener URL (`#/r/<id>`). Mobil nur
   Zurück und Kochmodus in der Leiste, Einplanen / Bring! / Teilen hinter „⋯“;
   Sprungmarken zu Zutaten, Zubereitung, Nährwerten; Bild klein neben dem Titel.
@@ -379,6 +380,18 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   etwas geplant, fragt die App: eigene Mahlzeit oder zu einer vorhandenen.
   „Im Essensplan ✓“ öffnet dieselbe Frage samt Entfernen. In der Rezeptliste
   tragen geplante Rezepte ein kleines „geplant“ am Titel.
+- **Bewertung** in drei Stufen (Sehr gut / Gut / Nicht nochmal), jede Person für
+  sich, ein zweiter Tipp nimmt sie zurück. Abgeben auf der Rezeptseite und direkt
+  nach „Als gekocht markieren“. Die Rezeptseite nennt auch die Bewertung der
+  anderen im Haushalt. Schlüssel `<rezept-id>|<E-Mail>`, ohne Konto leer; beim
+  Anmelden werden sie dem Konto zugeordnet.
+- **Eigene Menüs**: „Als Menü speichern“ bei jeder Mahlzeit ab zwei Rezepten, auch
+  bei schon gekochten. Gespeichert werden Rezepte und Portionen, keine freien
+  Texte. Eigene Menüs stehen in der Auswahl zuerst und verhalten sich überall wie
+  die festen. Umbenennen und Löschen: „Eigene Menüs verwalten“ in der Auswahl.
+  Mahlzeiten verweisen über den Namen auf ihr Menü (`set`). Feste Menüs aus den
+  Rezeptdateien (`MENUS`) lassen sich in der App nicht ändern; alle zusammen
+  liefert `allMenus`.
 - **Nach „Als gekocht markieren“** erscheint ein Hinweis mit *Rückgängig* und
   *Verbesserung melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich
   nur für Fehler und Verbesserungen, nicht für „gerne wieder“.
@@ -389,7 +402,8 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
 - Entfernen geht ohne Rückfrage, dafür mit *Rückgängig* in einer Meldung.
 
 **Speicherort:** `localStorage`, Schlüssel `essensplan.v2`, Struktur
-`{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}]}` (`set` =
+`{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}], menus: [{id,
+set, step: 0, items}], ratings: {"rezept|person": 1–3}}` (`set` =
 Menüname, `t` = Titel, `n` = Portionen, freie Texte mit der id `frei:…`). Die
 flache Liste `essensplan.v1` wird beim ersten Öffnen einmal übernommen
 (`fromOldPlan`) und bleibt unverändert liegen. Ohne Anmeldung bleibt der
@@ -397,7 +411,11 @@ Plan auf dem Gerät, mit Anmeldung siehe „Konto“.
 
 **Konto und gemeinsamer Plan** (Supabase, seit Dezember 2026). Freiwillig; die
 Rezepte bleiben ohne Anmeldung lesbar. Ein Konto gehört zu genau einem
-Haushalt, ein Haushalt hat genau einen Plan samt „Zuletzt gekocht“.
+Haushalt, ein Haushalt hat genau einen Plan samt „Zuletzt gekocht“, eigenen Menüs
+und Bewertungen. Alles liegt in einem JSON-Feld (`plans.data`), neue Felder
+brauchen deshalb keine Änderung an der Datenbank, aber einen Eintrag in
+`cleanState`, `mergeStates` und `joinStates`. Noch offene ältere App-Fassungen
+speichern ohne die neuen Felder; `syncPlan` ergänzt sie dann aus dem letzten Stand.
 
 - **Einrichtung:** `supabase/schema.sql` im SQL Editor ausführen, Adresse und
   öffentlichen Schlüssel (`sb_publishable_…`) in `public/assets/config.js`
