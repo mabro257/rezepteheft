@@ -507,9 +507,7 @@ function card(r, missing = []) {
     ${hint ? `<p class="card__hit">${hint}</p>` : ""}
     ${missing.length ? `<p class="card__missing">es fehlt: ${missing.map(t => esc(state.typed[t] || t)).join(", ")}</p>` : ""}
     <p class="card__spec">
-      <span>${r.time} min</span><span class="card__sep">/</span>
-      <span>${r.servings} Port.</span><span class="card__sep">/</span>
-      <span>${r.ingredientCount} Zutaten</span>
+      <span>${r.time} min</span>
       ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal<span class="card__per">/100 g</span></span>` : ""}
       <span class="card__marks">${cardMarks(r.id)}</span>
     </p>
@@ -2007,9 +2005,8 @@ function draftCard(d) {
   c.innerHTML = `<div class="card__body">
     <h3 class="card__title">${mark(d.title)} <span class="card__draft">${d.status === "sent" ? "Entwurf" : "Nicht gesendet"}</span></h3>
     <p class="card__spec">
-      ${d.time ? `<span>${d.time} min</span><span class="card__sep">/</span>` : ""}
-      ${d.servings ? `<span>${d.servings} Port.</span><span class="card__sep">/</span>` : ""}
-      <span>${d.ingredients.length ? `${d.ingredients.length} Zutaten`
+      ${d.time ? `<span>${d.time} min</span>` : ""}
+      <span>${d.ingredients.length ? ""
         : d.photos?.length ? (d.photos.length === 1 ? "als Foto" : `${d.photos.length} Fotos`) : "als Text eingefügt"}</span>
     </p></div>`;
   c.onclick = () => openDraft(d.id);

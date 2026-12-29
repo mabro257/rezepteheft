@@ -618,7 +618,8 @@ Tinte mit einem Safran-Akzent – die Oberfläche folgt dem:
   Bricolage Grotesque (`--display`), Metadaten in IBM Plex Mono.
 - Mobile Kopfzeile in Tinte mit Logo, Browserleiste dunkel (`theme-color`).
 - Kompakte Karten mit Haarlinie: Bild links, rechts Titel und Angaben.
-  **Ohne Kategorie und Tags** (auf Wunsch entfernt), beides bleibt als Filter.
+  Angaben sind nur Zeit und Kalorien. **Ohne Kategorie, Tags, Portionen und
+  Zutatenzahl** (auf Wunsch entfernt); Kategorie und Tags bleiben als Filter.
   Angemeldet stehen am Ende der Angaben kleine Symbole (`cardMarks`): Sterne für
   die Bewertung (3 = Sehr gut, bei mehreren Personen der Durchschnitt) und ein
   Kalender mit Haken, wenn das Gericht vorgeschlagen werden darf.
