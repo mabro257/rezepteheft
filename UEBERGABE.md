@@ -386,9 +386,16 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   Rezept steht auch die Bewertung der anderen im Haushalt. Schlüssel
   `<rezept-id>|<E-Mail>`.
 - **In automatische Vorschläge aufnehmen** (Ja/Nein, `plan.auto`), ebenfalls unter
-  dem Rezept und nur mit Anmeldung, gilt für den Haushalt. Ohne Angabe: Nein. Die
-  automatische Planung selbst gibt es noch nicht; sie darf nur freigegebene
-  Gerichte verwenden (ausdrückliche Vorgabe).
+  dem Rezept und nur mit Anmeldung, gilt für den Haushalt. Ohne Angabe: Nein.
+- **Plan vorschlagen lassen** (`#/plan/vorschlag`, nur mit Anmeldung): Zahl der
+  Mahlzeiten, Personen und „Egal“ oder „Eher leicht“ (Kalorien je Portion, ohne
+  Angabe geschätzt). Verwendet **nur freigegebene Gerichte** (ausdrückliche
+  Vorgabe), jedes wird eine eigene Mahlzeit. `suggestScore` bevorzugt gut
+  Bewertetes, lange nicht Gekochtes, unterschiedliche Arten und gleiche frische
+  Zutaten; in den letzten 14 Tagen Gekochtes kommt nur, wenn sonst nichts übrig
+  ist. „Tauschen“ ersetzt ein einzelnes Gericht. Erst „Einplanen“ ändert den Plan.
+- **Gerichte freigeben** (`#/plan/freigabe`): alle Rezepte nach Kategorie zum
+  Ankreuzen, gleiche Einstellung wie unter dem Rezept.
 - **Eigene Menüs**: „Als Menü speichern“ bei jeder Mahlzeit ab zwei Rezepten, auch
   bei schon gekochten. Gespeichert werden Rezepte und Portionen, keine freien
   Texte. Eigene Menüs stehen in der Auswahl zuerst und verhalten sich überall wie

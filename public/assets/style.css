@@ -931,6 +931,17 @@ body.view-plan #menuCount { display: none; }
 .ask .konto__status { margin: 0; color: var(--ember); font-size: 16px; }
 .ask .konto__main { border: 0; border-radius: 26px; background: var(--ink); color: var(--surface-2); text-align: center; }
 
+/* Automatische Planung */
+.p-opts { margin-top: 0; }
+.p-opts li { min-height: 56px; }
+.p-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 8px 0 12px; }
+.p-title--page { font-size: 24px; }
+.p-list .p-sug { justify-content: flex-start; gap: 14px; padding: 8px 0; }
+.p-sug img { flex: none; width: 60px; height: 60px; mix-blend-mode: multiply; }
+.p-sug .p-own { flex: none; width: 52px; height: 38px; margin: 0 4px; }
+.p-sug__t { flex: 1; min-width: 0; font-size: 17px; line-height: 1.2; }
+.p-sug__t small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+
 /* Konto */
 .p-konto { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 32px 0 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.3; color: var(--ink-2); }
 .p-konto .p-link { flex: none; }

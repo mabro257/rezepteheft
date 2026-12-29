@@ -713,7 +713,7 @@ function ratingRank(r) {
 const rateButtons = (id, title) => `<span class="rate" role="group" aria-label="Deine Bewertung: ${esc(title)}">${
   RATINGS.map(([n, label]) => `<button type="button" data-rate="${esc(id)}" data-n="${n}" aria-pressed="${myRating(id) === n}">${label}</button>`).join("")}</span>`;
 
-/* Nur freigegebene Gerichte kommen später in die automatische Planung.
+/* Nur freigegebene Gerichte kommen in die automatische Planung.
    Gilt für den ganzen Haushalt; ohne Angabe: Nein. */
 const autoButtons = r => `<span class="rate" role="group" aria-label="In automatische Vorschläge aufnehmen">${
   [["1", "Ja"], ["", "Nein"]].map(([v, label]) => `<button type="button" data-auto="${esc(r.id)}" data-v="${v}" aria-pressed="${!!plan.auto[r.id] === !!v}">${label}</button>`).join("")}</span>`;
@@ -1033,7 +1033,8 @@ function renderPlan() {
   if (!m) {
     host.innerHTML = `${cookedBox()}<h1 class="p-title">Noch nichts geplant</h1>
       <p class="p-state">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>${pastSection()}`;
-    dock.innerHTML = `<div><button type="button" class="p-main" data-new>Gericht oder Menü planen</button></div>`;
+    dock.innerHTML = `<div><button type="button" class="p-main" data-new>Gericht oder Menü planen</button>${
+      signedIn() ? `<button type="button" class="p-second" data-suggest>Plan vorschlagen lassen</button>` : ""}</div>`;
     return;
   }
   const cook = cookable(m), same = sameNumber(cook.map(portionsOf));
@@ -1090,6 +1091,7 @@ function planClick(e) {
   const d = b.dataset, m = plan.meals[0];
   const later = () => setTimeout(refreshPlan, 0);   // der Link braucht sein Element noch
   if ("new" in d) openPick();
+  else if ("suggest" in d) openSuggest();
   else if ("edit" in d) openPick(m);
   else if ("savemenu" in d) saveAsMenu(m);
   else if ("shop" in d) { if (!m.step) { m.step = 1; savePlan(); } later(); }
@@ -1272,6 +1274,7 @@ function renderPick() {
       <button type="button" class="ghost-btn" data-cancel>Abbrechen</button></div>
     <input class="p-find" id="pickSearch" type="search" enterkeyhint="search" autocomplete="off" maxlength="80"
       placeholder="Gericht suchen oder eintragen" aria-label="Gericht suchen oder eintragen" value="${esc(pickQuery)}">
+    ${signedIn() && !draft.id ? `<button type="button" class="p-link" data-suggest>Plan vorschlagen lassen</button>` : ""}
     <div id="pickHits"></div>`;
   /* Beim Tippen nur die Treffer neu zeichnen, damit die Handytastatur offen bleibt. */
   $("#pickSearch").oninput = e => { pickQuery = e.target.value; renderPickHits(); };
@@ -1347,6 +1350,7 @@ function pickClick(e) {
   if ("cancel" in d) history.back();
   else if ("save" in d) savePick();
   else if ("manage" in d) manageMenus();
+  else if ("suggest" in d) { leavePick(); openSuggest(true); }
   else if (d.set) { toggleSet(d.set); syncPick(); }
   else if (d.pick) {
     if (inDraft(d.pick)) draft.items = draft.items.filter(i => i.id !== d.pick);
@@ -1371,6 +1375,171 @@ function pickClick(e) {
   }
 }
 
+/* ---------- Automatische Planung ----------
+   Nur mit Anmeldung und nur aus freigegebenen Gerichten (plan.auto). Jedes
+   Gericht wird eine eigene Mahlzeit. Zwei Seiten mit eigener Adresse: die
+   Vorschläge und die Liste der Freigaben. */
+const SUGGEST_HASH = "#/plan/vorschlag", RELEASE_HASH = "#/plan/freigabe";
+const planPage = () => location.hash === SUGGEST_HASH ? "suggest" : location.hash === RELEASE_HASH ? "release" : "";
+const SUGGEST_KEY = "vorschlag.v1";
+const SUGGEST_MAX = { meals: 10, people: MAX_PORTIONS };
+let suggest = null, releaseTab = PICK_TABS[0][0];
+
+function goPage(hash, replace) {
+  history[replace ? "replaceState" : "pushState"]({ page: true }, "", hash);
+  renderMenu();
+  window.scrollTo(0, 0);
+}
+function leavePage(target) {
+  if (history.state?.page) { history.back(); return; }
+  history.replaceState({}, "", target);   // direkt über die Adresse geöffnet
+  renderMenu();
+}
+function openSuggest(replace) {
+  suggest = null;
+  goPage(SUGGEST_HASH, replace);
+}
+
+const released = () => RECIPES.filter(r => plan.auto[r.id]);
+/* Ohne Angabe je Portion grob aus dem Wert je 100 g geschätzt. */
+const kcalGuess = r => r.portion?.kcal || (r.kcal ? r.kcal * 4.5 : 600);
+const KIND = new Set(["Pasta", "Asiatisch", "Orientalisch", "Italienisch", "Bowl & Salat", "Burger", "Grillen", "Brot & Teig"]);
+
+/* Je höher, desto eher vorgeschlagen: gute Bewertung, lange nicht gekocht,
+   auf Wunsch weniger Kalorien, andere Art als die übrigen Vorschläge, gleiche
+   frische Zutaten. Der Zufall sorgt für Abwechslung. */
+function suggestScore(r, chosen) {
+  const rated = allRatings(r.id), at = lastCooked(r.id), days = at ? daysAgo(at) : 0;
+  let s = rated.length ? rated.reduce((a, b) => a + b) / rated.length : 2;
+  s += !at ? .5 : days < 14 ? -4 : Math.min(1.5, days / 60);
+  if (suggest.light) s += Math.max(-3, Math.min(.5, (600 - kcalGuess(r)) / 100));
+  chosen.forEach(o => { s -= .8 * (r.tags || []).filter(t => KIND.has(t) && (o.tags || []).includes(t)).length; });
+  const fresh = new Set(plan.meals.flatMap(m => m.items).map(recipeOf).concat(chosen).flatMap(o => o?.fresh || []));
+  s += Math.min(1, .5 * (r.fresh || []).filter(f => fresh.has(f)).length);
+  return s + Math.random();
+}
+function suggestNext(skip) {
+  const chosen = suggest.list.map(id => BY_ID.get(id));
+  let best = null, top = -Infinity;
+  released().forEach(r => {
+    if (onPlan(r.id) || suggest.list.includes(r.id) || skip.has(r.id)) return;
+    const s = suggestScore(r, chosen);
+    if (s > top) { top = s; best = r.id; }
+  });
+  return best;
+}
+function fillSuggest(skip = new Set()) {
+  suggest.list = suggest.list.filter(id => plan.auto[id] && !onPlan(id)).slice(0, suggest.meals);
+  while (suggest.list.length < suggest.meals) {
+    const id = suggestNext(skip) || suggestNext(new Set());
+    if (!id) break;
+    suggest.list.push(id);
+  }
+}
+function swapSuggest(i) {
+  const old = suggest.list[i];
+  suggest.seen.add(old);
+  let id = suggestNext(suggest.seen);
+  if (!id) { suggest.seen = new Set([old]); id = suggestNext(suggest.seen); }   // alle einmal gezeigt
+  if (!id) { toast("Kein weiteres freigegebenes Gericht vorhanden"); return; }
+  suggest.list[i] = id;
+}
+
+function renderSuggest() {
+  if (!suggest) {
+    const o = store.get(SUGGEST_KEY, null) || {};
+    const num = (v, max, d) => Number.isInteger(v) && v >= 1 && v <= max ? v : d;
+    suggest = { meals: num(o.meals, SUGGEST_MAX.meals, 3), people: num(o.people, SUGGEST_MAX.people, 2), light: !!o.light, list: [], seen: new Set() };
+  }
+  fillSuggest();
+  const { meals, people, light, list } = suggest, n = released().length;
+  const row = (key, label, v) => `<li><span class="p-all">${label}</span><span class="p-num" role="group" aria-label="${label}">
+    <button type="button" data-opt="${key}" data-d="-1" aria-label="${label}: weniger"${v === 1 ? " disabled" : ""}>−</button><output>${v}</output>
+    <button type="button" data-opt="${key}" data-d="1" aria-label="${label}: mehr"${v === SUGGEST_MAX[key] ? " disabled" : ""}>+</button></span></li>`;
+  const note = r => [r.time && `${r.time} Min.`, light && r.portion?.kcal && `ca. ${r.portion.kcal} kcal je Portion`, ratingText(r.id),
+    lastCooked(r.id) && `zuletzt ${fmtAgo(lastCooked(r.id))}`].filter(Boolean).join(" · ");
+  $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">Plan vorschlagen</h1>
+      <button type="button" class="ghost-btn" data-leave>Abbrechen</button></div>
+    <ul class="p-list p-opts">${row("meals", "Mahlzeiten", meals)}${row("people", "Personen", people)}
+      <li><span class="p-all">Kalorien</span><span class="rate" role="group" aria-label="Kalorien">
+        <button type="button" data-light="" aria-pressed="${!light}">Egal</button>
+        <button type="button" data-light="1" aria-pressed="${light}">Eher leicht</button></span></li></ul>
+    <p class="p-state p-rel">${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben <button type="button" class="p-link" data-release>Freigaben ändern</button></p>
+    ${list.length ? `<h2 class="p-sub">Vorschläge</h2><ul class="p-list">${list.map((id, i) => {
+      const r = BY_ID.get(id);
+      return `<li class="p-sug">${r.image ? `<img src="${esc(r.image)}" alt="" decoding="async">` : `<span class="p-own"></span>`}
+        <span class="p-sug__t">${esc(r.title)}<small>${esc(note(r))}</small></span>
+        <button type="button" class="p-link" data-swap="${i}" aria-label="${esc(r.title)} tauschen">Tauschen</button></li>`;
+    }).join("")}</ul>` : ""}
+    ${list.length < meals ? `<p class="p-state">${!n ? "Gib zuerst Gerichte frei, die vorgeschlagen werden dürfen."
+      : !list.length ? "Alle freigegebenen Gerichte sind schon im Plan. Gib weitere frei."
+      : "Mehr freigegebene Gerichte gibt es gerade nicht. Gib weitere frei."}</p>` : ""}`;
+  $("#planDock").innerHTML = `<div>${list.length
+    ? `<button type="button" class="p-main" data-take>${list.length === 1 ? "1 Mahlzeit" : `${list.length} Mahlzeiten`} einplanen</button>
+       <button type="button" class="p-second" data-again>Neue Vorschläge</button>`
+    : `<button type="button" class="p-main" data-release>Gerichte freigeben</button>`}</div>`;
+  measureDock();
+}
+
+const releaseList = () => RECIPES.filter(r => tabOf(r) === releaseTab).sort((a, b) => a.title.localeCompare(b.title, "de"));
+function renderRelease() {
+  const list = releaseList(), x = $("#planBody .p-tabs")?.scrollLeft || 0;
+  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Gerichte freigeben</h1>
+    <p class="p-state">Nur ausgewählte Gerichte werden automatisch vorgeschlagen. Das gilt für alle in eurem Haushalt.</p>
+    <div class="p-tabs">${PICK_TABS.map(([t]) => `<button type="button" data-tab="${t}" aria-pressed="${t === releaseTab}">${t}</button>`).join("")}</div>
+    <button type="button" class="p-link" data-all></button>
+    <div class="p-dishes">${list.map(r => `<button type="button" class="p-dish" data-free-id="${esc(r.id)}" aria-pressed="${!!plan.auto[r.id]}">
+      ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async">` : `<span class="p-own"></span>`}
+      <span><b>${esc(r.title)}</b><small>${[r.time && `${r.time} Min.`, ratingText(r.id)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
+  $("#planBody .p-tabs").scrollLeft = x;
+  syncRelease();
+}
+function syncRelease() {
+  const n = released().length;
+  document.querySelectorAll("#planBody [data-free-id]").forEach(b => b.setAttribute("aria-pressed", String(!!plan.auto[b.dataset.freeId])));
+  $("#planBody [data-all]").textContent = releaseList().every(r => plan.auto[r.id]) ? `Alle ${releaseTab} abwählen` : `Alle ${releaseTab} auswählen`;
+  $("#planDock").innerHTML = `<div><button type="button" class="p-main" data-leave>Fertig (${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben)</button></div>`;
+  measureDock();
+}
+
+function pageClick(e) {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset, again = sel => $(`#planBody ${sel}`)?.focus({ preventScroll: true });
+  if ("leave" in d) leavePage(planPage() === "release" ? SUGGEST_HASH : "#/plan");
+  else if ("release" in d) goPage(RELEASE_HASH);
+  else if (d.freeId) {
+    if (plan.auto[d.freeId]) delete plan.auto[d.freeId]; else plan.auto[d.freeId] = 1;
+    savePlan();
+    syncRelease();
+  }
+  else if ("all" in d) {
+    const list = releaseList(), off = list.every(r => plan.auto[r.id]);
+    changePlan(() => list.forEach(r => { if (off) delete plan.auto[r.id]; else plan.auto[r.id] = 1; }),
+      `${releaseTab}: alle ${off ? "abgewählt" : "freigegeben"}`);
+  }
+  else if (d.tab) { releaseTab = d.tab; renderRelease(); again(`[data-tab="${d.tab}"]`); }
+  else if ("take" in d) {
+    const { list, people } = suggest;
+    suggest = null;
+    leavePage("#/plan");
+    changePlan(() => list.forEach((id, i) => plan.meals.push({ id: newId() + i, step: 0, items: [recipeItem(BY_ID.get(id), people)] })),
+      list.length === 1 ? "1 Mahlzeit eingeplant" : `${list.length} Mahlzeiten eingeplant`);
+  }
+  else {
+    if (d.opt) suggest[d.opt] = Math.min(SUGGEST_MAX[d.opt], Math.max(1, suggest[d.opt] + Number(d.d)));
+    else if ("light" in d) { suggest.light = !!d.light; suggest.list = []; suggest.seen.clear(); }
+    else if ("swap" in d) swapSuggest(Number(d.swap));
+    else if ("again" in d) { const old = new Set(suggest.list); suggest.list = []; fillSuggest(old); }
+    else return;
+    store.set(SUGGEST_KEY, { meals: suggest.meals, people: suggest.people, light: suggest.light });
+    renderSuggest();
+    if (d.opt) again(`[data-opt="${d.opt}"][data-d="${d.d}"]`);
+    else if ("light" in d) again(`[data-light="${d.light}"]`);
+    else if ("swap" in d) again(`[data-swap="${d.swap}"]`);
+  }
+}
+
 /* Meldungen und Timer rücken über die Leiste am unteren Rand. */
 const measureDock = () => document.documentElement.style.setProperty("--dock-h", $("#planDock").offsetHeight + "px");
 
@@ -1378,10 +1547,13 @@ function renderMenu() {
   const n = plan.meals.length;
   ["#menuCount", "#menuCountRail"].forEach(sel => set(sel, x => { x.textContent = n; x.hidden = n === 0; }));
   if (state.view !== "plan") return;
-  if (draft) renderPick(); else { renderPlan(); renderKontoLine(); measureDock(); }
+  if (draft) renderPick();
+  else if (planPage() === "suggest") renderSuggest();
+  else if (planPage() === "release") renderRelease();
+  else { renderPlan(); renderKontoLine(); measureDock(); }
 }
 
-set("#menuview", n => n.addEventListener("click", e => draft ? pickClick(e) : planClick(e)));
+set("#menuview", n => n.addEventListener("click", e => draft ? pickClick(e) : planPage() ? pageClick(e) : planClick(e)));
 /* Das Bild richtet sich nach der Breite. Nur die Höhe ändert sich, wenn die
    Handytastatur aufgeht – dann bleibt alles stehen. */
 let lastWidth = window.innerWidth;
@@ -3569,7 +3741,7 @@ function takeShared() {
 /* Ansicht hinter der Adresse. Eine Auswahl oder Mahlzeit, die es nicht mehr
    gibt (neu geladen, schon gekocht), führt zum Plan. */
 function viewFromHash() {
-  const gone = (location.hash === PICK_HASH && !draft) ||
+  const gone = (location.hash === PICK_HASH && !draft) || (planPage() && !signedIn()) ||
     (/^#\/k\//.test(location.hash) && !plan.meals.some(m => location.hash === "#/k/" + m.id));
   if (gone) history.replaceState({}, "", "#/plan");
   return /^#\/(plan|k\/)/.test(location.hash) ? "plan" : "list";
