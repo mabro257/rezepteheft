@@ -827,6 +827,42 @@ function fmtAgo(at) {
   if (d < 365) return `vor ${Math.round(d / 30.4)} Monaten`;
   return "vor über einem Jahr";
 }
+/* ---------- Tage im Essensplan ----------
+   Ein Tag ist freiwillig: m.day ist ein Datum wie "2027-01-04" oder fehlt.
+   Gerechnet wird mit Tagen ab heute (0 = heute, 1 = morgen). */
+const isoDay = n => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, "0")).join("-");
+};
+const dayOf = m => m.day ? -daysAgo(m.day + "T00:00") : null;
+const fmtDay = (n, options) => new Date(isoDay(n) + "T00:00").toLocaleDateString("de-DE", options);
+const dayName = n => ({ "-1": "Gestern", 0: "Heute", 1: "Morgen" })[n] ||
+  fmtDay(n, n > 1 && n < 7 ? { weekday: "long" } : { weekday: "long", day: "numeric", month: "long" });
+const dayShort = n => n >= -1 && n <= 1 ? dayName(n)
+  : n > 1 && n < 7 ? fmtDay(n, { weekday: "short" }) : fmtDay(n, { weekday: "short", day: "numeric", month: "numeric" }).replace(".,", "");
+const dayInText = n => n >= -1 && n <= 1 ? dayName(n).toLowerCase() : dayName(n);
+/* Mahlzeiten in der Reihenfolge, in der sie gekocht werden: erst nach Tag,
+   dann ohne Tag in der Reihenfolge des Einplanens. */
+const schedule = () => plan.meals.map((m, i) => [m, i])
+  .sort((a, b) => (a[0].day || "9").localeCompare(b[0].day || "9") || a[1] - b[1]).map(x => x[0]);
+
+/* "Vorlauf:" aus der Rezeptdatei in Tage vorher und Aufgabe zerlegen:
+   "Teig 2 Tage vorher ansetzen" wird zu 2, "2 Tage vorher", "Teig ansetzen". */
+const LEAD_WHEN = /(?:am besten )?((\d+) Tage? vorher|am (?:Vortag|Vorabend)) /i;
+function leadParts(r) {
+  const x = r.lead.match(LEAD_WHEN);
+  return x ? { before: Number(x[2]) || 1, when: x[1], text: r.lead.replace(x[0], "") } : { before: 0, when: "", text: r.lead };
+}
+/* Bei mehreren Gerichten steht dabei, welches gemeint ist. */
+const withDish = (m, i, text) => m.items.length > 1 ? `${titleOf(i)}: ${text.replace(/^Mindestens/, "mindestens")}` : text;
+/* Was vor dem Kochen zu tun ist. day: Tag, an dem es anfällt. */
+const preps = m => m.items.filter(i => recipeOf(i)?.lead).map(i => {
+  const x = leadParts(recipeOf(i)), day = dayOf(m);
+  return { ...x, m, id: i.id, day: day === null ? null : day - x.before, done: !!m.done?.includes(i.id),
+    title: withDish(m, i, x.text) };
+});
+
 /* "Lange nicht gekocht": was vor mindestens zwei Wochen dran war (Ältestes
    zuerst), dann nie Gekochtes, zuletzt gerade erst Gekochtes. */
 function cookedRank(r) {
@@ -920,18 +956,50 @@ function refreshPlan() {
 }
 /* Änderung speichern und mit Rückgängig melden. Entfernt wird ohne Rückfrage,
    ein Fehltipper soll aber nichts kosten. */
-function changePlan(change, message) {
+function changePlan(change, message, label, action) {
   const before = localState();
   change();
   const after = localState();
   savePlan();
   refreshPlan();
+  if (label) { toast(message, label, action); return; }
   toast(message, "Rückgängig", () => {
     // Nur diese Änderung zurücknehmen, nicht, was inzwischen von anderen kam.
     plan = planFrom(mergeStates(after, before, localState()));
     savePlan();
     refreshPlan();
   });
+}
+
+/* Eine neue Mahlzeit einplanen. Statt "Rückgängig" gibt es gleich die Wahl des
+   Tages; entfernen lässt sie sich im Plan. */
+function addMeal(m, message) {
+  m.id = newId();
+  changePlan(() => plan.meals.push(m), message, "Tag wählen", () => askDay(m.id));
+}
+function setDay(id, day) {
+  const m = plan.meals.find(x => x.id === id);
+  if (!m || (m.day || "") === day) return;
+  changePlan(() => { if (day) m.day = day; else delete m.day; },
+    day ? `${mealName(m)} ist für ${dayInText(dayOf({ day }))} geplant` : `${mealName(m)} ist ohne Tag geplant`);
+}
+/* Zwei Wochen voraus. Liegt der Tag außerhalb, steht er zusätzlich davor. */
+function dayChips(m) {
+  const now = dayOf(m), list = Array.from({ length: 14 }, (_, i) => i);
+  if (now !== null && !list.includes(now)) list.unshift(now);
+  const chip = (day, label, name) => `<button type="button" class="chip" data-day="${day}" aria-label="${name}" aria-pressed="${(m.day || "") === day}">${label}</button>`;
+  return chip("", "Ohne Tag", "Ohne Tag") + list.map(n => chip(isoDay(n), dayShort(n), dayName(n))).join("");
+}
+function askDay(id) {
+  const m = plan.meals.find(x => x.id === id);
+  if (!m) return;
+  const d = openPanelBox(`<h2 class="head" id="planAskTitle">Wann möchtest du kochen?</h2><p class="cap">${esc(mealName(m))}</p>
+    <div class="chips gap16">${dayChips(m)}</div><button type="button" class="opt opt--close" data-close>Abbrechen</button>`);
+  d.onclick = e => {
+    const b = e.target.closest("[data-day]");
+    if (b || e.target === d || e.target.closest("[data-close]")) d.close();
+    if (b) setDay(id, b.dataset.day);
+  };
 }
 
 /* ---------- Auswahl von unten ("Was möchtest du tun?") ----------
@@ -1016,13 +1084,12 @@ const planLabel = r => onPlan(r.id) ? "Eingeplant" : "Einplanen";
 /* Ist der Plan leer, wird sofort eingeplant. Sonst ist offen, ob das Gericht
    zu einer geplanten Mahlzeit gehört oder eine eigene wird. */
 function planRecipe(r, servings) {
-  const own = () => changePlan(() => plan.meals.push({ id: newId(), step: 0, items: [recipeItem(r, servings)] }),
-    `${r.title} eingeplant`);
+  const own = () => addMeal({ step: 0, items: [recipeItem(r, servings)] }, `${r.title} eingeplant`);
   if (!plan.meals.length) { own(); return; }
   const has = m => m.items.some(i => i.id === r.id);
   ask(r.title, [
     ["Als eigene Mahlzeit einplanen", own],
-    ...plan.meals.filter(m => !has(m) && m.items.length < MAX_DISHES).map(m =>
+    ...schedule().filter(m => !has(m) && m.items.length < MAX_DISHES).map(m =>
       [`Zu „${mealName(m)}“ hinzufügen`, () => changePlan(() => {
         m.items.push(recipeItem(r, servings));
         m.step = 0;
@@ -1065,10 +1132,9 @@ function toggleWholeMenu(name) {
   }
   const rest = menuItems(s).filter(x => !m?.items.some(i => i.id === x.id));
   if ((m?.items.length || 0) + rest.length > MAX_DISHES) { toast(`Höchstens ${MAX_DISHES} Gerichte je Mahlzeit`); return; }
-  changePlan(() => {
-    if (m) { m.items.push(...rest); m.step = 0; }
-    else plan.meals.push({ id: newId(), set: name, step: 0, items: rest });
-  }, `${name}: ${dishCount(rest.length)} eingeplant`);
+  const text = `${name}: ${dishCount(rest.length)} eingeplant`;
+  if (m) changePlan(() => { m.items.push(...rest); m.step = 0; }, text);
+  else addMeal({ set: name, step: 0, items: rest }, text);
 }
 
 /* ---------- Bring! ----------
@@ -1089,14 +1155,12 @@ function shopLink(meals) {
 }
 
 /* ---------- Bild einer Mahlzeit: die Gerichte nebeneinander ---------- */
-const BIG = { 1: [240, 1], 2: [160, 2], 3: [104, 3], 4: [120, 2], 5: [104, 3], 6: [104, 3] };
 function mealPicture(items, size) {
   const n = items.length;
-  const [p, cols] = size === "big" ? BIG[n] || [80, 4]
-    : size === "set" ? (n === 1 ? [120, 1] : n <= 4 ? [56, 2] : [40, 3])
+  const [p, cols] = size === "set" ? (n === 1 ? [120, 1] : n <= 4 ? [56, 2] : [40, 3])
     : n === 1 ? [64, 1] : [32, 2];
   const list = size === "s" ? items.slice(0, 4) : items.slice(0, MAX_DISHES);
-  return `<span class="planpic planpic--${size}" aria-hidden="true" style="--p:${p}px${size === "s" ? "" : `;max-width:${cols * (p + (size === "big" ? 8 : 0))}px`}">${
+  return `<span class="planpic planpic--${size}" aria-hidden="true" style="--p:${p}px${size === "s" ? "" : `;max-width:${cols * p}px`}">${
     list.map(i => pic(recipeOf(i), "")).join("")}</span>`;
 }
 
@@ -1155,13 +1219,17 @@ function showFeedback() {
   d.querySelector("textarea").focus({ preventScroll: true });
 }
 
-/* "Vorlauf:" aus der Rezeptdatei – was lange vor dem Kochen beginnen muss.
-   Bei mehreren Gerichten steht dabei, welches gemeint ist. */
+/* Hinweis an der Mahlzeit, soweit er nicht als eigener Eintrag im Ablauf steht. */
 function leadLines(m) {
   if (m.step === 2) return "";   // schon beim Kochen
-  return m.items.filter(i => recipeOf(i)?.lead).map(i =>
-    `<span class="lead">${ic("timer")}<span>${m.items.length > 1 ? `${esc(titleOf(i))}: ` : ""}${esc(recipeOf(i).lead)}</span></span>`).join("");
+  const own = new Set(flowPreps(m).map(p => p.id));
+  return preps(m).filter(p => !p.done && !own.has(p.id)).map(p =>
+    `<span class="lead">${ic("timer")}<span>${esc(withDish(m, m.items.find(i => i.id === p.id), recipeOf(p).lead))}</span></span>`).join("");
 }
+/* Eigene Einträge im Ablauf: nur mit Tag. Fällt die Vorbereitung auf den
+   Kochtag und gibt es nur ein Gericht, genügt der Hinweis an der Mahlzeit. */
+const flowPreps = m => m.step === 2 || !(dayOf(m) >= 0) || !m.day ? []
+  : preps(m).filter(p => (p.before || m.items.length > 1) && !(p.done && p.day < 0));
 
 /* Ein Regler für alle Stellen. less/more: Namen der data-Attribute. */
 const stepper = (less, more, key, n, label, max, unit = "Portionen") => `<span class="stepper" role="group" aria-label="${unit}: ${esc(label)}">
@@ -1188,69 +1256,158 @@ function pastSection() {
     ${plan.past.length > list.length ? `<button type="button" class="txt" data-allpast>Alle ${plan.past.length} anzeigen</button>` : ""}`, pastOpen)}</section>`;
 }
 
-/* "4 Portionen", "2 Gerichte, je 2 Portionen" */
+/* "45 Min. · 2 Portionen", "3 Gerichte, je 2 Portionen" */
 function mealInfo(m) {
   const list = cookable(m), n = sameNumber(list.map(portionsOf)), p = `${n} ${n === 1 ? "Portion" : "Portionen"}`;
-  const info = !list.length ? "Ohne Rezept" : m.items.length === 1 ? p : dishCount(m.items.length) + (n ? `, je ${p}` : "");
-  return info + ["", " · an Bring! gesendet", " · Kochen gestartet"][m.step || 0];
+  if (!list.length) return "Ohne Rezept";
+  if (m.items.length > 1) return dishCount(m.items.length) + (n ? `, je ${p}` : "");
+  const time = recipeOf(m.items[0]).time;
+  return (time ? `${time} Min. · ` : "") + p;
+}
+const mealState = m => !cookable(m).length ? "" : `<span class="cap state">${ic(["bag", "check", "pot"][m.step || 0])}${
+  ["Noch nicht an Bring! gesendet", "An Bring! gesendet", "Kochen gestartet"][m.step || 0]}</span>`;
+
+/* Der nächste Schritt einer Mahlzeit als Hauptknopf, dazu die Alternative. */
+function mealActions(m, cls) {
+  const n = cookable(m).length, main = `cta pill ${cls}`, second = "txt center";
+  const shop = (c, label) => `<a class="${c}" data-shop="${m.id}" href="${esc(shopLink([m]))}" target="_blank" rel="noopener">${label}</a>`;
+  const btn = (c, act, label) => `<button type="button" class="${c}" data-${act}="${m.id}">${label}</button>`;
+  return !n ? [btn(main, "done", "Als erledigt markieren"), ""]
+    : !m.step ? [shop(main, ic("bag") + "Zutaten an Bring! senden"), btn(second, "cook", "Direkt kochen")]
+    : m.step === 1 ? [btn(main, "cook", ic("pot") + (n > 1 ? "Gemeinsam kochen" : "Kochen starten")), shop(second, "Nochmal an Bring! senden")]
+    : [btn(main, "done", ic("check") + "Als gekocht markieren"), btn(second, "cook", "Weiterkochen")];
 }
 
-/* Die nächste Mahlzeit groß mit genau einer Hauptaktion, der Rest darunter.
-   Ändern, Vorschlagen und Konto stecken hinter den drei Punkten (planMore). */
+const prepRow = (p, note) => `<button type="button" class="prep" data-prep="${esc(p.id)}" data-of="${p.m.id}" aria-pressed="${p.done}">
+  <span class="box">${ic("check")}</span><span><span>${esc(p.title)}</span>${note ? `<span class="cap">${esc(note)}</span>` : ""}</span></button>`;
+const late = p => p.before && p.day !== null && p.day < 0 && !p.done ? `möglichst sofort, eigentlich ${p.when}` : "";
+
+/* Der Plan als Ablauf: nach Tagen, am Ende "Ohne Tag". Hervorgehoben ist nur
+   die nächste Mahlzeit. Hat noch keine einen Tag: "Als Nächstes" und "Danach". */
 function renderPlan() {
-  const host = $("#planBody");
-  const [m, ...rest] = plan.meals;
+  const host = $("#planBody"), list = schedule(), first = list[0];
   $("#planDock").innerHTML = "";
-  if (!m) {
+  if (!first) {
     host.innerHTML = `${cookedBox()}<div class="top"><h1 class="title">Noch nichts geplant</h1></div>
       <p class="mut gap8">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>
       <button type="button" class="cta pill wide" data-new>Gericht oder Menü planen</button>${
       signedIn() ? `<button type="button" class="txt center" data-suggest>Plan vorschlagen lassen</button>` : ""}${pastSection()}`;
     return;
   }
-  const cook = cookable(m), same = sameNumber(cook.map(portionsOf)), step = m.step || 0, single = m.items.length === 1;
-  const open = rest.concat(m).filter(x => !x.step && cookable(x).length);
-  const shop = (cls, label) => `<a class="${cls}" data-shop href="${esc(shopLink([m]))}" target="_blank" rel="noopener">${label}</a>`;
-  const btn = (cls, act, label) => `<button type="button" class="${cls}" ${act}>${label}</button>`;
-  const main = "cta pill wide", second = "txt center", start = cook.length > 1 ? "Gemeinsam kochen" : "Kochen starten";
-  const portions = single ? (cook.length ? `<div class="planrow"><span>Portionen</span>${portionStepper(m.items[0].id, portionsOf(m.items[0]), titleOf(m.items[0]))}</div>` : "")
-        : `<ul>${cook.length > 1 ? `<li class="planrow"><span><b>Portionen für alle</b></span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
-        ${m.items.map(i => `<li class="planrow"><button type="button" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
-          recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}</ul>`;
-  // Bei mehreren Gerichten steht die Hauptaktion vor den Portionen, sonst liegt sie unter der Leiste.
-  const actions = !cook.length ? btn(main, "data-done", "Als erledigt markieren")
-        : step === 0 ? shop(main, ic("bag") + "Zutaten an Bring! senden") + btn(second, "data-cook", "Direkt kochen")
-        : step === 1 ? btn(main, "data-cook", ic("pot") + start) + shop(second, "Nochmal an Bring! senden")
-        : btn(main, "data-done", ic("check") + "Als gekocht markieren") + btn(second, "data-cook", "Weiterkochen");
-  host.innerHTML = `${cookedBox()}<div class="cols"><div><section>
-      <div class="top"><p class="cap">Als Nächstes${["", " · Zutaten an Bring! gesendet", " · Kochen gestartet"][step]}</p>
-      <h1 class="title gap8">${esc(mealName(m))}</h1></div>
-      ${leadLines(m)}
-      ${mealPicture(m.items, "big")}
-      ${single ? portions + actions : actions + portions}
-    </section></div><div>
-      ${rest.length ? `<section><h2 class="head">Danach</h2><div class="gap8">${rest.map(x => `
-        <button type="button" class="row" data-meal="${x.id}">${mealPicture(x.items, "s")}
-          <span class="row__t"><span>${esc(mealName(x))}</span><span class="cap">${mealInfo(x)}</span>${leadLines(x)}</span></button>`).join("")}</div>
-        ${open.length > 1 ? `<a class="txt" data-shopall href="${esc(shopLink(open))}" target="_blank" rel="noopener">${ic("bag")}Zutaten für ${open.length} Mahlzeiten senden</a>` : ""}
-      </section>` : ""}
-      ${pastSection()}
-    </div></div>`;
+  // Was am Kochtag selbst vorzubereiten ist, steht direkt über der Mahlzeit.
+  const row = m => flowPreps(m).filter(p => !p.before).map(p => prepRow(p, "")).join("") + card(m);
+  const card = m => {
+    if (m === first) {
+      const [main, second] = mealActions(m, "wide");
+      return `<div class="next"><button type="button" class="next__m" data-open="${m.id}">${mealPicture(m.items, "s")}
+        <span><span class="head">${esc(mealName(m))}</span><span class="cap gap8">${mealInfo(m)}</span>${leadLines(m)}</span></button>${main}${second}</div>`;
+    }
+    return `<button type="button" class="row" data-open="${m.id}">${mealPicture(m.items, "s")}
+      <span class="row__t"><span>${esc(mealName(m))}</span><span class="cap">${mealInfo(m)}</span>${leadLines(m)}${mealState(m)}</span></button>`;
+  };
+  const group = (title, meals, tasks = [], open) => `<section class="day${meals.includes(first) ? " day--now" : ""}${open ? " day--open" : ""}">
+    <h2 class="head">${title}</h2>${tasks.join("")}${meals.map(row).join("")}</section>`;
+  const dated = list.filter(m => m.day), free = list.filter(m => !m.day), tasks = dated.flatMap(flowPreps).filter(p => p.before);
+  const days = [...new Set([...dated.map(dayOf), ...tasks.map(p => Math.max(0, p.day))])].sort((a, b) => a - b);
+  const flow = days.map(n => group(dayName(n), dated.filter(m => dayOf(m) === n), tasks.filter(p => Math.max(0, p.day) === n).map(p =>
+    prepRow(p, [late(p), `für ${dayInText(dayOf(p.m))}: ${mealName(p.m)}`].filter(Boolean).join(" · "))))).join("") +
+    (!free.length ? "" : dated.length ? group("Ohne Tag", free, [], true)
+      : group("Als Nächstes", free.slice(0, 1)) + (free.length > 1 ? group("Danach", free.slice(1)) : ""));
+  const open = list.filter(x => !x.step && cookable(x).length);
+  host.innerHTML = `${cookedBox()}<div class="top"><h1 class="title">Essensplan</h1>
+      <p class="mut gap8">${list.length === 1 ? "1 Mahlzeit" : `${list.length} Mahlzeiten`}</p></div>
+    <div class="cols"><div class="flow">${flow}</div><div>
+      ${open.length > 1 ? `<button type="button" class="line gap16" data-shopmany>${ic("bag")}Für mehrere Mahlzeiten einkaufen</button>` : ""}
+      ${pastSection()}</div></div>`;
 }
 
-function planMore() {
-  const m = plan.meals[0], one = m?.items.length === 1 && recipeOf(m.items[0]);
-  ask(m ? mealName(m) : "Essensplan", [
-    ...(one ? [["Rezept öffnen", () => openRecipe(one.id, portionsOf(m.items[0]))]] : []),
-    ...(m ? [["Gerichte ändern", () => openPick(m)]] : []),
-    ...(m && canSaveMenu(m) ? [["Als Menü speichern", () => saveAsMenu(m)]] : []),
-    ...(m ? [["Aus dem Plan entfernen", () => changePlan(() => { plan.meals = plan.meals.filter(o => o !== m); }, `${mealName(m)} entfernt`)]] : []),
-    ...(signedIn() ? [["Plan vorschlagen lassen", () => openSuggest()]] : []),
-    ...kontoOption(),
+/* ---------- Eine Mahlzeit: Tag, Gerichte, Portionen, Vorbereitung ---------- */
+const MEAL_HASH = "#/plan/mahlzeit/";
+const openedMeal = () => plan.meals.find(m => location.hash === MEAL_HASH + m.id);
+let planTop = 0;   // Stelle im Plan, zu der "Zurück" führt
+function openMeal(id) {
+  planTop = window.scrollY;
+  goPage(MEAL_HASH + id);
+}
+function renderMeal(m) {
+  const cook = cookable(m), [main, second] = mealActions(m, "grow"), same = sameNumber(cook.map(portionsOf));
+  const tasks = preps(m), many = m.items.length > 1;
+  const note = p => late(p) || (p.before ? (p.day === null ? p.when : `${dayName(p.day)}, ${p.when}`) : "");
+  $("#planBody").innerHTML = `<button type="button" class="glass round topr" data-mealmore aria-label="Mehr" aria-haspopup="dialog">${ic("more")}</button>
+    <div class="meal"><div class="top"><h1 class="title">${esc(mealName(m))}</h1><div class="gap8">${mealState(m)}</div></div>
+    <section><h2 class="head">Tag</h2><div class="days">${dayChips(m)}</div></section>
+    <section><h2 class="head">${many ? "Gerichte und Portionen" : cook.length ? "Gericht und Portionen" : "Gericht"}</h2><ul>${
+      cook.length > 1 ? `<li class="planrow"><span><b>Portionen für alle</b></span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}${
+      m.items.map(i => {
+        const r = recipeOf(i);
+        return `<li class="row row--still">${r ? pic(r) : ""}${r || many ? `<button type="button" class="row__t" data-dish="${esc(i.id)}">` : `<span class="row__t">`}<span>${esc(titleOf(i))}</span>${
+          r?.time ? `<span class="cap">${r.time} Min.</span>` : ""}${r || many ? "</button>" : "</span>"}${r ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`;
+      }).join("")}</ul></section>
+    ${tasks.length && m.step !== 2 ? `<section><h2 class="head">Vorbereiten</h2><div class="gap8">${tasks.map(p => prepRow(p, note(p))).join("")}</div></section>` : ""}
+    ${second ? `<div class="gap16">${second}</div>` : ""}</div>`;
+  $("#planDock").innerHTML = subDock("data-leave", "Zurück", main);
+  const days = $("#planBody .days"), on = days.querySelector('[aria-pressed="true"]');
+  days.scrollLeft = on.offsetLeft - 120;
+}
+function mealMore(m) {
+  const list = schedule();
+  ask(mealName(m), [
+    ...(list[0] !== m && !list[0].day ? [["Als Nächstes kochen", () =>
+      changePlan(() => { plan.meals = [m, ...plan.meals.filter(o => o.id !== m.id)]; }, `${mealName(m)} ist als Nächstes dran`)]] : []),
+    ["Gerichte ändern", () => openPick(m)],
+    ...(canSaveMenu(m) ? [["Als Menü speichern", () => saveAsMenu(m)]] : []),
+    ["Aus dem Plan entfernen", () => changePlan(() => { plan.meals = plan.meals.filter(o => o.id !== m.id); }, `${mealName(m)} entfernt`)],
   ]);
 }
+
+/* Einkauf für mehrere Mahlzeiten. Vorausgewählt sind die mit Tag, gibt es
+   keine, alle. */
+function askShop() {
+  const list = schedule().filter(x => !x.step && cookable(x).length), dated = list.filter(x => x.day);
+  const on = new Set((dated.length ? dated : list).map(x => x.id));
+  const d = openPanelBox(`<h2 class="head" id="planAskTitle">Für welche Mahlzeiten einkaufen?</h2>${list.map(m => `
+    <button type="button" class="row" data-shoppick="${m.id}">${mealPicture(m.items, "s")}<span class="row__t"><span>${esc(mealName(m))}</span>
+      <span class="cap">${m.day ? dayName(dayOf(m)) : "Ohne Tag"}</span></span>${tick}</button>`).join("")}
+    <a class="cta pill" data-shopgo target="_blank" rel="noopener"></a><button type="button" class="opt opt--close" data-close>Abbrechen</button>`);
+  const chosen = () => list.filter(m => on.has(m.id));
+  const sync = () => {
+    d.querySelectorAll("[data-shoppick]").forEach(b => b.setAttribute("aria-pressed", String(on.has(b.dataset.shoppick))));
+    const a = d.querySelector("[data-shopgo]"), n = on.size;
+    a.textContent = !n ? "Nichts ausgewählt" : n === 1 ? "Zutaten für 1 Mahlzeit senden" : `Zutaten für ${n} Mahlzeiten senden`;
+    a.setAttribute("aria-disabled", String(!n));
+    if (n) a.href = shopLink(chosen()); else a.removeAttribute("href");
+  };
+  sync();
+  d.onclick = e => {
+    const b = e.target.closest("[data-shoppick]");
+    if (b) { const id = b.dataset.shoppick; if (on.has(id)) on.delete(id); else on.add(id); sync(); return; }
+    if (e.target.closest("[data-shopgo]")) {
+      if (!on.size) return;
+      // Der Plan kann inzwischen abgeglichen sein: über die Kennung suchen.
+      plan.meals.forEach(m => { if (on.has(m.id) && !m.step) m.step = 1; });
+      savePlan();
+      setTimeout(() => { d.close(); refreshPlan(); }, 0);
+      return;
+    }
+    if (e.target === d || e.target.closest("[data-close]")) d.close();
+  };
+}
+
+const planMore = () => ask("Essensplan", [
+  ["Gericht oder Menü planen", () => openPick()],
+  ...(signedIn() ? [["Plan vorschlagen lassen", () => openSuggest()]] : []),
+  ...kontoOption(),
+]);
 const kontoOption = () => SERVER.url ? [[kontoText()[1], () => openKonto()]] : [];
 const listMore = () => ask("Mehr", [["Rezept einreichen", openForm], ...kontoOption()]);
+
+/* Aus einer Mahlzeit geöffnet, führt das Schließen dorthin zurück. */
+const backToMeal = () => history.replaceState({ ...history.state, fromMenu: true }, "");
+function openFromPlan(it) {
+  const sub = !!openedMeal();
+  openRecipe(it.id, portionsOf(it));
+  if (sub) backToMeal();
+}
 
 /* Ein Rezept öffnet sich im Kochmodus, mehrere als ein gemeinsamer Ablauf. */
 function cookMeal(m) {
@@ -1258,8 +1415,8 @@ function cookMeal(m) {
   if (!list.length) return;
   m.step = 2;
   savePlan();
-  if (list.length > 1) { openMealCook(m.id); return; }
-  openRecipe(list[0].id, portionsOf(list[0]));
+  if (list.length > 1) { const sub = !!openedMeal(); openMealCook(m.id); if (sub) backToMeal(); return; }
+  openFromPlan(list[0]);
   state.fromPlan = true;
   if (!state.cook) startCook();
 }
@@ -1267,20 +1424,31 @@ function cookMeal(m) {
 function planClick(e) {
   const b = e.target.closest("button, a");
   if (!b) return;
-  const d = b.dataset, m = plan.meals[0];
-  const later = () => setTimeout(refreshPlan, 0);   // der Link braucht sein Element noch
+  const d = b.dataset, id = d.shop || d.cook || d.done || d.of;
+  const m = id ? plan.meals.find(x => x.id === id) : openedMeal();
+  const again = sel => $(`#planBody ${sel}`)?.focus({ preventScroll: true });
   if ("new" in d) openPick();
   else if ("suggest" in d) openSuggest();
-  else if ("edit" in d) openPick(m);
-  else if ("savemenu" in d) saveAsMenu(m);
-  else if ("shop" in d) { if (!m.step) { m.step = 1; savePlan(); } later(); }
-  else if ("shopall" in d) {
-    plan.meals.forEach(x => { if (!x.step && cookable(x).length) x.step = 1; });
-    savePlan();
-    later();
+  else if ("leave" in d) leavePage("#/plan");
+  else if (d.open) openMeal(d.open);
+  else if ("mealmore" in d) mealMore(m);
+  else if ("day" in d) { setDay(m.id, d.day); again('.days [aria-pressed="true"]'); }
+  else if (d.prep) {
+    const p = preps(m).find(x => x.id === d.prep);
+    const tick = () => {
+      const done = new Set(m.done || []);
+      if (p.done) done.delete(p.id); else done.add(p.id);
+      if (done.size) m.done = [...done].sort(); else delete m.done;
+    };
+    // Verspätetes verschwindet abgehakt aus dem Ablauf, deshalb mit Rückgängig.
+    if (!planPage() && !p.done && p.day < 0) changePlan(tick, `${p.title}: erledigt`);
+    else { tick(); savePlan(); renderMenu(); }
+    again(`[data-of="${m.id}"][data-prep="${CSS.escape(d.prep)}"]`);
   }
-  else if ("cook" in d) cookMeal(m);
-  else if ("done" in d) markCooked(m);
+  else if ("shopmany" in d) askShop();
+  else if (d.shop) { if (!m.step) { m.step = 1; savePlan(); } setTimeout(refreshPlan, 0); }   // der Link braucht sein Element noch
+  else if (d.cook) cookMeal(m);
+  else if (d.done) markCooked(m);
   else if ("uncook" in d) unmarkCooked();
   else if ("cookedok" in d) { justCooked = null; renderMenu(); }
   else if ("improve" in d) {
@@ -1306,21 +1474,10 @@ function planClick(e) {
   }
   else if (d.dish) {
     const it = m.items.find(i => i.id === d.dish);
+    if (m.items.length === 1) { openFromPlan(it); return; }
     ask(titleOf(it), [
-      ...(recipeOf(it) ? [["Rezept öffnen", () => openRecipe(it.id, portionsOf(it))]] : []),
+      ...(recipeOf(it) ? [["Rezept öffnen", () => openFromPlan(it)]] : []),
       ["Aus dem Plan entfernen", () => removeDish(m.id, it.id)],
-    ]);
-  }
-  else if (d.meal) {
-    const x = plan.meals.find(o => o.id === d.meal);
-    ask(mealName(x), [
-      ["Als Nächstes kochen", () => {
-        changePlan(() => { plan.meals = [x, ...plan.meals.filter(o => o !== x)]; }, `${mealName(x)} ist als Nächstes dran`);
-        window.scrollTo(0, 0);
-      }],
-      ["Gerichte ändern", () => openPick(x)],
-      ...(canSaveMenu(x) ? [["Als Menü speichern", () => saveAsMenu(x)]] : []),
-      ["Aus dem Plan entfernen", () => changePlan(() => { plan.meals = plan.meals.filter(o => o !== x); }, `${mealName(x)} entfernt`)],
     ]);
   }
   else if (d.again) planAgain(d.again);
@@ -1339,8 +1496,8 @@ function planClick(e) {
 function planAgain(id) {
   const x = plan.past.find(o => o.id === id);
   if (!x) return;
-  const { at, ...copy } = JSON.parse(JSON.stringify(x));
-  changePlan(() => plan.meals.push({ ...copy, id: newId(), step: 0 }), `${mealName(x)} eingeplant`);
+  const { at, day, done, ...copy } = JSON.parse(JSON.stringify(x));
+  addMeal({ ...copy, step: 0 }, `${mealName(x)} eingeplant`);
 }
 
 /* ---------- Gerichte auswählen ----------
@@ -1393,7 +1550,7 @@ function savePick() {
     if (plan.meals.some(o => o.id === x.id)) plan.meals = plan.meals.map(o => o.id === x.id ? x : o);
     else plan.meals.push(x);   // inzwischen per Rückgängig entfernt
   }, "Änderungen übernommen");
-  else changePlan(() => plan.meals.push({ ...x, id: newId(), step: 0 }), `${mealName(x)} eingeplant`);
+  else addMeal({ ...x, step: 0 }, `${mealName(x)} eingeplant`);
 }
 
 function addToDraft(items) {
@@ -1561,7 +1718,7 @@ function pickClick(e) {
    Gericht wird eine eigene Mahlzeit. Zwei Seiten mit eigener Adresse: die
    Vorschläge und die Liste der Freigaben. */
 const SUGGEST_HASH = "#/plan/vorschlag", RELEASE_HASH = "#/plan/freigabe", HOME_HASH = "#/plan/vorrat";
-const planPage = () => ({ [SUGGEST_HASH]: "suggest", [RELEASE_HASH]: "release", [HOME_HASH]: "home" })[location.hash] || "";
+const planPage = () => ({ [SUGGEST_HASH]: "suggest", [RELEASE_HASH]: "release", [HOME_HASH]: "home" })[location.hash] || (location.hash.startsWith(MEAL_HASH) ? "meal" : "");
 const SUGGEST_KEY = "vorschlag.v1";
 const SUGGEST_MAX = { meals: 10, people: MAX_PORTIONS };
 let suggest = null, releaseTab = PICK_TABS[0][0];
@@ -1749,7 +1906,10 @@ function renderMenu() {
   const n = plan.meals.length;
   set("#menuCount", x => { x.textContent = n; x.hidden = n === 0; });
   if (state.view === "plan") {
+    /* Gekocht, entfernt oder auf einem anderen Gerät gelöscht: zurück zum Plan. */
+    if (planPage() === "meal" && !openedMeal()) { history.replaceState({}, "", "#/plan"); window.scrollTo(0, 0); }
     if (draft) renderPick();
+    else if (planPage() === "meal") renderMeal(openedMeal());
     else if (planPage() === "suggest") renderSuggest();
     else if (planPage() === "release") renderRelease();
     else if (planPage() === "home") renderHome();
@@ -1759,10 +1919,17 @@ function renderMenu() {
 }
 
 set("#menuview", n => {
-  n.addEventListener("click", e => draft ? pickClick(e) : planPage() ? pageClick(e) : planClick(e));
+  n.addEventListener("click", e => draft ? pickClick(e) : ["", "meal"].includes(planPage()) ? planClick(e) : pageClick(e));
   n.addEventListener("toggle", e => { if (e.target.dataset.disc === "past") pastOpen = e.target.open; }, true);
 });
 window.addEventListener("resize", measureDock);
+/* Nach Mitternacht stimmt "Heute" nicht mehr. */
+let shownDay = isoDay(0);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || shownDay === isoDay(0)) return;
+  shownDay = isoDay(0);
+  if (!draft && !planPage()) renderMenu();
+});
 
 /* =========================================================================
    Konto und gemeinsamer Plan
@@ -1796,7 +1963,10 @@ function cleanState(x) {
     const o = { id: m.id };
     if (m.set) o.set = String(m.set).slice(0, 80);
     o.step = num(m.step, 0, 2);
+    if (!past && /^\d{4}-\d\d-\d\d$/.test(m.day) && !isNaN(new Date(m.day + "T00:00"))) o.day = m.day;
     o.items = items;
+    const done = past || !Array.isArray(m.done) ? [] : items.map(i => i.id).filter(id => m.done.includes(id)).sort();
+    if (done.length) o.done = done;
     if (past) o.at = num(m.at, 0, 1e14);
     return o;
   };
@@ -2731,7 +2901,9 @@ function setView(view, skipHistory) {
   // Im Plan Eingeplantes trägt in der Liste sofort sein "geplant".
   renderMenu();
   if (view !== "plan") render();
-  window.scrollTo(0, 0);
+  const back = view === "plan" && location.hash === "#/plan";
+  window.scrollTo(0, back ? planTop : 0);
+  if (back || view !== "plan") planTop = 0;
 }
 
 
@@ -2781,7 +2953,7 @@ function openRecipe(id, servings) {
 }
 
 function closeRecipe(pop) {
-  if (!pop && state.open && history.state?.fromMenu) { history.back(); return; }
+  if (!pop && (state.open || state.menuCook) && history.state?.fromMenu) { history.back(); return; }
   saveProgress();
   saveMenuProgress();
   state.menuCook = null;
@@ -3815,7 +3987,7 @@ function takeShared() {
 /* Ansicht hinter der Adresse. Eine Auswahl oder Mahlzeit, die es nicht mehr
    gibt (neu geladen, schon gekocht), führt zum Plan. */
 function viewFromHash() {
-  const gone = (location.hash === PICK_HASH && !draft) || (planPage() && planPage() !== "home" && !signedIn()) ||
+  const gone = (location.hash === PICK_HASH && !draft) || (["suggest", "release"].includes(planPage()) && !signedIn()) ||
     (/^#\/k\//.test(location.hash) && !plan.meals.some(m => location.hash === "#/k/" + m.id));
   if (gone) history.replaceState({}, "", "#/plan");
   return /^#\/(plan|k\/)/.test(location.hash) ? "plan" : "list";

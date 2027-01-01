@@ -340,12 +340,55 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 2px s
    =========================================================== */
 .planpic { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin: 0 auto; }
 .planpic .pic { width: var(--p); height: var(--p); }
-.planpic--big { padding: 16px 0; }
 .planpic--s { width: 64px; height: 64px; flex: none; gap: 0; align-content: center; }
 .planrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--border); }
 .planrow:last-child { border-bottom: 0; }
 .planrow > :first-child { flex: 1; min-width: 0; min-height: 48px; }
 .planrow > span:first-child { display: flex; align-items: center; }
+.row--still { cursor: default; }
+.row--still > .row__t { min-height: 48px; }
+/* Ablauf: eine Linie, je Tag ein Punkt */
+.flow { margin-top: 24px; }
+.page .day { position: relative; margin: 0; padding: 0 0 32px 32px; }
+.day::before { content: ""; position: absolute; left: 7px; top: 24px; bottom: -4px; width: 1px; background: var(--border); }
+.day:last-child::before, .day--open::before { display: none; }
+.day::after { content: ""; position: absolute; left: 0; top: 4px; width: 15px; height: 15px; border: 1.5px solid var(--text-2); border-radius: 8px; background: var(--surface); }
+.day--open::after { border-style: dashed; }
+.day--now::after { border: 0; background: var(--accent); }
+.page .day:last-child { padding-bottom: 0; }
+.day > .row:last-child { border-bottom: 0; }
+.day > .head + * { margin-top: 8px; }
+.row__t > .state, .state { display: flex; align-items: center; gap: 8px; }
+.state .ic { width: 16px; height: 16px; }
+.next { padding: 16px; border: 1px solid var(--border); border-radius: 24px; background: var(--raised); }
+.day > .head + .next { margin-top: 16px; }
+.prep + .next { margin-top: 16px; }
+.next__m { display: flex; align-items: center; gap: 16px; width: 100%; }
+.next__m > span:last-child { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.next__m .head, .next__m .cap { display: block; }
+.next__m .planpic { width: 96px; height: 96px; }
+.next__m .planpic .pic { width: 48px; height: 48px; }
+.next__m .planpic .pic:only-child { width: 96px; height: 96px; }
+.next__m .lead { margin-top: 8px; color: var(--text-2); font-size: 13px; line-height: 16px; }
+.next__m .lead .ic { width: 16px; height: 16px; }
+.next .wide { margin-top: 16px; }
+.next .txt { margin: 8px 0 -8px; }
+/* Vorbereitung zum Abhaken */
+.prep { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.prep > span:last-child { flex: 1; min-width: 0; }
+.prep > span:last-child > span { display: block; }
+.prep .box { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--text-2); border-radius: 8px; color: transparent; }
+.prep .box .ic { width: 20px; height: 20px; }
+.prep[aria-pressed="true"] { color: var(--text-2); }
+.prep[aria-pressed="true"] > span:last-child > span:first-child { text-decoration: line-through; }
+.prep[aria-pressed="true"] .box { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+/* Tag wählen */
+.days { position: relative; display: flex; gap: 8px; margin: 16px calc(-1 * var(--edge)) 0; padding: 0 var(--edge); overflow-x: auto; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.days .chip { flex: none; }
+.panel .row { width: calc(100% - 16px); }
+.panel:has(.row) { background: #F8FAF4; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* sonst stehen die Zeichnungen auf weißen Kästen */
+.cta[aria-disabled="true"] { background: var(--border); color: var(--text-2); }
 .done { margin-bottom: 32px; padding: 16px; border-radius: 24px; background: var(--raised); }
 .done li { margin-top: 16px; }
 .done .seg { margin-top: 8px; }
@@ -434,6 +477,8 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 2px s
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .cols > * > section:first-child { margin-top: 0; }
   .sets { flex-wrap: wrap; }
+  .meal { max-width: 720px; }
+  .days { flex-wrap: wrap; margin-left: 0; margin-right: 0; padding: 0; }
 }
 
 @media (hover: hover) {

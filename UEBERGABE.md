@@ -388,20 +388,33 @@ und gekocht werden. Zuerst fürs Handy gestaltet, alle Bedienelemente mindestens
 44 px hoch. **Klare Formulierungen, keine Metaphern** (ausdrückliche Vorgabe:
 kein „Tisch decken“, „gegessen“ und Ähnliches).
 
-- **Als Nächstes**: die erste Mahlzeit groß, mit den Bildern aller Gerichte und
-  **Portionen je Gericht**. „Portionen für alle“ setzt alle zugleich; bei
-  verschiedenen Zahlen steht dort „–“, der erste Tipp vereinheitlicht auf die
-  häufigste (mit Rückgängig). Voreinstellung ist die Portionszahl des Rezepts.
-- **Hauptknopf** (bei mehreren Gerichten direkt unter den Bildern) mit dem nächsten Schritt: „Zutaten an Bring!
-  senden“ → „Kochen starten“ → „Als gekocht markieren“; darunter die
-  Alternative („Direkt kochen“, „Nochmal an Bring! senden“, „Weiterkochen“). Mahlzeiten ohne Rezept: „Als erledigt markieren“. Ein einzelnes
-  Rezept öffnet sich im Kochmodus, mehrere in „Zusammen kochen“. Dass wirklich
-  importiert wurde, weiß die App nicht; der Schritt gilt ab dem Antippen.
-- **Danach**: weitere Mahlzeiten; antippen bietet „Als Nächstes kochen“,
-  „Gerichte ändern“, „Aus dem Plan entfernen“. Sind mindestens zwei Mahlzeiten
-  noch nicht eingekauft, gibt es „Zutaten für N Mahlzeiten an Bring! senden“.
-- **Kein Datum, keine Wochentage.** Ausdrückliche Vorgabe: geplant wird, *was*
-  es demnächst gibt, nicht wann. Nicht eigenmächtig Tage einbauen.
+- **Ablauf**: alle Mahlzeiten untereinander, nach Tagen gegliedert (Gestern,
+  Heute, Morgen, Wochentag, ab einer Woche mit Datum), am Ende „Ohne Tag“.
+  Hervorgehoben ist nur die nächste. Hat noch keine Mahlzeit einen Tag, heißen
+  die Gruppen „Als Nächstes“ und „Danach“. Vergangene, nicht als gekocht
+  markierte Mahlzeiten bleiben unter ihrem Tag stehen (`schedule`, `renderPlan`).
+- **Der Tag ist freiwillig** (`m.day`, Datum wie `2027-01-04`, oder fehlt).
+  Entscheidung vom Januar 2027, sie ersetzt die frühere Vorgabe „kein Datum, keine
+  Wochentage“. Nie verlangen und nicht von selbst setzen. Wählbar auf der Seite
+  der Mahlzeit und direkt nach dem Einplanen über „Tag wählen“, 14 Tage voraus.
+- **Vorbereitung**: Aus „Vorlauf:“ der Rezeptdatei liest `leadParts`, wie viele Tage
+  vorher etwas ansteht („2 Tage vorher“, „am Vortag“, „am Vorabend“). Hat die
+  Mahlzeit einen Tag, steht die Aufgabe als eigener Eintrag zum Abhaken am
+  richtigen Tag, verspätet unter „Heute“ mit „möglichst sofort“. Abgehaktes
+  steht in `m.done` (Rezept-IDs). Ohne Tag bleibt es beim Hinweis.
+- **Mahlzeit** (`#/plan/mahlzeit/<id>`, antippen im Plan): Tag, Gerichte mit
+  Portionen, Vorbereitung; hinter den drei Punkten „Gerichte ändern“, „Als Menü
+  speichern“, „Aus dem Plan entfernen“, ohne Tage auch „Als Nächstes kochen“.
+  „Portionen für alle“ setzt alle zugleich; bei verschiedenen Zahlen steht dort
+  „–“, der erste Tipp vereinheitlicht auf die häufigste (mit Rückgängig).
+- **Hauptknopf** mit dem nächsten Schritt: „Zutaten an Bring! senden“ → „Kochen
+  starten“ → „Als gekocht markieren“; darunter die Alternative („Direkt kochen“,
+  „Nochmal an Bring! senden“, „Weiterkochen“). Mahlzeiten ohne Rezept: „Als
+  erledigt markieren“. Ein einzelnes Rezept öffnet sich im Kochmodus, mehrere in
+  „Zusammen kochen“. Dass wirklich importiert wurde, weiß die App nicht; der
+  Schritt gilt ab dem Antippen.
+- **Für mehrere Mahlzeiten einkaufen**: ab zwei nicht gesendeten Mahlzeiten.
+  Vorausgewählt sind die mit Tag, gibt es keine, alle.
 - **Auswahl** (`#/plan/auswahl`, „+ Planen“ und „Gerichte ändern“): Suche in
   Titeln und Zutaten, ganze Menüs, Gerichte nach Kategorie. Was nicht in der
   Sammlung ist, wird als freier Text eingetragen. Unten steht die Auswahl als
