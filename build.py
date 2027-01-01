@@ -483,7 +483,7 @@ def word_tokens(name, min_len=4):
     nachgestelltes Adjektiv und das Wort davor trägt die Bedeutung. Ohne diese
     Unterscheidung landet in 'Crispy Reis als Basis' die Menge des Chili-Öls."""
     base = re.sub(r"\(.*?\)", " ", name).strip()
-    words = re.findall(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*", base)
+    words = re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", base)
     words = [w for w in words if w.lower() not in TOKEN_STOP]
     while len(words) > 1 and words[-1][:1].islower():
         words.pop()
@@ -500,7 +500,34 @@ def mention_tokens(name):
     Teil der Zeile die Menge gehört."""
     base = re.sub(r"\(.*?\)", " ", name)
     parts = re.split(r",|/|&|\bund\b|\boder\b", base)
-    return {t for p in parts for t in word_tokens(p, min_len=2)}
+    # 'Brötchenteig aus der Dose', 'Ciabatta zum Servieren': Gemeint ist das Wort davor.
+    parts = [re.sub(r"(?<=\w)\s+(?:aus|zum|für|nach|als)\b.*", "", p) for p in parts]
+    found = {t for p in parts for t in word_tokens(p, min_len=2)}
+    for t in list(found):
+        found |= {w for pattern, other in SAME_THING if re.search(pattern, t) for w in other.split()}
+        # 'Basilikumblätter' -> 'Basilikum', 'Knoblauchzehen' -> 'Knoblauch'
+        short = re.sub(PIECE_RE + r"$", "", t)
+        if len(short) >= 4:
+            found.add(short)
+    return found
+
+
+# Teile und Zuschnitte: Der Text nennt 'Avocadohälften', die Liste 'Avocados' –
+# oder umgekehrt die Liste 'Basilikumblätter' und der Text 'Basilikum'.
+PIECE_RE = (r"(?:blätter|blättern|zehen?|röschen|hälften?|scheiben?|stifte|stiften|würfeln?|"
+            r"spänen?|krümeln?|streifen|ringen?|spalten|stücken?|kernen?|steine)")
+# Andere Wörter für dieselbe Zutat: Muster für die Zutat -> Wörter im Schritt.
+SAME_THING = [
+    (r"zitronen?$", "zitronensaft zitronenabrieb zitronenschale zitronenzesten saft abrieb"),
+    (r"limetten?$", "limettensaft limettenabrieb limettenschale saft abrieb"),
+    (r"orangen?$", "orangensaft orangenabrieb orangenschale saft abrieb"),
+    (r"^muskatnuss$", "muskat"), (r"^mayonnaise$", "mayo"), (r"^mayo$", "mayonnaise"),
+    (r"^panko", "panko"), (r"^ciabatta", "ciabatta"), (r"^paprika$", "paprikagewürz"),
+    (r"^hokkaido", "hokkaido"), (r"^naturtofu$", "natur"), (r"^mexican$", "reis"),
+    (r"^hähnchenstücke$", "hähnchenersatz"), (r"^edamame$", "tkedamame"),
+    (r"^(farfalle|fusilli|makkaroni|tortiglioni|orzonudeln|bandnudeln|ramennudeln|mienudeln)$", "nudeln pasta"),
+    (r"(buns|brötchen)$", "buns bun brötchen"), (r"^eier$", "ei"), (r"^cheddar$", "käse"),
+]
 
 
 GENERIC_MENTIONS = {"sauce", "soße", "sosse", "dressing", "creme", "masse", "mischung",
@@ -519,6 +546,10 @@ def mention_hit(word, original, token):
     # Worcestershiresauce aus der Liste. Solche Sammelwörter nur exakt.
     if word in GENERIC_MENTIONS:
         return word == token
+    short = re.sub(PIECE_RE + r"$", "", word)
+    if short != word and len(short) >= 4 and (token_hit(short, token, inject=True)
+                                              or token_hit(short, token.rstrip("n"), inject=True)):
+        return True
     if len(word) < 4:
         if word in (token, token + "e", token + "er", token + "s"):
             return True
@@ -537,7 +568,7 @@ def token_hit(word, token, loose=False, inject=False):
     'eine Pizza formen' die Menge der Pizza-Soße landet.
     Mit loose=True zählt auch die schwache Richtung – das reicht, um in der Nähe
     einer Zahl überhaupt eine Zutat zu erkennen."""
-    if len(word) < 4 or len(token) < 4:
+    if len(word) < 4 or len(token) < 4 or word == 'auch':   # steckt in Knoblauch
         return False
     if word == token:
         return True
@@ -573,6 +604,14 @@ def time_seconds(value, unit):
     return int(value * TIME_FACTOR.get(key, 60))
 
 
+ADJECTIVE_RE = re.compile(r"(?:ge\w{3,}|ausge\w+|abge\w+|\w+isch|\w+iert|frisch|rot|grün|schwarz|braun|weich|reif|"
+                          r"klein|kalt|warm|heiß|lauwarm|restlich)(?:e|en|em|er|es)")
+
+
+def is_clove(item):
+    return bool(re.match(r"knoblauchzehen?\b", item["name"], re.I)) and not item["amount"]["unit"]
+
+
 def annotate_steps(step_groups, ingredient_groups, title=""):
     """Zerlegt jeden Schritt in Text- und Mengenstücke.
 
@@ -584,7 +623,9 @@ def annotate_steps(step_groups, ingredient_groups, title=""):
       und nur, wenn dort eine echte Zahl steht (kein 'nach Bedarf').
     """
     ingredients = [
-        {"tokens": word_tokens(it["name"]), "mentions": mention_tokens(it["name"]),
+        # 'Knoblauch fein hacken' meint die Knoblauchzehen der Liste.
+        {"tokens": word_tokens(it["name"]) | ({"knoblauch"} if is_clove(it) else set()),
+         "mentions": mention_tokens(it["name"]),
          "name": it["name"], "amount": it["amount"], "done": False}
         for g in ingredient_groups for it in g["items"]
     ]
@@ -690,7 +731,7 @@ def annotate_steps(step_groups, ingredient_groups, title=""):
                               {"type": "item", "value": text[m.start():m.end()]}))
 
             # 2b. Zutaten ohne Menge im Text -> Menge ergänzen
-            for m in re.finditer(r"[A-Za-zäöüßÄÖÜ]{4,}", text):
+            for m in re.finditer(r"[^\W\d_]{4,}", text):
                 if occupied(m.start(), m.end()):
                     continue
                 before = text[max(0, m.start() - 30):m.start()]
@@ -714,11 +755,12 @@ def annotate_steps(step_groups, ingredient_groups, title=""):
                     continue
                 hit["done"] = True
                 a = hit["amount"]
+                clove = word == "knoblauch" and is_clove(hit)
                 spans.append((m.start(), m.start(), {
                     "type": "amount",
                     "qty": a["qty"],
                     "qtyTo": a["qtyTo"],
-                    "unit": a["unit"],
+                    "unit": ("Zehe" if (a["qtyTo"] or a["qty"]) <= 1 else "Zehen") if clove else a["unit"],
                     "added": True,
                 }))
                 spans.append((m.start(), m.end(),
@@ -738,6 +780,25 @@ def annotate_steps(step_groups, ingredient_groups, title=""):
                 if any(mention_hit(word, original, t)
                        for ing in ingredients for t in ing["mentions"]):
                     spans.append((m.start(), m.end(), {"type": "item", "value": original}))
+
+            # 2d. 'Rote Zwiebel', 'griechischen Joghurt': Das Eigenschaftswort wird
+            #     mit hervorgehoben, wenn es auch in der Zutatenliste davorsteht.
+            #     Eine ergänzte Menge steht immer vor dem Eigenschaftswort, sonst
+            #     hieße es 'geriebenen 1 Zehe Knoblauch'.
+            for n, (start, end, piece) in enumerate(spans):
+                lead = re.search(r"([^\W\d_]+) $", text[:start]) if piece["type"] == "item" else None
+                if not lead or lead[1].lower() in ("und", "oder", "mit", "inzwischen", "zwischen") or any(s < lead.end(1) and lead.start() < e for s, e, _ in spans):
+                    continue
+                same = any(re.search(r"(?<!\w)" + re.escape(lead[1].lower()[:max(4, len(lead[1]) - 2)])
+                                     + r"\w{0,3} (?=" + re.escape(piece["value"].lower()[:-1]) + r")", ing["name"].lower())
+                           for ing in ingredients)
+                if not same and not ADJECTIVE_RE.fullmatch(lead[1]):
+                    continue
+                for k, (s, e, p) in enumerate(spans):
+                    if s == e == start and p["type"] == "amount":
+                        spans[k] = (lead.start(), lead.start(), p)
+                if same:
+                    spans[n] = (lead.start(), end, {"type": "item", "value": text[lead.start():end]})
 
             # 3. Zeitangaben – nur wo noch keine Menge markiert ist
             for m in TIME_RE.finditer(text):

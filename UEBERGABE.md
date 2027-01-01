@@ -180,6 +180,8 @@ Im Frontend werden **Menge und Zutat gemeinsam** hervorgehoben — gleiche Schri
 wie der Fließtext, fett, safranfarben unterlegt. Das war eine bewusste Abkehr
 von der früheren Mono-Schrift: Beim Kochen sucht das Auge beides zusammen.
 
+**Jede Nennung einer Zutat ist hervorgehoben** (ausdrückliche Vorgabe). Weicht das Wort im Schritt von der Liste ab, helfen `PIECE_RE` (Avocadohälften, Basilikumblätter, Knoblauchzehen) und `SAME_THING` (Zitrone und Zitronensaft, Muskatnuss und Muskat). Nicht hervorgehoben wird, was im Rezept erst entsteht (Hefewasser, Joghurtsauce) oder nicht in der Liste steht. Ergänzte Mengen stehen vor dem Eigenschaftswort.
+
 ### 5.3 Tags (`derive_tags`)
 
 14 Tags, abgeleitet aus Titel, Zutaten, Schritten und Tipps. Jede Regel legt

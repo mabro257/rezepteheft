@@ -1107,7 +1107,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in Ringe schneiden, Knoblauch fein hacken, beides dazugeben."
+        "value": " in Ringe schneiden, "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken, beides dazugeben."
        }
       ]
      },
@@ -1359,7 +1374,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und gehacktem "
+        "value": " und "
        },
        {
         "type": "amount",
@@ -1367,6 +1382,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "EL",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gehacktem "
        },
        {
         "type": "item",
@@ -2853,11 +2872,11 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Rote "
+        "value": ", "
        },
        {
         "type": "item",
-        "value": "Zwiebel"
+        "value": "Rote Zwiebel"
        },
        {
         "type": "text",
@@ -2918,11 +2937,11 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Rote "
+        "value": " und "
        },
        {
         "type": "item",
-        "value": "Paprika"
+        "value": "Rote Paprika"
        },
        {
         "type": "text",
@@ -3766,7 +3785,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und ein Ei hinzugeben und "
+        "value": " und ein "
+       },
+       {
+        "type": "item",
+        "value": "Ei"
+       },
+       {
+        "type": "text",
+        "value": " hinzugeben und "
        },
        {
         "type": "time",
@@ -4266,7 +4293,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " dazupressen und kurz mitbraten. Den gefrorenen "
+        "value": " dazupressen und kurz mitbraten. Den "
        },
        {
         "type": "amount",
@@ -4274,6 +4301,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "g",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gefrorenen "
        },
        {
         "type": "item",
@@ -4474,7 +4505,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Die Masse in die Form streichen, mit den Tomatenscheiben belegen und den "
+        "value": "Die Masse in die Form streichen, mit den "
+       },
+       {
+        "type": "item",
+        "value": "Tomatenscheiben"
+       },
+       {
+        "type": "text",
+        "value": " belegen und den "
        },
        {
         "type": "item",
@@ -5176,7 +5215,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", 280–320 °C Deckelthermo). Pfirsichhälften mit der Schnittfläche nach unten "
+        "value": ", 280–320 °C Deckelthermo). "
+       },
+       {
+        "type": "item",
+        "value": "Pfirsichhälften"
+       },
+       {
+        "type": "text",
+        "value": " mit der Schnittfläche nach unten "
        },
        {
         "type": "time",
@@ -5286,7 +5333,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Basilikum darüberstreuen."
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Basilikum"
+       },
+       {
+        "type": "text",
+        "value": " darüberstreuen."
        }
       ]
      },
@@ -7015,7 +7070,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Alle Zutaten zusammenkneten und vier flache, längliche Patties formen. In einer Pfanne oder auf dem Plancha-Grill anbraten. Nach dem Wenden mit Käse belegen und schmelzen lassen."
+        "value": "Alle Zutaten zusammenkneten und vier flache, längliche Patties formen. In einer Pfanne oder auf dem Plancha-Grill anbraten. Nach dem Wenden mit "
+       },
+       {
+        "type": "item",
+        "value": "Käse"
+       },
+       {
+        "type": "text",
+        "value": " belegen und schmelzen lassen."
        }
       ]
      },
@@ -7060,8 +7123,12 @@ window.RECIPES = [
       "text": "Ciabatta mit Mojo Verde bestreichen, dann mit Avocado, Pattie und Tomate belegen. Deckel drauf und genießen.",
       "parts": [
        {
+        "type": "item",
+        "value": "Ciabatta"
+       },
+       {
         "type": "text",
-        "value": "Ciabatta mit Mojo Verde bestreichen, dann mit "
+        "value": " mit Mojo Verde bestreichen, dann mit "
        },
        {
         "type": "item",
@@ -7190,7 +7257,15 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Alle Zutaten zusammenkneten und vier flache, längliche Patties formen. In einer Pfanne oder auf dem Plancha-Grill anbraten. Nach dem Wenden mit Käse belegen und schmelzen lassen."
+          "value": "Alle Zutaten zusammenkneten und vier flache, längliche Patties formen. In einer Pfanne oder auf dem Plancha-Grill anbraten. Nach dem Wenden mit "
+         },
+         {
+          "type": "item",
+          "value": "Käse"
+         },
+         {
+          "type": "text",
+          "value": " belegen und schmelzen lassen."
          }
         ]
        },
@@ -7235,8 +7310,12 @@ window.RECIPES = [
         "text": "Ciabatta mit Mojo Verde bestreichen, dann mit Avocado, Pattie und Tomate belegen. Deckel drauf und genießen.",
         "parts": [
          {
+          "type": "item",
+          "value": "Ciabatta"
+         },
+         {
           "type": "text",
-          "value": "Ciabatta mit Mojo Verde bestreichen, dann mit "
+          "value": " mit Mojo Verde bestreichen, dann mit "
          },
          {
           "type": "item",
@@ -7338,7 +7417,15 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "In einer Pfanne oder auf dem Grill anbraten. Nach dem Wenden mit Käse belegen und schmelzen lassen."
+          "value": "In einer Pfanne oder auf dem Grill anbraten. Nach dem Wenden mit "
+         },
+         {
+          "type": "item",
+          "value": "Käse"
+         },
+         {
+          "type": "text",
+          "value": " belegen und schmelzen lassen."
          }
         ]
        },
@@ -7383,8 +7470,12 @@ window.RECIPES = [
         "text": "Ciabatta mit Mojo Verde bestreichen, dann mit Avocado, Pattie und Tomate belegen. Deckel drauf und genießen.",
         "parts": [
          {
+          "type": "item",
+          "value": "Ciabatta"
+         },
+         {
           "type": "text",
-          "value": "Ciabatta mit Mojo Verde bestreichen, dann mit "
+          "value": " mit Mojo Verde bestreichen, dann mit "
          },
          {
           "type": "item",
@@ -8755,7 +8846,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in Scheiben oder Würfel. Minzblätter fein hacken."
+        "value": " in Scheiben oder Würfel. "
+       },
+       {
+        "type": "item",
+        "value": "Minzblätter"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken."
        }
       ]
      },
@@ -8845,7 +8944,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " drüber verteilen. Erdnusssauce darüber gießen und mit frischer "
+        "value": " drüber verteilen. Erdnusssauce darüber gießen und mit "
        },
        {
         "type": "amount",
@@ -8853,6 +8952,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "Stängel",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "frischer "
        },
        {
         "type": "item",
@@ -9249,7 +9352,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " (Natur- und "
+        "value": " ("
+       },
+       {
+        "type": "item",
+        "value": "Natur"
+       },
+       {
+        "type": "text",
+        "value": "- und "
        },
        {
         "type": "amount",
@@ -9264,7 +9375,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ") raspeln, mit Paprikagewürz, "
+        "value": ") raspeln, mit "
+       },
+       {
+        "type": "item",
+        "value": "Paprikagewürz"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "item",
@@ -9299,7 +9418,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Währenddessen das Gemüse klein schneiden. TK-Edamame mit heißem "
+        "value": "Währenddessen das Gemüse klein schneiden. "
+       },
+       {
+        "type": "item",
+        "value": "TK-Edamame"
+       },
+       {
+        "type": "text",
+        "value": " mit heißem "
        },
        {
         "type": "item",
@@ -9307,7 +9434,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " übergießen, damit sie auftauen. Minzblätter fein hacken."
+        "value": " übergießen, damit sie auftauen. "
+       },
+       {
+        "type": "item",
+        "value": "Minzblätter"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken."
        }
       ]
      },
@@ -9699,7 +9834,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " abgießen (das Salz hat Wasser gezogen), Mayo und "
+        "value": " abgießen (das Salz hat Wasser gezogen), "
+       },
+       {
+        "type": "item",
+        "value": "Mayo"
+       },
+       {
+        "type": "text",
+        "value": " und "
        },
        {
         "type": "item",
@@ -9725,7 +9868,23 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Unteren Bun mit der Gurken-Mayo toppen, dann den Halloumi-Burger darauflegen und den Rest der Honig-BBQ-Sauce auf den oberen Bun streichen."
+        "value": "Unteren "
+       },
+       {
+        "type": "item",
+        "value": "Bun"
+       },
+       {
+        "type": "text",
+        "value": " mit der Gurken-Mayo toppen, dann den Halloumi-Burger darauflegen und den Rest der Honig-BBQ-Sauce auf den oberen "
+       },
+       {
+        "type": "item",
+        "value": "Bun"
+       },
+       {
+        "type": "text",
+        "value": " streichen."
        }
       ]
      }
@@ -9904,7 +10063,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Knoblauch in der Küchenmaschine 5 Sekunden auf Stufe 10 zerkleinern (bei Bedarf um weitere 5 Sekunden verlängern)."
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " in der Küchenmaschine 5 Sekunden auf Stufe 10 zerkleinern (bei Bedarf um weitere 5 Sekunden verlängern)."
        }
       ]
      },
@@ -11934,8 +12108,12 @@ window.RECIPES = [
       "text": "Nudeln abgießen, gut abtropfen lassen und unter die Sauce mischen. Auf tiefe Teller verteilen, Ricotta darüberbröseln und mit der übrigen Petersilie garnieren.",
       "parts": [
        {
+        "type": "item",
+        "value": "Nudeln"
+       },
+       {
         "type": "text",
-        "value": "Nudeln abgießen, gut abtropfen lassen und unter die Sauce mischen. Auf tiefe Teller verteilen, "
+        "value": " abgießen, gut abtropfen lassen und unter die Sauce mischen. Auf tiefe Teller verteilen, "
        },
        {
         "type": "amount",
@@ -12798,7 +12976,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " waschen und mit dem Saft der "
+        "value": " waschen und mit dem "
+       },
+       {
+        "type": "item",
+        "value": "Saft"
+       },
+       {
+        "type": "text",
+        "value": " der "
        },
        {
         "type": "amount",
@@ -14680,7 +14866,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " (zerbröselt), Limettensaft und -abrieb, "
+        "value": " (zerbröselt), "
+       },
+       {
+        "type": "item",
+        "value": "Limettensaft"
+       },
+       {
+        "type": "text",
+        "value": " und -abrieb, "
        },
        {
         "type": "amount",
@@ -14784,8 +14978,12 @@ window.RECIPES = [
       "text": "Avocadohälften mit der Schnittfläche nach unten direkt auf den heißen Grillrost (oder die Plancha) legen und 2–3 Minuten grillen, bis deutliche Grillstreifen entstehen. Nicht länger, sonst wird sie bitter.",
       "parts": [
        {
+        "type": "item",
+        "value": "Avocadohälften"
+       },
+       {
         "type": "text",
-        "value": "Avocadohälften mit der Schnittfläche nach unten direkt auf den heißen Grillrost (oder die Plancha) legen und "
+        "value": " mit der Schnittfläche nach unten direkt auf den heißen Grillrost (oder die Plancha) legen und "
        },
        {
         "type": "time",
@@ -14803,8 +15001,12 @@ window.RECIPES = [
       "text": "Avocadohälften mit der gegrillten Seite nach oben anrichten, die Mulde etwas vergrößern und großzügig mit dem Tomaten-Feta-Tatar füllen. Mit gerösteten Pinienkernen garnieren.",
       "parts": [
        {
+        "type": "item",
+        "value": "Avocadohälften"
+       },
+       {
         "type": "text",
-        "value": "Avocadohälften mit der gegrillten Seite nach oben anrichten, die Mulde etwas vergrößern und großzügig mit dem Tomaten-Feta-Tatar füllen. Mit gerösteten "
+        "value": " mit der gegrillten Seite nach oben anrichten, die Mulde etwas vergrößern und großzügig mit dem Tomaten-Feta-Tatar füllen. Mit gerösteten "
        },
        {
         "type": "item",
@@ -15033,7 +15235,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " waschen, trocken tupfen. Knoblauch fein hacken oder in dünne Scheiben schneiden."
+        "value": " waschen, trocken tupfen. "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken oder in dünne Scheiben schneiden."
        }
       ]
      },
@@ -15096,7 +15313,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Knoblauch, "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "item",
@@ -15256,7 +15481,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Nach Belieben mit geröstetem Ciabatta servieren."
+        "value": "Nach Belieben mit geröstetem "
+       },
+       {
+        "type": "item",
+        "value": "Ciabatta"
+       },
+       {
+        "type": "text",
+        "value": " servieren."
        }
       ]
      }
@@ -18882,7 +19115,34 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Zitronensaft, geriebenen Knoblauch, "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "text",
+        "value": "geriebenen "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "amount",
@@ -19017,7 +19277,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " anrichten. Mit Granatapfelkernen toppen."
+        "value": " anrichten. Mit "
+       },
+       {
+        "type": "item",
+        "value": "Granatapfelkernen"
+       },
+       {
+        "type": "text",
+        "value": " toppen."
        }
       ]
      },
@@ -19356,7 +19624,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " glatt rühren. Granatapfelkerne auslösen, "
+        "value": " glatt rühren. "
+       },
+       {
+        "type": "item",
+        "value": "Granatapfelkerne"
+       },
+       {
+        "type": "text",
+        "value": " auslösen, "
        },
        {
         "type": "item",
@@ -19374,7 +19650,23 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Den Blumenkohl in eine Schale geben, die Sauce darüberträufeln und mit Granatapfelkernen und "
+        "value": "Den "
+       },
+       {
+        "type": "item",
+        "value": "Blumenkohl"
+       },
+       {
+        "type": "text",
+        "value": " in eine Schale geben, die Sauce darüberträufeln und mit "
+       },
+       {
+        "type": "item",
+        "value": "Granatapfelkernen"
+       },
+       {
+        "type": "text",
+        "value": " und "
        },
        {
         "type": "item",
@@ -19712,7 +20004,30 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Zitronensaft, Knoblauch, "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "item",
@@ -20072,7 +20387,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in fingerdicke Scheiben schneiden und trocken tupfen. Im heißen "
+        "value": " in fingerdicke Scheiben schneiden und trocken tupfen. Im "
        },
        {
         "type": "amount",
@@ -20080,6 +20395,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "EL",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "heißen "
        },
        {
         "type": "item",
@@ -20546,7 +20865,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " hacken. Alles in einer großen Schüssel mischen, Saft der "
+        "value": " hacken. Alles in einer großen Schüssel mischen, "
+       },
+       {
+        "type": "item",
+        "value": "Saft"
+       },
+       {
+        "type": "text",
+        "value": " der "
        },
        {
         "type": "amount",
@@ -20862,7 +21189,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " hacken. Alles in einer großen Schüssel mischen, Saft der "
+          "value": " hacken. Alles in einer großen Schüssel mischen, "
+         },
+         {
+          "type": "item",
+          "value": "Saft"
+         },
+         {
+          "type": "text",
+          "value": " der "
          },
          {
           "type": "amount",
@@ -21092,7 +21427,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Saft der "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Saft"
+         },
+         {
+          "type": "text",
+          "value": " der "
          },
          {
           "type": "amount",
@@ -21198,7 +21541,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " vor dem Essen aus dem Kühlschrank nehmen, durchmischen und mit etwas Zitronensaft und "
+          "value": " vor dem Essen aus dem Kühlschrank nehmen, durchmischen und mit etwas "
+         },
+         {
+          "type": "item",
+          "value": "Zitronensaft"
+         },
+         {
+          "type": "text",
+          "value": " und "
          },
          {
           "type": "item",
@@ -21566,7 +21917,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Backofen auf 220 °C Heißluft vorheizen. Hokkaidowürfel und "
+        "value": "Backofen auf 220 °C Heißluft vorheizen. "
+       },
+       {
+        "type": "item",
+        "value": "Hokkaidowürfel"
+       },
+       {
+        "type": "text",
+        "value": " und "
        },
        {
         "type": "amount",
@@ -22188,7 +22547,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", dem Abrieb und "
+        "value": ", dem "
+       },
+       {
+        "type": "item",
+        "value": "Abrieb"
+       },
+       {
+        "type": "text",
+        "value": " und "
        },
        {
         "type": "amount",
@@ -22199,7 +22566,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " Saft der "
+        "value": " "
+       },
+       {
+        "type": "item",
+        "value": "Saft"
+       },
+       {
+        "type": "text",
+        "value": " der "
        },
        {
         "type": "item",
@@ -22457,7 +22832,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", dem Abrieb und "
+          "value": ", dem "
+         },
+         {
+          "type": "item",
+          "value": "Abrieb"
+         },
+         {
+          "type": "text",
+          "value": " und "
          },
          {
           "type": "amount",
@@ -22468,7 +22851,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " Saft der "
+          "value": " "
+         },
+         {
+          "type": "item",
+          "value": "Saft"
+         },
+         {
+          "type": "text",
+          "value": " der "
          },
          {
           "type": "item",
@@ -22691,7 +23082,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", dem Abrieb und "
+          "value": ", dem "
+         },
+         {
+          "type": "item",
+          "value": "Abrieb"
+         },
+         {
+          "type": "text",
+          "value": " und "
          },
          {
           "type": "amount",
@@ -22702,7 +23101,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " Saft der "
+          "value": " "
+         },
+         {
+          "type": "item",
+          "value": "Saft"
+         },
+         {
+          "type": "text",
+          "value": " der "
          },
          {
           "type": "item",
@@ -23478,7 +23885,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Zitronensaft vermengen."
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": " vermengen."
        }
       ]
      },
@@ -23649,11 +24064,11 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " → Getrocknete "
+        "value": " → "
        },
        {
         "type": "item",
-        "value": "Tomaten"
+        "value": "Getrocknete Tomaten"
        },
        {
         "type": "text",
@@ -24163,7 +24578,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Hähnchen-Ersatz in einer Schüssel anrichten, "
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Hähnchen-Ersatz"
+       },
+       {
+        "type": "text",
+        "value": " in einer Schüssel anrichten, "
        },
        {
         "type": "amount",
@@ -25120,7 +25543,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Die Teigstücke in einer Schüssel mit "
+        "value": "Die "
+       },
+       {
+        "type": "item",
+        "value": "Teigstücke"
+       },
+       {
+        "type": "text",
+        "value": " in einer Schüssel mit "
        },
        {
         "type": "amount",
@@ -26018,7 +26449,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Etwa zwei Drittel vom veganen "
+        "value": "Etwa zwei Drittel vom "
        },
        {
         "type": "amount",
@@ -26029,7 +26460,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Quark"
+        "value": "veganen Quark"
        },
        {
         "type": "text",
@@ -26108,7 +26539,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " auf der Oberfläche verstreichen, Salbeiblätter darauflegen und mit dem restlichen "
+        "value": " auf der Oberfläche verstreichen, "
+       },
+       {
+        "type": "item",
+        "value": "Salbeiblätter"
+       },
+       {
+        "type": "text",
+        "value": " darauflegen und mit dem restlichen "
        },
        {
         "type": "item",
@@ -26414,7 +26853,7 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Etwa zwei Drittel vom veganen "
+          "value": "Etwa zwei Drittel vom "
          },
          {
           "type": "amount",
@@ -26425,7 +26864,7 @@ window.RECIPES = [
          },
          {
           "type": "item",
-          "value": "Quark"
+          "value": "veganen Quark"
          },
          {
           "type": "text",
@@ -26504,7 +26943,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " auf der Oberfläche verstreichen, Salbeiblätter darauflegen und mit dem restlichen "
+          "value": " auf der Oberfläche verstreichen, "
+         },
+         {
+          "type": "item",
+          "value": "Salbeiblätter"
+         },
+         {
+          "type": "text",
+          "value": " darauflegen und mit dem restlichen "
          },
          {
           "type": "item",
@@ -26760,7 +27207,7 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Etwa zwei Drittel vom veganen "
+          "value": "Etwa zwei Drittel vom "
          },
          {
           "type": "amount",
@@ -26771,7 +27218,7 @@ window.RECIPES = [
          },
          {
           "type": "item",
-          "value": "Quark"
+          "value": "veganen Quark"
          },
          {
           "type": "text",
@@ -26874,7 +27321,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " auf der Oberfläche verstreichen, Salbeiblätter darauflegen und mit dem restlichen "
+          "value": " auf der Oberfläche verstreichen, "
+         },
+         {
+          "type": "item",
+          "value": "Salbeiblätter"
+         },
+         {
+          "type": "text",
+          "value": " darauflegen und mit dem restlichen "
          },
          {
           "type": "item",
@@ -27211,7 +27666,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " die Pasta in einem gesonderten Topf gar kochen."
+        "value": " die "
+       },
+       {
+        "type": "item",
+        "value": "Pasta"
+       },
+       {
+        "type": "text",
+        "value": " in einem gesonderten Topf gar kochen."
        }
       ]
      },
@@ -27221,7 +27684,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Pfanneninhalt pürieren, mit der gekochten Pasta anrichten."
+        "value": "Pfanneninhalt pürieren, mit der gekochten "
+       },
+       {
+        "type": "item",
+        "value": "Pasta"
+       },
+       {
+        "type": "text",
+        "value": " anrichten."
        }
       ]
      },
@@ -27817,7 +28288,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Den abgekühlten "
+        "value": "Den "
        },
        {
         "type": "amount",
@@ -27825,6 +28296,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "ml",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "abgekühlten "
        },
        {
         "type": "item",
@@ -28219,7 +28694,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " reinrühren, mit heißem "
+        "value": " reinrühren, mit "
        },
        {
         "type": "amount",
@@ -28230,7 +28705,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Wasser"
+        "value": "heißem Wasser"
        },
        {
         "type": "text",
@@ -28260,7 +28735,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Für die Joghurtsauce griechischen "
+        "value": "Für die Joghurtsauce "
        },
        {
         "type": "amount",
@@ -28271,7 +28746,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Joghurt"
+        "value": "griechischen Joghurt"
        },
        {
         "type": "text",
@@ -28361,7 +28836,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Joghurt-Avocado-Sauce auf die Teller geben, abgetropfte "
+        "value": "Joghurt-Avocado-Sauce auf die Teller geben, "
        },
        {
         "type": "amount",
@@ -28371,12 +28846,16 @@ window.RECIPES = [
         "added": true
        },
        {
+        "type": "text",
+        "value": "abgetropfte "
+       },
+       {
         "type": "item",
-        "value": "Mant"
+        "value": "Mantı"
        },
        {
         "type": "text",
-        "value": "ı darauf, heiße Tomatensauce darüber."
+        "value": " darauf, heiße Tomatensauce darüber."
        }
       ]
      }
@@ -31367,8 +31846,19 @@ window.RECIPES = [
       "text": "Knoblauch, Zucchini und Paprika dazugeben und weitere 2 Min. mitbraten.",
       "parts": [
        {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
         "type": "text",
-        "value": "Knoblauch, "
+        "value": ", "
        },
        {
         "type": "item",
@@ -32167,7 +32657,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " hacken und beides über die Pasta streuen."
+        "value": " hacken und beides über die "
+       },
+       {
+        "type": "item",
+        "value": "Pasta"
+       },
+       {
+        "type": "text",
+        "value": " streuen."
        }
       ]
      }
@@ -33323,7 +33821,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Gemüsewürfel und Karottenstifte in die Pfanne geben, kurz anrösten (Stufe 6), dann ca. "
+        "value": "Gemüsewürfel und "
+       },
+       {
+        "type": "item",
+        "value": "Karottenstifte"
+       },
+       {
+        "type": "text",
+        "value": " in die Pfanne geben, kurz anrösten (Stufe 6), dann ca. "
        },
        {
         "type": "amount",
@@ -33462,7 +33968,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Zitronensaft abschmecken."
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": " abschmecken."
        }
       ]
      },
@@ -33476,7 +33990,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " auf tiefe Teller geben, Gemüse-Kichererbsen-Mischung darüber verteilen. Mit Feta-Krümeln, "
+        "value": " auf tiefe Teller geben, Gemüse-Kichererbsen-Mischung darüber verteilen. Mit "
+       },
+       {
+        "type": "item",
+        "value": "Feta-Krümeln"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "amount",
@@ -33491,7 +34013,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und gehackter "
+        "value": " und "
        },
        {
         "type": "amount",
@@ -33499,6 +34021,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "Bund",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gehackter "
        },
        {
         "type": "item",
@@ -35210,7 +35736,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Knoblauch fein hacken. In einer Pfanne auf dem Induktionsherd bei Stufe 5–6 in "
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken. In einer Pfanne auf dem Induktionsherd bei Stufe 5–6 in "
        },
        {
         "type": "item",
@@ -35532,8 +36073,12 @@ window.RECIPES = [
       "text": "Zitronenabrieb und alle weiteren Zutaten in ein Gefäß geben und mit einem Pürierstab zu einer glatten Masse vermengen.",
       "parts": [
        {
+        "type": "item",
+        "value": "Zitronenabrieb"
+       },
+       {
         "type": "text",
-        "value": "Zitronenabrieb und alle weiteren Zutaten in ein Gefäß geben und mit einem Pürierstab zu einer glatten Masse vermengen."
+        "value": " und alle weiteren Zutaten in ein Gefäß geben und mit einem Pürierstab zu einer glatten Masse vermengen."
        }
       ]
      }
@@ -36242,7 +36787,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Knoblauch fein hacken. Am Induktionsherd in einem mittelgroßen Topf "
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 3.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " fein hacken. Am Induktionsherd in einem mittelgroßen Topf "
        },
        {
         "type": "amount",
@@ -36265,7 +36825,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Knoblauch "
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " "
        },
        {
         "type": "time",
@@ -36299,7 +36867,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Mit passierten "
+        "value": "Mit "
        },
        {
         "type": "amount",
@@ -36310,7 +36878,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Tomaten"
+        "value": "passierten Tomaten"
        },
        {
         "type": "text",
@@ -36329,7 +36897,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", braunem "
+        "value": ", "
        },
        {
         "type": "amount",
@@ -36340,11 +36908,11 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Zucker"
+        "value": "braunem Zucker"
        },
        {
         "type": "text",
-        "value": ", geräuchertem "
+        "value": ", "
        },
        {
         "type": "amount",
@@ -36355,7 +36923,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Paprikapulver"
+        "value": "geräuchertem Paprikapulver"
        },
        {
         "type": "text",
@@ -36673,8 +37241,12 @@ window.RECIPES = [
       "text": "Reis im Topf erwärmen.",
       "parts": [
        {
+        "type": "item",
+        "value": "Reis"
+       },
+       {
         "type": "text",
-        "value": "Reis im Topf erwärmen."
+        "value": " im Topf erwärmen."
        }
       ]
      },
@@ -37051,7 +37623,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Zitronenabrieb, "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Zitronenabrieb"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "amount",
@@ -37066,7 +37646,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Muskat und "
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Muskat"
+       },
+       {
+        "type": "text",
+        "value": " und "
        },
        {
         "type": "amount",
@@ -37234,7 +37822,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " beträufeln, Zitronenabrieb drüber – sofort servieren."
+        "value": " beträufeln, "
+       },
+       {
+        "type": "item",
+        "value": "Zitronenabrieb"
+       },
+       {
+        "type": "text",
+        "value": " drüber – sofort servieren."
        }
       ]
      },
@@ -37244,11 +37840,11 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
+        "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit "
        },
        {
         "type": "item",
-        "value": "Thymian"
+        "value": "frischem Thymian"
        },
        {
         "type": "text",
@@ -37366,7 +37962,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Zitronenabrieb, "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Zitronenabrieb"
+         },
+         {
+          "type": "text",
+          "value": ", "
          },
          {
           "type": "amount",
@@ -37381,7 +37985,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Muskat und "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Muskat"
+         },
+         {
+          "type": "text",
+          "value": " und "
          },
          {
           "type": "amount",
@@ -37549,7 +38161,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " beträufeln, Zitronenabrieb drüber – sofort servieren."
+          "value": " beträufeln, "
+         },
+         {
+          "type": "item",
+          "value": "Zitronenabrieb"
+         },
+         {
+          "type": "text",
+          "value": " drüber – sofort servieren."
          }
         ]
        },
@@ -37559,11 +38179,11 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit "
          },
          {
           "type": "item",
-          "value": "Thymian"
+          "value": "frischem Thymian"
          },
          {
           "type": "text",
@@ -37640,7 +38260,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Zitronenabrieb, "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Zitronenabrieb"
+         },
+         {
+          "type": "text",
+          "value": ", "
          },
          {
           "type": "amount",
@@ -37655,7 +38283,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Muskat und "
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Muskat"
+         },
+         {
+          "type": "text",
+          "value": " und "
          },
          {
           "type": "amount",
@@ -37838,7 +38474,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " beträufeln, Zitronenabrieb drüber."
+          "value": " beträufeln, "
+         },
+         {
+          "type": "item",
+          "value": "Zitronenabrieb"
+         },
+         {
+          "type": "text",
+          "value": " drüber."
          }
         ]
        },
@@ -37848,11 +38492,11 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit frischem "
+          "value": "Ravioli auf vorgewärmten Tellern anrichten, die Pistazienbutter darübergeben und mit "
          },
          {
           "type": "item",
-          "value": "Thymian"
+          "value": "frischem Thymian"
          },
          {
           "type": "text",
@@ -38048,7 +38692,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in einer Pfanne erhitzen und die Zwiebelringe anschwitzen."
+        "value": " in einer Pfanne erhitzen und die "
+       },
+       {
+        "type": "item",
+        "value": "Zwiebelringe"
+       },
+       {
+        "type": "text",
+        "value": " anschwitzen."
        }
       ]
      },
@@ -39191,11 +39843,11 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Jalape"
+        "value": "Jalapeño"
        },
        {
         "type": "text",
-        "value": "ño und "
+        "value": " und "
        },
        {
         "type": "amount",
@@ -39367,7 +40019,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Wassertropfen-Test bei ~200 °C). Halloumi-Scheiben direkt auf die Plancha legen und je ca. "
+        "value": ", Wassertropfen-Test bei ~200 °C). "
+       },
+       {
+        "type": "item",
+        "value": "Halloumi-Scheiben"
+       },
+       {
+        "type": "text",
+        "value": " direkt auf die Plancha legen und je ca. "
        },
        {
         "type": "time",
@@ -39430,7 +40090,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " → Ingwer-Slaw → Halloumi-Scheiben → Mango-Jalapeño-Chutney → "
+        "value": " → Ingwer-Slaw → "
+       },
+       {
+        "type": "item",
+        "value": "Halloumi-Scheiben"
+       },
+       {
+        "type": "text",
+        "value": " → Mango-Jalapeño-Chutney → "
        },
        {
         "type": "amount",
@@ -39653,11 +40321,11 @@ window.RECIPES = [
          },
          {
           "type": "item",
-          "value": "Jalape"
+          "value": "Jalapeño"
          },
          {
           "type": "text",
-          "value": "ño und "
+          "value": " und "
          },
          {
           "type": "amount",
@@ -39829,7 +40497,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": ", Wassertropfen-Test bei ~200 °C). Halloumi-Scheiben direkt auf die Plancha legen und je ca. "
+          "value": ", Wassertropfen-Test bei ~200 °C). "
+         },
+         {
+          "type": "item",
+          "value": "Halloumi-Scheiben"
+         },
+         {
+          "type": "text",
+          "value": " direkt auf die Plancha legen und je ca. "
          },
          {
           "type": "time",
@@ -39892,7 +40568,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " → Ingwer-Slaw → Halloumi-Scheiben → Mango-Jalapeño-Chutney → "
+          "value": " → Ingwer-Slaw → "
+         },
+         {
+          "type": "item",
+          "value": "Halloumi-Scheiben"
+         },
+         {
+          "type": "text",
+          "value": " → Mango-Jalapeño-Chutney → "
          },
          {
           "type": "amount",
@@ -40053,11 +40737,11 @@ window.RECIPES = [
          },
          {
           "type": "item",
-          "value": "Jalape"
+          "value": "Jalapeño"
          },
          {
           "type": "text",
-          "value": "ño und "
+          "value": " und "
          },
          {
           "type": "amount",
@@ -40225,7 +40909,15 @@ window.RECIPES = [
         "parts": [
          {
           "type": "text",
-          "value": "Grillplatte oder Pfanne stark erhitzen. Halloumi-Scheiben je ca. "
+          "value": "Grillplatte oder Pfanne stark erhitzen. "
+         },
+         {
+          "type": "item",
+          "value": "Halloumi-Scheiben"
+         },
+         {
+          "type": "text",
+          "value": " je ca. "
          },
          {
           "type": "time",
@@ -40288,7 +40980,15 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " → Ingwer-Slaw → Halloumi-Scheiben → Mango-Jalapeño-Chutney → "
+          "value": " → Ingwer-Slaw → "
+         },
+         {
+          "type": "item",
+          "value": "Halloumi-Scheiben"
+         },
+         {
+          "type": "text",
+          "value": " → Mango-Jalapeño-Chutney → "
          },
          {
           "type": "amount",
@@ -40675,7 +41375,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "In einer großen Schüssel den Saft der "
+        "value": "In einer großen Schüssel den "
+       },
+       {
+        "type": "item",
+        "value": "Saft"
+       },
+       {
+        "type": "text",
+        "value": " der "
        },
        {
         "type": "amount",
@@ -40743,7 +41451,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", gepresstem "
+        "value": ", "
        },
        {
         "type": "amount",
@@ -40751,6 +41459,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "Zehe",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gepresstem "
        },
        {
         "type": "item",
@@ -40945,7 +41657,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", gepresstem "
+        "value": ", "
        },
        {
         "type": "amount",
@@ -40953,6 +41665,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "Zehe",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gepresstem "
        },
        {
         "type": "item",
@@ -41549,7 +42265,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " verrühren. Nach und nach das warme "
+        "value": " verrühren. Nach und nach das "
        },
        {
         "type": "amount",
@@ -41557,6 +42273,10 @@ window.RECIPES = [
         "qtyTo": 4.0,
         "unit": "EL",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "warme "
        },
        {
         "type": "item",
@@ -41615,7 +42335,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " auf das untere Drittel des Blattes legen. Die Seiten einschlagen und das Reispapier straff von unten nach oben aufrollen."
+        "value": " auf das untere Drittel des Blattes legen. Die Seiten einschlagen und das "
+       },
+       {
+        "type": "item",
+        "value": "Reispapier"
+       },
+       {
+        "type": "text",
+        "value": " straff von unten nach oben aufrollen."
        }
       ]
      },
@@ -42278,7 +43006,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " mit Limettensaft, -abrieb, gehacktem "
+        "value": " mit "
+       },
+       {
+        "type": "item",
+        "value": "Limettensaft"
+       },
+       {
+        "type": "text",
+        "value": ", -abrieb, gehacktem "
        },
        {
         "type": "item",
@@ -42981,7 +43717,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " nach Packungsangabe in reichlich Wasser bissfest kochen, die Pak-Choi-Blätter etwa 1 Minute vor Ende mit in den Topf geben. Gleichzeitig "
+        "value": " nach Packungsangabe in reichlich Wasser bissfest kochen, die "
+       },
+       {
+        "type": "item",
+        "value": "Pak-Choi-Blätter"
+       },
+       {
+        "type": "text",
+        "value": " etwa 1 Minute vor Ende mit in den Topf geben. Gleichzeitig "
        },
        {
         "type": "amount",
@@ -44440,11 +45184,11 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und getrocknete "
+        "value": " und "
        },
        {
         "type": "item",
-        "value": "Tomaten"
+        "value": "getrocknete Tomaten"
        },
        {
         "type": "text",
@@ -44603,7 +45347,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+        "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den "
        },
        {
         "type": "amount",
@@ -44611,6 +45355,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "g",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "restlichen "
        },
        {
         "type": "item",
@@ -45037,11 +45785,11 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " und getrocknete "
+          "value": " und "
          },
          {
           "type": "item",
-          "value": "Tomaten"
+          "value": "getrocknete Tomaten"
          },
          {
           "type": "text",
@@ -45200,7 +45948,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den "
          },
          {
           "type": "amount",
@@ -45208,6 +45956,10 @@ window.RECIPES = [
           "qtyTo": null,
           "unit": "g",
           "added": true
+         },
+         {
+          "type": "text",
+          "value": "restlichen "
          },
          {
           "type": "item",
@@ -45596,11 +46348,11 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " und getrocknete "
+          "value": " und "
          },
          {
           "type": "item",
-          "value": "Tomaten"
+          "value": "getrocknete Tomaten"
          },
          {
           "type": "text",
@@ -45777,7 +46529,7 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den restlichen "
+          "value": " entrollen und eine Bahn auf Backpapier legen, die Mitte mit den "
          },
          {
           "type": "amount",
@@ -45785,6 +46537,10 @@ window.RECIPES = [
           "qtyTo": null,
           "unit": "g",
           "added": true
+         },
+         {
+          "type": "text",
+          "value": "restlichen "
          },
          {
           "type": "item",
@@ -48731,10 +49487,6 @@ window.RECIPES = [
       "text": "Griechischen Joghurt mit der ausgedrückten Gurke, gepresstem Knoblauch, Dill, Olivenöl, Zitronensaft, Salz und Pfeffer zu einem Tzatziki-Dressing verrühren.",
       "parts": [
        {
-        "type": "text",
-        "value": "Griechischen "
-       },
-       {
         "type": "amount",
         "qty": 150.0,
         "qtyTo": null,
@@ -48743,7 +49495,7 @@ window.RECIPES = [
        },
        {
         "type": "item",
-        "value": "Joghurt"
+        "value": "Griechischen Joghurt"
        },
        {
         "type": "text",
@@ -48755,7 +49507,26 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", gepresstem Knoblauch, "
+        "value": ", "
+       },
+       {
+        "type": "amount",
+        "qty": 1.0,
+        "qtyTo": null,
+        "unit": "Zehe",
+        "added": true
+       },
+       {
+        "type": "text",
+        "value": "gepresstem "
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "item",
@@ -51105,7 +51876,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in mundgerechte Röschen teilen, in der Teigmischung wenden, dann in Panko (gemischt mit "
+        "value": " in mundgerechte Röschen teilen, in der Teigmischung wenden, dann in "
+       },
+       {
+        "type": "item",
+        "value": "Panko"
+       },
+       {
+        "type": "text",
+        "value": " (gemischt mit "
        },
        {
         "type": "amount",
@@ -51213,7 +51992,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in Ringe schneiden. Wings mit Limettensaft, "
+        "value": " in Ringe schneiden. Wings mit "
+       },
+       {
+        "type": "item",
+        "value": "Limettensaft"
+       },
+       {
+        "type": "text",
+        "value": ", "
        },
        {
         "type": "item",
@@ -51506,7 +52293,22 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit "
+        "value": " in einer Schüssel glatt verrühren. "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " pressen und unterrühren. Mit "
        },
        {
         "type": "item",
@@ -51699,7 +52501,22 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit "
+          "value": " in einer Schüssel glatt verrühren. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " pressen und unterrühren. Mit "
          },
          {
           "type": "item",
@@ -51853,7 +52670,22 @@ window.RECIPES = [
          },
          {
           "type": "text",
-          "value": " in einer Schüssel glatt verrühren. Knoblauch pressen und unterrühren. Mit "
+          "value": " in einer Schüssel glatt verrühren. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " pressen und unterrühren. Mit "
          },
          {
           "type": "item",
@@ -52132,7 +52964,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " bei Stufe 3–4 schmelzen, Zitronenabrieb zugeben und kurz mitziehen lassen (nicht bräunen)."
+        "value": " bei Stufe 3–4 schmelzen, "
+       },
+       {
+        "type": "item",
+        "value": "Zitronenabrieb"
+       },
+       {
+        "type": "text",
+        "value": " zugeben und kurz mitziehen lassen (nicht bräunen)."
        }
       ]
      },
@@ -52180,7 +53020,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und Zitronensaft in die Zitronenbutter geben, bei Stufe 3 kurz einkochen lassen. Mit etwas Nudelwasser die gewünschte Konsistenz einstellen."
+        "value": " und "
+       },
+       {
+        "type": "item",
+        "value": "Zitronensaft"
+       },
+       {
+        "type": "text",
+        "value": " in die Zitronenbutter geben, bei Stufe 3 kurz einkochen lassen. Mit etwas Nudelwasser die gewünschte Konsistenz einstellen."
        }
       ]
      },
@@ -52221,11 +53069,11 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " und reichlich schwarzem "
+        "value": " und reichlich "
        },
        {
         "type": "item",
-        "value": "Pfeffer"
+        "value": "schwarzem Pfeffer"
        },
        {
         "type": "text",
@@ -52239,7 +53087,7 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Mit gerösteten "
+        "value": "Mit "
        },
        {
         "type": "amount",
@@ -52247,6 +53095,10 @@ window.RECIPES = [
         "qtyTo": null,
         "unit": "g",
         "added": true
+       },
+       {
+        "type": "text",
+        "value": "gerösteten "
        },
        {
         "type": "item",
@@ -52262,7 +53114,23 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": ", Parmesan-Spänen (Sparschäler) und etwas frischem Zitronenabrieb toppen."
+        "value": ", "
+       },
+       {
+        "type": "item",
+        "value": "Parmesan-Spänen"
+       },
+       {
+        "type": "text",
+        "value": " (Sparschäler) und etwas frischem "
+       },
+       {
+        "type": "item",
+        "value": "Zitronenabrieb"
+       },
+       {
+        "type": "text",
+        "value": " toppen."
        }
       ]
      }
@@ -52558,7 +53426,7 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " längs halbieren und in Stücke schneiden, in der gleichen Pfanne bei Stufe 6 anbraten. Nach ein paar Minuten gehackte "
+        "value": " längs halbieren und in Stücke schneiden, in der gleichen Pfanne bei Stufe 6 anbraten. Nach ein paar Minuten "
        },
        {
         "type": "amount",
@@ -52568,12 +53436,31 @@ window.RECIPES = [
         "added": true
        },
        {
+        "type": "text",
+        "value": "gehackte "
+       },
+       {
         "type": "item",
         "value": "Zwiebel"
        },
        {
         "type": "text",
-        "value": " und Knoblauch dazugeben und mitanschwitzen."
+        "value": " und "
+       },
+       {
+        "type": "amount",
+        "qty": 2.0,
+        "qtyTo": null,
+        "unit": "Zehen",
+        "added": true
+       },
+       {
+        "type": "item",
+        "value": "Knoblauch"
+       },
+       {
+        "type": "text",
+        "value": " dazugeben und mitanschwitzen."
        }
       ]
      },
@@ -52659,7 +53546,15 @@ window.RECIPES = [
       "parts": [
        {
         "type": "text",
-        "value": "Parallel die Nudeln im großen Topf in reichlich Salzwasser nach Packungsanweisung bissfest kochen. "
+        "value": "Parallel die "
+       },
+       {
+        "type": "item",
+        "value": "Nudeln"
+       },
+       {
+        "type": "text",
+        "value": " im großen Topf in reichlich Salzwasser nach Packungsanweisung bissfest kochen. "
        },
        {
         "type": "amount",
@@ -52696,7 +53591,15 @@ window.RECIPES = [
        },
        {
         "type": "text",
-        "value": " zurück in die Sauce geben, Nudeln unterheben, in tiefen Tellern anrichten und mit den gerösteten "
+        "value": " zurück in die Sauce geben, "
+       },
+       {
+        "type": "item",
+        "value": "Nudeln"
+       },
+       {
+        "type": "text",
+        "value": " unterheben, in tiefen Tellern anrichten und mit den gerösteten "
        },
        {
         "type": "item",
