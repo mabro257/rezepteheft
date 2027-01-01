@@ -23,7 +23,7 @@ create table if not exists private.reminder_key (hash text primary key);
 alter table private.reminder_key enable row level security;
 revoke all on private.reminder_key from public, anon, authenticated;
 delete from private.reminder_key;
-insert into private.reminder_key (hash) values ('PRUEFSUMME');
+insert into private.reminder_key (hash) values ('d7166507a739f9655e5f4b09e6e4092c10518045bf574536dba57927e1e39150');
 
 -- Dieses Gerät eintragen oder die Uhrzeit ändern. Höchstens zehn je Konto.
 -- Ein erneuter Eintrag mit gleicher Uhrzeit löst keine zweite Erinnerung aus.

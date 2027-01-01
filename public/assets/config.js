@@ -5,4 +5,4 @@
    push: öffentlicher Schlüssel für Erinnerungen, leer = keine Erinnerungen
    (werkzeuge/erinnerung-einrichten.mjs).
    Solange url leer ist, gibt es in der App keine Anmeldung. */
-window.KONTO = { url: "https://qipxisdlccnzphpjwrji.supabase.co", key: "sb_publishable_mPLwG95s_sjkY00kfW6Idg_GfnfuVxI", push: "" };
+window.KONTO = { url: "https://qipxisdlccnzphpjwrji.supabase.co", key: "sb_publishable_mPLwG95s_sjkY00kfW6Idg_GfnfuVxI", push: "BPbDJC8Sn_7f_PK7O2uORNVV-98a-s0a0JXRQpmRtK_GM2mtSRUJDpb0AgI6S7H-IBbN7IRPMA7yEmUoRx4xNQk" };
