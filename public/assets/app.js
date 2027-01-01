@@ -2779,13 +2779,6 @@ function closeRecipe(pop) {
   else renderMenu();
 }
 
-/* Die Monsieur-Cuisine-App nimmt keine Links an (die Webseite hat weder für
-   Apple noch für Google eine Verknüpfung hinterlegt, Stand Januar 2027). Auf dem
-   Handy führt deshalb nur die Seite im App Store oder Play Store zu ihr. */
-const MC_STORE = /android/i.test(navigator.userAgent) ? ["Play Store", "https://play.google.com/store/apps/details?id=com.monsieurcuisine.companion"]
-  : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
-    ? ["App Store", "https://apps.apple.com/de/app/monsieur-cuisine-app/id1577138369"] : null;
-
 /* Hinweise zur gewählten Zubereitung: Link zum geführten Rezept, Obergrenze
    für das Gerät, allgemeiner Hinweis. */
 function variantNotes(v) {
@@ -2793,9 +2786,7 @@ function variantNotes(v) {
     v.max && state.servings > v.max && `In den Mixbehälter passen höchstens ${v.max} Portionen. Koche in mehreren Durchgängen oder wähle die andere Zubereitung.`,
     v.note,
   ].filter(Boolean);
-  const link = (href, label) => `<a class="ghost-btn variants__link" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
-  return (v.link ? `<div class="variants__links">${MC_STORE ? link(MC_STORE[1], `App über den ${MC_STORE[0]} öffnen`) : ""}${
-    link(v.link, "Rezept im Browser öffnen")}</div>` : "")
+  return (v.link ? `<a class="ghost-btn variants__link" href="${esc(v.link)}" target="_blank" rel="noopener">Rezept im Browser öffnen</a>` : "")
     + notes.map(n => `<p class="ing-note">${esc(n)}</p>`).join("");
 }
 
