@@ -1213,19 +1213,21 @@ function renderPlan() {
   const shop = (cls, label) => `<a class="${cls}" data-shop href="${esc(shopLink([m]))}" target="_blank" rel="noopener">${label}</a>`;
   const btn = (cls, act, label) => `<button type="button" class="${cls}" ${act}>${label}</button>`;
   const main = "cta pill wide", second = "txt center", start = cook.length > 1 ? "Gemeinsam kochen" : "Kochen starten";
+  const portions = single ? (cook.length ? `<div class="planrow"><span>Portionen</span>${portionStepper(m.items[0].id, portionsOf(m.items[0]), titleOf(m.items[0]))}</div>` : "")
+        : `<ul>${cook.length > 1 ? `<li class="planrow"><span><b>Portionen für alle</b></span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
+        ${m.items.map(i => `<li class="planrow"><button type="button" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
+          recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}</ul>`;
+  // Bei mehreren Gerichten steht die Hauptaktion vor den Portionen, sonst liegt sie unter der Leiste.
+  const actions = !cook.length ? btn(main, "data-done", "Als erledigt markieren")
+        : step === 0 ? shop(main, ic("bag") + "Zutaten an Bring! senden") + btn(second, "data-cook", "Direkt kochen")
+        : step === 1 ? btn(main, "data-cook", ic("pot") + start) + shop(second, "Nochmal an Bring! senden")
+        : btn(main, "data-done", ic("check") + "Als gekocht markieren") + btn(second, "data-cook", "Weiterkochen");
   host.innerHTML = `${cookedBox()}<div class="cols"><div><section>
       <div class="top"><p class="cap">Als Nächstes${["", " · Zutaten an Bring! gesendet", " · Kochen gestartet"][step]}</p>
       <h1 class="title gap8">${esc(mealName(m))}</h1></div>
       ${leadLines(m)}
       ${mealPicture(m.items, "big")}
-      ${single ? (cook.length ? `<div class="planrow"><span>Portionen</span>${portionStepper(m.items[0].id, portionsOf(m.items[0]), titleOf(m.items[0]))}</div>` : "")
-        : `<ul>${cook.length > 1 ? `<li class="planrow"><span><b>Portionen für alle</b></span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
-        ${m.items.map(i => `<li class="planrow"><button type="button" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
-          recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}</ul>`}
-      ${!cook.length ? btn(main, "data-done", "Als erledigt markieren")
-        : step === 0 ? shop(main, ic("bag") + "Zutaten an Bring! senden") + btn(second, "data-cook", "Direkt kochen")
-        : step === 1 ? btn(main, "data-cook", ic("pot") + start) + shop(second, "Nochmal an Bring! senden")
-        : btn(main, "data-done", ic("check") + "Als gekocht markieren") + btn(second, "data-cook", "Weiterkochen")}
+      ${single ? portions + actions : actions + portions}
     </section></div><div>
       ${rest.length ? `<section><h2 class="head">Danach</h2><div class="gap8">${rest.map(x => `
         <button type="button" class="row" data-meal="${x.id}">${mealPicture(x.items, "s")}

@@ -392,7 +392,7 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   **Portionen je Gericht**. „Portionen für alle“ setzt alle zugleich; bei
   verschiedenen Zahlen steht dort „–“, der erste Tipp vereinheitlicht auf die
   häufigste (mit Rückgängig). Voreinstellung ist die Portionszahl des Rezepts.
-- **Hauptknopf unter den Portionen** mit dem nächsten Schritt: „Zutaten an Bring!
+- **Hauptknopf** (bei mehreren Gerichten direkt unter den Bildern) mit dem nächsten Schritt: „Zutaten an Bring!
   senden“ → „Kochen starten“ → „Als gekocht markieren“; darunter die
   Alternative („Direkt kochen“, „Nochmal an Bring! senden“, „Weiterkochen“). Mahlzeiten ohne Rezept: „Als erledigt markieren“. Ein einzelnes
   Rezept öffnet sich im Kochmodus, mehrere in „Zusammen kochen“. Dass wirklich
