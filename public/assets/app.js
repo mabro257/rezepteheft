@@ -726,14 +726,14 @@ function render() {
    Eigener Bereich neben der Rezeptliste. Geplant werden Mahlzeiten: ein oder
    mehrere Gerichte, die zusammen eingekauft und gekocht werden. Ein Gericht
    ist ein Rezept mit eigener Portionszahl oder nur ein Text ("Pizza
-   bestellen"). Kein Datum, keine Wochentage: geplant wird, was es demnächst
-   gibt, nicht wann. Die erste Mahlzeit ist die nächste.
+   bestellen"). Ein Tag ist freiwillig (day), ohne Tag zählt die
+   Reihenfolge des Einplanens (schedule).
 
    Gespeichert wird im Browser dieses Geräts. Wer angemeldet ist, gleicht den
    Plan zusätzlich mit seinem Haushalt ab (Abschnitt "Konto").
 
    plan = {
-     meals: [{ id, set?, step, items: [{ id, t, n? }] }],   set = Menüname
+     meals: [{ id, set?, step, day?, items: [{ id, t, n? }], done? }],   set = Menüname
      past:  [{ …, at }],                                    neueste zuerst
      menus: [{ id, set, step: 0, items }],                  eigene Menüs, set = Name
      ratings: { "<Rezept>|<Person>": 1 bis 3 },             Person = E-Mail des Kontos
@@ -2968,15 +2968,14 @@ function closeRecipe(pop) {
   else renderMenu();
 }
 
-/* Hinweise zur gewählten Zubereitung: Link zum geführten Rezept, Obergrenze
-   für das Gerät, allgemeiner Hinweis. */
+/* Hinweise zur gewählten Zubereitung: Obergrenze für das Gerät,
+   allgemeiner Hinweis. */
 function variantNotes(v) {
   const notes = [
     v.max && state.servings > v.max && `In den Mixbehälter passen höchstens ${v.max} Portionen. Koche in mehreren Durchgängen oder wähle die andere Zubereitung.`,
     v.note,
   ].filter(Boolean);
-  return notes.map(n => `<p class="note">${esc(n)}</p>`).join("")
-    + (v.link ? `<a class="line gap16" href="${esc(v.link)}" target="_blank" rel="noopener">Rezept im Browser öffnen</a>` : "");
+  return notes.map(n => `<p class="note">${esc(n)}</p>`).join("");
 }
 
 /* Zutaten zum Abhaken: links die Menge, rechts der Name. */

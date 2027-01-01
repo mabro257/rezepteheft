@@ -112,8 +112,9 @@ Mengen werden je Variante eingesetzt, Tags aus allen Varianten abgeleitet.
 zweite Variante `## 👨‍🍳 Zubereitung: Monsieur Cuisine`. Vor den Schritten stehen
 bei Bedarf `Höchstens: 4` (Portionen, in den Behälter passen 3 Liter; darüber
 warnt die App), `Hinweis: …` und `Link: https://www.monsieur-cuisine.com/…` zum
-geführten Rezept (Knopf „Rezept im Browser öffnen“, nur diese Domain). Die
-App von Monsieur Cuisine nimmt keine Links an, deshalb gibt es keinen Knopf zur App. Die
+geführten Rezept (nur diese Domain). Der Link steht nur in der Datei, die App
+zeigt ihn nicht: Den Knopf „Rezept im Browser öffnen“ hat Marcel entfernen lassen,
+und die App von Monsieur Cuisine nimmt keine Links an. Die
 erste Variante heißt „Im Topf“ oder „In der Pfanne“. Kochzeiten ändern sich mit
 der Portionszahl nicht.
 
