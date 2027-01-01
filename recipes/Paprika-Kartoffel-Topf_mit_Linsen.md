@@ -32,7 +32,7 @@ Zubereitungszeit: 45
 | nach Bedarf | Pfeffer |
 | 2 EL | Petersilie (gehackt) |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Im Topf
 
 1. **Schnippeln:** Zwiebel und Knoblauch fein hacken. Kartoffeln waschen, nach Wunsch schälen (junge Kartoffeln können die Schale behalten) und in kleine Würfel schneiden. Paprika ebenfalls würfeln.
 2. **Anschwitzen:** Olivenöl in einem großen Topf erhitzen und Zwiebel und Knoblauch darin glasig dünsten.
@@ -40,6 +40,18 @@ Zubereitungszeit: 45
 4. **Ablöschen und würzen:** Gemüsebrühe und Tomaten angießen, Tomatenmark, Oregano, Kräuter der Provence, Paprikapulver, Currypulver, Chilipulver, Kreuzkümmel und Muskat einrühren und mit Salz und Pfeffer würzen.
 5. **Köcheln:** Den Eintopf 20–30 Minuten bei mittlerer Hitze köcheln lassen, bis Kartoffeln und Linsen weich sind. Zwischendurch umrühren und bei Bedarf etwas Wasser nachgießen.
 6. **Servieren:** Noch einmal abschmecken und mit Petersilie bestreut servieren.
+
+## 👨‍🍳 Zubereitung: Monsieur Cuisine
+
+Höchstens: 4
+Hinweis: Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.
+
+1. **Schnippeln:** Zwiebel schälen und halbieren, Knoblauch schälen. Kartoffeln waschen, nach Wunsch schälen und in etwa 1,5 cm große Würfel schneiden. Paprika in etwa 2 cm große Stücke schneiden.
+2. **Zerkleinern:** Zwiebel und Knoblauch in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.
+3. **Andünsten:** Olivenöl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten. Tomatenmark, Paprikapulver, Currypulver, Chilipulver und Kreuzkümmel zugeben und 1 Min. bei 120 °C auf Stufe 1 mitrösten.
+4. **Einfüllen:** Gemüsebrühe zugießen und den Boden mit dem Spatel lösen. Kartoffeln, Paprika, Linsen und Tomaten zugeben. Oregano, Kräuter der Provence und Muskat zugeben und einmal mit dem Spatel umrühren.
+5. **Kochen:** Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und den Eintopf 30 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen. Sind die Kartoffeln noch fest, 5 Min. mit derselben Einstellung weiterkochen.
+6. **Servieren:** Mit Salz und Pfeffer abschmecken und mit Petersilie bestreut servieren.
 
 ## 💡 Tipps
 

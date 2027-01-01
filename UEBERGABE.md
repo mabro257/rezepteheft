@@ -108,6 +108,14 @@ einer Variante gliedern `**Am Vortag:**` / `**Am Essenstag:**` die Schritte.
 immer die erste Variante, sodass alles ohne Variantenkenntnis weiterläuft.
 Mengen werden je Variante eingesetzt, Tags aus allen Varianten abgeleitet.
 
+**Monsieur Cuisine.** Passt ein Rezept in die Küchenmaschine, bekommt es als
+zweite Variante `## 👨‍🍳 Zubereitung: Monsieur Cuisine`. Vor den Schritten stehen
+bei Bedarf `Höchstens: 4` (Portionen, in den Behälter passen 3 Liter; darüber
+warnt die App), `Hinweis: …` und `Link: https://www.monsieur-cuisine.com/…` zum
+geführten Rezept (Knopf „Im Monsieur Cuisine öffnen“, nur diese Domain). Die
+erste Variante heißt „Im Topf“ oder „In der Pfanne“. Kochzeiten ändern sich mit
+der Portionszahl nicht.
+
 **Passt dazu.** `Dazu:` nennt verwandte Rezepte mit ihrem Titel, durch Komma
 getrennt (Titel mit Komma funktionieren, der Build setzt die Teile wieder
 zusammen). Eine Richtung reicht – die Verknüpfung gilt in beide. Unbekannte

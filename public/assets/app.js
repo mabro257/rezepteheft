@@ -27,6 +27,7 @@ const RECIPES = (window.RECIPES || []).map(r => ({
   search: [
     r.title, r.category, r.source, ...(r.tags || []),
     ...r.ingredientGroups.flatMap(g => [g.name, ...g.items.map(i => i.name)]),
+    ...(r.stepVariants || []).map(v => v.name),
     ...allStepGroups(r).flatMap(g => [g.name, ...g.items.map(s => s.label + " " + s.text)]),
     ...r.tips
   ].join(" "),
@@ -42,7 +43,7 @@ RECIPES.forEach(r => {
     // Einmal beim Start zerlegt statt bei jedem Tastendruck.
     titleWords: words(r.title),
     ingredientWords: r.ingredientGroups.flatMap(g => g.items.flatMap(i => words(i.name))),
-    steps: fold(allStepGroups(r).flatMap(g => g.items.map(s => s.label + " " + s.text)).join(" ")),
+    steps: fold([...(r.stepVariants || []).map(v => v.name), ...allStepGroups(r).flatMap(g => g.items.map(s => s.label + " " + s.text))].join(" ")),
   };
 });
 
@@ -207,6 +208,7 @@ const TERMS = [
   ["Burrata", "Burrata", "Käse aus Mozzarella mit einem weichen, sahnigen Kern."],
   ["Hefeflocken", "Hefeflocken", "Inaktive Hefe mit würzigem, käseähnlichem Geschmack. Sie lässt Teig nicht aufgehen."],
   ["Panko", "Panko(?:mehl)?", "Grobes japanisches Paniermehl. Es wird knuspriger als normales."],
+  ["Linkslauf", "Linkslauf", "Das Messer dreht rückwärts. So wird umgerührt, ohne dass die Stücke zerkleinert werden."],
   ["Mantı", "Mantı?", "Kleine gefüllte Teigtaschen aus der Türkei."],
 ];
 const TERM_RE = new RegExp(`(?<![\\p{L}])(?:${TERMS.map(t => `(${t[1]})`).join("|")})(?![\\p{L}])`, "gu");
@@ -2775,6 +2777,17 @@ function closeRecipe(pop) {
   else renderMenu();
 }
 
+/* Hinweise zur gewählten Zubereitung: Link zum geführten Rezept, Obergrenze
+   für das Gerät, allgemeiner Hinweis. */
+function variantNotes(v) {
+  const notes = [
+    v.max && state.servings > v.max && `In den Mixbehälter passen höchstens ${v.max} Portionen. Koche in mehreren Durchgängen oder wähle die andere Zubereitung.`,
+    v.note,
+  ].filter(Boolean);
+  return (v.link ? `<a class="ghost-btn variants__link" href="${esc(v.link)}" target="_blank" rel="noopener">Im Monsieur Cuisine öffnen</a>` : "")
+    + notes.map(n => `<p class="ing-note">${esc(n)}</p>`).join("");
+}
+
 function renderSheet() {
   termsSeen.clear();
   const r = RECIPES.find(x => x.id === state.open);
@@ -2887,7 +2900,7 @@ function renderSheet() {
             ${variants ? `
             <div class="variants" role="group" aria-label="Zubereitung wählen">
               ${variants.map((v, i) => `<button type="button" class="variants__btn" data-variant="${i}" aria-pressed="${i === vi}">${esc(v.name)}</button>`).join("")}
-            </div>` : ""}
+            </div>${variantNotes(variants[vi])}` : ""}
             ${stepGroups.map((g, gi) => `
               <div class="sgroup">
                 ${g.name ? `<div class="sgroup__name">${esc(g.name)}</div>` : ""}

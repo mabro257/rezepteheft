@@ -1312,6 +1312,8 @@ h1, h2, h3, h4 { font-family: var(--serif-display); font-weight: 600; letter-spa
 .variants__btn:hover { color: var(--ink); }
 .variants__btn[aria-pressed="true"] { background: var(--ink); color: var(--porcelain, #E8EBE3); }
 
+.variants__link { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 14px; text-decoration: none; color: inherit; }
+
 /* "Passt dazu" im Rezeptkopf: zugeklappt, aufgeklappt kleine Links mit Bild */
 .related { margin: 16px 0 0; }
 .related__label {

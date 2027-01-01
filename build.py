@@ -297,6 +297,29 @@ def parse_steps(lines):
     return [g for g in groups if g["items"]]
 
 
+def variant_info(lines):
+    """Zusatzzeilen vor den Schritten einer Variante:
+    'Höchstens: 4' (Portionen auf einmal), 'Hinweis: …' und 'Link: https://…'
+    zum geführten Rezept. Nur Adressen von monsieur-cuisine.com werden verlinkt."""
+    info = {}
+    for line in lines:
+        s = line.strip()
+        if re.match(r"^\d+\.\s", s):
+            break
+        m = re.match(r"^(Höchstens|Hinweis|Link):\s*(.+)$", s)
+        if not m:
+            continue
+        if m[1] == "Höchstens":
+            info["max"] = int(re.sub(r"\D", "", m[2]) or 0)
+        elif m[1] == "Hinweis":
+            info["note"] = strip_md(m[2])
+        elif re.fullmatch(r"https://www\.monsieur-cuisine\.com/[\w/.?=&%-]+", m[2]):
+            info["link"] = m[2]
+        else:
+            print(f"  ! Link nicht übernommen (nur www.monsieur-cuisine.com): {m[2]}")
+    return info
+
+
 def parse_tips(lines):
     return [strip_md(l.strip()[2:]) for l in lines if l.strip().startswith(("- ", "* "))]
 
@@ -1075,7 +1098,8 @@ def parse_file(path):
     # eingesetzt (erste Nennung in *dieser* Zubereitung), sonst fehlten sie in
     # der zweiten. stepGroups ist immer die erste – Bring! und alles, was keine
     # Varianten kennt, sieht so ein ganz normales Rezept.
-    variants = [{"name": name, "stepGroups": annotate_steps(parse_steps(sections[key]), ingredients, title)}
+    variants = [{"name": name, **variant_info(sections[key]),
+                 "stepGroups": annotate_steps(parse_steps(sections[key]), ingredients, title)}
                 for name, key in sections.get("_variants", [])]
     variants = [v for v in variants if v["stepGroups"]]
     plain = annotate_steps(parse_steps(sections.get("steps", [])), ingredients, title)

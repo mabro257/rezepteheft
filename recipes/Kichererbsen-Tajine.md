@@ -32,13 +32,25 @@ Zubereitungszeit: 40
 | etwas | Salz und Pfeffer |
 | nach Bedarf | Petersilie |
 
-## 👨‍🍳 Zubereitung
+## 👨‍🍳 Zubereitung: Im Topf
 
 1. **Schnippeln:** Zwiebel, Knoblauch und Ingwer schälen und fein hacken. Zucchini würfeln, Karotten schälen und in Scheiben schneiden, Aubergine in Scheiben schneiden und diese vierteln.
 2. **Anschwitzen:** Kokosöl in einem großen Topf erhitzen und Zwiebel, Knoblauch und Ingwer darin glasig dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Kurkuma zugeben und kurz mitrösten.
 3. **Köcheln:** Aubergine, Zucchini, Karotten und Rote Linsen einrühren, mit der Gemüsebrühe ablöschen und zugedeckt 15 Minuten kochen, bis die Linsen weich sind.
 4. **Ergänzen:** Inzwischen die Aprikosen klein hacken. Zusammen mit den Kichererbsen und den Tomaten unterrühren und noch einmal aufkochen lassen.
 5. **Abschmecken:** Mit Apfelessig sowie Salz und Pfeffer würzen und mit gehackter Petersilie bestreuen.
+
+## 👨‍🍳 Zubereitung: Monsieur Cuisine
+
+Höchstens: 4
+Hinweis: Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.
+
+1. **Schnippeln:** Zwiebel schälen und halbieren, Knoblauch schälen, Ingwer schälen und in Scheiben schneiden. Karotten schälen und in dünne Scheiben schneiden. Zucchini und Aubergine in etwa 2 cm große Würfel schneiden.
+2. **Zerkleinern:** Zwiebel, Knoblauch und Ingwer in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.
+3. **Andünsten:** Kokosöl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Kurkuma zugeben und 1 Min. bei 120 °C auf Stufe 1 mitrösten.
+4. **Kochen:** Gemüsebrühe zugießen und den Boden mit dem Spatel lösen. Karotten, Aubergine, Zucchini und Rote Linsen zugeben. Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und alles 22 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen.
+5. **Ergänzen:** Inzwischen die Aprikosen klein hacken. Zusammen mit Kichererbsen und Tomaten zugeben und 6 Min. bei 100 °C auf Stufe 1 im Linkslauf weiterkochen.
+6. **Abschmecken:** Mit Apfelessig sowie Salz und Pfeffer würzen und mit gehackter Petersilie bestreuen.
 
 ## 💡 Tipps
 

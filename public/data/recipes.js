@@ -25362,6 +25362,819 @@ window.RECIPES = [
    "grams": 505,
    "kcal": 370
   },
+  "stepVariants": [
+   {
+    "name": "Im Topf",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Schnippeln",
+        "text": "Zwiebel, Knoblauch und Ingwer schälen und fein hacken. Zucchini würfeln, Karotten schälen und in Scheiben schneiden, Aubergine in Scheiben schneiden und diese vierteln.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Zehe",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Stück",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ingwer"
+         },
+         {
+          "type": "text",
+          "value": " schälen und fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zucchini"
+         },
+         {
+          "type": "text",
+          "value": " würfeln, "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Karotten"
+         },
+         {
+          "type": "text",
+          "value": " schälen und in Scheiben schneiden, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Aubergine"
+         },
+         {
+          "type": "text",
+          "value": " in Scheiben schneiden und diese vierteln."
+         }
+        ]
+       },
+       {
+        "label": "Anschwitzen",
+        "text": "Kokosöl in einem großen Topf erhitzen und Zwiebel, Knoblauch und Ingwer darin glasig dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Kurkuma zugeben und kurz mitrösten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kokosöl"
+         },
+         {
+          "type": "text",
+          "value": " in einem großen Topf erhitzen und "
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Ingwer"
+         },
+         {
+          "type": "text",
+          "value": " darin glasig dünsten. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kreuzkümmel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kurkuma"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und kurz mitrösten."
+         }
+        ]
+       },
+       {
+        "label": "Köcheln",
+        "text": "Aubergine, Zucchini, Karotten und Rote Linsen einrühren, mit der Gemüsebrühe ablöschen und zugedeckt 15 Minuten kochen, bis die Linsen weich sind.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Aubergine"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Zucchini"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Karotten"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 150.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Rote Linsen"
+         },
+         {
+          "type": "text",
+          "value": " einrühren, mit der "
+         },
+         {
+          "type": "amount",
+          "qty": 750.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": " ablöschen und zugedeckt "
+         },
+         {
+          "type": "time",
+          "seconds": 900,
+          "value": "15 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " kochen, bis die "
+         },
+         {
+          "type": "item",
+          "value": "Linsen"
+         },
+         {
+          "type": "text",
+          "value": " weich sind."
+         }
+        ]
+       },
+       {
+        "label": "Ergänzen",
+        "text": "Inzwischen die Aprikosen klein hacken. Zusammen mit den Kichererbsen und den Tomaten unterrühren und noch einmal aufkochen lassen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Inzwischen die "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Aprikosen"
+         },
+         {
+          "type": "text",
+          "value": " klein hacken. Zusammen mit den "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kichererbsen"
+         },
+         {
+          "type": "text",
+          "value": " und den "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Dose",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " unterrühren und noch einmal aufkochen lassen."
+         }
+        ]
+       },
+       {
+        "label": "Abschmecken",
+        "text": "Mit Apfelessig sowie Salz und Pfeffer würzen und mit gehackter Petersilie bestreuen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Apfelessig"
+         },
+         {
+          "type": "text",
+          "value": " sowie "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " würzen und mit gehackter "
+         },
+         {
+          "type": "item",
+          "value": "Petersilie"
+         },
+         {
+          "type": "text",
+          "value": " bestreuen."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Monsieur Cuisine",
+    "max": 4,
+    "note": "Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Schnippeln",
+        "text": "Zwiebel schälen und halbieren, Knoblauch schälen, Ingwer schälen und in Scheiben schneiden. Karotten schälen und in dünne Scheiben schneiden. Zucchini und Aubergine in etwa 2 cm große Würfel schneiden.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " schälen und halbieren, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Zehe",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " schälen, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Stück",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Ingwer"
+         },
+         {
+          "type": "text",
+          "value": " schälen und in Scheiben schneiden. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Karotten"
+         },
+         {
+          "type": "text",
+          "value": " schälen und in dünne Scheiben schneiden. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zucchini"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Aubergine"
+         },
+         {
+          "type": "text",
+          "value": " in etwa 2 cm große Würfel schneiden."
+         }
+        ]
+       },
+       {
+        "label": "Zerkleinern",
+        "text": "Zwiebel, Knoblauch und Ingwer in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Ingwer"
+         },
+         {
+          "type": "text",
+          "value": " in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben."
+         }
+        ]
+       },
+       {
+        "label": "Andünsten",
+        "text": "Kokosöl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Kurkuma zugeben und 1 Min. bei 120 °C auf Stufe 1 mitrösten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kokosöl"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und ohne Messbecher "
+         },
+         {
+          "type": "time",
+          "seconds": 180,
+          "value": "3 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 120 °C auf Stufe 1 dünsten. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kreuzkümmel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kurkuma"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 60,
+          "value": "1 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 120 °C auf Stufe 1 mitrösten."
+         }
+        ]
+       },
+       {
+        "label": "Kochen",
+        "text": "Gemüsebrühe zugießen und den Boden mit dem Spatel lösen. Karotten, Aubergine, Zucchini und Rote Linsen zugeben. Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und alles 22 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 750.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": " zugießen und den Boden mit dem Spatel lösen. "
+         },
+         {
+          "type": "item",
+          "value": "Karotten"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Aubergine"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Zucchini"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 150.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Rote Linsen"
+         },
+         {
+          "type": "text",
+          "value": " zugeben. Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und alles "
+         },
+         {
+          "type": "time",
+          "seconds": 1320,
+          "value": "22 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 100 °C auf Stufe 1 im Linkslauf kochen."
+         }
+        ]
+       },
+       {
+        "label": "Ergänzen",
+        "text": "Inzwischen die Aprikosen klein hacken. Zusammen mit Kichererbsen und Tomaten zugeben und 6 Min. bei 100 °C auf Stufe 1 im Linkslauf weiterkochen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Inzwischen die "
+         },
+         {
+          "type": "amount",
+          "qty": 40.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Aprikosen"
+         },
+         {
+          "type": "text",
+          "value": " klein hacken. Zusammen mit "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kichererbsen"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Dose",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 360,
+          "value": "6 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 100 °C auf Stufe 1 im Linkslauf weiterkochen."
+         }
+        ]
+       },
+       {
+        "label": "Abschmecken",
+        "text": "Mit Apfelessig sowie Salz und Pfeffer würzen und mit gehackter Petersilie bestreuen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Apfelessig"
+         },
+         {
+          "type": "text",
+          "value": " sowie "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " würzen und mit gehackter "
+         },
+         {
+          "type": "item",
+          "value": "Petersilie"
+         },
+         {
+          "type": "text",
+          "value": " bestreuen."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "image": "bilder/kichererbsen-tajine.jpg?v=f5fc0988",
   "tags": [
    "Meal Prep",
@@ -34456,6 +35269,421 @@ window.RECIPES = [
    "grams": 630,
    "kcal": 770
   },
+  "stepVariants": [
+   {
+    "name": "In der Pfanne",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "",
+        "text": "Zwiebeln und Knoblauch mit den Nudeln in etwas Öl anbraten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebeln"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Zehe",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " mit den "
+         },
+         {
+          "type": "amount",
+          "qty": 250.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Nudeln"
+         },
+         {
+          "type": "text",
+          "value": " in etwas "
+         },
+         {
+          "type": "item",
+          "value": "Öl"
+         },
+         {
+          "type": "text",
+          "value": " anbraten."
+         }
+        ]
+       },
+       {
+        "label": "",
+        "text": "Gemüsebrühe und passierte Tomaten dazugeben und köcheln lassen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 325.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 500.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "passierte Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " dazugeben und köcheln lassen."
+         }
+        ]
+       },
+       {
+        "label": "",
+        "text": "Nach 5 Minuten Mozzarella dazugeben und weiter köcheln, bis die Nudeln gar sind.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Nach "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Kugel",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Mozzarella"
+         },
+         {
+          "type": "text",
+          "value": " dazugeben und weiter köcheln, bis die "
+         },
+         {
+          "type": "item",
+          "value": "Nudeln"
+         },
+         {
+          "type": "text",
+          "value": " gar sind."
+         }
+        ]
+       },
+       {
+        "label": "",
+        "text": "Mit Parmesan, Schnittlauch und Kirschtomaten anrichten.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit "
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Schnittlauch"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Handvoll",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kirschtomaten"
+         },
+         {
+          "type": "text",
+          "value": " anrichten."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Monsieur Cuisine",
+    "max": 4,
+    "note": "Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Zerkleinern",
+        "text": "Zwiebel schälen und halbieren, Knoblauch schälen. Beides in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " schälen und halbieren, "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Zehe",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " schälen. Beides in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben."
+         }
+        ]
+       },
+       {
+        "label": "Andünsten",
+        "text": "Öl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Öl"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und ohne Messbecher "
+         },
+         {
+          "type": "time",
+          "seconds": 180,
+          "value": "3 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 120 °C auf Stufe 1 dünsten."
+         }
+        ]
+       },
+       {
+        "label": "Kochen",
+        "text": "Gemüsebrühe, passierte Tomaten und Nudeln zugeben. Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und alles 7 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 325.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 500.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "passierte Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 250.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Nudeln"
+         },
+         {
+          "type": "text",
+          "value": " zugeben. Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und alles "
+         },
+         {
+          "type": "time",
+          "seconds": 420,
+          "value": "7 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 100 °C auf Stufe 1 im Linkslauf kochen."
+         }
+        ]
+       },
+       {
+        "label": "Lösen und weiterkochen",
+        "text": "Mit dem Spatel einmal über den Boden fahren, damit nichts ansetzt. Weitere 7 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen, bis die Nudeln bissfest sind.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit dem Spatel einmal über den Boden fahren, damit nichts ansetzt. Weitere "
+         },
+         {
+          "type": "time",
+          "seconds": 420,
+          "value": "7 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 100 °C auf Stufe 1 im Linkslauf kochen, bis die "
+         },
+         {
+          "type": "item",
+          "value": "Nudeln"
+         },
+         {
+          "type": "text",
+          "value": " bissfest sind."
+         }
+        ]
+       },
+       {
+        "label": "Mozzarella schmelzen",
+        "text": "Mozzarella klein würfeln, zugeben und 2 Min. bei 90 °C auf Stufe 1 im Linkslauf unterrühren. Das Risotto zieht beim Stehen nach, deshalb sofort servieren.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Kugel",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Mozzarella"
+         },
+         {
+          "type": "text",
+          "value": " klein würfeln, zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 120,
+          "value": "2 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 90 °C auf Stufe 1 im Linkslauf unterrühren. Das Risotto zieht beim Stehen nach, deshalb sofort servieren."
+         }
+        ]
+       },
+       {
+        "label": "Anrichten",
+        "text": "Kirschtomaten halbieren und mit Parmesan und Schnittlauch darübergeben.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Handvoll",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kirschtomaten"
+         },
+         {
+          "type": "text",
+          "value": " halbieren und mit "
+         },
+         {
+          "type": "item",
+          "value": "Parmesan"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Schnittlauch"
+         },
+         {
+          "type": "text",
+          "value": " darübergeben."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "image": "bilder/orzo-risotto.jpg?v=aa99326f",
   "tags": [
    "Italienisch",
@@ -35160,6 +36388,801 @@ window.RECIPES = [
    "grams": 535,
    "kcal": 410
   },
+  "stepVariants": [
+   {
+    "name": "Im Topf",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Schnippeln",
+        "text": "Zwiebel und Knoblauch fein hacken. Kartoffeln waschen, nach Wunsch schälen (junge Kartoffeln können die Schale behalten) und in kleine Würfel schneiden. Paprika ebenfalls würfeln.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " fein hacken. "
+         },
+         {
+          "type": "amount",
+          "qty": 500.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " waschen, nach Wunsch schälen (junge "
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " können die Schale behalten) und in kleine Würfel schneiden. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprika"
+         },
+         {
+          "type": "text",
+          "value": " ebenfalls würfeln."
+         }
+        ]
+       },
+       {
+        "label": "Anschwitzen",
+        "text": "Olivenöl in einem großen Topf erhitzen und Zwiebel und Knoblauch darin glasig dünsten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " in einem großen Topf erhitzen und "
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " darin glasig dünsten."
+         }
+        ]
+       },
+       {
+        "label": "Anbraten",
+        "text": "Paprika, Kartoffeln und Linsen in den Topf geben und unter Rühren kurz mitbraten.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Paprika"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Linsen"
+         },
+         {
+          "type": "text",
+          "value": " in den Topf geben und unter Rühren kurz mitbraten."
+         }
+        ]
+       },
+       {
+        "label": "Ablöschen und würzen",
+        "text": "Gemüsebrühe und Tomaten angießen, Tomatenmark, Oregano, Kräuter der Provence, Paprikapulver, Currypulver, Chilipulver, Kreuzkümmel und Muskat einrühren und mit Salz und Pfeffer würzen.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 800.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " angießen, "
+         },
+         {
+          "type": "amount",
+          "qty": 50.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Oregano"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kräuter der Provence"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Currypulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Chilipulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Prise",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kreuzkümmel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Prise",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Muskat"
+         },
+         {
+          "type": "text",
+          "value": " einrühren und mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " würzen."
+         }
+        ]
+       },
+       {
+        "label": "Köcheln",
+        "text": "Den Eintopf 20–30 Minuten bei mittlerer Hitze köcheln lassen, bis Kartoffeln und Linsen weich sind. Zwischendurch umrühren und bei Bedarf etwas Wasser nachgießen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Eintopf "
+         },
+         {
+          "type": "time",
+          "seconds": 1200,
+          "value": "20–30 Minuten"
+         },
+         {
+          "type": "text",
+          "value": " bei mittlerer Hitze köcheln lassen, bis "
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Linsen"
+         },
+         {
+          "type": "text",
+          "value": " weich sind. Zwischendurch umrühren und bei Bedarf etwas Wasser nachgießen."
+         }
+        ]
+       },
+       {
+        "label": "Servieren",
+        "text": "Noch einmal abschmecken und mit Petersilie bestreut servieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Noch einmal abschmecken und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Petersilie"
+         },
+         {
+          "type": "text",
+          "value": " bestreut servieren."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Monsieur Cuisine",
+    "max": 4,
+    "note": "Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.",
+    "stepGroups": [
+     {
+      "name": "",
+      "items": [
+       {
+        "label": "Schnippeln",
+        "text": "Zwiebel schälen und halbieren, Knoblauch schälen. Kartoffeln waschen, nach Wunsch schälen und in etwa 1,5 cm große Würfel schneiden. Paprika in etwa 2 cm große Stücke schneiden.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " schälen und halbieren, "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "Zehen",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " schälen. "
+         },
+         {
+          "type": "amount",
+          "qty": 500.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " waschen, nach Wunsch schälen und in etwa 1,5 cm große Würfel schneiden. "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprika"
+         },
+         {
+          "type": "text",
+          "value": " in etwa 2 cm große Stücke schneiden."
+         }
+        ]
+       },
+       {
+        "label": "Zerkleinern",
+        "text": "Zwiebel und Knoblauch in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.",
+        "parts": [
+         {
+          "type": "item",
+          "value": "Zwiebel"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Knoblauch"
+         },
+         {
+          "type": "text",
+          "value": " in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben."
+         }
+        ]
+       },
+       {
+        "label": "Andünsten",
+        "text": "Olivenöl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten. Tomatenmark, Paprikapulver, Currypulver, Chilipulver und Kreuzkümmel zugeben und 1 Min. bei 120 °C auf Stufe 1 mitrösten.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Olivenöl"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und ohne Messbecher "
+         },
+         {
+          "type": "time",
+          "seconds": 180,
+          "value": "3 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 120 °C auf Stufe 1 dünsten. "
+         },
+         {
+          "type": "amount",
+          "qty": 50.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomatenmark"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Paprikapulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Currypulver"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "TL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Chilipulver"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Prise",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kreuzkümmel"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und "
+         },
+         {
+          "type": "time",
+          "seconds": 60,
+          "value": "1 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 120 °C auf Stufe 1 mitrösten."
+         }
+        ]
+       },
+       {
+        "label": "Einfüllen",
+        "text": "Gemüsebrühe zugießen und den Boden mit dem Spatel lösen. Kartoffeln, Paprika, Linsen und Tomaten zugeben. Oregano, Kräuter der Provence und Muskat zugeben und einmal mit dem Spatel umrühren.",
+        "parts": [
+         {
+          "type": "amount",
+          "qty": 800.0,
+          "qtyTo": null,
+          "unit": "ml",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Gemüsebrühe"
+         },
+         {
+          "type": "text",
+          "value": " zugießen und den Boden mit dem Spatel lösen. "
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "item",
+          "value": "Paprika"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 200.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Linsen"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 400.0,
+          "qtyTo": null,
+          "unit": "g",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Tomaten"
+         },
+         {
+          "type": "text",
+          "value": " zugeben. "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Oregano"
+         },
+         {
+          "type": "text",
+          "value": ", "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Kräuter der Provence"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "amount",
+          "qty": 1.0,
+          "qtyTo": null,
+          "unit": "Prise",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Muskat"
+         },
+         {
+          "type": "text",
+          "value": " zugeben und einmal mit dem Spatel umrühren."
+         }
+        ]
+       },
+       {
+        "label": "Kochen",
+        "text": "Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und den Eintopf 30 Min. bei 100 °C auf Stufe 1 im Linkslauf kochen. Sind die Kartoffeln noch fest, 5 Min. mit derselben Einstellung weiterkochen.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Den Kocheinsatz statt des Messbechers als Spritzschutz auf den Deckel stellen und den Eintopf "
+         },
+         {
+          "type": "time",
+          "seconds": 1800,
+          "value": "30 Min."
+         },
+         {
+          "type": "text",
+          "value": " bei 100 °C auf Stufe 1 im Linkslauf kochen. Sind die "
+         },
+         {
+          "type": "item",
+          "value": "Kartoffeln"
+         },
+         {
+          "type": "text",
+          "value": " noch fest, "
+         },
+         {
+          "type": "time",
+          "seconds": 300,
+          "value": "5 Min."
+         },
+         {
+          "type": "text",
+          "value": " mit derselben Einstellung weiterkochen."
+         }
+        ]
+       },
+       {
+        "label": "Servieren",
+        "text": "Mit Salz und Pfeffer abschmecken und mit Petersilie bestreut servieren.",
+        "parts": [
+         {
+          "type": "text",
+          "value": "Mit "
+         },
+         {
+          "type": "item",
+          "value": "Salz"
+         },
+         {
+          "type": "text",
+          "value": " und "
+         },
+         {
+          "type": "item",
+          "value": "Pfeffer"
+         },
+         {
+          "type": "text",
+          "value": " abschmecken und mit "
+         },
+         {
+          "type": "amount",
+          "qty": 2.0,
+          "qtyTo": null,
+          "unit": "EL",
+          "added": true
+         },
+         {
+          "type": "item",
+          "value": "Petersilie"
+         },
+         {
+          "type": "text",
+          "value": " bestreut servieren."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "image": "bilder/paprika-kartoffel-topf-mit-linsen.jpg?v=0d1a8635",
   "tags": [
    "Meal Prep",
