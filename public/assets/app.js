@@ -61,6 +61,7 @@ const ICONS = {
   more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.500"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  grip: '<path d="M5 9.500h14M5 14.500h14"/>',
   plus: '<path d="M12 5.500v13M5.500 12h13"/>',
   minus: '<path d="M5.500 12h13"/>',
   close: '<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>',
@@ -908,8 +909,17 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-rate]");
   if (!b || !signedIn()) return;
   const id = b.dataset.rate, key = `${id}|${me()}`, n = Number(b.dataset.n);
-  if (plan.ratings[key] === n) delete plan.ratings[key]; else plan.ratings[key] = n;
+  const given = plan.ratings[key] !== n;
+  if (given) plan.ratings[key] = n; else delete plan.ratings[key];
   savePlan();
+  // Im Hinweis nach dem Kochen: Sind alle Gerichte bewertet, ist er erledigt.
+  const box = justCooked;
+  if (given && box && b.closest(".done") && cookable(box.meal).every(i => myRating(i.id))) setTimeout(() => {
+    if (justCooked !== box) return;
+    justCooked = null;
+    renderMenu();
+    toast("Bewertung gespeichert");
+  }, 400);
   document.querySelectorAll(`[data-rate="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.n) === myRating(id))));
 });
 
@@ -975,13 +985,30 @@ function changePlan(change, message, label, action) {
    Tages; entfernen lässt sie sich im Plan. */
 function addMeal(m, message) {
   m.id = newId();
-  changePlan(() => plan.meals.push(m), message, "Tag wählen", () => askDay(m.id));
+  if (m.day) changePlan(() => plan.meals.push(m), message);
+  else changePlan(() => plan.meals.push(m), message, "Tag wählen", () => askDay(m.id));
 }
 function setDay(id, day) {
   const m = plan.meals.find(x => x.id === id);
   if (!m || (m.day || "") === day) return;
   changePlan(() => { if (day) m.day = day; else delete m.day; },
     day ? `${mealName(m)} ist für ${dayInText(dayOf({ day }))} geplant` : `${mealName(m)} ist ohne Tag geplant`);
+}
+/* Im Plan verschieben: in einen Tag ("" = ohne Tag) und dort vor eine andere
+   Mahlzeit oder ans Ende. */
+function moveMeal(id, day, before) {
+  const m = plan.meals.find(x => x.id === id);
+  if (!m) return;
+  const order = l => l.map(x => x.id).join(), old = m.day || "";
+  const rest = plan.meals.filter(x => x !== m), same = rest.filter(x => (x.day || "") === day);
+  const next = same.find(x => x.id === before), last = same[same.length - 1];
+  const at = next ? rest.indexOf(next) : last ? rest.indexOf(last) + 1 : rest.length;
+  const list = [...rest.slice(0, at), m, ...rest.slice(at)];
+  if (old === day && order(list.filter(x => (x.day || "") === day)) === order(plan.meals.filter(x => (x.day || "") === day))) return;
+  changePlan(() => {
+    plan.meals = list;
+    if (day) m.day = day; else delete m.day;
+  }, old === day ? "Reihenfolge geändert" : day ? `${mealName(m)} ist für ${dayInText(dayOf({ day }))} geplant` : `${mealName(m)} ist ohne Tag geplant`);
 }
 /* Zwei Wochen voraus. Liegt der Tag außerhalb, steht er zusätzlich davor. */
 function dayChips(m) {
@@ -1282,6 +1309,82 @@ const prepRow = (p, note) => `<button type="button" class="prep" data-prep="${es
   <span class="box">${ic("check")}</span><span><span>${esc(p.title)}</span>${note ? `<span class="cap">${esc(note)}</span>` : ""}</span></button>`;
 const late = p => p.before && p.day !== null && p.day < 0 && !p.done ? `möglichst sofort, eigentlich ${p.when}` : "";
 
+/* Ein Tag ohne Mahlzeit: antippen plant direkt für diesen Tag. */
+const freeDay = n => `<section class="day day--free" data-slot="${isoDay(n)}"><button type="button" class="free" data-planday="${isoDay(n)}" aria-label="Für ${dayInText(n)} planen"><span>${dayName(n)}</span>${ic("plus")}</button></section>`;
+
+/* ---------- Mahlzeiten verschieben ----------
+   Am Griff ziehen. Nur der Griff sperrt das Scrollen, der Rest der Zeile
+   nicht. Währenddessen wird nicht neu gezeichnet (dragging). */
+let dragging = false, dragEnd = 0;
+function startDrag(e, grip) {
+  const item = grip.closest("[data-item]"), id = grip.dataset.grip, flow = $("#planBody .flow"), x0 = e.clientX, y0 = e.clientY;
+  let y = y0, frame = 0, ghost = null, target = null;
+  const mark = document.createElement("div");
+  mark.className = "mark";
+  const begin = () => {
+    dragging = true;
+    ghost = document.createElement("div");
+    ghost.className = "glass ghost";
+    ghost.textContent = mealName(plan.meals.find(m => m.id === id) || { items: [{ id: "", t: "" }] });
+    document.body.append(ghost);
+    item.classList.add("item--drag");
+    /* Fehlende Ziele unten anfügen, damit sich oben nichts verschiebt. */
+    const has = s => flow.querySelector(`[data-slot="${s}"]`);
+    for (let n = 0; n < 7; n++) if (!has(isoDay(n))) flow.insertAdjacentHTML("beforeend", freeDay(n));
+    if (!has("")) flow.insertAdjacentHTML("beforeend", `<section class="day day--open day--free" data-slot=""><p class="free">Ohne Tag</p></section>`);
+    loop();
+  };
+  const aim = () => {
+    ghost.style.transform = `translateY(${Math.round(y)}px)`;
+    const gap = s => { const r = s.getBoundingClientRect(); return y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; };
+    const slots = [...flow.querySelectorAll("[data-slot]")], slot = slots.reduce((a, b) => gap(b) < gap(a) ? b : a);
+    const items = [...slot.querySelectorAll("[data-item]")].filter(x => x !== item);
+    const before = items.find(x => { const r = x.getBoundingClientRect(); return y < r.top + r.height / 2; });
+    slots.forEach(s => s.classList.toggle("day--drop", s === slot));
+    if (before) before.before(mark); else if (items.length) items[items.length - 1].after(mark); else slot.append(mark);
+    target = { day: slot.dataset.slot, before: before?.dataset.item };
+  };
+  const loop = () => {
+    if (y < 96) window.scrollBy(0, -8); else if (y > innerHeight - 128) window.scrollBy(0, 8);
+    aim();
+    frame = requestAnimationFrame(loop);
+  };
+  const move = ev => {
+    y = ev.clientY;
+    if (!dragging && Math.hypot(ev.clientX - x0, y - y0) > 6) begin();
+  };
+  const end = commit => {
+    grip.removeEventListener("pointermove", move);
+    grip.removeEventListener("pointerup", drop);
+    grip.removeEventListener("pointercancel", stop);
+    document.removeEventListener("keydown", key, true);
+    if (!dragging) return;
+    cancelAnimationFrame(frame);
+    ghost.remove();
+    dragging = false;
+    dragEnd = Date.now();
+    renderMenu();
+    if (commit && target) moveMeal(id, target.day, target.before);
+  };
+  const drop = () => end(true), stop = () => end(false);
+  const key = ev => { if (ev.key === "Escape") { ev.stopPropagation(); stop(); } };
+  grip.setPointerCapture?.(e.pointerId);
+  grip.addEventListener("pointermove", move);
+  grip.addEventListener("pointerup", drop);
+  grip.addEventListener("pointercancel", stop);
+  document.addEventListener("keydown", key, true);
+}
+/* Pfeiltasten am Griff: ein Tag früher oder später, nach zwei Wochen "Ohne Tag". */
+function gripKey(e) {
+  const grip = e.target.closest?.("[data-grip]");
+  if (!grip || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  const id = grip.dataset.grip, now = dayOf(plan.meals.find(m => m.id === id)), up = e.key === "ArrowUp";
+  const n = now === null ? (up ? 13 : 14) : Math.max(0, now + (up ? -1 : 1));
+  moveMeal(id, n > 13 ? "" : isoDay(n));
+  $(`#planBody [data-grip="${id}"]`)?.focus();
+}
+
 /* Der Plan als Ablauf: nach Tagen, am Ende "Ohne Tag". Hervorgehoben ist nur
    die nächste Mahlzeit. Hat noch keine einen Tag: "Als Nächstes" und "Danach". */
 function renderPlan() {
@@ -1295,27 +1398,35 @@ function renderPlan() {
     return;
   }
   // Was am Kochtag selbst vorzubereiten ist, steht direkt über der Mahlzeit.
-  const row = m => flowPreps(m).filter(p => !p.before).map(p => prepRow(p, "")).join("") + card(m);
+  const row = m => flowPreps(m).filter(p => !p.before).map(p => prepRow(p, "")).join("") +
+    `<div class="item${m === first ? " next" : ""}" data-item="${m.id}">${card(m)}<button type="button" class="round grip" data-grip="${m.id}"
+      aria-label="${esc(mealName(m))} verschieben" aria-describedby="gripHelp">${ic("grip")}</button></div>`;
   const card = m => {
     if (m === first) {
       const [main, second] = mealActions(m, "wide");
-      return `<div class="next"><button type="button" class="next__m" data-open="${m.id}">${mealPicture(m.items, "s")}
-        <span><span class="head">${esc(mealName(m))}</span><span class="cap gap8">${mealInfo(m)}</span>${leadLines(m)}</span></button>${main}${second}</div>`;
+      return `<button type="button" class="next__m" data-open="${m.id}">${mealPicture(m.items, "s")}
+        <span><span class="head">${esc(mealName(m))}</span><span class="cap gap8">${mealInfo(m)}</span>${leadLines(m)}</span></button>${main}${second}`;
     }
     return `<button type="button" class="row" data-open="${m.id}">${mealPicture(m.items, "s")}
       <span class="row__t"><span>${esc(mealName(m))}</span><span class="cap">${mealInfo(m)}</span>${leadLines(m)}${mealState(m)}</span></button>`;
   };
-  const group = (title, meals, tasks = [], open) => `<section class="day${meals.includes(first) ? " day--now" : ""}${open ? " day--open" : ""}">
-    <h2 class="head">${title}</h2>${tasks.join("")}${meals.map(row).join("")}</section>`;
+  // slot: Tag, auf den hier verschoben werden kann. Vergangene Tage haben keinen.
+  const group = (title, slot, meals, tasks = []) => `<section class="day${meals.includes(first) ? " day--now" : ""}${title === "Ohne Tag" ? " day--open" : ""}"${slot === null ? "" : ` data-slot="${slot}"`}>
+    ${slot && !meals.length ? `<div class="bar day__bar"><h2 class="head">${title}</h2><button type="button" class="round" data-planday="${slot}" aria-label="Für ${dayInText(dayOf({ day: slot }))} planen">${ic("plus")}</button></div>`
+      : `<h2 class="head">${title}</h2>`}${tasks.join("")}${meals.map(row).join("")}</section>`;
   const dated = list.filter(m => m.day), free = list.filter(m => !m.day), tasks = dated.flatMap(flowPreps).filter(p => p.before);
-  const days = [...new Set([...dated.map(dayOf), ...tasks.map(p => Math.max(0, p.day))])].sort((a, b) => a - b);
-  const flow = days.map(n => group(dayName(n), dated.filter(m => dayOf(m) === n), tasks.filter(p => Math.max(0, p.day) === n).map(p =>
+  // Mit Tagen: eine Woche ab heute vollständig, danach bis zur letzten Mahlzeit.
+  const past = dated.map(dayOf).filter(n => n < 0), last = Math.max(6, ...dated.map(dayOf));
+  const days = !dated.length ? [] : [...new Set(past), ...Array.from({ length: last + 1 }, (_, i) => i)];
+  const flow = days.map(n => !dated.some(m => dayOf(m) === n) && !tasks.some(p => Math.max(0, p.day) === n) ? freeDay(n)
+    : group(dayName(n), n < 0 ? null : isoDay(n), dated.filter(m => dayOf(m) === n), tasks.filter(p => Math.max(0, p.day) === n).map(p =>
     prepRow(p, [late(p), `für ${dayInText(dayOf(p.m))}: ${mealName(p.m)}`].filter(Boolean).join(" · "))))).join("") +
-    (!free.length ? "" : dated.length ? group("Ohne Tag", free, [], true)
-      : group("Als Nächstes", free.slice(0, 1)) + (free.length > 1 ? group("Danach", free.slice(1)) : ""));
+    (!free.length ? "" : dated.length ? group("Ohne Tag", "", free)
+      : group("Als Nächstes", "", free.slice(0, 1)) + (free.length > 1 ? group("Danach", "", free.slice(1)) : ""));
   const open = list.filter(x => !x.step && cookable(x).length);
   host.innerHTML = `${cookedBox()}<div class="top"><h1 class="title">Essensplan</h1>
       <p class="mut gap8">${list.length === 1 ? "1 Mahlzeit" : `${list.length} Mahlzeiten`}</p></div>
+    <p class="sr-only" id="gripHelp">Ziehen verschiebt die Mahlzeit, Antippen öffnet die Tage. Mit den Pfeiltasten geht es tageweise.</p>
     <div class="cols"><div class="flow">${flow}</div><div>
       ${open.length > 1 ? `<button type="button" class="line gap16" data-shopmany>${ic("bag")}Für mehrere Mahlzeiten einkaufen</button>` : ""}
       ${pastSection()}</div></div>`;
@@ -1428,6 +1539,8 @@ function planClick(e) {
   const m = id ? plan.meals.find(x => x.id === id) : openedMeal();
   const again = sel => $(`#planBody ${sel}`)?.focus({ preventScroll: true });
   if ("new" in d) openPick();
+  else if (d.planday) openPick(null, d.planday);
+  else if (d.grip) { if (Date.now() - dragEnd > 300) askDay(d.grip); }
   else if ("suggest" in d) openSuggest();
   else if ("leave" in d) leavePage("#/plan");
   else if (d.open) openMeal(d.open);
@@ -1514,8 +1627,8 @@ let draft = null, pickTab = PICK_TABS[0][0], pickQuery = "";
 
 const inDraft = id => draft.items.some(i => i.id === id);
 
-function openPick(m) {
-  draft = m ? JSON.parse(JSON.stringify(m)) : { items: [] };
+function openPick(m, day) {
+  draft = m ? JSON.parse(JSON.stringify(m)) : { items: [], ...(day ? { day } : {}) };
   draft.was = JSON.stringify(draft.items);
   pickQuery = "";
   pickTab = PICK_TABS[0][0];
@@ -1550,7 +1663,7 @@ function savePick() {
     if (plan.meals.some(o => o.id === x.id)) plan.meals = plan.meals.map(o => o.id === x.id ? x : o);
     else plan.meals.push(x);   // inzwischen per Rückgängig entfernt
   }, "Änderungen übernommen");
-  else addMeal({ ...x, step: 0 }, `${mealName(x)} eingeplant`);
+  else addMeal({ ...x, step: 0 }, `${mealName(x)} ${x.day ? `für ${dayInText(dayOf(x))} ` : ""}eingeplant`);
 }
 
 function addToDraft(items) {
@@ -1609,7 +1722,7 @@ const dishRow = (r, note) => `<button type="button" class="row" data-pick="${esc
 const subDock = (act, leave, main, above = "") => `${above}<button type="button" class="glass round big" ${act} aria-label="${leave}">${ic(leave === "Zurück" ? "back" : "close")}</button>${main}`;
 
 function renderPick() {
-  $("#planBody").innerHTML = `<h1 class="title">${draft.id ? "Gerichte ändern" : "Gerichte auswählen"}</h1>
+  $("#planBody").innerHTML = `<h1 class="title">${draft.id ? "Gerichte ändern" : draft.day ? `Gerichte für ${dayInText(dayOf(draft))}` : "Gerichte auswählen"}</h1>
     <input class="find" id="pickSearch" type="search" enterkeyhint="search" autocomplete="off" maxlength="80"
       placeholder="Gericht suchen oder eintragen" aria-label="Gericht suchen oder eintragen" value="${esc(pickQuery)}">
     ${signedIn() && !draft.id ? `<button type="button" class="txt" data-suggest>Plan vorschlagen lassen</button>` : ""}
@@ -1746,7 +1859,7 @@ const KIND = new Set(["Pasta", "Asiatisch", "Orientalisch", "Italienisch", "Bowl
 /* Je höher, desto eher vorgeschlagen: gute Bewertung, lange nicht gekocht,
    auf Wunsch weniger Kalorien, andere Art als die übrigen Vorschläge, gleiche
    frische Zutaten. Der Zufall sorgt für Abwechslung. */
-function suggestScore(r, chosen) {
+function suggestScore(r, chosen, day) {
   const rated = allRatings(r.id), at = lastCooked(r.id), days = at ? daysAgo(at) : 0;
   let s = rated.length ? rated.reduce((a, b) => a + b) / rated.length : 2;
   s += !at ? .5 : days < 14 ? -4 : Math.min(1.5, days / 60);
@@ -1754,31 +1867,45 @@ function suggestScore(r, chosen) {
   chosen.forEach(o => { s -= .8 * (r.tags || []).filter(t => KIND.has(t) && (o.tags || []).includes(t)).length; });
   const fresh = new Set(plan.meals.flatMap(m => m.items).map(recipeOf).concat(chosen).flatMap(o => o?.fresh || []));
   s += Math.min(1, .5 * (r.fresh || []).filter(f => fresh.has(f)).length);
+  if (day !== undefined) {
+    // Montag bis Freitag Schnelles, am Wochenende darf es dauern.
+    const weekend = [0, 6].includes(new Date(isoDay(day) + "T00:00").getDay()), time = r.time || 45;
+    s += weekend ? Math.min(1, Math.max(0, time - 40) / 40) : -Math.min(4, Math.max(0, time - 40) / 15);
+    if (r.lead && leadParts(r).before > day) s -= 6;   // Vorbereitung nicht mehr zu schaffen
+  }
   return s + Math.random();
 }
-function suggestNext(skip) {
+/* Die nächsten Tage ohne Mahlzeit. Abends zählt heute nicht mehr. */
+function freeDays(n) {
+  const used = new Set(plan.meals.map(dayOf)), out = [];
+  for (let d = new Date().getHours() < 17 ? 0 : 1; out.length < n; d++) if (!used.has(d)) out.push(d);
+  return out;
+}
+const suggestDays = () => suggest.spread ? freeDays(suggest.meals) : [];
+function suggestNext(skip, day) {
   const chosen = suggest.list.map(id => BY_ID.get(id));
   let best = null, top = -Infinity;
   released().forEach(r => {
     if (onPlan(r.id) || suggest.list.includes(r.id) || skip.has(r.id)) return;
-    const s = suggestScore(r, chosen);
+    const s = suggestScore(r, chosen, day);
     if (s > top) { top = s; best = r.id; }
   });
   return best;
 }
 function fillSuggest(skip = new Set()) {
   suggest.list = suggest.list.filter(id => plan.auto[id] && !onPlan(id)).slice(0, suggest.meals);
+  const days = suggestDays();
   while (suggest.list.length < suggest.meals) {
-    const id = suggestNext(skip) || suggestNext(new Set());
+    const day = days[suggest.list.length], id = suggestNext(skip, day) || suggestNext(new Set(), day);
     if (!id) break;
     suggest.list.push(id);
   }
 }
 function swapSuggest(i) {
-  const old = suggest.list[i];
+  const old = suggest.list[i], day = suggestDays()[i];
   suggest.seen.add(old);
-  let id = suggestNext(suggest.seen);
-  if (!id) { suggest.seen = new Set([old]); id = suggestNext(suggest.seen); }   // alle einmal gezeigt
+  let id = suggestNext(suggest.seen, day);
+  if (!id) { suggest.seen = new Set([old]); id = suggestNext(suggest.seen, day); }   // alle einmal gezeigt
   if (!id) { toast("Kein weiteres freigegebenes Gericht vorhanden"); return; }
   suggest.list[i] = id;
 }
@@ -1787,10 +1914,10 @@ function renderSuggest() {
   if (!suggest) {
     const o = store.get(SUGGEST_KEY, null) || {};
     const num = (v, max, d) => Number.isInteger(v) && v >= 1 && v <= max ? v : d;
-    suggest = { meals: num(o.meals, SUGGEST_MAX.meals, 3), people: num(o.people, SUGGEST_MAX.people, 2), light: !!o.light, list: [], seen: new Set() };
+    suggest = { meals: num(o.meals, SUGGEST_MAX.meals, 3), people: num(o.people, SUGGEST_MAX.people, 2), light: !!o.light, spread: o.spread !== false, list: [], seen: new Set() };
   }
   fillSuggest();
-  const { meals, people, light, list } = suggest, n = released().length;
+  const { meals, people, light, spread, list } = suggest, n = released().length, days = suggestDays();
   const note = r => [r.time && `${r.time} Min.`, light && r.portion?.kcal && `ca. ${r.portion.kcal} kcal je Portion`, ratingText(r.id),
     lastCooked(r.id) && `zuletzt ${fmtAgo(lastCooked(r.id))}`, r.lead].filter(Boolean).join(" · ");
   const row = (key, label, v) => `<li class="planrow"><span>${label}</span><span class="stepper" role="group" aria-label="${label}">
@@ -1801,9 +1928,12 @@ function renderSuggest() {
     <div class="seg" role="group" aria-label="Kalorien">
       <button type="button" data-light="" aria-pressed="${!light}">Kalorien egal</button>
       <button type="button" data-light="1" aria-pressed="${light}">Eher leicht</button></div>
+    <div class="seg" role="group" aria-label="Tage">
+      <button type="button" data-spread="1" aria-pressed="${spread}">Auf freie Tage</button>
+      <button type="button" data-spread="" aria-pressed="${!spread}">Ohne Tage</button></div>
     ${list.length ? `<section><h2 class="head">Vorschläge</h2><ul>${list.map((id, i) => {
       const r = BY_ID.get(id);
-      return `<li class="row">${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${esc(note(r))}</span></span>
+      return `<li class="row">${pic(r)}<span class="row__t">${spread ? `<span class="cap key">${dayName(days[i])}</span>` : ""}<span>${esc(r.title)}</span><span class="cap">${esc(note(r))}</span></span>
         <button type="button" class="txt" data-swap="${i}" aria-label="${esc(r.title)} tauschen">Tauschen</button></li>`;
     }).join("")}</ul><button type="button" class="txt" data-again>Neue Vorschläge</button></section>` : ""}
     ${list.length < meals ? `<p class="mut gap16">${!n ? "Gib zuerst Gerichte frei, die vorgeschlagen werden dürfen."
@@ -1875,22 +2005,24 @@ function pageClick(e) {
   }
   else if (d.tab) { releaseTab = d.tab; renderRelease(); again(`[data-tab="${d.tab}"]`); }
   else if ("take" in d) {
-    const { list, people } = suggest;
+    const { list, people } = suggest, days = suggestDays();
     suggest = null;
     leavePage("#/plan");
-    changePlan(() => list.forEach((id, i) => plan.meals.push({ id: newId() + i, step: 0, items: [recipeItem(BY_ID.get(id), people)] })),
+    changePlan(() => list.forEach((id, i) => plan.meals.push({ id: newId() + i, step: 0, ...(days.length ? { day: isoDay(days[i]) } : {}), items: [recipeItem(BY_ID.get(id), people)] })),
       list.length === 1 ? "1 Mahlzeit eingeplant" : `${list.length} Mahlzeiten eingeplant`);
   }
   else {
     if (d.opt) suggest[d.opt] = Math.min(SUGGEST_MAX[d.opt], Math.max(1, suggest[d.opt] + Number(d.d)));
     else if ("light" in d) { suggest.light = !!d.light; suggest.list = []; suggest.seen.clear(); }
+    else if ("spread" in d) { suggest.spread = !!d.spread; suggest.list = []; suggest.seen.clear(); }
     else if ("swap" in d) swapSuggest(Number(d.swap));
     else if ("again" in d) { const old = new Set(suggest.list); suggest.list = []; fillSuggest(old); }
     else return;
-    store.set(SUGGEST_KEY, { meals: suggest.meals, people: suggest.people, light: suggest.light });
+    store.set(SUGGEST_KEY, { meals: suggest.meals, people: suggest.people, light: suggest.light, spread: suggest.spread });
     renderSuggest();
     if (d.opt) again(`[data-opt="${d.opt}"][data-d="${d.d}"]`);
     else if ("light" in d) again(`[data-light="${d.light}"]`);
+    else if ("spread" in d) again(`[data-spread="${d.spread}"]`);
     else if ("swap" in d) again(`[data-swap="${d.swap}"]`);
   }
 }
@@ -1903,6 +2035,7 @@ function measureDock() {
 }
 
 function renderMenu() {
+  if (dragging) return;
   const n = plan.meals.length;
   set("#menuCount", x => { x.textContent = n; x.hidden = n === 0; });
   if (state.view === "plan") {
@@ -1920,6 +2053,8 @@ function renderMenu() {
 
 set("#menuview", n => {
   n.addEventListener("click", e => draft ? pickClick(e) : ["", "meal"].includes(planPage()) ? planClick(e) : pageClick(e));
+  n.addEventListener("pointerdown", e => { const g = e.target.closest("[data-grip]"); if (g && !e.button && !dragging) startDrag(e, g); });
+  n.addEventListener("keydown", gripKey);
   n.addEventListener("toggle", e => { if (e.target.dataset.disc === "past") pastOpen = e.target.open; }, true);
 });
 window.addEventListener("resize", measureDock);
@@ -2207,6 +2342,7 @@ async function login(email, password) {
   await syncPlan();
 }
 function clearLocalPlan() {
+  forgetReminder().catch(() => {});
   konto = {};
   justCooked = null;
   applyState(cleanState({}));
@@ -2228,6 +2364,55 @@ async function logout() {
   if (open) ask("Einige Änderungen sind noch nicht übertragen und gehen beim Abmelden verloren.", [["Trotzdem abmelden", leave]]);
   else leave();
 }
+
+/* ---------- Erinnerung an die Vorbereitung ----------
+   Gilt je Gerät. Gesendet wird sie vom Server (netlify/functions/erinnerung.mjs),
+   auch bei geschlossener App. Der Browser meldet sich beim Push-Dienst an, die
+   Adresse dazu liegt in Supabase. Ein abgemeldetes Gerät löscht der Server beim
+   nächsten Versuch. */
+const REMIND_KEY = "erinnerung.v1";
+let remind = store.get(REMIND_KEY, null);   // { hour, endpoint, at: zuletzt eingetragen }
+const canPush = () => "PushManager" in window && "serviceWorker" in navigator && "Notification" in window;
+class Hint extends Error {}
+
+async function remindOn(hour) {
+  if (await Notification.requestPermission() !== "granted")
+    throw new Hint("Benachrichtigungen sind für diese Seite gesperrt. Erlaube sie in den Einstellungen des Browsers.");
+  const run = kontoRun, reg = await startWorker();
+  if (!reg) throw new Hint("Dieser Browser kann keine Erinnerungen empfangen.");
+  const key = Uint8Array.from(atob(SERVER.push.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const subscribe = () => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  let sub = await reg.pushManager.getSubscription();
+  // Nach einem Schlüsselwechsel gilt die alte Anmeldung nicht mehr.
+  const old = sub?.options?.applicationServerKey;
+  if (old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
+  sub = sub || await subscribe().catch(() => { throw new Hint("Der Browser hat die Anmeldung abgelehnt. Bitte später nochmal versuchen."); });
+  const { endpoint, keys } = sub.toJSON();
+  await call("/rest/v1/rpc/save_reminder", { method: "POST", body: { p_endpoint: endpoint, p_p256dh: keys.p256dh, p_auth: keys.auth, p_hour: hour } });
+  if (run !== kontoRun) { await sub.unsubscribe(); return; }   // inzwischen abgemeldet
+  remind = { hour, endpoint, at: isoDay(0) };
+  store.set(REMIND_KEY, remind);
+}
+async function forgetReminder() {
+  if (!remind) return;
+  remind = null;
+  store.set(REMIND_KEY, null);
+  const reg = await startWorker();
+  await (await reg?.pushManager.getSubscription())?.unsubscribe();
+}
+/* Beim Öffnen: Browser vergeben die Adresse gelegentlich neu. Einmal am Tag neu
+   eintragen, falls der Server das Gerät inzwischen gelöscht hat. */
+async function checkReminder() {
+  if (!remind || !SERVER.push || !canPush()) return;
+  if (Notification.permission !== "granted") { remind = null; store.set(REMIND_KEY, null); return; }
+  const sub = await (await startWorker())?.pushManager.getSubscription();
+  if (sub?.endpoint !== remind.endpoint || remind.at !== isoDay(0)) await remindOn(remind.hour);
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
+  if (e.data?.type !== "oeffnen" || e.data.hash !== "#/plan") return;
+  if (draft || state.open || state.panel || state.menuCook || $("dialog[open]")) return;   // nichts Offenes schließen
+  setView("plan");
+});
 
 /* ---------- Anzeige ---------- */
 function kontoText() {
@@ -2268,11 +2453,21 @@ function openKonto(view) {
       ${kontoField("Neues Passwort", `name="password" type="password" autocomplete="new-password" required minlength="10"`)}
       <p class="cap gap8">Mindestens 10 Zeichen.</p>
       ${send("Speichern")}${back}`;
+  else if (view === "remind") {
+    const intro = `${head("Erinnerung an Vorbereitung")}<p>Dieses Gerät meldet sich an Tagen, an denen etwas vorzubereiten ist, zum Beispiel Pizzateig. Das gilt für Mahlzeiten mit Tag.</p>`;
+    d.innerHTML = !canPush() ? `${intro}<p class="gap16">${/iPhone|iPad/.test(navigator.userAgent)
+        ? "Auf dem iPhone geht das nur, wenn die App auf dem Home-Bildschirm liegt: in Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“, und die App von dort öffnen."
+        : "Dieser Browser kann keine Erinnerungen empfangen."}</p>${back}`
+      : `<form data-form="remind">${intro}
+        <label class="field"><span class="cap">Uhrzeit</span><select name="hour">${Array.from({ length: 17 }, (_, i) => i + 6).map(h =>
+          `<option value="${h}"${h === (remind?.hour ?? 9) ? " selected" : ""}>${h} Uhr</option>`).join("")}</select></label>
+        ${send(remind ? "Uhrzeit speichern" : "Einschalten")}${remind ? opt("remindoff", "Ausschalten") : ""}${back}`;
+  }
   else {
     const others = (konto.members || []).filter(m => m !== konto.email);
     d.innerHTML = `${head("Konto")}<p class="mut">Angemeldet als ${esc(konto.email)}. ${others.length
         ? `Gemeinsamer Plan mit ${esc(others.join(", "))}.` : "Der Plan gehört bisher nur dir."}</p>
-      ${home}
+      ${home}${SERVER.push ? opt("remind", `Erinnerung an Vorbereitung${remind ? ` (${remind.hour} Uhr)` : ""}`) : ""}
       ${opt("copy", `<span>Code zum Beitreten kopieren<br><span class="cap">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</span></span>`)}
       ${opt("join", "Anderem Haushalt beitreten")}${opt("password", "Passwort ändern")}${opt("logout", "Abmelden")}${close}`;
   }
@@ -2288,9 +2483,11 @@ const KONTO_ACTIONS = {
     await syncPlan();
     toast("Ihr plant jetzt gemeinsam");
   },
+  remind: f => remindOn(Number(f.hour)).then(() => toast("Erinnerung ist eingeschaltet")),
   password: f => call("/auth/v1/user", { method: "PUT", body: { password: f.password } }).then(() => toast("Passwort geändert")),
 };
 function kontoError(form, e) {
+  if (e instanceof Hint) return e.message;
   if (!(e instanceof ServerError)) return "Keine Verbindung. Bitte später nochmal versuchen.";
   if (e.status === 429) return "Zu viele Versuche. Bitte kurz warten.";
   if (form === "login" && e.status === 400) return "E-Mail oder Passwort stimmt nicht.";
@@ -2307,7 +2504,8 @@ if (SERVER.url) {
     const beside = e.target === d && (e.clientY < box.top || e.clientY > box.bottom || e.clientX < box.left || e.clientX > box.right);
     if (beside || k === "close") d.close();
     else if (k === "back") openKonto();
-    else if (k === "join" || k === "password") openKonto(k);
+    else if (k === "join" || k === "password" || k === "remind") openKonto(k);
+    else if (k === "remindoff") { forgetReminder().catch(() => {}); openKonto(); toast("Erinnerung ist ausgeschaltet"); }
     else if (k === "logout") logout();
     else if (k === "home") { d.close(); goPage(HOME_HASH); }
     else if (k === "copy") navigator.clipboard.writeText(konto.code).then(() => { const o = d.querySelector('[data-k="copy"]'); if (o) o.textContent = "Code kopiert"; }, () => {});
@@ -2332,7 +2530,7 @@ if (SERVER.url) {
   setInterval(() => { if (document.visibilityState === "visible") queueSync(0); }, SYNC_EVERY);
   // Beim Öffnen prüfen, wer zum Haushalt gehört, und abgleichen.
   if (signedIn()) call("/rest/v1/rpc/my_household", { method: "POST", body: {} })
-    .then(setHousehold, () => {}).then(() => { renderKontoLine(); queueSync(0); });
+    .then(setHousehold, () => {}).then(() => { renderKontoLine(); queueSync(0); return checkReminder(); }).catch(() => {});
 }
 
 /* =========================================================================
@@ -3738,11 +3936,15 @@ let swReady = null;
    Notification-Konstruktor in Seiten sperrt. Die Erlaubnis wird erst beim
    ersten Timer erfragt – ein Dialog gleich beim Öffnen der App wäre aufdringlich
    und würde meistens abgelehnt. */
-function ensureNotifications() {
-  if (!("serviceWorker" in navigator)) return;
+function startWorker() {
   if (!swReady) swReady = navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
     .then(() => navigator.serviceWorker.ready)
-    .catch(() => null);
+    .catch(() => { swReady = null; return null; });   // beim nächsten Mal neu versuchen
+  return swReady;
+}
+function ensureNotifications() {
+  if (!("serviceWorker" in navigator)) return;
+  startWorker();
   if ("Notification" in window && Notification.permission === "default") {
     Notification.requestPermission().catch(() => {});
   }

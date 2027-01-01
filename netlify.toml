@@ -5,7 +5,9 @@
   command = "python3 build.py"
   # rezept-einreichen: neue Rezepte als Pull Request, Vorschläge als Datei.
   # einkauf: ganzer Essensplan als eine Seite für Bring!.
-  # Nur die erste braucht GITHUB_TOKEN und REZEPT_CODE in den Umgebungsvariablen.
+  # erinnerung: stündlich, Push-Nachricht zur Vorbereitung.
+  # In den Umgebungsvariablen: GITHUB_TOKEN und REZEPT_CODE für die erste,
+  # ERINNERUNG_KEY für die letzte.
   functions = "netlify/functions"
 
 [build.environment]

@@ -60,6 +60,7 @@ lassen, committen, pushen.
 | `public/index.html` | Statisches Grundgerüst, alles Weitere rendert JavaScript |
 | `public/assets/app.js` | Filter, Suche, Rezeptansicht, Portionsrechner, Planungsmodus, Feedback |
 | `public/assets/config.js` | Öffentliche Zugangsdaten zum Supabase-Projekt (6.1), leer = keine Anmeldung |
+| `netlify/functions/erinnerung.mjs`, `supabase/erinnerung.sql`, `werkzeuge/` | Erinnerung an Vorbereitung und ihre Einrichtung (6.1) |
 | `supabase/schema.sql` | Tabellen, Zugriffsregeln und Funktionen für den gemeinsamen Plan |
 | `public/assets/style.css` | Design-Tokens und Layout |
 | `netlify.toml` | Build-Befehl, Funktionsordner, Cache-Header |
@@ -398,6 +399,13 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   Entscheidung vom Januar 2027, sie ersetzt die frühere Vorgabe „kein Datum, keine
   Wochentage“. Nie verlangen und nicht von selbst setzen. Wählbar auf der Seite
   der Mahlzeit und direkt nach dem Einplanen über „Tag wählen“, 14 Tage voraus.
+- **Freie Tage:** Sobald eine Mahlzeit einen Tag hat, zeigt der Plan die nächsten
+  sieben Tage vollständig, danach bis zur letzten Mahlzeit. Antippen eines freien
+  Tags öffnet die Auswahl und plant für diesen Tag.
+- **Verschieben** am Griff (zwei Striche): ziehen auf einen anderen Tag, nach
+  „Ohne Tag“ oder innerhalb eines Tages (`startDrag`, `moveMeal`). Antippen
+  öffnet die Tage, Pfeiltasten verschieben tageweise, Escape bricht ab. Nur der
+  Griff sperrt das Scrollen. Alles mit Rückgängig.
 - **Vorbereitung**: Aus „Vorlauf:“ der Rezeptdatei liest `leadParts`, wie viele Tage
   vorher etwas ansteht („2 Tage vorher“, „am Vortag“, „am Vorabend“). Hat die
   Mahlzeit einen Tag, steht die Aufgabe als eigener Eintrag zum Abhaken am
@@ -442,6 +450,10 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   Bewertetes, lange nicht Gekochtes, unterschiedliche Arten und gleiche frische
   Zutaten; in den letzten 14 Tagen Gekochtes kommt nur, wenn sonst nichts übrig
   ist. „Tauschen“ ersetzt ein einzelnes Gericht. Erst „Einplanen“ ändert den Plan.
+  Mit „Auf freie Tage“ (voreingestellt, abschaltbar) bekommt jeder Vorschlag den
+  nächsten Tag ohne Mahlzeit, ab 17 Uhr erst ab morgen. Montag bis Freitag kommen
+  eher schnelle Gerichte, am Wochenende dürfen sie dauern; reicht die Zeit für
+  die Vorbereitung nicht, wird das Gericht gemieden.
 - **Gerichte freigeben** (`#/plan/freigabe`): alle Rezepte nach Kategorie zum
   Ankreuzen, gleiche Einstellung wie unter dem Rezept.
 - **Vorhandene Zutaten** (`#/plan/vorrat`, erster Knopf im Konto, auch ohne
@@ -459,7 +471,8 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   liefert `allMenus`.
 - **Nach „Als gekocht markieren“** erscheint ein Hinweis mit *Rückgängig* und
   *Verbesserung melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich
-  nur für Fehler und Verbesserungen, nicht für „gerne wieder“.
+  nur für Fehler und Verbesserungen, nicht für „gerne wieder“. Sind alle Gerichte
+  der Mahlzeit bewertet, verschwindet er von selbst.
 - **Zuletzt gekocht**: die letzten fünf Mahlzeiten, auf Wunsch alle, mit
   „Erneut planen“. Der Zeitpunkt steht auch im Rezeptkopf und in der Sortierung
   „Lange nicht gekocht“, immer relativ („vor 3 Wochen“). Eigener Speicher
@@ -500,6 +513,21 @@ speichern ohne die neuen Felder; `syncPlan` ergänzt sie dann aus dem letzten St
   dieselbe Mahlzeit, gilt die zuletzt übertragene.
 - **Schutz:** Jedes Konto erreicht nur den Plan des eigenen Haushalts (Row Level
   Security). Daten vom Server laufen durch `cleanState`.
+- **Erinnerung an Vorbereitung** (im Konto, je Gerät, mit Uhrzeit): Die Funktion
+  `netlify/functions/erinnerung.mjs` läuft stündlich, holt fällige Geräte aus
+  Supabase und schickt eine Push-Nachricht, wenn heute oder verspätet etwas
+  vorzubereiten ist. Nur für Mahlzeiten mit Tag, höchstens einmal täglich. Die
+  Regeln in `tasksFor` müssen zu `leadParts` und `preps` in app.js passen. Auf dem
+  iPhone nur mit der App auf dem Home-Bildschirm. Der Service Worker zeigt die
+  Nachricht nur an und speichert weiterhin nichts zwischen.
+  Einrichtung, einmalig und in dieser Reihenfolge:
+  1. `node werkzeuge/erinnerung-einrichten.mjs` trägt den öffentlichen Schlüssel
+     und die Prüfsumme ein; der geheime liegt danach in der Zwischenablage.
+  2. Bei Netlify als Umgebungsvariable `ERINNERUNG_KEY` einfügen. Nie ins
+     Repository, nie in einen Chat.
+  3. `supabase/erinnerung.sql` im SQL Editor ausführen.
+  4. Änderungen pushen. Solange `push` in config.js leer ist, zeigt die App die
+     Einstellung nicht.
 - **Pause:** Kostenlose Supabase-Projekte pausieren bei geringer Nutzung über
   sieben Tage. Der Plan bleibt dann auf den Geräten nutzbar; im Dashboard wieder
   starten.

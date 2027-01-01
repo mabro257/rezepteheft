@@ -1,4 +1,5 @@
-/* Service Worker – ausschließlich für Timer-Benachrichtigungen.
+/* Service Worker – ausschließlich für Benachrichtigungen (Timer und die
+ * Erinnerung an die Vorbereitung).
  *
  * Bewusst OHNE fetch-Handler: Der Worker cacht nichts. Die App hatte schon
  * einmal das Problem, dass neues HTML auf alte JavaScript-Dateien traf und die
@@ -49,11 +50,25 @@ function zeigen(data) {
   });
 }
 
+/* Erinnerung an die Vorbereitung, gesendet von netlify/functions/erinnerung.mjs. */
+self.addEventListener("push", event => {
+  let data = {};
+  try { data = event.data.json(); } catch { /* leer */ }
+  event.waitUntil(self.registration.showNotification(data.title || "Essensplan", {
+    body: data.body || "Heute ist etwas vorzubereiten.",
+    tag: "vorbereitung", icon: "icons/icon-192.png", badge: "icons/icon-192.png",
+    data: { hash: "#/plan" },
+  }));
+});
+
 self.addEventListener("notificationclick", event => {
   event.notification.close();
+  const hash = event.notification.data?.hash;
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true })
     .then(liste => {
       const offen = liste.find(c => "focus" in c);
-      return offen ? offen.focus() : self.clients.openWindow("/");
+      if (!offen) return self.clients.openWindow("/" + (hash || ""));
+      if (hash) offen.postMessage({ type: "oeffnen", hash });
+      return offen.focus();
     }));
 });
