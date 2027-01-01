@@ -32,7 +32,8 @@ Zubereitungszeit: 25
 ## 👨‍🍳 Zubereitung: Monsieur Cuisine
 
 Höchstens: 4
-Hinweis: Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.
+Link: https://www.monsieur-cuisine.com/de/rezeptvorschau?recipe-id=10491075
+Hinweis: Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist. Das geführte Rezept öffnet sich nur mit dem Konto, in dem es gespeichert ist.
 
 1. **Zerkleinern:** Zwiebel schälen und halbieren, Knoblauch schälen. Beides in den Mixbehälter geben und mit Messbecher 5 Sek. auf Stufe 5 zerkleinern. Mit dem Spatel nach unten schieben.
 2. **Andünsten:** Öl zugeben und ohne Messbecher 3 Min. bei 120 °C auf Stufe 1 dünsten.

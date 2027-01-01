@@ -35461,7 +35461,8 @@ window.RECIPES = [
    {
     "name": "Monsieur Cuisine",
     "max": 4,
-    "note": "Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist.",
+    "link": "https://www.monsieur-cuisine.com/de/rezeptvorschau?recipe-id=10491075",
+    "note": "Zeiten und Stufen sind Richtwerte. Prüfe vor dem Servieren, ob alles gar ist. Das geführte Rezept öffnet sich nur mit dem Konto, in dem es gespeichert ist.",
     "stepGroups": [
      {
       "name": "",
