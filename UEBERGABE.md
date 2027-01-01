@@ -112,7 +112,9 @@ Mengen werden je Variante eingesetzt, Tags aus allen Varianten abgeleitet.
 zweite Variante `## 👨‍🍳 Zubereitung: Monsieur Cuisine`. Vor den Schritten stehen
 bei Bedarf `Höchstens: 4` (Portionen, in den Behälter passen 3 Liter; darüber
 warnt die App), `Hinweis: …` und `Link: https://www.monsieur-cuisine.com/…` zum
-geführten Rezept (Knopf „Im Monsieur Cuisine öffnen“, nur diese Domain). Die
+geführten Rezept (Knopf „Rezept im Browser öffnen“, nur diese Domain). Auf dem
+Handy kommt „App über den App Store/Play Store öffnen“ dazu: Die App nimmt keine
+Links an, der Store zeigt bei installierter App „Öffnen“. Die
 erste Variante heißt „Im Topf“ oder „In der Pfanne“. Kochzeiten ändern sich mit
 der Portionszahl nicht.
 
@@ -424,7 +426,7 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   ist. „Tauschen“ ersetzt ein einzelnes Gericht. Erst „Einplanen“ ändert den Plan.
 - **Gerichte freigeben** (`#/plan/freigabe`): alle Rezepte nach Kategorie zum
   Ankreuzen, gleiche Einstellung wie unter dem Rezept.
-- **Immer im Haus** (`#/plan/vorrat`, Link unter der nächsten Mahlzeit, auch ohne
+- **Vorhandene Zutaten** (`#/plan/vorrat`, erster Knopf im Konto, auch ohne
   Anmeldung): ausgewählte Zutaten kommen nicht auf die Einkaufsliste
   (`plan.home`), auch nicht bei „In Bring! öffnen“ im Rezept. Auswahl und
   Zuordnung stehen in `PANTRY` in build.py; jede Zutat bekommt dort `home`. In

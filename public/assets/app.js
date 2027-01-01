@@ -1163,8 +1163,7 @@ function renderPlan() {
           recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}
       </ul>
       <div class="p-links"><button type="button" class="p-link" data-edit>Gerichte ändern</button>${
-        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}
-        <button type="button" class="p-link" data-home>Immer im Haus${homeList().length ? ` (${homeList().length})` : ""}</button></div>
+        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}</div>
     </section>
     <div>
       ${rest.length ? `<section class="p-later"><h2>Danach</h2>${rest.map(x => `
@@ -1203,7 +1202,6 @@ function planClick(e) {
   if ("new" in d) openPick();
   else if ("suggest" in d) openSuggest();
   else if ("edit" in d) openPick(m);
-  else if ("home" in d) goPage(HOME_HASH);
   else if ("savemenu" in d) saveAsMenu(m);
   else if ("shop" in d) { if (!m.step) { m.step = 1; savePlan(); } later(); }
   else if ("shopall" in d) {
@@ -1613,9 +1611,10 @@ function syncRelease() {
   measureDock();
 }
 
-/* Immer im Haus: was nicht auf die Einkaufsliste soll. Geht ohne Anmeldung. */
+/* Vorhandene Zutaten: was nicht auf die Einkaufsliste soll. Der Weg dorthin
+   führt über das Konto, auch ohne Anmeldung. */
 function renderHome() {
-  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Immer im Haus</h1>
+  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Vorhandene Zutaten</h1>
     <p class="p-state">Was du hier auswählst, wird nicht an Bring! gesendet.${signedIn() ? " Das gilt für alle in eurem Haushalt." : ""}</p>
     ${PANTRY.map(([group, list]) => `<h2 class="p-sub p-sub--home">${esc(group)}</h2>
       <div class="p-chips">${list.map(x => `<button type="button" data-staple="${esc(x)}" aria-pressed="${!!plan.home[x]}">${esc(x)}</button>`).join("")}</div>`).join("")}`;
@@ -2011,11 +2010,12 @@ function openKonto(view) {
   const status = `<p class="konto__status" role="status"></p>`;
   const close = `<button type="button" data-k="close">Schließen</button>`;
   const head = t => `<h2 id="kontoTitle">${t}</h2>`;
+  const home = `<button type="button" data-k="home">Vorhandene Zutaten${homeList().length ? ` (${homeList().length})` : ""}</button>`;
   if (!signedIn()) d.innerHTML = `<form data-form="login">${head("Anmelden")}
       <p>Mit einem Konto ist dein Plan auf allen Geräten gleich, und ihr könnt gemeinsam planen. Konten gibt es auf Einladung.</p>
       ${kontoField("E-Mail", `name="email" type="email" autocomplete="username" required value="${esc(konto.email || "")}"`)}
       ${kontoField("Passwort", `name="password" type="password" autocomplete="current-password" required`)}
-      ${status}<button class="konto__main">Anmelden</button></form>${close}`;
+      ${status}<button class="konto__main">Anmelden</button></form>${home}${close}`;
   else if (view === "join") d.innerHTML = `<form data-form="join">${head("Haushalt beitreten")}
       <p>Den Code findet die andere Person in ihrem Konto. Deine geplanten Mahlzeiten kommen zum gemeinsamen Plan dazu.</p>
       ${kontoField("Code", `name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="20"`)}
@@ -2029,7 +2029,8 @@ function openKonto(view) {
     const others = (konto.members || []).filter(m => m !== konto.email);
     d.innerHTML = `${head("Konto")}<p>Angemeldet als ${esc(konto.email)}.<br>${others.length
         ? `Gemeinsamer Plan mit ${esc(others.join(", "))}.` : "Der Plan gehört bisher nur dir."}</p>
-      <p>Code zum Beitreten: <strong class="konto__code">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</strong></p>
+      ${home}
+      <p class="konto__join">Code zum Beitreten: <strong class="konto__code">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</strong></p>
       <button type="button" data-k="copy">Code kopieren</button>
       <button type="button" data-k="join">Anderem Haushalt beitreten</button>
       <button type="button" data-k="password">Passwort ändern</button>
@@ -2067,6 +2068,7 @@ if (SERVER.url) {
     else if (k === "back") openKonto();
     else if (k === "join" || k === "password") openKonto(k);
     else if (k === "logout") logout();
+    else if (k === "home") { d.close(); goPage(HOME_HASH); }
     else if (k === "copy") navigator.clipboard.writeText(konto.code).then(() => { e.target.textContent = "Code kopiert"; }, () => {});
   });
   d.addEventListener("submit", async e => {
@@ -2777,6 +2779,13 @@ function closeRecipe(pop) {
   else renderMenu();
 }
 
+/* Die Monsieur-Cuisine-App nimmt keine Links an (die Webseite hat weder für
+   Apple noch für Google eine Verknüpfung hinterlegt, Stand Januar 2027). Auf dem
+   Handy führt deshalb nur die Seite im App Store oder Play Store zu ihr. */
+const MC_STORE = /android/i.test(navigator.userAgent) ? ["Play Store", "https://play.google.com/store/apps/details?id=com.monsieurcuisine.companion"]
+  : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+    ? ["App Store", "https://apps.apple.com/de/app/monsieur-cuisine-app/id1577138369"] : null;
+
 /* Hinweise zur gewählten Zubereitung: Link zum geführten Rezept, Obergrenze
    für das Gerät, allgemeiner Hinweis. */
 function variantNotes(v) {
@@ -2784,7 +2793,9 @@ function variantNotes(v) {
     v.max && state.servings > v.max && `In den Mixbehälter passen höchstens ${v.max} Portionen. Koche in mehreren Durchgängen oder wähle die andere Zubereitung.`,
     v.note,
   ].filter(Boolean);
-  return (v.link ? `<a class="ghost-btn variants__link" href="${esc(v.link)}" target="_blank" rel="noopener">Im Monsieur Cuisine öffnen</a>` : "")
+  const link = (href, label) => `<a class="ghost-btn variants__link" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+  return (v.link ? `<div class="variants__links">${MC_STORE ? link(MC_STORE[1], `App über den ${MC_STORE[0]} öffnen`) : ""}${
+    link(v.link, "Rezept im Browser öffnen")}</div>` : "")
     + notes.map(n => `<p class="ing-note">${esc(n)}</p>`).join("");
 }
 
