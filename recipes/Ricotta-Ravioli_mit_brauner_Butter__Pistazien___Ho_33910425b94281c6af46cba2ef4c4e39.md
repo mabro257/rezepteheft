@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Italienisch, Pasta, Pfannengericht
 Zubereitungszeit: 55
+Vorlauf: Ricotta am besten am Vorabend abtropfen lassen
 
 ## 🛒 Zutaten
 

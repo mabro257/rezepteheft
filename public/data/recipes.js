@@ -7,6 +7,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Instagram Rezept",
+  "lead": "",
   "kcal": 95,
   "ingredientGroups": [
    {
@@ -76,7 +77,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "rote Zwiebel"
+      "name": "rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -125,7 +129,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Senf"
+      "name": "Senf",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -136,7 +143,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ketchup (−50% Zucker)"
+      "name": "Ketchup (−50% Zucker)",
+      "home": [
+       "Ketchup"
+      ]
      },
      {
       "amount": {
@@ -522,6 +532,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 75,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 235,
   "ingredientGroups": [
    {
@@ -536,7 +547,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Dinkelmehl (630)"
+      "name": "Dinkelmehl (630)",
+      "home": [
+       "Dinkelmehl"
+      ]
      },
      {
       "amount": {
@@ -580,7 +594,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -591,7 +608,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Essig"
+      "name": "Essig",
+      "home": [
+       "Apfelessig"
+      ]
      }
     ]
    }
@@ -747,6 +767,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "",
+  "lead": "",
   "kcal": 165,
   "ingredientGroups": [
    {
@@ -772,7 +793,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -794,7 +818,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -805,7 +832,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "rote Zwiebel"
+      "name": "rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -816,7 +846,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen"
+      "name": "Knoblauchzehen",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -827,7 +860,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver edelsüß"
+      "name": "Paprikapulver edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -838,7 +874,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "getrockneter Oregano"
+      "name": "getrockneter Oregano",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -849,7 +888,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "getrockneter Rosmarin"
+      "name": "getrockneter Rosmarin",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -860,7 +902,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "getrockneter Thymian"
+      "name": "getrockneter Thymian",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -882,7 +927,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -893,7 +941,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -904,7 +955,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "brauner Zucker"
+      "name": "brauner Zucker",
+      "home": [
+       "Brauner Zucker"
+      ]
      },
      {
       "amount": {
@@ -926,7 +980,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan, gerieben"
+      "name": "Parmesan, gerieben",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -1423,6 +1480,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Knusperstübchen (knusperstuebchen.net)",
+  "lead": "",
   "kcal": 115,
   "ingredientGroups": [
    {
@@ -1448,7 +1506,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -1459,7 +1520,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -1470,7 +1534,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -1481,7 +1548,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -1492,7 +1562,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -1503,7 +1576,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Kokosmilch"
+      "name": "Kokosmilch",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -1514,7 +1590,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -1525,7 +1604,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Currypulver"
+      "name": "Currypulver",
+      "home": [
+       "Currypulver"
+      ]
      },
      {
       "amount": {
@@ -1536,7 +1618,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma (gemahlen)"
+      "name": "Kurkuma (gemahlen)",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -1558,7 +1643,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Oregano (getrocknet)"
+      "name": "Oregano (getrocknet)",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -1580,7 +1668,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Chilipulver"
+      "name": "Chilipulver",
+      "home": [
+       "Chilipulver"
+      ]
      },
      {
       "amount": {
@@ -1591,7 +1682,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -1602,7 +1696,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -1613,7 +1710,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer (schwarz)"
+      "name": "Pfeffer (schwarz)",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -1640,7 +1740,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Basmatireis"
+      "name": "Basmatireis",
+      "home": [
+       "Basmatireis"
+      ]
      }
     ]
    }
@@ -2095,6 +2198,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 55,
   "source": "Knusperstübchen (knusperstuebchen.net)",
+  "lead": "",
   "kcal": 125,
   "ingredientGroups": [
    {
@@ -2131,7 +2235,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -2142,7 +2249,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -2153,7 +2263,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Kichererbsen (abgetropft)"
+      "name": "Kichererbsen (abgetropft)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -2202,7 +2315,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -2213,7 +2329,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Currypulver"
+      "name": "Currypulver",
+      "home": [
+       "Currypulver"
+      ]
      },
      {
       "amount": {
@@ -2224,7 +2343,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -2235,7 +2357,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma"
+      "name": "Kurkuma",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -2246,7 +2371,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Muskatnuss"
+      "name": "Muskatnuss",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -2257,7 +2385,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -2268,7 +2399,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -2279,7 +2413,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -2290,7 +2427,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -2301,7 +2441,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -2312,7 +2455,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Apfelessig"
+      "name": "Apfelessig",
+      "home": [
+       "Apfelessig"
+      ]
      },
      {
       "amount": {
@@ -2323,7 +2469,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -2939,6 +3088,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Plantiful Heart (plantifulheart.com)",
+  "lead": "",
   "kcal": 230,
   "ingredientGroups": [
    {
@@ -2964,7 +3114,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Haferflocken"
+      "name": "Haferflocken",
+      "home": [
+       "Haferflocken"
+      ]
      },
      {
       "amount": {
@@ -2975,7 +3128,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -2986,7 +3142,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -2997,7 +3156,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -3008,7 +3170,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Senf"
+      "name": "Senf",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -3019,7 +3184,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -3030,7 +3198,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -3041,7 +3212,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -3057,7 +3232,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    }
@@ -3348,6 +3526,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 60,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 295,
   "ingredientGroups": [
    {
@@ -3362,7 +3541,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -3373,7 +3555,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Milch (1,5 %)"
+      "name": "Milch (1,5 %)",
+      "home": [
+       "Milch"
+      ]
      },
      {
       "amount": {
@@ -3384,7 +3569,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -3406,7 +3594,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Dinkelmehl (630)"
+      "name": "Dinkelmehl (630)",
+      "home": [
+       "Dinkelmehl"
+      ]
      },
      {
       "amount": {
@@ -3417,7 +3608,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -3428,7 +3622,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Eier (Größe M)"
+      "name": "Eier (Größe M)",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -3439,7 +3636,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Sesam"
+      "name": "Sesam",
+      "home": [
+       "Sesam"
+      ]
      }
     ]
    }
@@ -3766,6 +3966,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 75,
   "source": "Oats and Crumbs (oatsandcrumbs.com)",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -3791,7 +3992,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -3802,7 +4006,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": ""
       },
-      "name": "Kichererbsen (240 g Abtropfgewicht)"
+      "name": "Kichererbsen (240 g Abtropfgewicht)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -3813,7 +4020,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebeln (rot)"
+      "name": "Zwiebeln (rot)",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -3824,7 +4034,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -3835,7 +4048,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl (plus etwas für die Form)"
+      "name": "Olivenöl (plus etwas für die Form)",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -3868,7 +4084,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Eier"
+      "name": "Eier",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -3912,7 +4131,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Muskatnuss"
+      "name": "Muskatnuss",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -3923,7 +4145,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -4336,6 +4562,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 180,
   "ingredientGroups": [
    {
@@ -4372,7 +4599,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -4394,7 +4624,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -4427,7 +4660,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Cumin"
+      "name": "Cumin",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -4438,7 +4674,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Chiliöl"
+      "name": "Chiliöl",
+      "home": [
+       "Chiliöl"
+      ]
      },
      {
       "amount": {
@@ -4460,7 +4699,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -4756,6 +4999,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
+  "lead": "",
   "kcal": 190,
   "ingredientGroups": [
    {
@@ -4792,7 +5036,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -4803,7 +5050,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -4836,7 +5086,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Balsamico (traditionell gereift)"
+      "name": "Balsamico (traditionell gereift)",
+      "home": [
+       "Balsamico"
+      ]
      },
      {
       "amount": {
@@ -4858,7 +5111,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz, Pfeffer"
+      "name": "Salz, Pfeffer",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -5149,6 +5405,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "EDEKA (edeka.de)",
+  "lead": "",
   "kcal": 335,
   "ingredientGroups": [
    {
@@ -5174,7 +5431,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Sesam (geschält)"
+      "name": "Sesam (geschält)",
+      "home": [
+       "Sesam"
+      ]
      }
     ]
    },
@@ -5212,7 +5472,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Rapsöl"
+      "name": "Rapsöl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -5234,7 +5497,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Ei"
+      "name": "Ei",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -5531,6 +5797,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 50,
   "source": "Knusperstübchen (knusperstuebchen.net)",
+  "lead": "",
   "kcal": 135,
   "ingredientGroups": [
    {
@@ -5556,7 +5823,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -5567,7 +5837,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -5578,7 +5851,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -5589,7 +5865,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -5600,7 +5879,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Cayennepfeffer"
+      "name": "Cayennepfeffer",
+      "home": [
+       "Cayennepfeffer"
+      ]
      },
      {
       "amount": {
@@ -5611,7 +5893,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -5622,7 +5907,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -5633,7 +5921,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Majoran"
+      "name": "Majoran",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -5666,7 +5957,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Muskatnuss"
+      "name": "Muskatnuss",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -5677,7 +5971,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Currypulver"
+      "name": "Currypulver",
+      "home": [
+       "Currypulver"
+      ]
      },
      {
       "amount": {
@@ -5688,7 +5985,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -5699,7 +5999,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Basmatireis"
+      "name": "Basmatireis",
+      "home": [
+       "Basmatireis"
+      ]
      },
      {
       "amount": {
@@ -5732,7 +6035,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -5743,7 +6049,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -6366,6 +6675,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Carlo",
+  "lead": "",
   "kcal": 225,
   "ingredientGroups": [
    {
@@ -6380,7 +6690,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -6413,7 +6726,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -6457,7 +6773,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -6468,7 +6787,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -6495,7 +6817,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Haferflocken"
+      "name": "Haferflocken",
+      "home": [
+       "Haferflocken"
+      ]
      },
      {
       "amount": {
@@ -6506,7 +6831,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Speisestärke"
+      "name": "Speisestärke",
+      "home": [
+       "Speisestärke"
+      ]
      },
      {
       "amount": {
@@ -6517,7 +6845,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -6550,7 +6881,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -6561,7 +6895,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Cumin"
+      "name": "Cumin",
+      "home": [
+       "Kreuzkümmel"
+      ]
      }
     ]
    },
@@ -7087,6 +7424,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 25,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
+  "lead": "",
   "kcal": 115,
   "ingredientGroups": [
    {
@@ -7134,7 +7472,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -7167,7 +7508,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -7227,7 +7571,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      }
     ]
    }
@@ -7534,6 +7881,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Claude",
+  "lead": "Dip am Vortag kochen",
   "kcal": 120,
   "ingredientGroups": [
    {
@@ -7559,7 +7907,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel (klein)"
+      "name": "Zwiebel (klein)",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -7570,7 +7921,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -7581,7 +7935,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -7592,7 +7949,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -7614,7 +7974,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -7636,7 +7999,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -7941,6 +8307,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Instagram Reel",
+  "lead": "",
   "kcal": 160,
   "ingredientGroups": [
    {
@@ -7966,7 +8333,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Crispy Chili-Öl"
+      "name": "Crispy Chili-Öl",
+      "home": [
+       "Chiliöl"
+      ]
      },
      {
       "amount": {
@@ -7977,7 +8347,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      }
     ]
    },
@@ -8015,7 +8388,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprika edelsüß"
+      "name": "Paprika edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -8026,7 +8402,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -8037,7 +8416,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      }
     ]
    },
@@ -8113,7 +8495,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Erdnussmus"
+      "name": "Erdnussmus",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -8124,7 +8509,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -8135,7 +8523,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -8157,7 +8548,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -8541,6 +8935,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 50,
   "source": "Eigenes Rezept",
+  "lead": "",
   "kcal": 160,
   "ingredientGroups": [
    {
@@ -8566,7 +8961,10 @@ window.RECIPES = [
        "unit": "guter EL",
        "note": ""
       },
-      "name": "Crispy Chiliöl"
+      "name": "Crispy Chiliöl",
+      "home": [
+       "Chiliöl"
+      ]
      },
      {
       "amount": {
@@ -8577,7 +8975,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -8610,7 +9011,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprika edelsüß"
+      "name": "Paprika edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -8621,7 +9025,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -8632,7 +9039,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -8698,7 +9108,10 @@ window.RECIPES = [
        "unit": "gute EL",
        "note": ""
       },
-      "name": "Erdnussmus"
+      "name": "Erdnussmus",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -8709,7 +9122,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce (für die Sauce)"
+      "name": "Sojasauce (für die Sauce)",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -8720,7 +9136,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup (für die Sauce)"
+      "name": "Ahornsirup (für die Sauce)",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -8742,7 +9161,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha Sauce"
+      "name": "Sriracha Sauce",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -8978,6 +9400,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Inspiriert von @chopchopems (Instagram)",
+  "lead": "",
   "kcal": 250,
   "ingredientGroups": [
    {
@@ -9025,7 +9448,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "fettarme Mayonnaise"
+      "name": "fettarme Mayonnaise",
+      "home": [
+       "Mayonnaise"
+      ]
      },
      {
       "amount": {
@@ -9058,7 +9484,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -9368,6 +9797,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 10,
   "source": "http://rezeptwelt.de (angepasst)",
+  "lead": "",
   "kcal": 260,
   "ingredientGroups": [
    {
@@ -9393,7 +9823,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe"
+      "name": "Knoblauchzehe",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -9426,7 +9859,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Currypulver"
+      "name": "Currypulver",
+      "home": [
+       "Currypulver"
+      ]
      },
      {
       "amount": {
@@ -9437,7 +9873,10 @@ window.RECIPES = [
        "unit": "Prisen",
        "note": ""
       },
-      "name": "Cayennepfeffer (nach Geschmack)"
+      "name": "Cayennepfeffer (nach Geschmack)",
+      "home": [
+       "Cayennepfeffer"
+      ]
      }
     ]
    }
@@ -9593,6 +10032,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Springlane (springlane.de)",
+  "lead": "",
   "kcal": 110,
   "ingredientGroups": [
    {
@@ -9607,7 +10047,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -9618,7 +10061,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -9629,7 +10075,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -9662,7 +10111,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Gemüsebrühepulver"
+      "name": "Gemüsebrühepulver",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -9695,7 +10147,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -9706,7 +10161,10 @@ window.RECIPES = [
        "unit": "Prisen",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -9717,7 +10175,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver (edelsüß)"
+      "name": "Paprikapulver (edelsüß)",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -10101,6 +10562,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
+  "lead": "",
   "kcal": 290,
   "ingredientGroups": [
    {
@@ -10115,7 +10577,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Weizenmehl Type 405"
+      "name": "Weizenmehl Type 405",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -10137,7 +10602,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Eier (Größe L)"
+      "name": "Eier (Größe L)",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -10148,7 +10616,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -10159,7 +10630,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -10323,6 +10797,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Knuspr-Küche (knuspr.de)",
+  "lead": "",
   "kcal": 165,
   "ingredientGroups": [
    {
@@ -10359,7 +10834,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel (klein)"
+      "name": "Zwiebel (klein)",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -10370,7 +10848,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -10403,7 +10884,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Erdnussbutter"
+      "name": "Erdnussbutter",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -10414,7 +10898,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Kokosmilch"
+      "name": "Kokosmilch",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -10425,7 +10912,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -10458,7 +10948,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    },
@@ -10474,7 +10967,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Basmatireis (oder Jasminreis)"
+      "name": "Basmatireis (oder Jasminreis)",
+      "home": [
+       "Basmatireis"
+      ]
      }
     ]
    }
@@ -10854,6 +11350,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 5,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 265,
   "ingredientGroups": [
    {
@@ -10868,7 +11365,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Erdnussbutter"
+      "name": "Erdnussbutter",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -10879,7 +11379,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -10890,7 +11393,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -10901,7 +11407,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Essig"
+      "name": "Essig",
+      "home": [
+       "Apfelessig"
+      ]
      },
      {
       "amount": {
@@ -10923,7 +11432,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -11048,6 +11560,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Küchengötter (kuechengoetter.de)",
+  "lead": "",
   "kcal": 135,
   "ingredientGroups": [
    {
@@ -11084,7 +11597,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -11095,7 +11611,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -11117,7 +11636,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -11161,7 +11683,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -11172,7 +11697,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -11183,7 +11711,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Muskatnuss (frisch gerieben)"
+      "name": "Muskatnuss (frisch gerieben)",
+      "home": [
+       "Muskat"
+      ]
      }
     ]
    }
@@ -11485,6 +12016,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
+  "lead": "",
   "kcal": 290,
   "ingredientGroups": [
    {
@@ -11499,7 +12031,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -11510,7 +12045,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      },
      {
       "amount": {
@@ -11521,7 +12059,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -11554,7 +12095,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -11859,6 +12403,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "KptnCook (kptncook.com)",
+  "lead": "",
   "kcal": 255,
   "ingredientGroups": [
    {
@@ -11873,7 +12418,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Weizenmehl (Typ 405)"
+      "name": "Weizenmehl (Typ 405)",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -11895,7 +12443,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -11906,7 +12457,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    },
@@ -11966,7 +12520,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan (vegetarisch)"
+      "name": "Parmesan (vegetarisch)",
+      "home": [
+       "Parmesan"
+      ]
      }
     ]
    },
@@ -12004,7 +12561,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      }
     ]
    }
@@ -12346,6 +12906,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 110,
   "source": "Küchengötter (kuechengoetter.de)",
+  "lead": "Teig 1 Stunde vorher ansetzen",
   "kcal": 215,
   "ingredientGroups": [
    {
@@ -12382,7 +12943,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Weizenmehl (Type 550)"
+      "name": "Weizenmehl (Type 550)",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -12404,7 +12968,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Meersalz"
+      "name": "Meersalz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -12415,7 +12982,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -12426,7 +12996,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Mehl (zum Arbeiten)"
+      "name": "Mehl (zum Arbeiten)",
+      "home": [
+       "Mehl"
+      ]
      }
     ]
    },
@@ -12464,7 +13037,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -12475,7 +13051,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer (schwarz, frisch gemahlen)"
+      "name": "Pfeffer (schwarz, frisch gemahlen)",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -12486,7 +13065,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Muskatnuss (frisch gerieben)"
+      "name": "Muskatnuss (frisch gerieben)",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -12497,7 +13079,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebeln"
+      "name": "Rote Zwiebeln",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -13558,6 +14143,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 265,
   "ingredientGroups": [
    {
@@ -13638,7 +14224,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Mayo"
+      "name": "Mayo",
+      "home": [
+       "Mayonnaise"
+      ]
      },
      {
       "amount": {
@@ -13649,7 +14238,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Senf"
+      "name": "Senf",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -13870,6 +14462,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Claude",
+  "lead": "",
   "kcal": 185,
   "ingredientGroups": [
    {
@@ -13939,7 +14532,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe"
+      "name": "Knoblauchzehe",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -13950,7 +14546,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -13972,7 +14571,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -13983,7 +14585,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "schwarzer Pfeffer"
+      "name": "schwarzer Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -14292,6 +14897,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
+  "lead": "",
   "kcal": 140,
   "ingredientGroups": [
    {
@@ -14328,7 +14934,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": "(plus etwas zum Beträufeln)"
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -14339,7 +14948,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen"
+      "name": "Knoblauchzehen",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -14361,7 +14973,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Balsamico"
+      "name": "Balsamico",
+      "home": [
+       "Balsamico"
+      ]
      },
      {
       "amount": {
@@ -14383,7 +14998,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz, Pfeffer"
+      "name": "Salz, Pfeffer",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -14737,6 +15355,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
+  "lead": "",
   "kcal": 75,
   "ingredientGroups": [
    {
@@ -14762,7 +15381,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": ""
       },
-      "name": "Kichererbsen (ca. 120 g abgetropft)"
+      "name": "Kichererbsen (ca. 120 g abgetropft)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -14773,7 +15395,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -14795,7 +15420,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -14898,7 +15526,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -14909,7 +15540,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -15289,6 +15923,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Springlane (springlane.de)",
+  "lead": "",
   "kcal": 120,
   "ingredientGroups": [
    {
@@ -15303,7 +15938,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -15314,7 +15952,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -15325,7 +15966,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -15347,7 +15991,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      }
     ]
    },
@@ -15363,7 +16010,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -15456,7 +16106,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma"
+      "name": "Kurkuma",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -15467,7 +16120,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -15478,7 +16134,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chilipulver"
+      "name": "Chilipulver",
+      "home": [
+       "Chilipulver"
+      ]
      },
      {
       "amount": {
@@ -15489,7 +16148,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Cayennepfeffer"
+      "name": "Cayennepfeffer",
+      "home": [
+       "Cayennepfeffer"
+      ]
      },
      {
       "amount": {
@@ -15500,7 +16162,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -15992,6 +16658,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 55,
   "source": "Gaumenfreundin (gaumenfreundin.de)",
+  "lead": "",
   "kcal": 125,
   "ingredientGroups": [
    {
@@ -16006,7 +16673,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -16017,7 +16687,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -16061,7 +16734,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -16072,7 +16748,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -16105,7 +16784,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver edelsüß"
+      "name": "Paprikapulver edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -16116,7 +16798,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -16132,7 +16818,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -16143,7 +16832,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -16154,7 +16846,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Milch"
+      "name": "Milch",
+      "home": [
+       "Milch"
+      ]
      }
     ]
    },
@@ -17291,6 +17986,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Andechser Natur (andechser-natur.de)",
+  "lead": "",
   "kcal": 155,
   "ingredientGroups": [
    {
@@ -17327,7 +18023,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Haferflocken (zart)"
+      "name": "Haferflocken (zart)",
+      "home": [
+       "Haferflocken"
+      ]
      },
      {
       "amount": {
@@ -17338,7 +18037,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -17349,7 +18051,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      },
      {
       "amount": {
@@ -17360,7 +18065,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Ei"
+      "name": "Ei",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -17382,7 +18090,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Milch"
+      "name": "Milch",
+      "home": [
+       "Milch"
+      ]
      }
     ]
    },
@@ -17398,7 +18109,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Knoblauchpulver"
+      "name": "Knoblauchpulver",
+      "home": [
+       "Knoblauchpulver"
+      ]
      },
      {
       "amount": {
@@ -17409,7 +18123,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Italienische Kräuter (getrocknet)"
+      "name": "Italienische Kräuter (getrocknet)",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -17420,7 +18137,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -17431,7 +18151,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -17442,7 +18165,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -17458,7 +18184,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      }
     ]
    }
@@ -17780,6 +18509,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
+  "lead": "",
   "kcal": 130,
   "ingredientGroups": [
    {
@@ -17805,7 +18535,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": "(400 g, abgetropft)"
       },
-      "name": "Kichererbsen"
+      "name": "Kichererbsen",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -17860,7 +18593,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -17871,7 +18607,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -17882,7 +18621,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver (geräuchert)"
+      "name": "Paprikapulver (geräuchert)",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -17893,7 +18635,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -17909,7 +18655,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tahini"
+      "name": "Tahini",
+      "home": [
+       "Tahini"
+      ]
      },
      {
       "amount": {
@@ -17931,7 +18680,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe (gerieben)"
+      "name": "Knoblauchzehe (gerieben)",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -17942,7 +18694,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -17964,7 +18719,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -18332,6 +19090,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
+  "lead": "",
   "kcal": 125,
   "ingredientGroups": [
    {
@@ -18357,7 +19116,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -18379,7 +19141,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tahini"
+      "name": "Tahini",
+      "home": [
+       "Tahini"
+      ]
      },
      {
       "amount": {
@@ -18434,7 +19199,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -18715,6 +19483,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Claude",
+  "lead": "",
   "kcal": 130,
   "ingredientGroups": [
    {
@@ -18740,7 +19509,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Kichererbsen (1 Dose), abgespült und abgetropft"
+      "name": "Kichererbsen (1 Dose), abgespült und abgetropft",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -18811,7 +19583,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tahini"
+      "name": "Tahini",
+      "home": [
+       "Tahini"
+      ]
      },
      {
       "amount": {
@@ -18833,7 +19608,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe, fein gerieben"
+      "name": "Knoblauchzehe, fein gerieben",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -18855,7 +19633,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -18866,7 +19647,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz, Pfeffer, Prise Cumin"
+      "name": "Salz, Pfeffer, Prise Cumin",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -19144,6 +19928,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 10,
   "source": "Claude",
+  "lead": "",
   "kcal": 355,
   "ingredientGroups": [
    {
@@ -19169,7 +19954,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -19180,7 +19968,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -19415,6 +20206,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
+  "lead": "",
   "kcal": 135,
   "ingredientGroups": [
    {
@@ -19495,7 +20287,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      }
     ]
    },
@@ -19560,7 +20355,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    },
@@ -19576,7 +20374,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -19587,7 +20388,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -20508,6 +21312,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Inspiriert von @tobias.seitle (Instagram)",
+  "lead": "",
   "kcal": 130,
   "ingredientGroups": [
    {
@@ -20533,7 +21338,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": "(250 g)"
       },
-      "name": "Kichererbsen, abgespült & abgetropft"
+      "name": "Kichererbsen, abgespült & abgetropft",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -20588,7 +21396,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver rosenscharf"
+      "name": "Paprikapulver rosenscharf",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -20599,7 +21410,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver edelsüß"
+      "name": "Paprikapulver edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -20610,7 +21424,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Knoblauchpulver"
+      "name": "Knoblauchpulver",
+      "home": [
+       "Knoblauchpulver"
+      ]
      },
      {
       "amount": {
@@ -20621,7 +21438,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -20632,7 +21452,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -20643,7 +21466,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      }
     ]
    },
@@ -20670,7 +21496,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tahini"
+      "name": "Tahini",
+      "home": [
+       "Tahini"
+      ]
      },
      {
       "amount": {
@@ -20703,7 +21532,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -20714,7 +21546,10 @@ window.RECIPES = [
        "unit": "nach Geschmack",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -21097,6 +21932,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 35,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "lead": "",
   "kcal": 110,
   "ingredientGroups": [
    {
@@ -21122,7 +21958,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -21133,7 +21972,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -21149,7 +21992,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -21160,7 +22006,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -21938,6 +22787,7 @@ window.RECIPES = [
   "servings": 10,
   "time": 15,
   "source": "Eigenes Rezept",
+  "lead": "",
   "kcal": 280,
   "ingredientGroups": [
    {
@@ -21952,7 +22802,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Agavendicksaft"
+      "name": "Agavendicksaft",
+      "home": [
+       "Agavendicksaft"
+      ]
      },
      {
       "amount": {
@@ -21963,7 +22816,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -21974,7 +22830,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Apfelessig"
+      "name": "Apfelessig",
+      "home": [
+       "Apfelessig"
+      ]
      },
      {
       "amount": {
@@ -21985,7 +22844,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Meersalz"
+      "name": "Meersalz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -22191,6 +23053,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 125,
   "ingredientGroups": [
    {
@@ -22216,7 +23079,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -22249,7 +23115,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -22260,7 +23129,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -22271,7 +23143,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -22447,6 +23322,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 300,
   "ingredientGroups": [
    {
@@ -22527,7 +23403,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mayo"
+      "name": "Mayo",
+      "home": [
+       "Mayonnaise"
+      ]
      },
      {
       "amount": {
@@ -22549,7 +23428,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz, Pfeffer, Italienische Gewürzmischung"
+      "name": "Salz, Pfeffer, Italienische Gewürzmischung",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -22864,6 +23746,7 @@ window.RECIPES = [
   "servings": 1,
   "time": 35,
   "source": "Jussilicious-Foodblog (jussilicious-foodblog.de)",
+  "lead": "",
   "kcal": 100,
   "ingredientGroups": [
    {
@@ -22889,7 +23772,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -22993,7 +23879,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha (ca. 3 g)"
+      "name": "Sriracha (ca. 3 g)",
+      "home": [
+       "Sriracha"
+      ]
      }
     ]
    },
@@ -23020,7 +23909,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      }
     ]
    }
@@ -23364,6 +24256,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Foodlovin (foodlovin.de)",
+  "lead": "",
   "kcal": 75,
   "ingredientGroups": [
    {
@@ -23378,7 +24271,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -23389,7 +24285,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -23455,7 +24354,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -23466,7 +24368,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -23477,7 +24382,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -23488,7 +24396,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma"
+      "name": "Kurkuma",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -23510,7 +24421,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -23532,7 +24446,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Kichererbsen (abgetropft)"
+      "name": "Kichererbsen (abgetropft)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -23554,7 +24471,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Apfelessig"
+      "name": "Apfelessig",
+      "home": [
+       "Apfelessig"
+      ]
      },
      {
       "amount": {
@@ -23565,7 +24485,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -24038,6 +24962,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 25,
   "source": "Foodwerk (foodwerk-blog.de)",
+  "lead": "",
   "kcal": 320,
   "ingredientGroups": [
    {
@@ -24063,7 +24988,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -24085,7 +25013,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter (geschmolzen)"
+      "name": "Butter (geschmolzen)",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -24107,7 +25038,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -24340,6 +25274,7 @@ window.RECIPES = [
   "servings": 10,
   "time": 15,
   "source": "15 Minuten Rezepte (15minutenrezepte.de)",
+  "lead": "",
   "kcal": 245,
   "ingredientGroups": [
    {
@@ -24365,7 +25300,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Dinkelmehl (Typ 630)"
+      "name": "Dinkelmehl (Typ 630)",
+      "home": [
+       "Dinkelmehl"
+      ]
      },
      {
       "amount": {
@@ -24376,7 +25314,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Eier"
+      "name": "Eier",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -24409,7 +25350,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Schwarzer Pfeffer"
+      "name": "Schwarzer Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -24420,7 +25364,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Öl (zum Einfetten)"
+      "name": "Öl (zum Einfetten)",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    }
@@ -24640,6 +25587,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Eat this! (eat-this.org)",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -24665,7 +25613,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -24698,7 +25649,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -24720,7 +25674,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -24742,7 +25699,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -24769,7 +25729,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -25954,6 +26917,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 40,
   "source": "Rezeptheft – von Niklas",
+  "lead": "",
   "kcal": 150,
   "ingredientGroups": [
    {
@@ -25979,7 +26943,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebeln"
+      "name": "Zwiebeln",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -25990,7 +26957,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -26012,7 +26982,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Kokosmilch"
+      "name": "Kokosmilch",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -26045,7 +27018,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Parmesan"
+      "name": "Parmesan",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -26067,7 +27043,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -26078,7 +27057,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Chiliöl"
+      "name": "Chiliöl",
+      "home": [
+       "Chiliöl"
+      ]
      }
     ]
    }
@@ -26337,6 +27319,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Claude",
+  "lead": "Joghurt am Vorabend abtropfen lassen",
   "kcal": 245,
   "ingredientGroups": [
    {
@@ -26362,7 +27345,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -26373,7 +27359,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -26384,7 +27373,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -26614,6 +27606,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Claude",
+  "lead": "Mindestens 3 Stunden vorher zubereiten",
   "kcal": 120,
   "ingredientGroups": [
    {
@@ -27015,6 +28008,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Claude",
+  "lead": "",
   "kcal": 165,
   "ingredientGroups": [
    {
@@ -27040,7 +28034,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -27051,7 +28048,10 @@ window.RECIPES = [
        "unit": "Tube",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -27073,7 +28073,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -27084,7 +28087,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -27106,7 +28112,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Olivenöl oder geschmolzene Butter"
+      "name": "Olivenöl oder geschmolzene Butter",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -27117,7 +28126,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -27139,7 +28151,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -27421,6 +28436,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 41,
   "source": "Maggi (maggi.de)",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -27446,7 +28462,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel (klein, ca. 50 g)"
+      "name": "Zwiebel (klein, ca. 50 g)",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -27457,7 +28476,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sonnenblumenöl"
+      "name": "Sonnenblumenöl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -27479,7 +28501,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -27501,7 +28526,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Gemüsebrühpulver"
+      "name": "Gemüsebrühpulver",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -27777,6 +28805,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft – Creamy Pasta Heaven",
+  "lead": "",
   "kcal": 135,
   "ingredientGroups": [
    {
@@ -27846,7 +28875,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -27857,7 +28889,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Erdnussbutter"
+      "name": "Erdnussbutter",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -27868,7 +28903,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": ""
       },
-      "name": "Kokosmilch"
+      "name": "Kokosmilch",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -27879,7 +28917,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -27890,7 +28931,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -27901,7 +28945,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -27912,7 +28959,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Sesam"
+      "name": "Sesam",
+      "home": [
+       "Sesam"
+      ]
      }
     ]
    }
@@ -28196,6 +29246,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 10,
   "source": "Claude",
+  "lead": "",
   "kcal": 30,
   "ingredientGroups": [
    {
@@ -28243,7 +29294,10 @@ window.RECIPES = [
        "unit": "nach Geschmack",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -28468,6 +29522,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 25,
   "source": "Kichererb.se (kichererb.se)",
+  "lead": "",
   "kcal": 235,
   "ingredientGroups": [
    {
@@ -28482,7 +29537,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -28493,7 +29551,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      },
      {
       "amount": {
@@ -28504,7 +29565,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Meersalz"
+      "name": "Meersalz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -28542,7 +29606,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Olivenöl (oder geschmolzene Margarine)"
+      "name": "Olivenöl (oder geschmolzene Margarine)",
+      "home": [
+       "Olivenöl"
+      ]
      }
     ]
    }
@@ -28795,6 +29862,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 60,
   "source": "Rezeptheft",
+  "lead": "Teig 2 Tage vorher ansetzen",
   "kcal": 235,
   "ingredientGroups": [
    {
@@ -28809,7 +29877,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -28842,7 +29913,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Feines Meersalz"
+      "name": "Feines Meersalz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -28853,7 +29927,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -29340,6 +30417,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Sonntags ist Kaffeezeit (sonntagsistkaffeezeit.de)",
+  "lead": "",
   "kcal": 205,
   "ingredientGroups": [
    {
@@ -29398,7 +30476,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -29409,7 +30490,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -29420,7 +30504,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -29431,7 +30519,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -29719,6 +30810,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 45,
   "source": "Claude",
+  "lead": "",
   "kcal": 130,
   "ingredientGroups": [
    {
@@ -29744,7 +30836,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Kichererbsen (abgetropft)"
+      "name": "Kichererbsen (abgetropft)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -29755,7 +30850,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -29788,7 +30886,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -30068,6 +31169,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -30082,7 +31184,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel, fein gewürfelt"
+      "name": "Zwiebel, fein gewürfelt",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -30093,7 +31198,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen, fein gehackt"
+      "name": "Knoblauchzehen, fein gehackt",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -30159,7 +31267,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Kokosmilch (aus der Dose)"
+      "name": "Kokosmilch (aus der Dose)",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -30203,7 +31314,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz, Pfeffer"
+      "name": "Salz, Pfeffer",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -30441,6 +31555,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 20,
   "source": "Bianca Zapatka (biancazapatka.com)",
+  "lead": "",
   "kcal": 110,
   "ingredientGroups": [
    {
@@ -30455,7 +31570,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -30466,7 +31584,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel (groß)"
+      "name": "Zwiebel (groß)",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -30477,7 +31598,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -30521,7 +31645,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -30532,7 +31659,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -30543,7 +31673,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -30554,7 +31687,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chilipulver (oder 1 kleine Chilischote)"
+      "name": "Chilipulver (oder 1 kleine Chilischote)",
+      "home": [
+       "Chilipulver"
+      ]
      },
      {
       "amount": {
@@ -30565,7 +31701,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Rohrzucker"
+      "name": "Rohrzucker",
+      "home": [
+       "Brauner Zucker"
+      ]
      },
      {
       "amount": {
@@ -30576,7 +31715,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -31086,6 +32229,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 140,
   "ingredientGroups": [
    {
@@ -31111,7 +32255,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -31122,7 +32269,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebeln"
+      "name": "Zwiebeln",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -31133,7 +32283,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -31144,7 +32297,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -31155,7 +32311,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma"
+      "name": "Kurkuma",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -31166,7 +32325,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -31221,7 +32383,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -31232,7 +32397,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": ""
       },
-      "name": "Kichererbsen"
+      "name": "Kichererbsen",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -31254,7 +32422,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz, Pfeffer, Chili"
+      "name": "Salz, Pfeffer, Chili",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -31684,6 +32855,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Claude",
+  "lead": "",
   "kcal": 145,
   "ingredientGroups": [
    {
@@ -31709,7 +32881,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -31742,7 +32917,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": "(240 g Abtropfgewicht)"
       },
-      "name": "Kichererbsen"
+      "name": "Kichererbsen",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -31753,7 +32931,10 @@ window.RECIPES = [
        "unit": "Stück",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -31764,7 +32945,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -31808,7 +32992,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel (gemahlen)"
+      "name": "Kreuzkümmel (gemahlen)",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -31830,7 +33017,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kurkuma"
+      "name": "Kurkuma",
+      "home": [
+       "Kurkuma"
+      ]
      },
      {
       "amount": {
@@ -31841,7 +33031,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Zimt"
+      "name": "Zimt",
+      "home": [
+       "Zimt"
+      ]
      },
      {
       "amount": {
@@ -31852,7 +33045,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -31863,7 +33059,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -31885,7 +33084,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -32367,6 +33570,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 120,
   "ingredientGroups": [
    {
@@ -32403,7 +33607,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -32414,7 +33621,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -32425,7 +33635,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -32458,7 +33671,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Parmesan"
+      "name": "Parmesan",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -32480,7 +33696,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    }
@@ -32726,6 +33945,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 45,
   "source": "Knusperstübchen (knusperstuebchen.net)",
+  "lead": "",
   "kcal": 75,
   "ingredientGroups": [
    {
@@ -32740,7 +33960,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -32751,7 +33974,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -32762,7 +33988,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -32817,7 +34046,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -32828,7 +34060,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -32839,7 +34074,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Oregano (getrocknet)"
+      "name": "Oregano (getrocknet)",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -32850,7 +34088,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Kräuter der Provence"
+      "name": "Kräuter der Provence",
+      "home": [
+       "Getrocknete Kräuter"
+      ]
      },
      {
       "amount": {
@@ -32861,7 +34102,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -32872,7 +34116,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Currypulver"
+      "name": "Currypulver",
+      "home": [
+       "Currypulver"
+      ]
      },
      {
       "amount": {
@@ -32883,7 +34130,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chilipulver"
+      "name": "Chilipulver",
+      "home": [
+       "Chilipulver"
+      ]
      },
      {
       "amount": {
@@ -32894,7 +34144,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -32905,7 +34158,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Muskat"
+      "name": "Muskat",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -32916,7 +34172,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -32927,7 +34186,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -33386,6 +34648,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 15,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 230,
   "ingredientGroups": [
    {
@@ -33400,7 +34663,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl (405)"
+      "name": "Mehl (405)",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -33433,7 +34699,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -33598,6 +34867,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 50,
   "source": "Inspiriert von @chateau.briand (Instagram)",
+  "lead": "",
   "kcal": 120,
   "ingredientGroups": [
    {
@@ -33623,7 +34893,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      },
      {
       "amount": {
@@ -33634,7 +34907,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -33645,7 +34921,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      }
     ]
    },
@@ -33661,7 +34940,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -33672,7 +34954,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -33683,7 +34968,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen"
+      "name": "Knoblauchzehen",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -33694,7 +34982,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver edelsüß"
+      "name": "Paprikapulver edelsüß",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -33705,7 +34996,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Paprikapulver geräuchert"
+      "name": "Paprikapulver geräuchert",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -33716,7 +35010,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Cayennepfeffer"
+      "name": "Cayennepfeffer",
+      "home": [
+       "Cayennepfeffer"
+      ]
      },
      {
       "amount": {
@@ -33727,7 +35024,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -33738,7 +35038,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -33749,7 +35052,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -34092,6 +35398,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 10,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 495,
   "ingredientGroups": [
    {
@@ -34106,7 +35413,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -34161,7 +35471,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -34172,7 +35485,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan"
+      "name": "Parmesan",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -34183,7 +35499,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -34194,7 +35513,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -34277,6 +35599,7 @@ window.RECIPES = [
   "servings": 6,
   "time": 10,
   "source": "Rezeptheft",
+  "lead": "1 Stunde vorher zubereiten",
   "kcal": 35,
   "ingredientGroups": [
    {
@@ -34302,7 +35625,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -34313,7 +35639,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -34452,6 +35781,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 40,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 200,
   "ingredientGroups": [
    {
@@ -34477,7 +35807,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Dinkelmehl (630)"
+      "name": "Dinkelmehl (630)",
+      "home": [
+       "Dinkelmehl"
+      ]
      },
      {
       "amount": {
@@ -34488,7 +35821,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      },
      {
       "amount": {
@@ -34499,7 +35835,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -34613,6 +35952,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "Claude",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -34638,7 +35978,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "rote Zwiebel"
+      "name": "rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -34649,7 +35992,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen"
+      "name": "Knoblauchzehen",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -34660,7 +36006,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -34682,7 +36031,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Apfelessig"
+      "name": "Apfelessig",
+      "home": [
+       "Apfelessig"
+      ]
      },
      {
       "amount": {
@@ -34693,7 +36045,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "brauner Zucker"
+      "name": "brauner Zucker",
+      "home": [
+       "Brauner Zucker"
+      ]
      },
      {
       "amount": {
@@ -34704,7 +36059,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "geräuchertes Paprikapulver"
+      "name": "geräuchertes Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -34715,7 +36073,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Cumin (gemahlen)"
+      "name": "Cumin (gemahlen)",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -34726,7 +36087,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -34748,7 +36112,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -34759,7 +36126,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Rapsöl"
+      "name": "Rapsöl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -34770,7 +36140,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -34781,7 +36154,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -35183,6 +36559,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 20,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 280,
   "ingredientGroups": [
    {
@@ -35252,7 +36629,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -35274,7 +36654,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    }
@@ -35421,6 +36804,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 55,
   "source": "Claude",
+  "lead": "Ricotta am besten am Vorabend abtropfen lassen",
   "kcal": 260,
   "ingredientGroups": [
    {
@@ -35446,7 +36830,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan, fein gerieben"
+      "name": "Parmesan, fein gerieben",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -35490,7 +36877,10 @@ window.RECIPES = [
        "unit": "Prisen",
        "note": ""
       },
-      "name": "Muskatnuss, frisch gerieben"
+      "name": "Muskatnuss, frisch gerieben",
+      "home": [
+       "Muskat"
+      ]
      },
      {
       "amount": {
@@ -35512,7 +36902,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -35528,7 +36922,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -35550,7 +36947,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig (flüssig)"
+      "name": "Honig (flüssig)",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -35583,7 +36983,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -36491,6 +37895,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 65,
   "source": "Rezeptheft",
+  "lead": "",
   "kcal": 105,
   "ingredientGroups": [
    {
@@ -36527,7 +37932,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Brauner Zucker"
+      "name": "Brauner Zucker",
+      "home": [
+       "Brauner Zucker"
+      ]
      },
      {
       "amount": {
@@ -36538,7 +37946,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -36571,7 +37982,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -36582,7 +37996,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -36829,6 +38246,7 @@ window.RECIPES = [
   "servings": 7,
   "time": 105,
   "source": "Inspiriert von @http://eleni.fit_ (Instagram)",
+  "lead": "",
   "kcal": 255,
   "ingredientGroups": [
    {
@@ -36865,7 +38283,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -36876,7 +38297,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Dinkelmehl"
+      "name": "Dinkelmehl",
+      "home": [
+       "Dinkelmehl"
+      ]
      },
      {
       "amount": {
@@ -36887,7 +38311,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -37243,6 +38670,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 40,
   "source": "Claude",
+  "lead": "",
   "kcal": 180,
   "ingredientGroups": [
    {
@@ -37279,7 +38707,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Geräuchertes Paprikapulver (Pimentón)"
+      "name": "Geräuchertes Paprikapulver (Pimentón)",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -37290,7 +38721,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel (gemahlen)"
+      "name": "Kreuzkümmel (gemahlen)",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -37301,7 +38735,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -37361,7 +38798,10 @@ window.RECIPES = [
        "unit": "Stk.",
        "note": ""
       },
-      "name": "Rote Zwiebel"
+      "name": "Rote Zwiebel",
+      "home": [
+       "Rote Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -37383,7 +38823,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -37405,7 +38848,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    },
@@ -37421,7 +38867,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Kokosmilch (Vollfett)"
+      "name": "Kokosmilch (Vollfett)",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -37432,7 +38881,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Mayo"
+      "name": "Mayo",
+      "home": [
+       "Mayonnaise"
+      ]
      },
      {
       "amount": {
@@ -37443,7 +38895,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -37465,7 +38920,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    },
@@ -37514,7 +38972,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Reisessig"
+      "name": "Reisessig",
+      "home": [
+       "Reisessig"
+      ]
      },
      {
       "amount": {
@@ -37525,7 +38986,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sesamöl"
+      "name": "Sesamöl",
+      "home": [
+       "Sesamöl"
+      ]
      },
      {
       "amount": {
@@ -37536,7 +39000,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -37547,7 +39014,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -37558,7 +39028,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sesam (geröstet)"
+      "name": "Sesam (geröstet)",
+      "home": [
+       "Sesam"
+      ]
      }
     ]
    }
@@ -38869,6 +40342,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 80,
   "source": "Marry Kotter (marrykotter.de)",
+  "lead": "1 Stunde vorher zubereiten",
   "kcal": 145,
   "ingredientGroups": [
    {
@@ -38976,7 +40450,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -38987,7 +40464,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -39020,7 +40500,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -39031,7 +40514,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -39042,7 +40528,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -39080,7 +40570,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -39091,7 +40584,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -39102,7 +40598,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -39573,6 +41073,7 @@ window.RECIPES = [
   "servings": 3,
   "time": 30,
   "source": "Vegan Heaven (veganheaven.de)",
+  "lead": "",
   "kcal": 100,
   "ingredientGroups": [
    {
@@ -39691,7 +41192,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sesamöl"
+      "name": "Sesamöl",
+      "home": [
+       "Sesamöl"
+      ]
      },
      {
       "amount": {
@@ -39702,7 +41206,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -39713,7 +41220,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sesam"
+      "name": "Sesam",
+      "home": [
+       "Sesam"
+      ]
      }
     ]
    },
@@ -39729,7 +41239,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Erdnussmus (ungesüßt)"
+      "name": "Erdnussmus (ungesüßt)",
+      "home": [
+       "Erdnussmus"
+      ]
      },
      {
       "amount": {
@@ -39740,7 +41253,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -39751,7 +41267,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -39773,7 +41292,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Sriracha"
+      "name": "Sriracha",
+      "home": [
+       "Sriracha"
+      ]
      }
     ]
    }
@@ -40175,6 +41697,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 30,
   "source": "Rezeptheft",
+  "lead": "Teig am Vorabend ansetzen",
   "kcal": 230,
   "ingredientGroups": [
    {
@@ -40189,7 +41712,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl (550, 405, 450 oder 630)"
+      "name": "Mehl (550, 405, 450 oder 630)",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -40222,7 +41748,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -40233,7 +41762,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      }
     ]
    }
@@ -40465,6 +41997,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Claude",
+  "lead": "",
   "kcal": 150,
   "ingredientGroups": [
    {
@@ -40490,7 +42023,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -40501,7 +42037,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Geräuchertes Paprikapulver (Pimentón)"
+      "name": "Geräuchertes Paprikapulver (Pimentón)",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -40512,7 +42051,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Knoblauchpulver"
+      "name": "Knoblauchpulver",
+      "home": [
+       "Knoblauchpulver"
+      ]
      },
      {
       "amount": {
@@ -40523,7 +42065,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & Pfeffer"
+      "name": "Salz & Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -40572,7 +42118,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -40846,6 +42395,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 45,
   "source": "EDEKA (edeka.de)",
+  "lead": "",
   "kcal": 115,
   "ingredientGroups": [
    {
@@ -40860,7 +42410,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Tahin"
+      "name": "Tahin",
+      "home": [
+       "Tahini"
+      ]
      },
      {
       "amount": {
@@ -40882,7 +42435,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -40893,7 +42449,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Reisessig"
+      "name": "Reisessig",
+      "home": [
+       "Reisessig"
+      ]
      },
      {
       "amount": {
@@ -40915,7 +42474,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      }
     ]
    },
@@ -40931,7 +42493,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -40964,7 +42529,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -40986,7 +42554,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Zucker"
+      "name": "Zucker",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -40997,7 +42568,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      }
     ]
    },
@@ -41035,7 +42609,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -41073,7 +42650,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sesam (hell)"
+      "name": "Sesam (hell)",
+      "home": [
+       "Sesam"
+      ]
      },
      {
       "amount": {
@@ -41095,7 +42675,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliöl"
+      "name": "Chiliöl",
+      "home": [
+       "Chiliöl"
+      ]
      }
     ]
    }
@@ -41594,6 +43177,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 35,
   "source": "Tämptästic (taemptaestic.de)",
+  "lead": "",
   "kcal": 160,
   "ingredientGroups": [
    {
@@ -41635,7 +43219,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -41646,7 +43233,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Chiliflocken"
+      "name": "Chiliflocken",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -41657,7 +43247,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Zucker (braun)"
+      "name": "Zucker (braun)",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -41668,7 +43261,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -41690,7 +43286,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -41701,7 +43300,10 @@ window.RECIPES = [
        "unit": "Spritzer",
        "note": ""
       },
-      "name": "Essig"
+      "name": "Essig",
+      "home": [
+       "Apfelessig"
+      ]
      }
     ]
    },
@@ -41739,7 +43341,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -41761,7 +43366,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -41772,7 +43380,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Zucker (braun)"
+      "name": "Zucker (braun)",
+      "home": [
+       "Zucker"
+      ]
      },
      {
       "amount": {
@@ -41794,7 +43405,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    },
@@ -42212,6 +43826,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 150,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "lead": "",
   "kcal": 295,
   "ingredientGroups": [
    {
@@ -42237,7 +43852,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -42248,7 +43866,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Ahornsirup"
+      "name": "Ahornsirup",
+      "home": [
+       "Ahornsirup"
+      ]
      },
      {
       "amount": {
@@ -42259,7 +43880,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Balsamico"
+      "name": "Balsamico",
+      "home": [
+       "Balsamico"
+      ]
      },
      {
       "amount": {
@@ -42270,7 +43894,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver (geräuchert)"
+      "name": "Paprikapulver (geräuchert)",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -42314,7 +43941,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -42325,7 +43955,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -42380,7 +44013,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Senf (mittelscharf)"
+      "name": "Senf (mittelscharf)",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -42402,7 +44038,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -42413,7 +44052,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -42424,7 +44067,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Ei"
+      "name": "Ei",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -42473,7 +44119,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Ei (zum Bestreichen)"
+      "name": "Ei (zum Bestreichen)",
+      "home": [
+       "Eier"
+      ]
      }
     ]
    }
@@ -44233,6 +45882,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 150,
   "source": "Tämptästic (taemptaestic.de)",
+  "lead": "Tempeh 2 Stunden vorher marinieren",
   "kcal": 155,
   "ingredientGroups": [
    {
@@ -44263,7 +45913,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -44274,7 +45927,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -44285,7 +45941,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Senf"
+      "name": "Senf",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -44296,7 +45955,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -44307,7 +45969,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch (groß)"
+      "name": "Knoblauch (groß)",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -44318,7 +45983,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Agavendicksaft (oder Honig)"
+      "name": "Agavendicksaft (oder Honig)",
+      "home": [
+       "Agavendicksaft"
+      ]
      },
      {
       "amount": {
@@ -44329,7 +45997,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Zimt"
+      "name": "Zimt",
+      "home": [
+       "Zimt"
+      ]
      },
      {
       "amount": {
@@ -44340,7 +46011,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -44351,7 +46025,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -44373,7 +46050,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -44384,7 +46064,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliflocken (optional)"
+      "name": "Chiliflocken (optional)",
+      "home": [
+       "Chiliflocken"
+      ]
      }
     ]
    },
@@ -45273,6 +46956,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "HelloFresh (hellofresh.de)",
+  "lead": "",
   "kcal": 100,
   "ingredientGroups": [
    {
@@ -45309,7 +46993,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -45336,7 +47023,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -45347,7 +47037,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -45358,7 +47051,10 @@ window.RECIPES = [
        "unit": "Zehe",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -45391,7 +47087,10 @@ window.RECIPES = [
        "unit": "Dose",
        "note": ""
       },
-      "name": "Kichererbsen (400 g)"
+      "name": "Kichererbsen (400 g)",
+      "home": [
+       "Kichererbsen"
+      ]
      },
      {
       "amount": {
@@ -45424,7 +47123,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Kokosmilch"
+      "name": "Kokosmilch",
+      "home": [
+       "Kokosmilch"
+      ]
      },
      {
       "amount": {
@@ -45435,7 +47137,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    },
@@ -45969,6 +47675,7 @@ window.RECIPES = [
   "servings": 4,
   "time": 30,
   "source": "Eigenes Rezept (Weihnachtsmenü)",
+  "lead": "",
   "kcal": 90,
   "ingredientGroups": [
    {
@@ -45983,7 +47690,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -45994,7 +47704,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -46005,7 +47718,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -46027,7 +47743,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "Gemüsebrühe"
+      "name": "Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -46038,7 +47757,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Balsamico"
+      "name": "Balsamico",
+      "home": [
+       "Balsamico"
+      ]
      },
      {
       "amount": {
@@ -46049,7 +47771,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sojasauce"
+      "name": "Sojasauce",
+      "home": [
+       "Sojasauce"
+      ]
      },
      {
       "amount": {
@@ -46082,7 +47807,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Speisestärke"
+      "name": "Speisestärke",
+      "home": [
+       "Speisestärke"
+      ]
      }
     ]
    }
@@ -46793,6 +48521,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 25,
   "source": "http://fr.de (angepasst)",
+  "lead": "Mindestens 2 Stunden vorher zubereiten",
   "kcal": 135,
   "ingredientGroups": [
    {
@@ -46840,7 +48569,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe, gepresst"
+      "name": "Knoblauchzehe, gepresst",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -46862,7 +48594,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -46884,7 +48619,11 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Salz und Pfeffer"
+      "name": "Salz und Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -47187,6 +48926,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 60,
   "source": "Bianca Zapatka (biancazapatka.com)",
+  "lead": "",
   "kcal": 205,
   "ingredientGroups": [
    {
@@ -47201,7 +48941,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Weizenmehl"
+      "name": "Weizenmehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -47212,7 +48955,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -47223,7 +48969,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -47261,7 +49010,10 @@ window.RECIPES = [
        "unit": "ml",
        "note": ""
       },
-      "name": "heiße Gemüsebrühe"
+      "name": "heiße Gemüsebrühe",
+      "home": [
+       "Gemüsebrühe"
+      ]
      },
      {
       "amount": {
@@ -47272,7 +49024,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Olivenöl"
+      "name": "Olivenöl",
+      "home": [
+       "Olivenöl"
+      ]
      },
      {
       "amount": {
@@ -47283,7 +49038,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebeln"
+      "name": "Zwiebeln",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -47294,7 +49052,10 @@ window.RECIPES = [
        "unit": "Zehen",
        "note": ""
       },
-      "name": "Knoblauch"
+      "name": "Knoblauch",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -47316,7 +49077,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -47327,7 +49091,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Kreuzkümmel"
+      "name": "Kreuzkümmel",
+      "home": [
+       "Kreuzkümmel"
+      ]
      },
      {
       "amount": {
@@ -47338,7 +49105,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Paprikapulver"
+      "name": "Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -47349,7 +49119,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Chiliflocken (optional)"
+      "name": "Chiliflocken (optional)",
+      "home": [
+       "Chiliflocken"
+      ]
      },
      {
       "amount": {
@@ -47360,7 +49133,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -47371,7 +49147,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -47431,7 +49210,10 @@ window.RECIPES = [
        "unit": "etwas",
        "note": ""
       },
-      "name": "Öl"
+      "name": "Öl",
+      "home": [
+       "Öl zum Braten"
+      ]
      }
     ]
    }
@@ -48979,6 +50761,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 60,
   "source": "http://veganheaven.de (angepasst)",
+  "lead": "",
   "kcal": 195,
   "ingredientGroups": [
    {
@@ -49037,7 +50820,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Knoblauchpulver"
+      "name": "Knoblauchpulver",
+      "home": [
+       "Knoblauchpulver"
+      ]
      },
      {
       "amount": {
@@ -49048,7 +50834,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "edelsüßes Paprikapulver"
+      "name": "edelsüßes Paprikapulver",
+      "home": [
+       "Paprikapulver"
+      ]
      },
      {
       "amount": {
@@ -49059,7 +50848,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -49070,7 +50862,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Pfeffer"
+      "name": "Pfeffer",
+      "home": [
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -49114,7 +50909,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Sriracha (nach Belieben)"
+      "name": "Sriracha (nach Belieben)",
+      "home": [
+       "Sriracha"
+      ]
      },
      {
       "amount": {
@@ -49513,6 +51311,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 75,
   "source": "Claude",
+  "lead": "",
   "kcal": 290,
   "ingredientGroups": [
    {
@@ -49538,7 +51337,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan, gerieben"
+      "name": "Parmesan, gerieben",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -49560,7 +51362,10 @@ window.RECIPES = [
        "unit": "TL gestrichen",
        "note": ""
       },
-      "name": "Mittelscharfer Senf"
+      "name": "Mittelscharfer Senf",
+      "home": [
+       "Senf"
+      ]
      },
      {
       "amount": {
@@ -49571,7 +51376,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Honig"
+      "name": "Honig",
+      "home": [
+       "Honig"
+      ]
      },
      {
       "amount": {
@@ -49582,7 +51390,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehe"
+      "name": "Knoblauchzehe",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -49593,7 +51404,11 @@ window.RECIPES = [
        "unit": "nach Geschmack",
        "note": ""
       },
-      "name": "Meersalz & schwarzer Pfeffer"
+      "name": "Meersalz & schwarzer Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      }
     ]
    }
@@ -50138,6 +51953,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "Eigenes Rezept",
+  "lead": "",
   "kcal": 335,
   "ingredientGroups": [
    {
@@ -50174,7 +51990,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Butter"
+      "name": "Butter",
+      "home": [
+       "Butter"
+      ]
      },
      {
       "amount": {
@@ -50196,7 +52015,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan, fein gerieben"
+      "name": "Parmesan, fein gerieben",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -50240,7 +52062,11 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz & schwarzer Pfeffer"
+      "name": "Salz & schwarzer Pfeffer",
+      "home": [
+       "Salz",
+       "Pfeffer"
+      ]
      },
      {
       "amount": {
@@ -50251,7 +52077,10 @@ window.RECIPES = [
        "unit": "Prise",
        "note": ""
       },
-      "name": "Chiliflocken (optional)"
+      "name": "Chiliflocken (optional)",
+      "home": [
+       "Chiliflocken"
+      ]
      }
     ]
    }
@@ -50509,6 +52338,7 @@ window.RECIPES = [
   "servings": 2,
   "time": 30,
   "source": "",
+  "lead": "",
   "kcal": 240,
   "ingredientGroups": [
    {
@@ -50545,7 +52375,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Zwiebel"
+      "name": "Zwiebel",
+      "home": [
+       "Zwiebeln"
+      ]
      },
      {
       "amount": {
@@ -50556,7 +52389,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Knoblauchzehen"
+      "name": "Knoblauchzehen",
+      "home": [
+       "Knoblauch"
+      ]
      },
      {
       "amount": {
@@ -50567,7 +52403,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Tomatenmark"
+      "name": "Tomatenmark",
+      "home": [
+       "Tomatenmark"
+      ]
      },
      {
       "amount": {
@@ -50589,7 +52428,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Parmesan, gerieben"
+      "name": "Parmesan, gerieben",
+      "home": [
+       "Parmesan"
+      ]
      },
      {
       "amount": {
@@ -50622,7 +52464,10 @@ window.RECIPES = [
        "unit": "EL",
        "note": ""
       },
-      "name": "Pflanzenöl"
+      "name": "Pflanzenöl",
+      "home": [
+       "Öl zum Braten"
+      ]
      },
      {
       "amount": {
@@ -50633,7 +52478,10 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Salz, Pfeffer"
+      "name": "Salz, Pfeffer",
+      "home": [
+       "Salz"
+      ]
      }
     ]
    }
@@ -50916,6 +52764,7 @@ window.RECIPES = [
   "servings": 8,
   "time": 50,
   "source": "Rezeptheft – von Claudia",
+  "lead": "",
   "kcal": 275,
   "ingredientGroups": [
    {
@@ -50941,7 +52790,10 @@ window.RECIPES = [
        "unit": "g",
        "note": ""
       },
-      "name": "Mehl"
+      "name": "Mehl",
+      "home": [
+       "Mehl"
+      ]
      },
      {
       "amount": {
@@ -50952,7 +52804,10 @@ window.RECIPES = [
        "unit": "",
        "note": ""
       },
-      "name": "Eier"
+      "name": "Eier",
+      "home": [
+       "Eier"
+      ]
      },
      {
       "amount": {
@@ -50974,7 +52829,10 @@ window.RECIPES = [
        "unit": "TL",
        "note": ""
       },
-      "name": "Salz"
+      "name": "Salz",
+      "home": [
+       "Salz"
+      ]
      },
      {
       "amount": {
@@ -50985,7 +52843,10 @@ window.RECIPES = [
        "unit": "Päckchen",
        "note": ""
       },
-      "name": "Backpulver"
+      "name": "Backpulver",
+      "home": [
+       "Backpulver"
+      ]
      }
     ]
    }
@@ -51083,3 +52944,4 @@ window.RECIPES = [
   ]
  }
 ];
+window.PANTRY = [["Gewürze", ["Salz", "Pfeffer", "Paprikapulver", "Kreuzkümmel", "Chiliflocken", "Chilipulver", "Cayennepfeffer", "Kurkuma", "Currypulver", "Muskat", "Zimt", "Knoblauchpulver", "Getrocknete Kräuter"]], ["Öl, Essig und Soßen", ["Olivenöl", "Öl zum Braten", "Sesamöl", "Chiliöl", "Apfelessig", "Reisessig", "Balsamico", "Sojasauce", "Senf", "Sriracha", "Tahini", "Mayonnaise", "Ketchup"]], ["Backen und Süßen", ["Mehl", "Dinkelmehl", "Speisestärke", "Backpulver", "Zucker", "Brauner Zucker", "Honig", "Ahornsirup", "Agavendicksaft", "Haferflocken"]], ["Weitere Vorräte", ["Gemüsebrühe", "Tomatenmark", "Knoblauch", "Zwiebeln", "Rote Zwiebeln", "Kichererbsen", "Kokosmilch", "Sesam", "Erdnussmus", "Basmatireis", "Butter", "Milch", "Eier", "Parmesan"]]];

@@ -6,6 +6,7 @@ Portionen: 8
 Quelle: Rezeptheft
 Tags: Brot & Teig, Frühstück, Ofengericht, Schnell, Vegan
 Zubereitungszeit: 30
+Vorlauf: Teig am Vorabend ansetzen
 
 ## 🛒 Zutaten
 

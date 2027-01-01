@@ -158,6 +158,84 @@ function amountText(a, factor) {
   return out || esc(a.raw);
 }
 
+/* ---------- Begriffe erklären ----------
+   [Titel, Muster, Erklärung]. Unterstrichen wird je Seite nur die erste
+   Stelle; termsSeen wird vor jedem Zeichnen geleert. Nur Begriffe aufnehmen,
+   die in den Rezepten vorkommen. */
+const TERMS = [
+  ["Glasig dünsten", "glasig(?: (?:an)?dünsten| braten)?", "Bei mittlerer Hitze in etwas Fett garen, bis die Stücke weich und leicht durchsichtig sind. Sie sollen nicht braun werden."],
+  ["Anschwitzen", "(?:mit)?anschwitzen", "Bei mittlerer Hitze kurz in Fett garen und dabei rühren, ohne dass etwas braun wird."],
+  ["Dünsten", "(?:an|mit)?dünsten", "Bei niedriger bis mittlerer Hitze in wenig Fett oder Flüssigkeit garen, ohne dass etwas braun wird."],
+  ["Anrösten", "(?:an|mit)rösten", "Bei kräftiger Hitze kurz braten und dabei rühren, bis es duftet und etwas Farbe bekommt. Gewürze und Tomatenmark brennen schnell an, dafür genügen etwa 30 Sekunden bis eine Minute."],
+  ["Ablöschen", "ablöschen", "Flüssigkeit in die heiße Pfanne oder den heißen Topf gießen und den Bratensatz vom Boden lösen. Er gibt der Soße Geschmack."],
+  ["Scharf anbraten", "scharf anbraten", "Bei hoher Hitze kurz braten, bis die Außenseite braun ist. Die Pfanne vorher gut erhitzen und nicht zu voll machen."],
+  ["Köcheln", "(?:mit)?köcheln", "Leicht kochen lassen: Es steigen nur kleine Blasen auf, es sprudelt nicht. Dafür nach dem Aufkochen die Hitze verringern."],
+  ["Simmern", "simmern", "Knapp unter dem Siedepunkt garen. Nur ab und zu steigt eine kleine Blase auf."],
+  ["Andicken", "andickt", "Die Soße wird beim Kochen dickflüssiger, weil Wasser verdampft oder Stärke bindet. Sie ist so weit, wenn sie am Löffel haften bleibt."],
+  ["Karamellisieren", "karamellisier(?:en|t)", "Zucker wird durch Hitze goldbraun und schmeckt dann kräftiger. Gut beobachten, zu dunkel wird er bitter."],
+  ["Glasieren", "glasieren", "Mit einer süßen oder butterigen Flüssigkeit überziehen und erhitzen, bis die Oberfläche glänzt."],
+  ["Unterheben", "unterheben", "Mit einem Löffel oder Teigschaber vorsichtig von unten nach oben mischen, nicht kräftig rühren. So bleibt die Masse locker und nichts zerfällt."],
+  ["Steif schlagen", "steif schlagen", "So lange schlagen, bis feste Spitzen stehen bleiben, wenn du den Rührbesen herausziehst. Schüssel und Rührbesen müssen fettfrei sein."],
+  ["Al dente", "al dente", "Gar, aber in der Mitte noch leicht fest. Am besten 1–2 Minuten vor Ende der Packungszeit probieren."],
+  ["Quellen lassen", "(?:aus)?quellen", "Stehen lassen, bis die Flüssigkeit aufgesogen ist. Dabei wird die Zutat weich und größer."],
+  ["Ausdampfen", "ausdampfen", "Nach dem Abgießen kurz offen stehen lassen, damit restliches Wasser verdampft."],
+  ["Marinieren", "marinieren", "Mit einer gewürzten Flüssigkeit mischen, damit der Geschmack einzieht."],
+  ["Antrocknen", "antrocknen", "Kurz offen liegen lassen, bis sich die Oberfläche nicht mehr klebrig anfühlt."],
+  ["Abrieb", "Abrieb|Zitronenabrieb", "Die fein geriebene äußere Schale von Zitrone, Limette oder Orange. Nur die farbige Schicht abreiben, das Weiße darunter ist bitter. Am besten unbehandelte Früchte nehmen und heiß abwaschen."],
+  ["Hobeln", "(?:darüber)?hobeln", "Mit einem Gemüsehobel, einer Reibe oder einem Sparschäler in sehr dünne Scheiben schneiden."],
+  ["Teigling", "Teiglinge?", "Ein abgeteiltes und geformtes Stück Teig vor dem Backen."],
+  ["Nudelwasser", "Nudelwasser|Kochwasser", "Das Wasser, in dem die Nudeln gekocht haben. Es enthält Stärke und verbindet Soße und Nudeln. Vor dem Abgießen eine Tasse davon aufheben."],
+  ["Ober-/Unterhitze", "Ober-/Unterhitze", "Der Ofen heizt von oben und unten, ohne Gebläse. Ersatzweise Umluft nehmen und etwa 20 °C weniger einstellen."],
+  ["Umluft", "Umluft|Heißluft", "Ein Gebläse verteilt die Hitze im Ofen. Ersatzweise Ober-/Unterhitze nehmen und etwa 20 °C mehr einstellen."],
+  ["Grillfunktion", "Grillfunktion|Grillstufe", "Der Ofen heizt nur von oben und sehr stark. Gut beobachten, das Essen wird in wenigen Minuten braun."],
+  ["Plancha", "Plancha", "Eine glatte, heiße Grillplatte. Geeignet für alles, was durch den Rost fallen würde. Eine schwere Pfanne geht auch."],
+  ["Indirekte Hitze", "indirekte Zone", "Ein Bereich auf dem Grill, unter dem kein Brenner an ist. Dort gart das Essen langsamer und verbrennt nicht."],
+  ["Räucherbox", "Räucherbox", "Eine kleine Metallbox für Holzchips. Sie kommt auf den heißen Brenner und gibt Rauchgeschmack ab."],
+  ["Berbere", "Berbere", "Scharfe Gewürzmischung aus Äthiopien und Eritrea, mit Chili, Ingwer und Bockshornklee."],
+  ["Baharat", "Baharat", "Warme, milde Gewürzmischung aus der arabischen Küche, meist mit Pfeffer, Kreuzkümmel, Koriander, Zimt und Nelken."],
+  ["Ras el Hanout", "Ras el Hanout", "Marokkanische Mischung aus vielen Gewürzen, zum Beispiel Kreuzkümmel, Koriander, Zimt und Kardamom."],
+  ["Zataar", "Zataar", "Orientalische Mischung aus Thymian oder wildem Majoran, Sesam, Sumach und Salz. Schmeckt würzig und leicht säuerlich."],
+  ["Dukkah", "Dukkah", "Ägyptische Mischung aus gerösteten Nüssen, Sesam und Gewürzen, grob gemahlen. Zum Darüberstreuen."],
+  ["Harissa", "Harissa", "Scharfe Chilipaste aus Nordafrika, mit Knoblauch und Kreuzkümmel. Gibt es auch als Gewürzpulver."],
+  ["Sambal Oelek", "Sambal Oelek", "Scharfe indonesische Paste aus zerstoßenen Chilis und Salz."],
+  ["Ajvar", "Ajvar", "Paste aus gerösteter Paprika, oft mit Aubergine. Gibt es mild und scharf."],
+  ["Tahini", "Tahini?", "Mus aus gemahlenem Sesam. Vor dem Benutzen umrühren, weil sich das Öl oben absetzt."],
+  ["Misopaste", "Misopaste", "Salzige Paste aus fermentierten Sojabohnen. Möglichst erst am Ende zugeben und nicht lange kochen."],
+  ["Tempeh", "Tempeh", "Fester Block aus fermentierten Sojabohnen mit nussigem Geschmack. Wird meist gebraten oder gebacken."],
+  ["Edamame", "Edamame", "Unreif geerntete, grüne Sojabohnen. Gibt es meist tiefgekühlt."],
+  ["Labneh", "Labneh", "Frischkäse aus Joghurt, der lange abgetropft ist."],
+  ["Burrata", "Burrata", "Käse aus Mozzarella mit einem weichen, sahnigen Kern."],
+  ["Hefeflocken", "Hefeflocken", "Inaktive Hefe mit würzigem, käseähnlichem Geschmack. Sie lässt Teig nicht aufgehen."],
+  ["Panko", "Panko(?:mehl)?", "Grobes japanisches Paniermehl. Es wird knuspriger als normales."],
+  ["Mantı", "Mantı?", "Kleine gefüllte Teigtaschen aus der Türkei."],
+];
+const TERM_RE = new RegExp(`(?<![\\p{L}])(?:${TERMS.map(t => `(${t[1]})`).join("|")})(?![\\p{L}])`, "gu");
+const termsSeen = new Set();
+function withTerms(text) {
+  let out = "", at = 0;
+  for (const m of String(text).matchAll(TERM_RE)) {
+    const i = m.slice(1).findIndex(x => x !== undefined);
+    if (termsSeen.has(i)) continue;
+    termsSeen.add(i);
+    out += `${esc(text.slice(at, m.index))}<span class="step__term" role="button" tabindex="0" data-term="${i}" aria-label="${esc(m[0])}, Begriff erklären">${esc(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return out + esc(text.slice(at));
+}
+/* Vor allen anderen Klicks: Der Schritt darunter soll nicht abgehakt werden. */
+function termTap(e) {
+  const el = e.target.closest?.("[data-term]");
+  if (!el || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
+  e.stopPropagation();
+  e.preventDefault();
+  const [title, , text] = TERMS[el.dataset.term];
+  const d = $("#planAsk");
+  d.innerHTML = `<h2 id="planAskTitle">${esc(title)}</h2><p class="ask__text">${esc(text)}</p><button type="button">Schließen</button>`;
+  d.onclick = x => { if (x.target === d || x.target.closest("button")) d.close(); };
+  d.showModal();
+}
+["click", "keydown"].forEach(type => $("#sheet").addEventListener(type, termTap, true));
+
 /* Schritt-Text mit mitskalierten Mengen. Die Stücke kommen aus build.py:
    'text' bleibt wie es ist, 'amount' wird mit dem Portionsfaktor gerechnet.
    'added' heißt: die Menge stand nicht im Originaltext, sondern kommt aus der
@@ -165,8 +243,8 @@ function amountText(a, factor) {
 function stepText(step, factor) {
   const parts = step.parts || [{ type: "text", value: step.text }];
   return parts.map(p => {
-    if (p.type === "text") return esc(p.value);
-    if (p.type === "item") return `<span class="step__item">${esc(p.value)}</span>`;
+    if (p.type === "text") return withTerms(p.value);
+    if (p.type === "item") return `<span class="step__item">${withTerms(p.value)}</span>`;
     if (p.type === "time") return `<span class="step__time" role="button" tabindex="0"
       data-seconds="${p.seconds}" title="Timer starten">${esc(p.value)}</span>`;
     const q = qtyText(p.qty, p.qtyTo, p.unit, factor);
@@ -181,6 +259,8 @@ function stepText(step, factor) {
    Mengen dann selbst um. Funktioniert nur auf der öffentlichen Adresse,
    nicht auf localhost: Bring muss die Seite erreichen können. */
 function bringLink(r) {
+  // Ist etwas immer im Haus, stellt die Einkaufsseite die Liste zusammen.
+  if (homeList().length) return shopLink([{ items: [recipeItem(r, clampPortions(state.servings || r.servings || 1))] }]);
   const page = new URL(`rezept/${r.id}.html`, location.href.split("#")[0]).href;
   const p = new URLSearchParams({
     url: page,
@@ -607,6 +687,7 @@ function render() {
      menus: [{ id, set, step: 0, items }],                  eigene Menüs, set = Name
      ratings: { "<Rezept>|<Person>": 1 bis 3 },             Person = E-Mail des Kontos
      auto: { "<Rezept>": 1 },                               für automatische Vorschläge freigegeben
+     home: { "<Zutat>": 1 },                                immer im Haus, kommt nicht auf die Einkaufsliste
    }
    step: 0 geplant, 1 Zutaten an Bring! gesendet, 2 Kochen gestartet.
    Freie Texte haben eine id mit "frei:" und keine Portionen (n).
@@ -662,7 +743,8 @@ if (!plan || !Array.isArray(plan.meals) || !Array.isArray(plan.past)) {
 if (!Array.isArray(plan.menus)) plan.menus = [];
 if (!plan.ratings || typeof plan.ratings !== "object") plan.ratings = {};
 if (!plan.auto || typeof plan.auto !== "object") plan.auto = {};
-const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings, auto: s.auto });
+if (!plan.home || typeof plan.home !== "object") plan.home = {};
+const planFrom = s => ({ meals: s.meals, past: s.past, menus: s.menus, ratings: s.ratings, auto: s.auto, home: s.home });
 const savePlan = () => { store.set(PLAN_KEY, plan); refreshMarks(); queueSync(); };
 const onPlan = id => plan.meals.some(m => m.items.some(i => i.id === id));
 
@@ -939,8 +1021,14 @@ function toggleWholeMenu(name) {
 /* ---------- Bring! ----------
    Die Liste stellt /einkauf/… zusammen (Netlify-Funktion), Bring! holt sie
    dort ab wie ein einzelnes Rezept. Freie Texte haben keine Zutaten. */
+const PANTRY = window.PANTRY || [];     // [Gruppe, [Zutaten]], entsteht in build.py
+const homeList = () => PANTRY.flatMap(([, list]) => list).filter(x => plan.home[x]);
+/* Gleiche Schreibweise wie homeKey() in einkauf.mjs. */
+const homeKey = label => label.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z]/g, "");
 function shopLink(meals) {
-  const page = new URL("einkauf/" + meals.flatMap(cookable).map(i => `${i.id}_${portionsOf(i)}`).join("~"),
+  const list = meals.flatMap(cookable).map(i => `${i.id}_${portionsOf(i)}`), home = homeList();
+  if (home.length) list.push("ohne_" + home.map(homeKey).join("_"));
+  const page = new URL("einkauf/" + list.join("~"),
     location.href.split(/[?#]/)[0]).href;
   return "https://api.getbring.com/rest/bringrecipes/deeplink?" + new URLSearchParams({
     url: page, source: "web", baseQuantity: "1", requestedQuantity: "1",
@@ -1012,6 +1100,15 @@ function openFeedback(id) {
   sheet.querySelector("#feedback")?.scrollIntoView({ block: "start" });
 }
 
+/* "Vorlauf:" aus der Rezeptdatei – was lange vor dem Kochen beginnen muss.
+   Bei mehreren Gerichten steht dabei, welches gemeint ist. */
+const LEAD_ICON = `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.6"/></svg>`;
+function leadLines(m) {
+  if (m.step === 2) return "";   // schon beim Kochen
+  return m.items.filter(i => recipeOf(i)?.lead).map(i =>
+    `<span class="p-lead">${LEAD_ICON}<span>${m.items.length > 1 ? `${esc(titleOf(i))}: ` : ""}${esc(recipeOf(i).lead)}</span></span>`).join("");
+}
+
 const portionStepper = (key, n, label) => `<span class="p-num" role="group" aria-label="Portionen ${esc(label)}">
   <button type="button" data-less="${esc(key)}" aria-label="${esc(label)}: weniger Portionen"${n === 1 ? " disabled" : ""}>−</button>
   <output${n ? "" : ` class="p-mix" aria-label="unterschiedlich"`}>${n || "–"}</output>
@@ -1056,6 +1153,7 @@ function renderPlan() {
       <div class="p-head"><p>Als Nächstes</p>${planBtn}</div>
       <h1 class="p-title">${esc(mealName(m))}</h1>
       <p class="p-state">${["Geplant", "Zutaten an Bring! gesendet", "Kochen gestartet"][step]}</p>
+      ${leadLines(m)}
       ${mealPicture(m, w, m.items.length > 3 ? 210 : 170)}
       <ul class="p-list">
         ${cook.length > 1 ? `<li><span class="p-all">Portionen für alle</span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
@@ -1063,13 +1161,14 @@ function renderPlan() {
           recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}
       </ul>
       <div class="p-links"><button type="button" class="p-link" data-edit>Gerichte ändern</button>${
-        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}</div>
+        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}
+        <button type="button" class="p-link" data-home>Immer im Haus${homeList().length ? ` (${homeList().length})` : ""}</button></div>
     </section>
     <div>
       ${rest.length ? `<section class="p-later"><h2>Danach</h2>${rest.map(x => `
         <button type="button" class="p-mini" data-meal="${x.id}">${mealPicture(x, 86, 74)}
           <span><b>${esc(mealName(x))}</b><small>${cookable(x).length ? dishCount(x.items.length) : "Ohne Rezept"}${
-            ["", ", an Bring! gesendet", ", Kochen gestartet"][x.step || 0]}</small></span></button>`).join("")}
+            ["", ", an Bring! gesendet", ", Kochen gestartet"][x.step || 0]}</small>${leadLines(x)}</span></button>`).join("")}
         ${open.length > 1 ? `<a class="p-link" data-shopall href="${esc(shopLink(open))}" target="_blank" rel="noopener">Zutaten für ${open.length} Mahlzeiten an Bring! senden</a>` : ""}
       </section>` : ""}
       ${pastSection()}
@@ -1102,6 +1201,7 @@ function planClick(e) {
   if ("new" in d) openPick();
   else if ("suggest" in d) openSuggest();
   else if ("edit" in d) openPick(m);
+  else if ("home" in d) goPage(HOME_HASH);
   else if ("savemenu" in d) saveAsMenu(m);
   else if ("shop" in d) { if (!m.step) { m.step = 1; savePlan(); } later(); }
   else if ("shopall" in d) {
@@ -1276,7 +1376,7 @@ function pickHits(q) {
 
 const dishRow = (r, note) => `<button type="button" class="p-dish" data-pick="${esc(r.id)}" aria-pressed="${inDraft(r.id)}">
   ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async">` : `<span class="p-own"></span>`}
-  <span><b>${esc(r.title)}</b><small>${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id)].filter(Boolean).join(" · ")}</small></span></button>`;
+  <span><b>${esc(r.title)}</b><small>${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id), r.lead].filter(Boolean).map(esc).join(" · ")}</small></span></button>`;
 
 function renderPick() {
   $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">${draft.id ? "Gerichte ändern" : "Gerichte auswählen"}</h1>
@@ -1388,8 +1488,8 @@ function pickClick(e) {
    Nur mit Anmeldung und nur aus freigegebenen Gerichten (plan.auto). Jedes
    Gericht wird eine eigene Mahlzeit. Zwei Seiten mit eigener Adresse: die
    Vorschläge und die Liste der Freigaben. */
-const SUGGEST_HASH = "#/plan/vorschlag", RELEASE_HASH = "#/plan/freigabe";
-const planPage = () => location.hash === SUGGEST_HASH ? "suggest" : location.hash === RELEASE_HASH ? "release" : "";
+const SUGGEST_HASH = "#/plan/vorschlag", RELEASE_HASH = "#/plan/freigabe", HOME_HASH = "#/plan/vorrat";
+const planPage = () => ({ [SUGGEST_HASH]: "suggest", [RELEASE_HASH]: "release", [HOME_HASH]: "home" })[location.hash] || "";
 const SUGGEST_KEY = "vorschlag.v1";
 const SUGGEST_MAX = { meals: 10, people: MAX_PORTIONS };
 let suggest = null, releaseTab = PICK_TABS[0][0];
@@ -1466,7 +1566,7 @@ function renderSuggest() {
     <button type="button" data-opt="${key}" data-d="-1" aria-label="${label}: weniger"${v === 1 ? " disabled" : ""}>−</button><output>${v}</output>
     <button type="button" data-opt="${key}" data-d="1" aria-label="${label}: mehr"${v === SUGGEST_MAX[key] ? " disabled" : ""}>+</button></span></li>`;
   const note = r => [r.time && `${r.time} Min.`, light && r.portion?.kcal && `ca. ${r.portion.kcal} kcal je Portion`, ratingText(r.id),
-    lastCooked(r.id) && `zuletzt ${fmtAgo(lastCooked(r.id))}`].filter(Boolean).join(" · ");
+    lastCooked(r.id) && `zuletzt ${fmtAgo(lastCooked(r.id))}`, r.lead].filter(Boolean).join(" · ");
   $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">Plan vorschlagen</h1>
       <button type="button" class="ghost-btn" data-leave>Abbrechen</button></div>
     <ul class="p-list p-opts">${row("meals", "Mahlzeiten", meals)}${row("people", "Personen", people)}
@@ -1511,12 +1611,32 @@ function syncRelease() {
   measureDock();
 }
 
+/* Immer im Haus: was nicht auf die Einkaufsliste soll. Geht ohne Anmeldung. */
+function renderHome() {
+  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Immer im Haus</h1>
+    <p class="p-state">Was du hier auswählst, wird nicht an Bring! gesendet.${signedIn() ? " Das gilt für alle in eurem Haushalt." : ""}</p>
+    ${PANTRY.map(([group, list]) => `<h2 class="p-sub p-sub--home">${esc(group)}</h2>
+      <div class="p-chips">${list.map(x => `<button type="button" data-staple="${esc(x)}" aria-pressed="${!!plan.home[x]}">${esc(x)}</button>`).join("")}</div>`).join("")}`;
+  syncHome();
+}
+function syncHome() {
+  const n = homeList().length;
+  document.querySelectorAll("#planBody [data-staple]").forEach(b => b.setAttribute("aria-pressed", String(!!plan.home[b.dataset.staple])));
+  $("#planDock").innerHTML = `<div><button type="button" class="p-main" data-leave>Fertig (${n === 1 ? "1 Zutat" : `${n} Zutaten`} ausgewählt)</button></div>`;
+  measureDock();
+}
+
 function pageClick(e) {
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset, again = sel => $(`#planBody ${sel}`)?.focus({ preventScroll: true });
   if ("leave" in d) leavePage(planPage() === "release" ? SUGGEST_HASH : "#/plan");
   else if ("release" in d) goPage(RELEASE_HASH);
+  else if (d.staple) {
+    if (plan.home[d.staple]) delete plan.home[d.staple]; else plan.home[d.staple] = 1;
+    savePlan();
+    syncHome();
+  }
   else if (d.freeId) {
     if (plan.auto[d.freeId]) delete plan.auto[d.freeId]; else plan.auto[d.freeId] = 1;
     savePlan();
@@ -1559,6 +1679,7 @@ function renderMenu() {
   if (draft) renderPick();
   else if (planPage() === "suggest") renderSuggest();
   else if (planPage() === "release") renderRelease();
+  else if (planPage() === "home") renderHome();
   else { renderPlan(); renderKontoLine(); measureDock(); }
 }
 
@@ -1617,6 +1738,7 @@ function cleanState(x) {
     menus: list(x?.menus, false).filter(m => m.set),
     ratings: flat(x?.ratings, (k, v) => /^[^|]+\|[^|]*$/.test(k) && k.length < 400 && [1, 2, 3].includes(v)),
     auto: flat(x?.auto, (k, v) => k.length < 200 && v === 1),
+    home: flat(x?.home, (k, v) => k.length < 200 && v === 1),
     cooked: flat(x?.cooked, (k, v) => typeof v === "number" && v > 0),
   };
 }
@@ -1660,6 +1782,7 @@ function mergeStates(base, mine, theirs) {
     menus: mergeList(base.menus, mine.menus, theirs.menus),
     ratings: mergeMap(base.ratings, mine.ratings, theirs.ratings),
     auto: mergeMap(base.auto, mine.auto, theirs.auto),
+    home: mergeMap(base.home, mine.home, theirs.home),
     cooked: mergeMap(base.cooked, mine.cooked, theirs.cooked),
   });
 }
@@ -1682,6 +1805,7 @@ function joinStates(mine, theirs) {
     meals: add(mine.meals, theirs.meals).filter(m => !done.has(m.id)),
     past, cooked, menus: add(mine.menus, theirs.menus), ratings: { ...own, ...theirs.ratings },
     auto: { ...mine.auto, ...theirs.auto },
+    home: { ...mine.home, ...theirs.home },
   });
 }
 
@@ -2652,6 +2776,7 @@ function closeRecipe(pop) {
 }
 
 function renderSheet() {
+  termsSeen.clear();
   const r = RECIPES.find(x => x.id === state.open);
   if (!r) return;
   const factor = r.servings ? state.servings / r.servings : 1;
@@ -2693,7 +2818,8 @@ function renderSheet() {
              Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
         <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
         <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
-        ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
+        ${r.lead ? `<p class="p-lead p-lead--sheet">${LEAD_ICON}<span>${esc(r.lead)}</span></p>` : ""}
+    ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
         ${allMenus().filter(m => m.recipes.includes(r)).map(m => {
           const n = setPlanned(m), all = n === m.recipes.length;
           return `
@@ -3207,6 +3333,7 @@ const fmtDur = min => {
 const fmtAt = min => { min = Math.round(min / 5) * 5; return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; };
 
 function renderMenuCook() {
+  termsSeen.clear();
   const c = state.menuCook;
   const m = c && cookSource(c);
   if (!m) return;
@@ -3744,7 +3871,7 @@ function takeShared() {
 /* Ansicht hinter der Adresse. Eine Auswahl oder Mahlzeit, die es nicht mehr
    gibt (neu geladen, schon gekocht), führt zum Plan. */
 function viewFromHash() {
-  const gone = (location.hash === PICK_HASH && !draft) || (planPage() && !signedIn()) ||
+  const gone = (location.hash === PICK_HASH && !draft) || (planPage() && planPage() !== "home" && !signedIn()) ||
     (/^#\/k\//.test(location.hash) && !plan.meals.some(m => location.hash === "#/k/" + m.id));
   if (gone) history.replaceState({}, "", "#/plan");
   return /^#\/(plan|k\/)/.test(location.hash) ? "plan" : "list";

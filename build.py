@@ -143,6 +143,85 @@ def table_cells(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+# "Immer im Haus": Zutaten, die man in der App von der Einkaufsliste nehmen kann.
+# Name in der App und Muster für den ganzen Zutatennamen (ohne Klammern und
+# alles nach einem Komma). Frische Kräuter gehören nicht dazu.
+PANTRY = [
+    ("Gewürze", [
+        ("Salz", r"(feines )?(meer)?salz"),
+        ("Pfeffer", r"(schwarzer )?pfeffer"),
+        ("Paprikapulver", r"((geräuchertes|edelsüßes) )?paprikapulver.*|paprika edelsüß"),
+        ("Kreuzkümmel", r"kreuzkümmel|cumin"),
+        ("Chiliflocken", r"chiliflocken"),
+        ("Chilipulver", r"chilipulver"),
+        ("Cayennepfeffer", r"cayennepfeffer"),
+        ("Kurkuma", r"kurkuma"),
+        ("Currypulver", r"currypulver"),
+        ("Muskat", r"muskat(nuss)?"),
+        ("Zimt", r"zimt"),
+        ("Knoblauchpulver", r"knoblauchpulver"),
+        ("Getrocknete Kräuter", r"(getrockneter )?oregano|getrockneter (thymian|rosmarin)|italienische kräuter|kräuter der provence|majoran"),
+    ]),
+    ("Öl, Essig und Soßen", [
+        ("Olivenöl", r"olivenöl( oder .*)?"),
+        ("Öl zum Braten", r"öl|(raps|sonnenblumen|pflanzen)öl"),
+        ("Sesamöl", r"sesamöl"),
+        ("Chiliöl", r"(crispy )?chili-?öl"),
+        ("Apfelessig", r"(apfel)?essig"),
+        ("Reisessig", r"reisessig"),
+        ("Balsamico", r"balsamico"),
+        ("Sojasauce", r"sojasauce"),
+        ("Senf", r"(mittelscharfer )?senf"),
+        ("Sriracha", r"sriracha( sauce)?"),
+        ("Tahini", r"tahini?"),
+        ("Mayonnaise", r"mayo|(fettarme )?mayonnaise"),
+        ("Ketchup", r"ketchup"),
+    ]),
+    ("Backen und Süßen", [
+        ("Mehl", r"(weizen)?mehl( type 405)?"),
+        ("Dinkelmehl", r"dinkelmehl"),
+        ("Speisestärke", r"speisestärke"),
+        ("Backpulver", r"backpulver"),
+        ("Zucker", r"zucker"),
+        ("Brauner Zucker", r"brauner zucker|rohrzucker"),
+        ("Honig", r"honig"),
+        ("Ahornsirup", r"ahornsirup"),
+        ("Agavendicksaft", r"agavendicksaft"),
+        ("Haferflocken", r"haferflocken"),
+    ]),
+    ("Weitere Vorräte", [
+        ("Gemüsebrühe", r"(heiße )?gemüsebrühe|gemüsebrühe?pulver"),
+        ("Tomatenmark", r"tomatenmark"),
+        ("Knoblauch", r"knoblauch(zehen?)?"),
+        ("Zwiebeln", r"zwiebeln?"),
+        ("Rote Zwiebeln", r"rote zwiebeln?"),
+        ("Kichererbsen", r"kichererbsen"),
+        ("Kokosmilch", r"kokosmilch"),
+        ("Sesam", r"sesam"),
+        ("Erdnussmus", r"erdnuss(mus|butter)"),
+        ("Basmatireis", r"basmatireis"),
+        ("Butter", r"butter"),
+        ("Milch", r"milch"),
+        ("Eier", r"eier|ei"),
+        ("Parmesan", r"parmesan"),
+    ]),
+]
+
+
+def pantry_of(name):
+    """Namen aus PANTRY. "Salz und Pfeffer" sind zwei; was nur zum Teil bekannt
+    ist, bleibt ganz auf der Einkaufsliste."""
+    name = re.sub(r"\s*\([^)]*\)", "", name).split(",")[0].strip().lower()
+    known = [(label, pattern) for _, entries in PANTRY for label, pattern in entries]
+    found = []
+    for part in [name] if " oder " in name else re.split(r" und | & ", name):
+        label = next((l for l, p in known if re.fullmatch(p, part)), None)
+        if not label:
+            return []
+        found.append(label)
+    return found
+
+
 def parse_ingredients(lines):
     groups, notes, current = [], [], None
 
@@ -171,7 +250,11 @@ def parse_ingredients(lines):
                 ensure(strip_md(left).rstrip(":"))
                 continue
             ensure()
-            current["items"].append({"amount": parse_amount(left), "name": strip_md(right)})
+            item = {"amount": parse_amount(left), "name": strip_md(right)}
+            home = pantry_of(item["name"])
+            if home:
+                item["home"] = home
+            current["items"].append(item)
         elif s.startswith(">"):
             note = strip_md(s.lstrip("> ").strip())
             if note:
@@ -944,6 +1027,7 @@ def parse_file(path):
         "servings": int(re.sub(r"\D", "", meta.get("Portionen", "0")) or 0),
         "time": int(re.sub(r"\D", "", meta.get("Zubereitungszeit", "0")) or 0),
         "source": meta.get("Quelle", ""),
+        "lead": meta.get("Vorlauf", ""),
         "kcal": kcal,
         "ingredientGroups": ingredients,
         "ingredientNotes": ing_notes,
@@ -1180,7 +1264,8 @@ def main():
     payload = json.dumps(recipes, ensure_ascii=False, indent=1)
     OUT.write_text(
         "// Automatisch erzeugt von build.py – nicht manuell bearbeiten.\n"
-        f"window.RECIPES = {payload};\n",
+        f"window.RECIPES = {payload};\n"
+        "window.PANTRY = " + json.dumps([[g, [l for l, _ in e]] for g, e in PANTRY], ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
     (OUT.parent / "recipes.json").write_text(payload, encoding="utf-8")

@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Schnell
 Zubereitungszeit: 25
+Vorlauf: Mindestens 3 Stunden vorher zubereiten
 Menü: Italienischer Abend
 
 ## 🛒 Zutaten

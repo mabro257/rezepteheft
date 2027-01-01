@@ -4,9 +4,10 @@
    gibt deshalb mehrere geplante Rezepte als EINE Rezeptseite mit schema.org-
    Auszeichnung aus:
 
-     /einkauf/<rezept-id>_<portionen>~<rezept-id>_<portionen>
+     /einkauf/<rezept-id>_<portionen>~<rezept-id>_<portionen>~ohne_salz_olivenoel
 
-   In der Adresse stehen nur Rezepte und Portionen. Gespeichert wird nichts; die
+   "ohne" ist freiwillig und nennt, was immer im Haus ist. In der Adresse stehen
+   nur Rezepte, Portionen und diese Zutaten. Gespeichert wird nichts; die
    Zutaten kommen aus der veröffentlichten data/recipes.json. */
 
 export const config = { path: "/einkauf/:liste" };
@@ -21,6 +22,13 @@ export function parseList(raw) {
     return m && { id: m[1], servings: Math.min(24, Math.max(1, Number(m[2]))) };
   }).filter(Boolean);
 }
+
+/* "ohne_salz_olivenoel" – gleiche Schreibweise wie homeKey() in app.js. */
+export function parseHome(raw) {
+  const part = String(raw || "").split("~").find(p => /^ohne(_[a-z]{1,40})+$/.test(p));
+  return new Set(part ? part.split("_").slice(1) : []);
+}
+const homeKey = label => label.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z]/g, "");
 
 /* Gleiche Rundung wie roundHalf() in app.js. */
 function roundQty(v, unit) {
@@ -45,14 +53,18 @@ const unitKey = u => SINGULAR[u.toLowerCase()] || u.toLowerCase();
 /* Alle Zutaten hochgerechnet; gleicher Name und gleiche Einheit werden
    zusammengezählt, TL und EL ineinander umgerechnet. Bei Bereichen (1–2) zählt der größere Wert, damit nichts
    fehlt. Verschiedene Einheiten bleiben getrennt stehen. */
-export function collect(recipes, wanted) {
+export function collect(recipes, wanted, home = new Set()) {
   const rows = new Map();
   for (const { id, servings } of wanted) {
     const r = recipes.find(x => x.id === id);
     if (!r) continue;
     const factor = r.servings ? servings / r.servings : 1;
     for (const item of r.ingredientGroups.flatMap(g => g.items)) {
-      const a = item.amount, name = baseName(item.name);
+      const a = item.amount;
+      // Von "Salz und Pfeffer" bleibt übrig, was nicht im Haus ist.
+      const labels = item.home || [], need = labels.filter(l => !home.has(homeKey(l)));
+      if (labels.length && !need.length) continue;
+      const name = need.length < labels.length ? need.join(" und ") : baseName(item.name);
       if (!name || TAP_WATER.test(name)) continue;
       const spoon = /^(TL|EL)$/.test(a.unit);
       const open = a.qty == null && NO_QUANTITY.has(a.unit);
@@ -116,7 +128,8 @@ export default async (req) => {
     return page(502, "Einkauf", "<p>Die Liste ist gerade nicht erreichbar. Bitte später nochmal versuchen.</p>");
   }
   const known = wanted.filter(w => recipes.some(r => r.id === w.id));
-  const lines = collect(recipes, known);
+  const lines = collect(recipes, known, parseHome(raw));
+  if (!lines.length && known.length) return page(200, "Einkauf", "<p>Alle Zutaten sind als „Immer im Haus“ markiert. Es gibt nichts einzukaufen.</p>");
   if (!lines.length) return page(404, "Einkauf", "<p>Dazu gibt es keine Zutaten.</p>");
 
   const titles = known.map(w => `${recipes.find(r => r.id === w.id).title} (${w.servings} Port.)`);

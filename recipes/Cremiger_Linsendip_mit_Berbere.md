@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Meal Prep, Orientalisch, Vegan
 Zubereitungszeit: 30
+Vorlauf: Dip am Vortag kochen
 Menü: Mezze-Abend
 
 ## 🛒 Zutaten

@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: Küchengötter (kuechengoetter.de)
 Tags: Ofengericht, Brot & Teig
 Zubereitungszeit: 110
+Vorlauf: Teig 1 Stunde vorher ansetzen
 
 ## 🛒 Zutaten
 

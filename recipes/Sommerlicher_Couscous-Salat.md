@@ -5,6 +5,7 @@ Portionen: 4
 Quelle: Marry Kotter (marrykotter.de)
 Tags: Bowl & Salat, Meal Prep, Orientalisch
 Zubereitungszeit: 80
+Vorlauf: 1 Stunde vorher zubereiten
 
 ## 🛒 Zutaten
 

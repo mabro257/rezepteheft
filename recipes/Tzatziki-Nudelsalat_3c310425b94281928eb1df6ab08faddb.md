@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: http://fr.de (angepasst)
 Tags: Pasta, Schnell
 Zubereitungszeit: 25
+Vorlauf: Mindestens 2 Stunden vorher zubereiten
 
 ## 🛒 Zutaten
 

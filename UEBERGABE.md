@@ -83,6 +83,7 @@ Portionen: 2
 Quelle: Rezeptheft
 Tags: Italienisch, Pasta
 Zubereitungszeit: 30
+Vorlauf: Teig 2 Tage vorher ansetzen    # optional, siehe unten
 Dazu: Pizza-Soße, Brioche Burger Buns   # optional, verwandte Rezepte
 
 ## 🛒 Zutaten      (Tabelle | Menge | Zutat |, optional Gruppen via **Name:**)
@@ -90,6 +91,12 @@ Dazu: Pizza-Soße, Brioche Burger Buns   # optional, verwandte Rezepte
 ## 💡 Tipps        (Aufzählung)
 ## 📊 Nährwerte (pro 100 g, geschätzt)
 ```
+
+**Vorlauf.** Nur eintragen, wenn mindestens eine Stunde Wartezeit nötig oder klar
+empfohlen ist (Teig gehen lassen, marinieren, abtropfen), als kurzer Satz mit
+Zeitpunkt. Steht unter dem Rezepttitel, im Essensplan, in der Auswahl und bei
+den Vorschlägen. Kurze Ruhezeiten und freiwilliges Vorbereiten gehören nicht
+hinein.
 
 **Zubereitungsvarianten.** Hat ein Rezept mehrere Wege (vorbereiten oder
 direkt kochen), bekommt jeder einen eigenen Abschnitt mit Namen nach dem
@@ -344,6 +351,10 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
 - **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).
   Haken, Portionen und Kochmodus bleiben pro Rezept für die Sitzung erhalten
   (`progress`), wer zwischendurch ein anderes Rezept ansieht, verliert nichts.
+- **Begriffe erklären**: Kochbegriffe und weniger bekannte Zutaten in den
+  Schritten sind gepunktet unterstrichen, Antippen zeigt eine kurze Erklärung
+  (`TERMS` in app.js). Je Seite nur die erste Stelle. Neue Einträge nur für
+  Begriffe, die in den Rezepten wirklich vorkommen.
 - **Bring!-Import** je Rezept
 - **Änderungsvorschlag** je Rezept, landet als Datei im Repository (6.3)
 - **Essensplan** als eigener Bereich (`#/plan`), siehe 6.1
@@ -403,6 +414,12 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   ist. „Tauschen“ ersetzt ein einzelnes Gericht. Erst „Einplanen“ ändert den Plan.
 - **Gerichte freigeben** (`#/plan/freigabe`): alle Rezepte nach Kategorie zum
   Ankreuzen, gleiche Einstellung wie unter dem Rezept.
+- **Immer im Haus** (`#/plan/vorrat`, Link unter der nächsten Mahlzeit, auch ohne
+  Anmeldung): ausgewählte Zutaten kommen nicht auf die Einkaufsliste
+  (`plan.home`), auch nicht bei „In Bring! öffnen“ im Rezept. Auswahl und
+  Zuordnung stehen in `PANTRY` in build.py; jede Zutat bekommt dort `home`. In
+  der Adresse der Einkaufsseite steht dann `~ohne_salz_pfeffer`. Von „Salz und
+  Pfeffer“ bleibt übrig, was nicht im Haus ist.
 - **Eigene Menüs**: „Als Menü speichern“ bei jeder Mahlzeit ab zwei Rezepten, auch
   bei schon gekochten. Gespeichert werden Rezepte und Portionen, keine freien
   Texte. Eigene Menüs stehen in der Auswahl zuerst und verhalten sich überall wie
@@ -421,7 +438,7 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
 
 **Speicherort:** `localStorage`, Schlüssel `essensplan.v2`, Struktur
 `{meals: [{id, set?, step, items: [{id, t, n?}]}], past: [{…, at}], menus: [{id,
-set, step: 0, items}], ratings: {"rezept|person": 1–3}, auto: {rezept: 1}}` (`set` =
+set, step: 0, items}], ratings: {"rezept|person": 1–3}, auto: {rezept: 1}, home: {zutat: 1}}` (`set` =
 Menüname, `t` = Titel, `n` = Portionen, freie Texte mit der id `frei:…`). Die
 flache Liste `essensplan.v1` wird beim ersten Öffnen einmal übernommen
 (`fromOldPlan`) und bleibt unverändert liegen. Ohne Anmeldung bleibt der

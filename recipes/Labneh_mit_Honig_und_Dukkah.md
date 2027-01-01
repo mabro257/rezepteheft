@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Meal Prep, Orientalisch
 Zubereitungszeit: 15
+Vorlauf: Joghurt am Vorabend abtropfen lassen
 Menü: Mezze-Abend
 
 ## 🛒 Zutaten
