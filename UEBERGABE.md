@@ -186,7 +186,7 @@ Rotwein), Sammelwörter wie „Sauce“ oder „Füllung“ nur exakt (sonst wir
 Sauce geben“ zur Worcestershiresauce).
 
 Im Frontend werden **Menge und Zutat gemeinsam** hervorgehoben — gleiche Schrift
-wie der Fließtext, fett, safranfarben unterlegt. Das war eine bewusste Abkehr
+wie der Fließtext, fett (im Kochmodus in Grün). Das war eine bewusste Abkehr
 von der früheren Mono-Schrift: Beim Kochen sucht das Auge beides zusammen.
 
 **Jede Nennung einer Zutat ist hervorgehoben** (ausdrückliche Vorgabe). Weicht das Wort im Schritt von der Liste ab, helfen `PIECE_RE` (Avocadohälften, Basilikumblätter, Knoblauchzehen) und `SAME_THING` (Zitrone und Zitronensaft, Muskatnuss und Muskat). Nicht hervorgehoben wird, was im Rezept erst entsteht (Hefewasser, Joghurtsauce) oder nicht in der Liste steht. Ergänzte Mengen stehen vor dem Eigenschaftswort.
@@ -280,9 +280,9 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
 - **Suche** über Titel, Kategorie, Tags, Zutaten, Schritte, Tipps. Mehrere
   Wörter grenzen ein. Treffer sind nach Relevanz sortiert (Titel vor Tag vor
   Zutat vor Fließtext), das Suchwort ist markiert, und jede Karte nennt, wo es
-  vorkommt („Zutat: veganer Feta“). Auf dem Handy klebt das Feld oben, und
-  Überschrift, Kategorien und Sortierleiste weichen, solange gesucht wird –
-  vorher verdeckte die Tastatur sämtliche Treffer. Trefferzahl und Leeren-Knopf
+  vorkommt („Zutat: veganer Feta“). Auf dem Handy öffnet die Lupe unten rechts
+  das Feld am oberen Rand – so verdeckt die Tastatur weder Feld noch Treffer.
+  Am Computer steht es immer in der Leiste. Trefferzahl und Leeren-Knopf
   stehen im Feld. Ganze Wörter zählen mehr als Wortteile („kartoffel“ bringt
   erst Kartoffeln, dann Süßkartoffeln). Kleine Synonymliste `SYNONYMS`
   (Nudeln/Pasta/Ravioli, Soße/Sauce …) – bewusst kurz, jeder Eintrag erweitert
@@ -297,32 +297,34 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Teiltreffer mit „es fehlt: Tofu“ (`nearMisses`). Füllwörter (mit, und, für …)
   werden übergangen. Vorgabe: Die Suche darf nicht langsamer werden – Zutaten
   und Titel werden deshalb einmal beim Start in Wörter zerlegt.
-- **Kategorie-Schnellfilter** als Chips direkt unter der Suche, mobil als
-  wischbare Leiste
-- **Seitenleiste** mit Tags, Zeit-Regler, Zurücksetzen. Mobil zeigt
-  der Knopf die Zahl aktiver Filter („Filter · 2“), unter der Suche stehen sie
-  als lösbare Chips, und unten in der Leiste schließt „N Rezepte anzeigen“.
+- **Filter** als Auswahl von unten (`<dialog id="filter">`, am Computer rechts
+  oben): Kategorie, Art, Zeit, Sortierung, je zuerst die häufigsten Werte und
+  dahinter „Alle N“. Der Filterknopf zeigt die Zahl aktiver Filter, über der
+  Liste stehen sie als lösbare Chips. „Zurücksetzen“ lässt den Suchtext stehen.
 - **Sortierung** A–Z, Zeit, Kalorien (pro 100 g), Anzahl Zutaten, „Lange nicht
   gekocht“ (vor mindestens zwei Wochen Gekochtes, Ältestes zuerst; dann nie
   Gekochtes; zuletzt gerade erst Gekochtes), „Beste Bewertung“ (nur angemeldet;
   Unbewertetes am Ende)
-- **Rezeptansicht** als Vollbild-Sheet mit eigener URL (`#/r/<id>`). Mobil nur
-  Zurück und Kochmodus in der Leiste, Einplanen / Bring! / Teilen hinter „⋯“;
-  Sprungmarken zu Zutaten, Zubereitung, Nährwerten; Bild klein neben dem Titel.
+- **Rezeptansicht** als eigene Seite mit Adresse (`#/r/<id>`). Reihenfolge nach
+  Wert: Bild und Name, Zutaten, Schritte. Tipps, Nährwerte, Bewertung, Menüs,
+  „Passt dazu“ und „Änderung vorschlagen“ sind zugeklappt. Unten schweben
+  „Einplanen“ und der Hauptknopf „Kochen starten“, Bring! und Teilen stehen
+  hinter den drei Punkten.
 - **Zubereitung wählen**: Bei Rezepten mit Varianten steht über den Schritten
   ein Umschalter („Am Vortag vorbereiten“ / „Am selben Tag“). Gewählte
   Variante gehört zum Fortschritt (`progress`), ein Wechsel löscht die Haken
   der Schritte, Kochmodus zählt die aktive Variante. Die Suche kennt alle.
-- **Passt dazu** im Rezeptkopf, standardmäßig zugeklappt (`<details>`, mit
-  Anzahl): Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
+- **Passt dazu** unter den Schritten, zugeklappt: Links mit Bild zu verwandten Rezepten (Menü, Teig ↔ Pasta,
   Soße ↔ Pizza, Buns ↔ Burger). Zurück-Geste führt zum vorherigen Rezept,
   dessen Fortschritt bleibt erhalten.
-- **Menüs planen**: Gehört ein Rezept zu einem Menü, steht unter dem Titel
-  „Menü Grillabend · 4 Rezepte“ mit „Ganzes Menü einplanen“ (bzw. „Rest
-  einplanen“; ist alles geplant, nimmt „Eingeplant ✓“ das Menü wieder heraus)
+- **Menüs planen**: Gehört ein Rezept zu einem Menü, steht unter den
+  Schritten „Menü: Grillabend“ mit „Ganzes Menü einplanen“ (bzw. „Rest
+  einplanen“; ist alles geplant: „Menü aus dem Plan nehmen“)
   und „Menü kochen“. Das betrifft nur die Mahlzeit dieses Menüs: Ein Rezept in
   zwei Menüs gilt nur dort als geplant, wo es ausgewählt wurde. Mehr in 6.1.
-- **Zusammen kochen**: alle Gerichte auf einer Seite als ein Ablauf, für eine
+- **Zusammen kochen**: alle Gerichte als ein Ablauf. Zuerst eine Übersicht
+  (Gerichte, Portionen, Zutaten, Ablauf), dann ein Schritt je Ansicht; **jeder
+  Schritt nennt sein Gericht mit Bild** (Vorgabe). Für eine
   geplante Mahlzeit (`#/k/<id>`, „Kochen starten“ im Plan) oder ein Menü, das
   nicht geplant ist (`#/m/<Menüname>`, „Menü kochen“ im Rezept). Gerichte sind
   Schalter; jedes hat seine **eigene Portionszahl** (Regler bei den Zutaten,
@@ -349,17 +351,22 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Kurze Gerichte (bis 25 Min.), deren letzter Schritt „sofort servieren“ sagt,
   kommen ganz zum Schluss und am Stück.
   Alles Schätzung; Zeiten in Rezepten verbessern den Plan direkt.
-  Zutaten je Gericht zugeklappt, „Reihenfolge beim Servieren“ am Ende. Haken, Timer und Kochmodus wie im Rezept; Fortschritt gilt
+  Zutaten je Gericht zugeklappt, „Reihenfolge beim Servieren“ am Ende. Haken und Timer wie im Rezept; Fortschritt gilt
   für die Sitzung. „Ganzes Rezept öffnen“ führt mit Zurück in den Ablauf.
-- Der Rezeptkopf ist bewusst knapp: über dem Titel nur „Kategorie · Zeit“,
+- Der Rezeptkopf ist bewusst knapp: unter dem Titel nur Zeit, kcal pro 100 g
+  und angemeldet die Bewertung,
   **keine** Portionen-/Zutaten-/kcal-Kacheln und **keine Tags** (die stehen im
-  Filter); die **Quelle** steht unten unter den Nährwerten.
+  Filter); die **Quelle** steht ganz unten.
 - **Teilen** über das Teilen-Menü des Handys, sonst Link in die Zwischenablage
 - **Portionsregler**, der Zutatenliste *und* Fließtext live umrechnet.
   Umgerechnete Mengen werden auf halbe Einheiten gerundet (`roundHalf`; unter
   einer halben bleiben ¼ und ⅛, g/ml wie bisher). Unveränderte Mengen stehen
   so da wie im Rezept.
-- **Kochmodus**: größere Schrift, abhakbare Schritte, Display bleibt an (Wake Lock).
+- **Kochmodus** (`renderCookScreen`, für ein Rezept und für mehrere Gerichte):
+  **ein Schritt je Ansicht**, darunter „Danach“ als Vorschau. „Weiter“ hakt ab,
+  zurück nimmt den Haken weg. Zeiten haben einen eigenen Startknopf, die Zutaten
+  öffnen sich darüber. Lange Schritte (über 150, mit Gericht über 110 Zeichen)
+  stehen kleiner. Am Computer blättern die Pfeiltasten. Display bleibt an (Wake Lock).
   Haken, Portionen und Kochmodus bleiben pro Rezept für die Sitzung erhalten
   (`progress`), wer zwischendurch ein anderes Rezept ansieht, verliert nichts.
 - **Begriffe erklären**: Kochbegriffe und weniger bekannte Zutaten in den
@@ -372,8 +379,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
 
 ### 6.1 Essensplan
 
-Eigener Bereich neben der Rezeptliste, erreichbar über den Knopf oben rechts
-(mobil) bzw. die Navigation in der Seitenleiste (Desktop), eigene Adresse
+Eigener Bereich neben der Rezeptliste, erreichbar über die
+schwebende Leiste (Handy unten, Computer oben), eigene Adresse
 `#/plan`.
 
 Geplant werden **Mahlzeiten**: ein bis neun Gerichte, die zusammen eingekauft
@@ -381,15 +388,13 @@ und gekocht werden. Zuerst fürs Handy gestaltet, alle Bedienelemente mindestens
 44 px hoch. **Klare Formulierungen, keine Metaphern** (ausdrückliche Vorgabe:
 kein „Tisch decken“, „gegessen“ und Ähnliches).
 
-- **Als Nächstes**: die erste Mahlzeit groß, mit Bild (Gerichte in Reihen,
-  Streifen in der Farbe des Menüs, `STRIPES` in app.js, sonst Safran) und
+- **Als Nächstes**: die erste Mahlzeit groß, mit den Bildern aller Gerichte und
   **Portionen je Gericht**. „Portionen für alle“ setzt alle zugleich; bei
   verschiedenen Zahlen steht dort „–“, der erste Tipp vereinheitlicht auf die
   häufigste (mit Rückgängig). Voreinstellung ist die Portionszahl des Rezepts.
-- **Leiste am unteren Rand** mit dem nächsten Schritt: „Zutaten an Bring!
+- **Hauptknopf unter den Portionen** mit dem nächsten Schritt: „Zutaten an Bring!
   senden“ → „Kochen starten“ → „Als gekocht markieren“; darunter die
-  Alternative („Direkt kochen“, „Nochmal an Bring! senden“, „Kochansicht
-  öffnen“). Mahlzeiten ohne Rezept: „Als erledigt markieren“. Ein einzelnes
+  Alternative („Direkt kochen“, „Nochmal an Bring! senden“, „Weiterkochen“). Mahlzeiten ohne Rezept: „Als erledigt markieren“. Ein einzelnes
   Rezept öffnet sich im Kochmodus, mehrere in „Zusammen kochen“. Dass wirklich
   importiert wurde, weiß die App nicht; der Schritt gilt ab dem Antippen.
 - **Danach**: weitere Mahlzeiten; antippen bietet „Als Nächstes kochen“,
@@ -488,11 +493,11 @@ speichern ohne die neuen Felder; `syncPlan` ergänzt sie dann aus dem letzten St
 
 **Namen im Code:** Daten `plan`, Zeichnen `renderPlan` / `renderPick`,
 Änderungen mit Rückgängig über `changePlan`, Rückfragen über `ask`. `renderMenu`
-aktualisiert Zähler und die sichtbare Ansicht. CSS-Klassen beginnen mit `p-`.
+aktualisiert Zähler und die sichtbare Ansicht. 
 
 ### 6.2 Neue Rezepte aus der App
 
-Über „+ Rezept“ in der Leiste über der Liste (`#/neu`) kann jeder mit dem
+Über die drei Punkte oben rechts, „Rezept einreichen“ (`#/neu`), kann jeder mit dem
 Zugangscode ein Rezept einreichen. Der Weg im Sheet (`newStep`):
 
 1. **Zugangscode** – kommt zuerst und wird sofort geprüft (`action: "check"`),
@@ -633,36 +638,27 @@ ein fehlendes Element nie die ganze Liste verschwinden lässt.
 
 ### Design
 
-Bewusst kein generisches Food-Blog-Aussehen. Porzellanfarbener Grund (`#E8EBE3`),
-grünschwarze Tinte (`#141A15`), Safran als Akzent, Basilikum und Pflaume nur
-noch als Kategoriepunkte. Rezeptbilder sind schwarz-weiße Gravuren
-(Prompt-Vorlage in 6.2), ohne Bild bleibt die Karte rein typografisch.
+**Neugestaltung Januar 2027** nach sechs Regeln, die für jede Änderung gelten:
+1. **Rangfolge:** je Ansicht eine Überschrift und ein Hauptknopf (`.cta`).
+   Zweitrangiges klappt auf (`disc`) oder steht hinter den drei Punkten.
+2. **Symbole statt Emojis:** eine Familie (`ICONS`, `ic()` in app.js), Raster
+   24 px, Strich 1,5 px, runde Enden, Textfarbe. Tippflächen mindestens 44 px.
+3. **Farbe:** nur Variablen (`--surface`, `--raised`, `--text`, `--text-2`,
+   `--border`, `--accent`). Ein Akzent, das Logo-Grün `#1F6B45`, für
+   Hauptknopf, aktive Zustände und wichtige Zahlen. Keine Verläufe.
+4. **Abstände** 8, 16, 24, 32, 48 px, Seitenrand 16 px (Computer 24 px).
+5. **Schrift:** Bricolage Grotesque in 400 und 600, vier Stufen: `.title` 32/40,
+   `.head` 20/24, `.body` 16/24, `.cap` 13/16. Keine Serife, keine Mono.
+6. **Glas** (`.glass`) nur für Schwebendes: Leiste, Suche, runde Knöpfe,
+   Auswahl von unten, Timer. Kein Schatten, Hauptknopf deckend, Kontrast
+   mindestens 4,5:1. Die Lichtbrechung am Rand (`refract`) zeigen nur
+   Chromium-Browser, andere die Unschärfe allein.
 
-**Stil des Logos (Dezember 2026, Block „Stil des Logos“ am Ende von
-`style.css`):** Das Monogramm ist eine klassische Serife in Porzellan auf
-Tinte mit einem Safran-Akzent – die Oberfläche folgt dem:
-- Überschriften (Rezepttitel, Rezeptansicht, Seitenleiste, mobile Kopfzeile)
-  in **Newsreader 600/700** (`--serif-display`). Bedienelemente bleiben in
-  Bricolage Grotesque (`--display`), Metadaten in IBM Plex Mono.
-- Mobile Kopfzeile in Tinte mit Logo, Browserleiste dunkel (`theme-color`).
-- Kompakte Karten mit Haarlinie: Bild links, rechts Titel und Angaben.
-  Angaben sind nur Zeit und Kalorien. **Ohne Kategorie, Tags, Portionen und
-  Zutatenzahl** (auf Wunsch entfernt); Kategorie und Tags bleiben als Filter.
-  Angemeldet stehen am Ende der Angaben kleine Symbole (`cardMarks`): Sterne für
-  die Bewertung (3 = Sehr gut, bei mehreren Personen der Durchschnitt) und ein
-  Kalender mit Haken, wenn das Gericht vorgeschlagen werden darf.
-- Doppelte Linie über der Liste, „+ Rezept“ als dunkler Hauptknopf.
-- Safran nur für aktive Zustände, „geplant“ und Suchtreffer.
-- **Minuten-Timer:** Zeit als fetter Fließtext, dahinter ein kleines rundes
-  Uhr-Symbol voll im Logo-Grün (laufend Safran). Vorher als Basilikum-Schrift,
-  dann als Tinten-Fläche (zu laut) und als Tinten-Tönung (wirkte grau) –
-  Marcel wollte das Logo-Grün, aber dezent im Lesefluss.
-- Kein Kopfkasten über der Suche („Was kochen wir?“) – auf Wunsch entfernt,
-  weil er nur überscrollt wurde. Die Seite beginnt mit der Suche, die
-  `<h1>` ist nur für Screenreader da (`.sr-only`).
-- Mobil ist `.masthead` `display: contents`: Sonst klebte das Suchfeld nur
-  innerhalb des eigenen Kopfblocks und rutschte beim Suchen unter die
-  Kopfzeile (war auch vorher schon so). Kleben nur beim Suchen.
+Rezeptbilder sind schwarz-weiße Gravuren (Prompt-Vorlage in 6.2).
+Die Liste zeigt Bild, Titel, Zeit und Kalorien. **Ohne Kategorie, Tags,
+Portionen und Zutatenzahl** (auf Wunsch entfernt). Angemeldet kommen die
+Bewertung und ein Symbol mit zwei Pfeilen dazu, wenn das Gericht vorgeschlagen
+werden darf. Kein Kopfkasten über der Liste (auf Wunsch entfernt).
 
 **Logo (Dezember 2026):** Monogramm-„R“ mit Löffel als Schaft und
 Safranblatt, porzellanfarben auf Tinte `#141A15`. Liegt in `public/icons/`

@@ -47,17 +47,81 @@ RECIPES.forEach(r => {
   };
 });
 
-const ACCENTS = {
-  "Hauptspeise": "var(--basil)",
-  "Backen": "var(--saffron)",
-  "Dessert": "var(--plum)",
-  "Snack": "var(--ember)",
-  "Vorspeise": "var(--teal)",
-  "Beilage": "var(--ink-2)",
-  "Zutat": "var(--slate)",
-  "Sonstiges": "var(--ink-3)"
+/* ---------- Symbole ----------
+   Eine Familie: 24er Raster, Linie 1,5, runde Enden, Farbe vom Text. Neue
+   Symbole hier ergänzen, keine Zeichen aus der Schrift und keine Emojis. */
+const ICONS = {
+  book: '<path d="M12 6.5C10.2 5 7.6 4.5 4 4.5v13.5c3.6 0 6.2.5 8 2 1.800-1.500 4.400-2 8-2V4.500c-3.600 0-6.200.500-8 2Z"/><path d="M12 6.500V20"/>',
+  calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
+  calplus: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M12 12.500v5M9.500 15h5"/>',
+  auto: '<path d="M5 11.500a7 7 0 0 1 12-4.500l2 2m0-4v4h-4M19 12.500a7 7 0 0 1-12 4.500l-2-2m0 4v-4h4"/>',
+  calcheck: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4m-6.500 7.500 2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/>',
+  filter: '<path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.500" cy="8" r="2.500"/><circle cx="8.500" cy="16" r="2.500"/>',
+  more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.500"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  plus: '<path d="M12 5.500v13M5.500 12h13"/>',
+  minus: '<path d="M5.500 12h13"/>',
+  close: '<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>',
+  timer: '<circle cx="12" cy="13.500" r="6.500"/><path d="M12 10v3.500l2 1.500M10 3.500h4"/>',
+  down: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>',
+  check: '<path d="m5.500 12.500 4.500 4.500 8.500-10"/>',
+  pot: '<path d="M5 10.500h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM5 12.500H3M21 12.500h-2M9 4.500v2.500M12 4v3M15 4.500v2.500"/>',
+  list: '<path d="M9 7h11M9 12h11M9 17h11M4.500 7h.01M4.500 12h.01M4.500 17h.01"/>',
+  bag: '<path d="M6 8.500h12l1 11.500H5ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/>',
+  pause: '<path d="M9 6.500v11M15 6.500v11"/>',
+  play: '<path d="M8.500 6v12l9.500-6Z"/>',
+  camera: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20v10.500H4Z"/><circle cx="12" cy="13.500" r="3.500"/>',
 };
-const accent = c => ACCENTS[c] || "var(--ink-2)";
+const ic = (name, cls = "") => `<svg class="ic${cls && " " + cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+document.querySelectorAll("[data-ic]").forEach(n => n.insertAdjacentHTML("afterbegin", ic(n.dataset.ic)));
+
+/* Zeichnung eines Gerichts; ohne Bild steht ein Topf da. */
+const pic = (r, cls = "s") => r?.image
+  ? `<img class="pic ${cls}" src="${esc(r.image)}" alt="" loading="lazy" decoding="async">`
+  : `<span class="pic ${cls} pic--none">${ic("pot")}</span>`;
+/* Aufklappbarer Bereich. key merkt sich den Zustand über das Neuzeichnen hinweg. */
+const disc = (key, title, body, open) => `<details class="disc" data-disc="${esc(key)}"${open ? " open" : ""}>
+  <summary>${title}${ic("down")}</summary><div class="disc__in">${body}</div></details>`;
+
+/* ---------- Glasrand ----------
+   Lichtbrechung am Rand schwebender Elemente: eine Verschiebungskarte je
+   Größe. Nur Chrome und Edge können das; andere Browser zeigen Unschärfe und
+   Lichtkante aus style.css. Große Flächen bleiben ohne, sonst wird es langsam. */
+const LENS = new Map();
+function refract() {
+  document.querySelectorAll(".glass:not(dialog)").forEach(g => {
+    const w = g.offsetWidth, h = g.offsetHeight;
+    if (!w || h > 72 || g.dataset.lens === w + "x" + h) return;
+    g.dataset.lens = w + "x" + h;
+    const r = Math.min(parseFloat(getComputedStyle(g).borderTopLeftRadius) || 0, w / 2, h / 2), key = `${w}-${h}-${r}`;
+    if (!LENS.has(key)) {
+      const id = "l" + LENS.size, edge = 14;
+      const c = Object.assign(document.createElement("canvas"), { width: w, height: h }), x = c.getContext("2d"), d = x.createImageData(w, h);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const px = i + .5 - w / 2, py = j + .5 - h / 2, qx = Math.abs(px) - w / 2 + r, qy = Math.abs(py) - h / 2 + r;
+        const out = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)), dist = -(out + Math.min(Math.max(qx, qy), 0) - r);
+        let nx = 0, ny = 0;
+        if (qx > 0 && qy > 0) { nx = qx / out; ny = qy / out; } else if (qx > qy) nx = 1; else ny = 1;
+        const f = dist < edge ? Math.pow(1 - Math.max(dist, 0) / edge, 2) : 0, k = (j * w + i) * 4;
+        d.data[k] = 128 - 127 * nx * Math.sign(px) * f; d.data[k + 1] = 128 - 127 * ny * Math.sign(py) * f; d.data[k + 2] = 128; d.data[k + 3] = 255;
+      }
+      x.putImageData(d, 0, 0);
+      $("#lens").insertAdjacentHTML("beforeend", `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="44" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+      LENS.set(key, id);
+    }
+    g.style.setProperty("--lens", `blur(5px) url(#${LENS.get(key)}) saturate(1.5)`);
+  });
+}
+if (/Chrome\//.test(navigator.userAgent) && !matchMedia("(prefers-reduced-transparency: reduce)").matches) {
+  const start = () => {
+    refract();
+    new MutationObserver(refract).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    window.addEventListener("resize", refract);
+  };
+  document.fonts?.ready ? document.fonts.ready.then(start) : start();
+}
 
 /* ---------- Speicher (fällt still auf den Arbeitsspeicher zurück) ---------- */
 const mem = {};
@@ -231,10 +295,7 @@ function termTap(e) {
   e.stopPropagation();
   e.preventDefault();
   const [title, , text] = TERMS[el.dataset.term];
-  const d = $("#planAsk");
-  d.innerHTML = `<h2 id="planAskTitle">${esc(title)}</h2><p class="ask__text">${esc(text)}</p><button type="button">Schließen</button>`;
-  d.onclick = x => { if (x.target === d || x.target.closest("button")) d.close(); };
-  d.showModal();
+  openPanelBox(`<h2 class="head" id="planAskTitle">${esc(title)}</h2><p>${esc(text)}</p><button type="button" class="opt opt--close" data-close>Schließen</button>`);
 }
 ["click", "keydown"].forEach(type => $("#sheet").addEventListener(type, termTap, true));
 
@@ -250,7 +311,7 @@ function stepText(step, factor) {
     if (p.type === "time") return `<span class="step__time" role="button" tabindex="0"
       data-seconds="${p.seconds}" title="Timer starten">${esc(p.value)}</span>`;
     const q = qtyText(p.qty, p.qtyTo, p.unit, factor);
-    const label = p.unit ? `${q}\u202F${esc(p.unit)}` : q;
+    const label = p.unit ? `${q}\u00A0${esc(p.unit)}` : q;
     return `<span class="step__amt">${label}</span>${p.added ? " " : ""}`;
   }).join("");
 }
@@ -487,7 +548,7 @@ function renderEmpty(count) {
     ...state.not.map(t => "ohne " + (state.typed[t] || t)),
   ].join(" ");
   host.innerHTML =
-    (fixes.length ? `Nichts gefunden. Meintest du <button type="button" class="empty__fix">${esc(fixed)}</button>?`
+    (fixes.length ? `Nichts gefunden. Meintest du <button type="button" class="txt">${esc(fixed)}</button>?`
       : near.length ? "Kein Rezept enthält alles."
       : "Kein Rezept passt zu dieser Kombination. Suchbegriff kürzen oder einen Filter lösen.") +
     (near.length ? " Am nächsten dran:" : "");
@@ -530,71 +591,62 @@ function sorted(list) {
   return [...list].sort((a, b) => scores.get(b.id) - scores.get(a.id) || base(a, b));
 }
 
+/* Filter: Häufiges ist direkt wählbar, der Rest hinter "Alle 7". */
+const showAll = { cat: false, tag: false };
 function renderFacets() {
-  const cats = [...new Set(RECIPES.map(r => r.category))].sort((a, b) => a.localeCompare(b, "de"));
-  const catList = $("#catList");
-  if (!catList) return;
-  /* Mobil scrollt die Leiste seitlich. Ohne das Merken spränge sie bei jedem
-     Klick an den Anfang, und die gerade gewählte Kategorie wäre weg. */
-  const scrolled = catList.scrollLeft;
-  catList.innerHTML = "";
-  const mk = (label, value, n, dot) => {
-    const b = el("button", "quickchip",
-      `<span class="quickchip__dot" style="--dot:${dot}"></span>${esc(label)}<span class="quickchip__n">${n}</span>`);
-    b.setAttribute("aria-pressed", String(state.cat === value));
-    b.onclick = () => { state.cat = state.cat === value ? null : value; render(); };
-    return b;
+  const count = pick => {
+    const m = new Map();
+    RECIPES.forEach(r => pick(r).forEach(x => m.set(x, (m.get(x) || 0) + 1)));
+    return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de")).map(x => x[0]);
   };
-  catList.append(mk("Alle", null, RECIPES.length, "var(--ink)"));
-  cats.forEach(c => catList.append(mk(c, c, RECIPES.filter(r => r.category === c).length, accent(c))));
-  catList.scrollLeft = scrolled;
-
-  const tagCounts = new Map();
-  RECIPES.forEach(r => (r.tags || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
-  const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"));
-  const tagHost = $("#tagList");
-  if (!tagHost) return;
-  tagHost.innerHTML = "";
-  tags.forEach(([tag, n]) => {
-    const b = el("button", "chip", `${esc(tag)} <span class="chip__n">${n}</span>`);
-    b.setAttribute("aria-pressed", String(state.tags.has(tag)));
-    b.onclick = () => { state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag); render(); };
-    tagHost.append(b);
-  });
+  const fill = (host, kind, names, top, on, toggle) => {
+    if (!host) return;
+    const shown = showAll[kind] ? names : names.filter((x, i) => i < top || on(x));
+    host.innerHTML = "";
+    shown.forEach(x => {
+      const b = el("button", "chip", ic("check", "ic--on") + esc(x));
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(on(x)));
+      b.onclick = () => { toggle(x); render(); [...host.children].find(c => c.textContent === x)?.focus(); };
+      host.append(b);
+    });
+    if (names.length <= top) return;
+    const more = el("button", "chip", showAll[kind] ? "Weniger" : `Alle ${names.length}`);
+    more.type = "button";
+    more.onclick = () => { showAll[kind] = !showAll[kind]; renderFacets(); host.lastChild.focus(); };
+    host.append(more);
+  };
+  fill($("#catList"), "cat", count(r => [r.category]), 4, x => state.cat === x, x => { state.cat = state.cat === x ? null : x; });
+  fill($("#tagList"), "tag", count(r => r.tags || []), 5, x => state.tags.has(x), x => { state.tags.has(x) ? state.tags.delete(x) : state.tags.add(x); });
 }
 
-/* Kleine Symbole am Ende der Angabenzeile, nur mit Anmeldung: Bewertung
-   (bei mehreren Personen der Durchschnitt) und Freigabe für Vorschläge. */
-const AUTO_ICON = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="11.2" rx="2"/><path d="M5 1.5v3M11 1.5v3M5.2 9.4l2 2 3.8-4"/></svg>`;
-function cardMarks(id) {
-  if (!signedIn()) return "";
-  const l = allRatings(id), n = l.length ? Math.round(l.reduce((a, b) => a + b) / l.length) : 0;
-  return (n ? `<span class="card__stars" role="img" aria-label="Bewertung: ${ratingText(id)}" title="${ratingText(id)}">${"★".repeat(n)}${"☆".repeat(3 - n)}</span>` : "") +
-    (plan.auto[id] ? `<span class="card__auto" role="img" aria-label="In automatischen Vorschlägen" title="In automatischen Vorschlägen">${AUTO_ICON}</span>` : "");
+/* Angaben unter dem Namen. Bewertung (bei mehreren Personen der Durchschnitt)
+   und das Kalender-Symbol für automatische Vorschläge nur mit Anmeldung. */
+function cardMeta(r) {
+  const l = allRatings(r.id), n = l.length ? Math.round(l.reduce((a, b) => a + b) / l.length) : 0;
+  return [r.time && `${r.time} Min.`, r.kcal && `${r.kcal} kcal/100 g`, n && `<span class="key">${ratingLabel(n)}</span>`,
+    onPlan(r.id) && `<span class="key">geplant</span>`].filter(Boolean).join(" · ");
 }
-const refreshMarks = () => document.querySelectorAll(".card[data-id]").forEach(c => {
-  c.querySelector(".card__marks").innerHTML = cardMarks(c.dataset.id);
+const autoMark = id => signedIn() && plan.auto[id]
+  ? `<span role="img" aria-label="In automatischen Vorschlägen" title="In automatischen Vorschlägen">${ic("auto")}</span>` : "";
+const refreshMarks = () => document.querySelectorAll(".row[data-id]").forEach(c => {
+  c.querySelector(".row__meta").innerHTML = cardMeta(BY_ID.get(c.dataset.id));
+  c.querySelector(".row__auto").innerHTML = autoMark(c.dataset.id);
 });
 
 function card(r, missing = []) {
-  const c = el("article", "card");
+  const c = el("article", "row");
   c.dataset.id = r.id;
   c.tabIndex = 0;
   c.setAttribute("role", "button");
   const hint = state.terms.length ? hitHint(r, missing) : "";
-  c.innerHTML = `
-    ${r.image ? `<figure class="card__figure"><img src="${esc(r.image)}" alt="" loading="lazy" decoding="async"></figure>` : ""}
-    <div class="card__body">
-    <h3 class="card__title">${mark(r.title)}${onPlan(r.id) ? ` <span class="card__onmenu">geplant</span>` : ""}</h3>
-    ${hint ? `<p class="card__hit">${hint}</p>` : ""}
-    ${missing.length ? `<p class="card__missing">es fehlt: ${missing.map(t => esc(state.typed[t] || t)).join(", ")}</p>` : ""}
-    <p class="card__spec">
-      <span>${r.time} min</span>
-      ${r.kcal ? `<span class="card__sep">/</span><span>${r.kcal} kcal<span class="card__per">/100 g</span></span>` : ""}
-      <span class="card__marks">${cardMarks(r.id)}</span>
-    </p>
-    ${state.sort === "lange" && lastCooked(r.id) ? `<p class="card__cooked">zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
-    </div>`;
+  c.innerHTML = `${pic(r)}<div class="row__t">
+    <h2 class="head">${mark(r.title)}</h2>
+    ${hint ? `<p class="cap">${hint}</p>` : ""}
+    ${missing.length ? `<p class="cap">Es fehlt: ${missing.map(t => esc(state.typed[t] || t)).join(", ")}</p>` : ""}
+    <p class="cap row__meta">${cardMeta(r)}</p>
+    ${state.sort === "lange" && lastCooked(r.id) ? `<p class="cap">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
+    </div><span class="row__auto">${autoMark(r.id)}</span>`;
   c.onclick = () => openRecipe(r.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRecipe(r.id); } };
   return c;
@@ -602,44 +654,42 @@ function card(r, missing = []) {
 
 /* =========================================================================
    Aktive Filter
-   Auf dem Handy liegen Tags, Ernährung und Zeit in der eingeklappten
-   Seitenleiste. Ohne diese Anzeige sah man nach dem Schließen nur noch
-   "2 von 51 Rezepten" und wusste nicht, warum Rezepte fehlen.
+   Die Filter liegen in einem Dialog. Was gesetzt ist, steht deshalb als
+   lösbarer Chip über der Liste – sonst bliebe unklar, warum Rezepte fehlen.
    ========================================================================= */
+const SORT_TEXT = { title: "A bis Z", time: "kürzeste zuerst", kcal: "wenigste Kalorien zuerst",
+  ingredients: "wenigste Zutaten zuerst", bewertung: "beste Bewertung zuerst", lange: "lange nicht gekocht zuerst" };
+
 function activeFilters() {
   const list = [];
+  if (state.cat) list.push({ label: state.cat, drop: () => { state.cat = null; } });
   state.tags.forEach(t => list.push({ label: t, drop: () => state.tags.delete(t) }));
-  if (state.maxTime < 120) list.push({ label: `bis ${state.maxTime} min`, drop: () => {
+  if (state.maxTime < 120) list.push({ label: `Bis ${state.maxTime} Min.`, drop: () => {
     state.maxTime = 120; set("#timeRange", n => { n.value = 120; });
   } });
   return list;
 }
 
 function renderActiveFilters(count) {
-  const filters = activeFilters();
-  set("#filterToggle", n => {
-    const open = $("#rail")?.classList.contains("open");
-    n.textContent = open ? "Schließen" : filters.length ? `Filter · ${filters.length}` : "Filter";
-    n.setAttribute("aria-pressed", String(filters.length > 0));
-  });
-  set("#railDone", n => { n.textContent = count === 1 ? "1 Rezept anzeigen" : `${count} Rezepte anzeigen`; });
+  const filters = activeFilters(), n = filters.length;
+  set("#filterCount", b => { b.hidden = !n; b.textContent = n; });
+  set("#filterToggle", b => b.setAttribute("aria-label", n ? `Filter, ${n} aktiv` : "Filter"));
+  set("#railDone", b => { b.textContent = count === 1 ? "1 Rezept anzeigen" : `${count} Rezepte anzeigen`; });
   const host = $("#activeFilters");
   if (!host) return;
-  host.hidden = !filters.length;
+  host.hidden = !n;
   host.innerHTML = "";
   filters.forEach(f => {
-    const b = el("button", "activechip", `${esc(f.label)}<span aria-hidden="true">×</span>`);
+    const b = el("button", "chip", esc(f.label) + ic("close"));
+    b.type = "button";
     b.setAttribute("aria-label", `Filter ${f.label} entfernen`);
     b.onclick = () => { f.drop(); render(); };
     host.append(b);
   });
-  if (filters.length > 1) {
-    const all = el("button", "activechip activechip--all", "Alle lösen");
-    all.onclick = () => {
-      state.tags.clear(); state.maxTime = 120;
-      set("#timeRange", n => { n.value = 120; });
-      render();
-    };
+  if (n > 1) {
+    const all = el("button", "txt", "Alle lösen");
+    all.type = "button";
+    all.onclick = () => { clearFilters(); render(); };
     host.append(all);
   }
 }
@@ -651,9 +701,8 @@ function render() {
   grid.innerHTML = "";
   list.forEach(r => grid.append(card(r)));
   set("#count", n => {
-    n.textContent = list.length === RECIPES.length
-      ? `${list.length} Rezepte`
-      : `${list.length} von ${RECIPES.length} Rezepten`;
+    n.textContent = (list.length === RECIPES.length ? `${list.length} Rezepte` : `${list.length} von ${RECIPES.length} Rezepten`) +
+      (state.terms.length ? "" : ", " + SORT_TEXT[state.sort]);
   });
   const shownDrafts = drafts.filter(draftMatches);
   const hits = list.length + shownDrafts.length;
@@ -661,15 +710,15 @@ function render() {
     n.hidden = !state.q;
     n.textContent = hits === 1 ? "1 Treffer" : `${hits} Treffer`;
   });
-  set("#searchClear", n => { n.hidden = !state.q; });
+  set("#searchClear", n => n.setAttribute("aria-label", state.q ? "Suche leeren" : "Suche schließen"));
   document.body.classList.toggle("has-query", !!state.q);
-  set("#timeOut", n => { n.textContent = state.maxTime >= 120 ? "beliebig" : `${state.maxTime} min`; });
+  set("#timeOut", n => { n.textContent = state.maxTime >= 120 ? "beliebig" : `bis ${state.maxTime} Min.`; });
+  set("#timeRange", n => n.style.setProperty("--v", (state.maxTime - 5) / 1.15 + "%"));
   renderActiveFilters(list.length);
   renderEmpty(hits);
   renderSearchNote();
   renderDrafts(shownDrafts);
 }
-
 
 /* =========================================================================
    Essensplan
@@ -803,12 +852,12 @@ function ratingRank(r) {
   const l = allRatings(r.id);
   return l.length ? -l.reduce((a, b) => a + b) / l.length : 0;
 }
-const rateButtons = (id, title) => `<span class="rate" role="group" aria-label="Deine Bewertung: ${esc(title)}">${
+const rateButtons = (id, title) => `<span class="seg" role="group" aria-label="Deine Bewertung: ${esc(title)}">${
   RATINGS.map(([n, label]) => `<button type="button" data-rate="${esc(id)}" data-n="${n}" aria-pressed="${myRating(id) === n}">${label}</button>`).join("")}</span>`;
 
 /* Nur freigegebene Gerichte kommen in die automatische Planung.
    Gilt für den ganzen Haushalt; ohne Angabe: Nein. */
-const autoButtons = r => `<span class="rate" role="group" aria-label="In automatische Vorschläge aufnehmen">${
+const autoButtons = r => `<span class="seg" role="group" aria-label="In automatische Vorschläge aufnehmen">${
   [["1", "Ja"], ["", "Nein"]].map(([v, label]) => `<button type="button" data-auto="${esc(r.id)}" data-v="${v}" aria-pressed="${!!plan.auto[r.id] === !!v}">${label}</button>`).join("")}</span>`;
 
 document.addEventListener("click", e => {
@@ -858,11 +907,6 @@ const allMenus = () => [...ownMenus(), ...MENUS];
 const menuOf = name => name ? allMenus().find(m => m.name === name) : undefined;
 /* Eigene Menüs merken sich die Portionen, die übrigen nehmen die des Rezepts. */
 const menuItems = s => s.recipes.map((r, i) => recipeItem(r, s.items?.[i].n));
-const STRIPES = {
-  "Mezze-Abend": "--ember", "Grillabend": "--plum",
-  "Italienischer Abend": "--basil", "Weihnachtsmenü": "--slate",
-};
-
 const dishCount = n => n === 1 ? "1 Gericht" : `${n} Gerichte`;
 const mealName = m => m.set || titleOf(m.items[0]) +
   (m.items.length > 1 ? ` + ${m.items.length - 1} ${m.items.length === 2 ? "weiteres" : "weitere"}` : "");
@@ -890,38 +934,45 @@ function changePlan(change, message) {
   });
 }
 
-/* ---------- Auswahl von unten ("Was möchtest du tun?") ---------- */
-function ask(title, options) {
+/* ---------- Auswahl von unten ("Was möchtest du tun?") ----------
+   Alles Nachrangige einer Ansicht steckt hier, hinter den drei Punkten.
+   options: [Text, Aktion, Link]. Mit Link öffnet sich ein neuer Tab. */
+function openPanelBox(html) {
   const d = $("#planAsk");
-  d.innerHTML = `<h2 id="planAskTitle">${esc(title)}</h2>${options.map(([label], i) =>
-    `<button type="button" data-i="${i}">${esc(label)}</button>`).join("")}
-    <button type="button" data-i="-1">Abbrechen</button>`;
+  d.innerHTML = html;
+  d.onclick = e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); };
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  return d;
+}
+function ask(title, options) {
+  const d = openPanelBox(`<h2 class="head" id="planAskTitle">${esc(title)}</h2>${options.map(([label, , href], i) => href
+    ? `<a class="opt" data-i="${i}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`
+    : `<button type="button" class="opt" data-i="${i}">${esc(label)}</button>`).join("")}
+    <button type="button" class="opt opt--close" data-i="-1">Abbrechen</button>`);
   d.onclick = e => {
-    const b = e.target.closest("button");
+    const b = e.target.closest("button, a");
     if (!b && e.target !== d) return;   // Tipp daneben schließt, Tipp auf den Titel nicht
     d.close();
-    options[b?.dataset.i]?.[1]();
+    options[b?.dataset.i]?.[1]?.();
   };
-  d.showModal();
 }
 
 /* Wie ask, aber mit einem Namensfeld. check gibt einen Fehlertext zurück. */
 function askName(title, value, check, save) {
-  const d = $("#planAsk");
-  d.innerHTML = `<form><h2 id="planAskTitle">${esc(title)}</h2>
-    <label class="newrecipe__field"><span>Name</span><input name="name" autocomplete="off" maxlength="40" required value="${esc(value)}"></label>
-    <p class="konto__status" role="status"></p><button class="konto__main">Speichern</button></form>
-    <button type="button" data-cancel>Abbrechen</button>`;
-  d.onclick = e => { if (e.target.closest("[data-cancel]")) d.close(); };
+  const d = openPanelBox(`<form><h2 class="head" id="planAskTitle">${esc(title)}</h2>
+    <label class="field"><span class="cap">Name</span><input name="name" autocomplete="off" maxlength="40" required value="${esc(value)}"></label>
+    <p class="status" role="status"></p><button class="cta pill">Speichern</button></form>
+    <button type="button" class="opt opt--close" data-close>Abbrechen</button>`);
+  d.onclick = e => { if (e.target.closest("[data-close]")) d.close(); };
   d.querySelector("form").onsubmit = e => {
     e.preventDefault();
     const name = e.target.elements.name.value.trim().replace(/\s+/g, " ");
     const error = name ? check(name) : "Bitte einen Namen eintragen.";
-    if (error) { d.querySelector(".konto__status").textContent = error; return; }
+    if (error) { d.querySelector(".status").textContent = error; return; }
     d.close();
     save(name);
   };
-  d.showModal();
 }
 
 /* ---------- Eigene Menüs ---------- */
@@ -960,7 +1011,7 @@ function manageMenu(m) {
 }
 
 /* ---------- Aus dem Rezept heraus planen ---------- */
-const planLabel = r => onPlan(r.id) ? "Im Essensplan ✓" : "Einplanen";
+const planLabel = r => onPlan(r.id) ? "Eingeplant" : "Einplanen";
 
 /* Ist der Plan leer, wird sofort eingeplant. Sonst ist offen, ob das Gericht
    zu einer geplanten Mahlzeit gehört oder eine eigene wird. */
@@ -1037,17 +1088,16 @@ function shopLink(meals) {
   });
 }
 
-/* ---------- Bild einer Mahlzeit: die Gerichte in Reihen ---------- */
-const ROWS = { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [4, 5] };
-function mealPicture(m, w, h) {
-  const list = m.items.slice(0, MAX_DISHES), rows = ROWS[list.length] || [];
-  const p = Math.floor(Math.min(w / Math.max(...rows, 1), h / (1 + .8 * (rows.length - 1))));
-  let i = 0;
-  return `<span class="p-cloth" aria-hidden="true" style="--stripe:var(${STRIPES[m.set] || "--saffron"})">${
-    rows.map(n => `<span class="p-row" style="--p:${p}px">${list.slice(i, i += n).map(it => {
-      const img = recipeOf(it)?.image;
-      return `<span class="p-plate">${img ? `<img src="${esc(img)}" alt="" decoding="async">` : `<span class="p-own"></span>`}</span>`;
-    }).join("")}</span>`).join("")}</span>`;
+/* ---------- Bild einer Mahlzeit: die Gerichte nebeneinander ---------- */
+const BIG = { 1: [240, 1], 2: [160, 2], 3: [104, 3], 4: [120, 2], 5: [104, 3], 6: [104, 3] };
+function mealPicture(items, size) {
+  const n = items.length;
+  const [p, cols] = size === "big" ? BIG[n] || [80, 4]
+    : size === "set" ? (n === 1 ? [120, 1] : n <= 4 ? [56, 2] : [40, 3])
+    : n === 1 ? [64, 1] : [32, 2];
+  const list = size === "s" ? items.slice(0, 4) : items.slice(0, MAX_DISHES);
+  return `<span class="planpic planpic--${size}" aria-hidden="true" style="--p:${p}px${size === "s" ? "" : `;max-width:${cols * (p + (size === "big" ? 8 : 0))}px`}">${
+    list.map(i => pic(recipeOf(i), "")).join("")}</span>`;
 }
 
 /* ---------- Plan ---------- */
@@ -1055,18 +1105,16 @@ function mealPicture(m, w, h) {
    solange man noch weiß, was nicht gepasst hat. Nur Fehler und Verbesserungen –
    kein "gerne wieder", das wäre nur Rauschen in den Vorschlägen. */
 let justCooked = null;   // { meal, before } – Mahlzeit und vorherige Zeitpunkte
-let allPast = false;
+let allPast = false, pastOpen = false;
 
 function cookedBox() {
   if (!justCooked) return "";
-  return `<div class="cooked" role="status">
-    <p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. ${signedIn() ? "Wie war es?" : "Stimmte etwas nicht oder geht etwas besser?"}</p>
-    ${!signedIn() ? "" : `<ul class="cooked__rate">${cookable(justCooked.meal).map(i => `<li><span>${esc(titleOf(i))}</span>${rateButtons(i.id, titleOf(i))}</li>`).join("")}</ul>`}
-    <div class="cooked__btns">
-      <button type="button" class="ghost-btn" data-improve>Verbesserung melden</button>
-      <button type="button" class="ghost-btn" data-uncook>Rückgängig</button>
-      <button type="button" class="cooked__x" data-cookedok aria-label="Hinweis schließen">${ICON_CLOSE}</button>
-    </div>
+  return `<div class="done" role="status">
+    <div class="bar"><p><strong>${esc(mealName(justCooked.meal))}</strong> ist gekocht. ${signedIn() ? "Wie war es?" : "Stimmte etwas nicht oder geht etwas besser?"}</p>
+      <button type="button" class="round" data-cookedok aria-label="Hinweis schließen">${ic("close")}</button></div>
+    ${!signedIn() ? "" : `<ul>${cookable(justCooked.meal).map(i => `<li>${cookable(justCooked.meal).length > 1 ? `<span>${esc(titleOf(i))}</span>` : ""}${rateButtons(i.id, titleOf(i))}</li>`).join("")}</ul>`}
+    <div class="bar"><button type="button" class="txt" data-improve>Verbesserung melden</button>
+      <button type="button" class="txt" data-uncook>Rückgängig</button></div>
   </div>`;
 }
 
@@ -1097,24 +1145,31 @@ function unmarkCooked() {
 function openFeedback(id) {
   justCooked = null;
   openRecipe(id);
-  const sheet = $("#sheet");
-  sheet.querySelector('[data-act="feedback-open"]')?.click();
-  sheet.querySelector("#feedback")?.scrollIntoView({ block: "start" });
+  showFeedback();
+}
+function showFeedback() {
+  const d = $("#sheet").querySelector("#feedback");
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({ block: "start" });
+  d.querySelector("textarea").focus({ preventScroll: true });
 }
 
 /* "Vorlauf:" aus der Rezeptdatei – was lange vor dem Kochen beginnen muss.
    Bei mehreren Gerichten steht dabei, welches gemeint ist. */
-const LEAD_ICON = `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.6"/></svg>`;
 function leadLines(m) {
   if (m.step === 2) return "";   // schon beim Kochen
   return m.items.filter(i => recipeOf(i)?.lead).map(i =>
-    `<span class="p-lead">${LEAD_ICON}<span>${m.items.length > 1 ? `${esc(titleOf(i))}: ` : ""}${esc(recipeOf(i).lead)}</span></span>`).join("");
+    `<span class="lead">${ic("timer")}<span>${m.items.length > 1 ? `${esc(titleOf(i))}: ` : ""}${esc(recipeOf(i).lead)}</span></span>`).join("");
 }
 
-const portionStepper = (key, n, label) => `<span class="p-num" role="group" aria-label="Portionen ${esc(label)}">
-  <button type="button" data-less="${esc(key)}" aria-label="${esc(label)}: weniger Portionen"${n === 1 ? " disabled" : ""}>−</button>
-  <output${n ? "" : ` class="p-mix" aria-label="unterschiedlich"`}>${n || "–"}</output>
-  <button type="button" data-more="${esc(key)}" aria-label="${esc(label)}: mehr Portionen"${n === MAX_PORTIONS ? " disabled" : ""}>+</button></span>`;
+/* Ein Regler für alle Stellen. less/more: Namen der data-Attribute. */
+const stepper = (less, more, key, n, label, max, unit = "Portionen") => `<span class="stepper" role="group" aria-label="${unit}: ${esc(label)}">
+  <button type="button" data-${less}="${esc(key)}" aria-label="${esc(label)}: weniger ${unit}"${n === 1 ? " disabled" : ""}>${ic("minus")}</button>
+  <output${n ? "" : ` aria-label="unterschiedlich"`}>${n || "–"}</output>
+  <button type="button" data-${more}="${esc(key)}" aria-label="${esc(label)}: mehr ${unit}"${n === max ? " disabled" : ""}>${ic("plus")}</button></span>`;
+const portionStepper = (key, n, label) => stepper("less", "more", key, n, label, MAX_PORTIONS);
+
 const sameNumber = list => new Set(list).size === 1 ? list[0] : 0;
 /* Neue Zahlen für "Portionen für alle". Sind sie verschieden, vereinheitlicht
    der erste Tipp auf die häufigste – sonst gingen eigene Zahlen still verloren. */
@@ -1127,61 +1182,73 @@ function stepAll(list, step) {
 function pastSection() {
   if (!plan.past.length) return "";
   const list = allPast ? plan.past : plan.past.slice(0, 5);
-  return `<section class="p-later"><h2>Zuletzt gekocht</h2><ul class="p-list">${list.map(m => `
-      <li><button type="button" class="p-name" data-past="${m.id}">${esc(mealName(m))}${m.at ? `<small>${fmtAgo(m.at)}</small>` : ""}</button>
-        <button type="button" class="p-link" data-again="${m.id}">Erneut planen</button></li>`).join("")}</ul>
-    ${plan.past.length > list.length ? `<button type="button" class="p-link" data-allpast>Alle ${plan.past.length} anzeigen</button>` : ""}
-  </section>`;
+  return `<section>${disc("past", "Zuletzt gekocht", `<ul>${list.map(m => `
+      <li class="planrow"><button type="button" data-past="${m.id}">${esc(mealName(m))}${m.at ? `<span class="cap"><br>${fmtAgo(m.at)}</span>` : ""}</button>
+        <button type="button" class="txt" data-again="${m.id}" aria-label="${esc(mealName(m))} erneut planen">Erneut planen</button></li>`).join("")}</ul>
+    ${plan.past.length > list.length ? `<button type="button" class="txt" data-allpast>Alle ${plan.past.length} anzeigen</button>` : ""}`, pastOpen)}</section>`;
 }
 
+/* "4 Portionen", "2 Gerichte, je 2 Portionen" */
+function mealInfo(m) {
+  const list = cookable(m), n = sameNumber(list.map(portionsOf)), p = `${n} ${n === 1 ? "Portion" : "Portionen"}`;
+  const info = !list.length ? "Ohne Rezept" : m.items.length === 1 ? p : dishCount(m.items.length) + (n ? `, je ${p}` : "");
+  return info + ["", " · an Bring! gesendet", " · Kochen gestartet"][m.step || 0];
+}
+
+/* Die nächste Mahlzeit groß mit genau einer Hauptaktion, der Rest darunter.
+   Ändern, Vorschlagen und Konto stecken hinter den drei Punkten (planMore). */
 function renderPlan() {
-  const host = $("#planBody"), dock = $("#planDock");
+  const host = $("#planBody");
   const [m, ...rest] = plan.meals;
-  const planBtn = `<button type="button" class="ghost-btn" data-new>+ Planen</button>`;
+  $("#planDock").innerHTML = "";
   if (!m) {
-    host.innerHTML = `${cookedBox()}<h1 class="p-title">Noch nichts geplant</h1>
-      <p class="p-state">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>${pastSection()}`;
-    dock.innerHTML = `<div><button type="button" class="p-main" data-new>Gericht oder Menü planen</button>${
-      signedIn() ? `<button type="button" class="p-second" data-suggest>Plan vorschlagen lassen</button>` : ""}</div>`;
+    host.innerHTML = `${cookedBox()}<div class="top"><h1 class="title">Noch nichts geplant</h1></div>
+      <p class="mut gap8">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>
+      <button type="button" class="cta pill wide" data-new>Gericht oder Menü planen</button>${
+      signedIn() ? `<button type="button" class="txt center" data-suggest>Plan vorschlagen lassen</button>` : ""}${pastSection()}`;
     return;
   }
-  const cook = cookable(m), same = sameNumber(cook.map(portionsOf));
-  const step = m.step || 0;
-  /* Breite des Bilds aus dem Platz berechnen; ab 1180 px stehen zwei Spalten. */
-  const box = host.clientWidth;
-  const w = Math.min(480, window.innerWidth >= 1180 ? (box - 56) * .56 : box) - 48;
+  const cook = cookable(m), same = sameNumber(cook.map(portionsOf)), step = m.step || 0, single = m.items.length === 1;
   const open = rest.concat(m).filter(x => !x.step && cookable(x).length);
-  host.innerHTML = `${cookedBox()}<div class="p-cols"><section>
-      <div class="p-head"><p>Als Nächstes</p>${planBtn}</div>
-      <h1 class="p-title">${esc(mealName(m))}</h1>
-      <p class="p-state">${["Geplant", "Zutaten an Bring! gesendet", "Kochen gestartet"][step]}</p>
+  const shop = (cls, label) => `<a class="${cls}" data-shop href="${esc(shopLink([m]))}" target="_blank" rel="noopener">${label}</a>`;
+  const btn = (cls, act, label) => `<button type="button" class="${cls}" ${act}>${label}</button>`;
+  const main = "cta pill wide", second = "txt center", start = cook.length > 1 ? "Gemeinsam kochen" : "Kochen starten";
+  host.innerHTML = `${cookedBox()}<div class="cols"><div><section>
+      <div class="top"><p class="cap">Als Nächstes${["", " · Zutaten an Bring! gesendet", " · Kochen gestartet"][step]}</p>
+      <h1 class="title gap8">${esc(mealName(m))}</h1></div>
       ${leadLines(m)}
-      ${mealPicture(m, w, m.items.length > 3 ? 210 : 170)}
-      <ul class="p-list">
-        ${cook.length > 1 ? `<li><span class="p-all">Portionen für alle</span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
-        ${m.items.map(i => `<li><button type="button" class="p-name" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
-          recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}
-      </ul>
-      <div class="p-links"><button type="button" class="p-link" data-edit>Gerichte ändern</button>${
-        canSaveMenu(m) ? `<button type="button" class="p-link" data-savemenu>Als Menü speichern</button>` : ""}</div>
-    </section>
-    <div>
-      ${rest.length ? `<section class="p-later"><h2>Danach</h2>${rest.map(x => `
-        <button type="button" class="p-mini" data-meal="${x.id}">${mealPicture(x, 86, 74)}
-          <span><b>${esc(mealName(x))}</b><small>${cookable(x).length ? dishCount(x.items.length) : "Ohne Rezept"}${
-            ["", ", an Bring! gesendet", ", Kochen gestartet"][x.step || 0]}</small>${leadLines(x)}</span></button>`).join("")}
-        ${open.length > 1 ? `<a class="p-link" data-shopall href="${esc(shopLink(open))}" target="_blank" rel="noopener">Zutaten für ${open.length} Mahlzeiten an Bring! senden</a>` : ""}
+      ${mealPicture(m.items, "big")}
+      ${single ? (cook.length ? `<div class="planrow"><span>Portionen</span>${portionStepper(m.items[0].id, portionsOf(m.items[0]), titleOf(m.items[0]))}</div>` : "")
+        : `<ul>${cook.length > 1 ? `<li class="planrow"><span><b>Portionen für alle</b></span>${portionStepper("*", same, "Alle Gerichte")}</li>` : ""}
+        ${m.items.map(i => `<li class="planrow"><button type="button" data-dish="${esc(i.id)}">${esc(titleOf(i))}</button>${
+          recipeOf(i) ? portionStepper(i.id, portionsOf(i), titleOf(i)) : ""}</li>`).join("")}</ul>`}
+      ${!cook.length ? btn(main, "data-done", "Als erledigt markieren")
+        : step === 0 ? shop(main, ic("bag") + "Zutaten an Bring! senden") + btn(second, "data-cook", "Direkt kochen")
+        : step === 1 ? btn(main, "data-cook", ic("pot") + start) + shop(second, "Nochmal an Bring! senden")
+        : btn(main, "data-done", ic("check") + "Als gekocht markieren") + btn(second, "data-cook", "Weiterkochen")}
+    </section></div><div>
+      ${rest.length ? `<section><h2 class="head">Danach</h2><div class="gap8">${rest.map(x => `
+        <button type="button" class="row" data-meal="${x.id}">${mealPicture(x.items, "s")}
+          <span class="row__t"><span>${esc(mealName(x))}</span><span class="cap">${mealInfo(x)}</span>${leadLines(x)}</span></button>`).join("")}</div>
+        ${open.length > 1 ? `<a class="txt" data-shopall href="${esc(shopLink(open))}" target="_blank" rel="noopener">${ic("bag")}Zutaten für ${open.length} Mahlzeiten senden</a>` : ""}
       </section>` : ""}
       ${pastSection()}
     </div></div>`;
-
-  const shop = (cls, label) => `<a class="${cls}" data-shop href="${esc(shopLink([m]))}" target="_blank" rel="noopener">${label}</a>`;
-  const btn = (cls, act, label) => `<button type="button" class="${cls}" ${act}>${label}</button>`;
-  dock.innerHTML = `<div>${!cook.length ? btn("p-main", "data-done", "Als erledigt markieren")
-    : step === 0 ? shop("p-main", "Zutaten an Bring! senden") + btn("p-second", "data-cook", "Direkt kochen")
-    : step === 1 ? btn("p-main", "data-cook", "Kochen starten") + shop("p-second", "Nochmal an Bring! senden")
-    : btn("p-main", "data-done", "Als gekocht markieren") + btn("p-second", "data-cook", "Kochansicht öffnen")}</div>`;
 }
+
+function planMore() {
+  const m = plan.meals[0], one = m?.items.length === 1 && recipeOf(m.items[0]);
+  ask(m ? mealName(m) : "Essensplan", [
+    ...(one ? [["Rezept öffnen", () => openRecipe(one.id, portionsOf(m.items[0]))]] : []),
+    ...(m ? [["Gerichte ändern", () => openPick(m)]] : []),
+    ...(m && canSaveMenu(m) ? [["Als Menü speichern", () => saveAsMenu(m)]] : []),
+    ...(m ? [["Aus dem Plan entfernen", () => changePlan(() => { plan.meals = plan.meals.filter(o => o !== m); }, `${mealName(m)} entfernt`)]] : []),
+    ...(signedIn() ? [["Plan vorschlagen lassen", () => openSuggest()]] : []),
+    ...kontoOption(),
+  ]);
+}
+const kontoOption = () => SERVER.url ? [[kontoText()[1], () => openKonto()]] : [];
+const listMore = () => ask("Mehr", [["Rezept einreichen", openForm], ...kontoOption()]);
 
 /* Ein Rezept öffnet sich im Kochmodus, mehrere als ein gemeinsamer Ablauf. */
 function cookMeal(m) {
@@ -1191,7 +1258,8 @@ function cookMeal(m) {
   savePlan();
   if (list.length > 1) { openMealCook(m.id); return; }
   openRecipe(list[0].id, portionsOf(list[0]));
-  if (!state.cook) { state.cook = true; requestWakeLock(); renderSheet(); }
+  state.fromPlan = true;
+  if (!state.cook) startCook();
 }
 
 function planClick(e) {
@@ -1374,16 +1442,18 @@ function pickHits(q) {
   return byTitle.concat(byIngredient);
 }
 
-const dishRow = (r, note) => `<button type="button" class="p-dish" data-pick="${esc(r.id)}" aria-pressed="${inDraft(r.id)}">
-  ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async">` : `<span class="p-own"></span>`}
-  <span><b>${esc(r.title)}</b><small>${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id), r.lead].filter(Boolean).map(esc).join(" · ")}</small></span></button>`;
+const tick = `<span class="tick">${ic("check")}</span>`;
+const dishRow = (r, note) => `<button type="button" class="row" data-pick="${esc(r.id)}" aria-pressed="${inDraft(r.id)}">
+  ${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id), r.lead].filter(Boolean).map(esc).join(" · ")}</span></span>${tick}</button>`;
+
+/* Unterseiten des Plans: unten Abbrechen oder Zurück und die Hauptaktion. */
+const subDock = (act, leave, main, above = "") => `${above}<button type="button" class="glass round big" ${act} aria-label="${leave}">${ic(leave === "Zurück" ? "back" : "close")}</button>${main}`;
 
 function renderPick() {
-  $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">${draft.id ? "Gerichte ändern" : "Gerichte auswählen"}</h1>
-      <button type="button" class="ghost-btn" data-cancel>Abbrechen</button></div>
-    <input class="p-find" id="pickSearch" type="search" enterkeyhint="search" autocomplete="off" maxlength="80"
+  $("#planBody").innerHTML = `<h1 class="title">${draft.id ? "Gerichte ändern" : "Gerichte auswählen"}</h1>
+    <input class="find" id="pickSearch" type="search" enterkeyhint="search" autocomplete="off" maxlength="80"
       placeholder="Gericht suchen oder eintragen" aria-label="Gericht suchen oder eintragen" value="${esc(pickQuery)}">
-    ${signedIn() && !draft.id ? `<button type="button" class="p-link" data-suggest>Plan vorschlagen lassen</button>` : ""}
+    ${signedIn() && !draft.id ? `<button type="button" class="txt" data-suggest>Plan vorschlagen lassen</button>` : ""}
     <div id="pickHits"></div>`;
   /* Beim Tippen nur die Treffer neu zeichnen, damit die Handytastatur offen bleibt. */
   $("#pickSearch").oninput = e => { pickQuery = e.target.value; renderPickHits(); };
@@ -1394,16 +1464,16 @@ function renderPick() {
 function renderPickHits() {
   const q = pickQuery.trim();
   if (q) {
-    $("#pickHits").innerHTML = `<button type="button" class="p-free" data-free>„${esc(q)}“ ohne Rezept eintragen</button>
-      <div class="p-dishes">${pickHits(q).map(r => dishRow(r)).join("")}</div>`;
+    $("#pickHits").innerHTML = `<button type="button" class="line gap16" data-free>${ic("plus")}„${esc(q)}“ ohne Rezept eintragen</button>
+      <div class="rows gap8">${pickHits(q).map(r => dishRow(r)).join("")}</div>`;
     return;
   }
-  $("#pickHits").innerHTML = `${`<h2 class="p-sub">Menüs</h2><div class="p-sets">${allMenus().map(s => `
-      <button type="button" class="p-set" data-set="${esc(s.name)}" aria-pressed="${setPicked(s)}">
-        ${mealPicture({ set: s.name, items: s.recipes.map(r => recipeItem(r)) }, 138, 118)}
-        <b>${esc(s.name)}</b><small>${setPicked(s) ? "ausgewählt" : dishCount(s.recipes.length)}</small></button>`).join("")}</div>`}${
-      ownMenus().length ? `<button type="button" class="p-link" data-manage>Eigene Menüs verwalten</button>` : ""}
-    <h2 class="p-sub">Einzelne Gerichte</h2><div class="p-tabs" id="pickTabs"></div><div id="pickList"></div>`;
+  $("#pickHits").innerHTML = `<section><h2 class="head">Menüs</h2><div class="sets">${allMenus().map(s => `
+      <button type="button" class="set" data-set="${esc(s.name)}" aria-pressed="${setPicked(s)}">
+        ${mealPicture(s.recipes.map(r => recipeItem(r)), "set")}
+        <span>${esc(s.name)}</span><span class="cap gap8">${setPicked(s) ? "ausgewählt" : dishCount(s.recipes.length)}</span></button>`).join("")}</div>${
+      ownMenus().length ? `<button type="button" class="txt" data-manage>Eigene Menüs verwalten</button>` : ""}</section>
+    <section><h2 class="head">Einzelne Gerichte</h2><div class="glass filters" id="pickTabs"></div><div id="pickList"></div></section>`;
   renderPickTabs();
   renderPickList();
 }
@@ -1419,26 +1489,26 @@ function renderPickTabs() {
 function renderPickList() {
   if (pickTab === FRESH_TAB) {
     const hits = freshHits();
-    $("#pickList").innerHTML = `<p class="p-state">${hits.length
+    $("#pickList").innerHTML = `<p class="mut gap16">${hits.length
       ? "Diese Gerichte verbrauchen dieselben frischen Zutaten wie dein Plan."
       : "Dazu passt gerade kein weiteres Gericht."}</p>
-      <div class="p-dishes">${hits.map(h => dishRow(h.r, "nutzt auch " + h.shared.join(", "))).join("")}</div>`;
+      <div class="rows">${hits.map(h => dishRow(h.r, "nutzt auch " + h.shared.join(", "))).join("")}</div>`;
     return;
   }
-  $("#pickList").innerHTML = `<div class="p-dishes">${RECIPES.filter(r => tabOf(r) === pickTab)
+  $("#pickList").innerHTML = `<div class="rows">${RECIPES.filter(r => tabOf(r) === pickTab)
     .sort((a, b) => a.title.localeCompare(b.title, "de")).map(r => dishRow(r)).join("")}</div>`;
 }
 function renderPickDock() {
-  const n = draft.items.length, dock = $("#planDock"), x = dock.querySelector(".p-sel")?.scrollLeft || 0;
-  dock.innerHTML = `<div>${n ? `<div class="p-sel">${draft.items.map(i => `
-      <button type="button" data-drop="${esc(i.id)}" aria-label="${esc(titleOf(i))} entfernen">${
-        recipeOf(i)?.image ? `<img src="${esc(recipeOf(i).image)}" alt="" decoding="async">` : `<i>${esc(titleOf(i))}</i>`}</button>`).join("")}</div>` : ""}
-    <button type="button" class="p-main" data-save${n ? "" : " disabled"}>${
-      !n ? "Noch nichts ausgewählt" : draft.id ? "Änderungen übernehmen" : `${dishCount(n)} einplanen`}</button></div>`;
-  const sel = dock.querySelector(".p-sel");
+  const n = draft.items.length, dock = $("#planDock"), x = dock.querySelector(".picked")?.scrollLeft || 0;
+  dock.innerHTML = subDock("data-cancel", "Abbrechen", `<button type="button" class="cta pill grow" data-save${n ? "" : " disabled"}>${
+      !n ? "Noch nichts ausgewählt" : draft.id ? "Änderungen übernehmen" : `${dishCount(n)} einplanen`}</button>`,
+    n ? `<div class="glass picked">${draft.items.map(i => `
+      <button type="button" data-drop="${esc(i.id)}" aria-label="${esc(titleOf(i))} entfernen">${recipeOf(i) ? pic(recipeOf(i), "") : ""}<span>${esc(titleOf(i))}</span>${ic("close")}</button>`).join("")}</div>` : "");
+  const sel = dock.querySelector(".picked");
   if (sel) sel.scrollLeft = x;
   measureDock();
 }
+
 /* Nur die Markierungen ändern: Bilder flackern nicht, Position und Fokus bleiben. */
 function syncPick() {
   tidySet(draft);
@@ -1446,7 +1516,7 @@ function syncPick() {
   document.querySelectorAll("#pickHits [data-set]").forEach(b => {
     const s = menuOf(b.dataset.set), on = setPicked(s);
     b.setAttribute("aria-pressed", String(on));
-    b.querySelector("small").textContent = on ? "ausgewählt" : dishCount(s.recipes.length);
+    b.querySelector(".cap").textContent = on ? "ausgewählt" : dishCount(s.recipes.length);
   });
   renderPickTabs();
   renderPickDock();
@@ -1478,7 +1548,7 @@ function pickClick(e) {
     renderPickList();
     $(`#pickTabs [data-tab="${pickTab}"]`)?.focus({ preventScroll: true });
     // Wer weiter unten umschaltet, beginnt die neue Liste oben.
-    const bar = $(".topbar").offsetHeight + $("#pickTabs").offsetHeight;
+    const bar = $("#pickTabs").offsetHeight + 24;
     const top = $("#pickList").getBoundingClientRect().top;
     if (top < bar) window.scrollBy(0, top - bar);
   }
@@ -1562,68 +1632,64 @@ function renderSuggest() {
   }
   fillSuggest();
   const { meals, people, light, list } = suggest, n = released().length;
-  const row = (key, label, v) => `<li><span class="p-all">${label}</span><span class="p-num" role="group" aria-label="${label}">
-    <button type="button" data-opt="${key}" data-d="-1" aria-label="${label}: weniger"${v === 1 ? " disabled" : ""}>−</button><output>${v}</output>
-    <button type="button" data-opt="${key}" data-d="1" aria-label="${label}: mehr"${v === SUGGEST_MAX[key] ? " disabled" : ""}>+</button></span></li>`;
   const note = r => [r.time && `${r.time} Min.`, light && r.portion?.kcal && `ca. ${r.portion.kcal} kcal je Portion`, ratingText(r.id),
     lastCooked(r.id) && `zuletzt ${fmtAgo(lastCooked(r.id))}`, r.lead].filter(Boolean).join(" · ");
-  $("#planBody").innerHTML = `<div class="p-head p-head--pick"><h1 class="p-title">Plan vorschlagen</h1>
-      <button type="button" class="ghost-btn" data-leave>Abbrechen</button></div>
-    <ul class="p-list p-opts">${row("meals", "Mahlzeiten", meals)}${row("people", "Personen", people)}
-      <li><span class="p-all">Kalorien</span><span class="rate" role="group" aria-label="Kalorien">
-        <button type="button" data-light="" aria-pressed="${!light}">Egal</button>
-        <button type="button" data-light="1" aria-pressed="${light}">Eher leicht</button></span></li></ul>
-    <p class="p-state p-rel">${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben <button type="button" class="p-link" data-release>Freigaben ändern</button></p>
-    ${list.length ? `<h2 class="p-sub">Vorschläge</h2><ul class="p-list">${list.map((id, i) => {
+  const row = (key, label, v) => `<li class="planrow"><span>${label}</span><span class="stepper" role="group" aria-label="${label}">
+    <button type="button" data-opt="${key}" data-d="-1" aria-label="${label}: weniger"${v === 1 ? " disabled" : ""}>${ic("minus")}</button><output>${v}</output>
+    <button type="button" data-opt="${key}" data-d="1" aria-label="${label}: mehr"${v === SUGGEST_MAX[key] ? " disabled" : ""}>${ic("plus")}</button></span></li>`;
+  $("#planBody").innerHTML = `<h1 class="title">Plan vorschlagen</h1>
+    <ul class="gap16">${row("meals", "Mahlzeiten", meals)}${row("people", "Personen", people)}</ul>
+    <div class="seg" role="group" aria-label="Kalorien">
+      <button type="button" data-light="" aria-pressed="${!light}">Kalorien egal</button>
+      <button type="button" data-light="1" aria-pressed="${light}">Eher leicht</button></div>
+    ${list.length ? `<section><h2 class="head">Vorschläge</h2><ul>${list.map((id, i) => {
       const r = BY_ID.get(id);
-      return `<li class="p-sug">${r.image ? `<img src="${esc(r.image)}" alt="" decoding="async">` : `<span class="p-own"></span>`}
-        <span class="p-sug__t">${esc(r.title)}<small>${esc(note(r))}</small></span>
-        <button type="button" class="p-link" data-swap="${i}" aria-label="${esc(r.title)} tauschen">Tauschen</button></li>`;
-    }).join("")}</ul>` : ""}
-    ${list.length < meals ? `<p class="p-state">${!n ? "Gib zuerst Gerichte frei, die vorgeschlagen werden dürfen."
+      return `<li class="row">${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${esc(note(r))}</span></span>
+        <button type="button" class="txt" data-swap="${i}" aria-label="${esc(r.title)} tauschen">Tauschen</button></li>`;
+    }).join("")}</ul><button type="button" class="txt" data-again>Neue Vorschläge</button></section>` : ""}
+    ${list.length < meals ? `<p class="mut gap16">${!n ? "Gib zuerst Gerichte frei, die vorgeschlagen werden dürfen."
       : !list.length ? "Alle freigegebenen Gerichte sind schon im Plan. Gib weitere frei."
-      : "Mehr freigegebene Gerichte gibt es gerade nicht. Gib weitere frei."}</p>` : ""}`;
-  $("#planDock").innerHTML = `<div>${list.length
-    ? `<button type="button" class="p-main" data-take>${list.length === 1 ? "1 Mahlzeit" : `${list.length} Mahlzeiten`} einplanen</button>
-       <button type="button" class="p-second" data-again>Neue Vorschläge</button>`
-    : `<button type="button" class="p-main" data-release>Gerichte freigeben</button>`}</div>`;
+      : "Mehr freigegebene Gerichte gibt es gerade nicht. Gib weitere frei."}</p>` : ""}
+    ${list.length ? `<div class="bar gap16"><p class="cap">${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben</p><button type="button" class="txt" data-release>Freigaben ändern</button></div>` : ""}`;
+  $("#planDock").innerHTML = subDock("data-leave", "Abbrechen", list.length
+    ? `<button type="button" class="cta pill grow" data-take>${list.length === 1 ? "1 Mahlzeit" : `${list.length} Mahlzeiten`} einplanen</button>`
+    : `<button type="button" class="cta pill grow" data-release>Gerichte freigeben</button>`);
   measureDock();
 }
 
 const releaseList = () => RECIPES.filter(r => tabOf(r) === releaseTab).sort((a, b) => a.title.localeCompare(b.title, "de"));
 function renderRelease() {
-  const list = releaseList(), x = $("#planBody .p-tabs")?.scrollLeft || 0;
-  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Gerichte freigeben</h1>
-    <p class="p-state">Nur ausgewählte Gerichte werden automatisch vorgeschlagen. Das gilt für alle in eurem Haushalt.</p>
-    <div class="p-tabs">${PICK_TABS.map(([t]) => `<button type="button" data-tab="${t}" aria-pressed="${t === releaseTab}">${t}</button>`).join("")}</div>
-    <button type="button" class="p-link" data-all></button>
-    <div class="p-dishes">${list.map(r => `<button type="button" class="p-dish" data-free-id="${esc(r.id)}" aria-pressed="${!!plan.auto[r.id]}">
-      ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" decoding="async">` : `<span class="p-own"></span>`}
-      <span><b>${esc(r.title)}</b><small>${[r.time && `${r.time} Min.`, ratingText(r.id)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
-  $("#planBody .p-tabs").scrollLeft = x;
+  const list = releaseList(), x = $("#planBody .filters")?.scrollLeft || 0;
+  $("#planBody").innerHTML = `<h1 class="title">Gerichte freigeben</h1>
+    <p class="mut gap8">Nur ausgewählte Gerichte werden automatisch vorgeschlagen. Das gilt für alle in eurem Haushalt.</p>
+    <div class="glass filters">${PICK_TABS.map(([t]) => `<button type="button" data-tab="${t}" aria-pressed="${t === releaseTab}">${t}</button>`).join("")}</div>
+    <button type="button" class="txt gap8" data-all></button>
+    <div class="rows">${list.map(r => `<button type="button" class="row" data-free-id="${esc(r.id)}" aria-pressed="${!!plan.auto[r.id]}">
+      ${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${[r.time && `${r.time} Min.`, ratingText(r.id)].filter(Boolean).join(" · ")}</span></span>${tick}</button>`).join("")}</div>`;
+  $("#planBody .filters").scrollLeft = x;
   syncRelease();
 }
 function syncRelease() {
   const n = released().length;
   document.querySelectorAll("#planBody [data-free-id]").forEach(b => b.setAttribute("aria-pressed", String(!!plan.auto[b.dataset.freeId])));
   $("#planBody [data-all]").textContent = releaseList().every(r => plan.auto[r.id]) ? `Alle ${releaseTab} abwählen` : `Alle ${releaseTab} auswählen`;
-  $("#planDock").innerHTML = `<div><button type="button" class="p-main" data-leave>Fertig (${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben)</button></div>`;
+  $("#planDock").innerHTML = `<button type="button" class="cta pill grow" data-leave>Fertig, ${n === 1 ? "1 Gericht" : `${n} Gerichte`} freigegeben</button>`;
   measureDock();
 }
 
 /* Vorhandene Zutaten: was nicht auf die Einkaufsliste soll. Der Weg dorthin
    führt über das Konto, auch ohne Anmeldung. */
 function renderHome() {
-  $("#planBody").innerHTML = `<h1 class="p-title p-title--page">Vorhandene Zutaten</h1>
-    <p class="p-state">Was du hier auswählst, wird nicht an Bring! gesendet.${signedIn() ? " Das gilt für alle in eurem Haushalt." : ""}</p>
-    ${PANTRY.map(([group, list]) => `<h2 class="p-sub p-sub--home">${esc(group)}</h2>
-      <div class="p-chips">${list.map(x => `<button type="button" data-staple="${esc(x)}" aria-pressed="${!!plan.home[x]}">${esc(x)}</button>`).join("")}</div>`).join("")}`;
+  $("#planBody").innerHTML = `<h1 class="title">Vorhandene Zutaten</h1>
+    <p class="mut gap8">Was du hier auswählst, wird nicht an Bring! gesendet.${signedIn() ? " Das gilt für alle in eurem Haushalt." : ""}</p>
+    ${PANTRY.map(([group, list]) => `<section><h2 class="head">${esc(group)}</h2>
+      <div class="chips gap16">${list.map(x => `<button type="button" class="chip" data-staple="${esc(x)}" aria-pressed="${!!plan.home[x]}">${ic("check", "ic--on")}${esc(x)}</button>`).join("")}</div></section>`).join("")}`;
   syncHome();
 }
 function syncHome() {
   const n = homeList().length;
   document.querySelectorAll("#planBody [data-staple]").forEach(b => b.setAttribute("aria-pressed", String(!!plan.home[b.dataset.staple])));
-  $("#planDock").innerHTML = `<div><button type="button" class="p-main" data-leave>Fertig (${n === 1 ? "1 Zutat" : `${n} Zutaten`} ausgewählt)</button></div>`;
+  $("#planDock").innerHTML = `<button type="button" class="cta pill grow" data-leave>Fertig, ${n === 1 ? "1 Zutat" : `${n} Zutaten`} ausgewählt</button>`;
   measureDock();
 }
 
@@ -1671,28 +1737,30 @@ function pageClick(e) {
 }
 
 /* Meldungen und Timer rücken über die Leiste am unteren Rand. */
-const measureDock = () => document.documentElement.style.setProperty("--dock-h", $("#planDock").offsetHeight + "px");
+function measureDock() {
+  const sub = state.view === "plan" && !!(draft || planPage()), root = document.documentElement.style;
+  document.body.classList.toggle("sub", sub);
+  if (sub) root.setProperty("--dock-h", $("#planDock").offsetHeight + 16 + "px"); else root.removeProperty("--dock-h");
+}
 
 function renderMenu() {
   const n = plan.meals.length;
-  ["#menuCount", "#menuCountRail"].forEach(sel => set(sel, x => { x.textContent = n; x.hidden = n === 0; }));
-  if (state.view !== "plan") return;
-  if (draft) renderPick();
-  else if (planPage() === "suggest") renderSuggest();
-  else if (planPage() === "release") renderRelease();
-  else if (planPage() === "home") renderHome();
-  else { renderPlan(); renderKontoLine(); measureDock(); }
+  set("#menuCount", x => { x.textContent = n; x.hidden = n === 0; });
+  if (state.view === "plan") {
+    if (draft) renderPick();
+    else if (planPage() === "suggest") renderSuggest();
+    else if (planPage() === "release") renderRelease();
+    else if (planPage() === "home") renderHome();
+    else { renderPlan(); renderKontoLine(); }
+  }
+  measureDock();
 }
 
-set("#menuview", n => n.addEventListener("click", e => draft ? pickClick(e) : planPage() ? pageClick(e) : planClick(e)));
-/* Das Bild richtet sich nach der Breite. Nur die Höhe ändert sich, wenn die
-   Handytastatur aufgeht – dann bleibt alles stehen. */
-let lastWidth = window.innerWidth;
-window.addEventListener("resize", () => {
-  if (window.innerWidth === lastWidth) return;
-  lastWidth = window.innerWidth;
-  if (!draft) renderMenu(); else measureDock();
+set("#menuview", n => {
+  n.addEventListener("click", e => draft ? pickClick(e) : planPage() ? pageClick(e) : planClick(e));
+  n.addEventListener("toggle", e => { if (e.target.dataset.disc === "past") pastOpen = e.target.open; }, true);
 });
+window.addEventListener("resize", measureDock);
 
 /* =========================================================================
    Konto und gemeinsamer Plan
@@ -1996,47 +2064,48 @@ function kontoText() {
   const n = (konto.members || []).length;
   return [n > 1 ? `Gemeinsamer Plan mit ${n} Personen` : "Der Plan ist auf allen deinen Geräten.", "Konto"];
 }
+/* Das Konto steckt hinter den drei Punkten. Nur wenn etwas nicht stimmt
+   (abgelaufen, keine Verbindung), steht es zusätzlich unter dem Plan. */
 function renderKontoLine() {
-  if (!SERVER.url || draft) return;
-  let host = $("#kontoLine");
-  if (!host) { host = el("p", "p-konto"); host.id = "kontoLine"; $("#planBody").append(host); }
+  $("#kontoLine")?.remove();
+  if (!SERVER.url || draft || planPage() || state.view !== "plan" || !(syncState || (!konto.session && konto.household))) return;
   const [text, action] = kontoText();
-  host.innerHTML = `<span>${esc(text)}</span><button type="button" class="p-link" data-konto>${action}</button>`;
+  $("#planBody").insertAdjacentHTML("beforeend", `<div class="bar" id="kontoLine"><p class="cap">${esc(text)}</p><button type="button" class="txt" data-konto>${action}</button></div>`);
 }
 
-const kontoField = (label, attrs) => `<label class="newrecipe__field"><span>${label}</span><input ${attrs}></label>`;
+const kontoField = (label, attrs) => `<label class="field"><span class="cap">${label}</span><input ${attrs}></label>`;
 function openKonto(view) {
   const d = $("#konto");
-  const status = `<p class="konto__status" role="status"></p>`;
-  const close = `<button type="button" data-k="close">Schließen</button>`;
-  const head = t => `<h2 id="kontoTitle">${t}</h2>`;
-  const home = `<button type="button" data-k="home">Vorhandene Zutaten${homeList().length ? ` (${homeList().length})` : ""}</button>`;
+  const status = `<p class="status" role="status"></p>`;
+  const opt = (k, label, cls = "") => `<button type="button" class="opt ${cls}" data-k="${k}">${label}</button>`;
+  const close = opt("close", "Schließen", "opt--close"), back = opt("back", "Zurück", "opt--close");
+  const head = t => `<h2 class="head" id="kontoTitle">${t}</h2>`;
+  const send = t => `${status}<button class="cta pill">${t}</button></form>`;
+  const home = opt("home", `Vorhandene Zutaten${homeList().length ? ` (${homeList().length})` : ""}`);
   if (!signedIn()) d.innerHTML = `<form data-form="login">${head("Anmelden")}
       <p>Mit einem Konto ist dein Plan auf allen Geräten gleich, und ihr könnt gemeinsam planen. Konten gibt es auf Einladung.</p>
       ${kontoField("E-Mail", `name="email" type="email" autocomplete="username" required value="${esc(konto.email || "")}"`)}
       ${kontoField("Passwort", `name="password" type="password" autocomplete="current-password" required`)}
-      ${status}<button class="konto__main">Anmelden</button></form>${home}${close}`;
+      ${send("Anmelden")}${home}${close}`;
   else if (view === "join") d.innerHTML = `<form data-form="join">${head("Haushalt beitreten")}
       <p>Den Code findet die andere Person in ihrem Konto. Deine geplanten Mahlzeiten kommen zum gemeinsamen Plan dazu.</p>
       ${kontoField("Code", `name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="20"`)}
-      ${status}<button class="konto__main">Beitreten</button></form><button type="button" data-k="back">Zurück</button>`;
+      ${send("Beitreten")}${back}`;
   else if (view === "password") d.innerHTML = `<form data-form="password">${head("Passwort ändern")}
       <input type="email" autocomplete="username" value="${esc(konto.email)}" hidden>
       ${kontoField("Neues Passwort", `name="password" type="password" autocomplete="new-password" required minlength="10"`)}
-      <p>Mindestens 10 Zeichen.</p>
-      ${status}<button class="konto__main">Speichern</button></form><button type="button" data-k="back">Zurück</button>`;
+      <p class="cap gap8">Mindestens 10 Zeichen.</p>
+      ${send("Speichern")}${back}`;
   else {
     const others = (konto.members || []).filter(m => m !== konto.email);
-    d.innerHTML = `${head("Konto")}<p>Angemeldet als ${esc(konto.email)}.<br>${others.length
+    d.innerHTML = `${head("Konto")}<p class="mut">Angemeldet als ${esc(konto.email)}. ${others.length
         ? `Gemeinsamer Plan mit ${esc(others.join(", "))}.` : "Der Plan gehört bisher nur dir."}</p>
       ${home}
-      <p class="konto__join">Code zum Beitreten: <strong class="konto__code">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</strong></p>
-      <button type="button" data-k="copy">Code kopieren</button>
-      <button type="button" data-k="join">Anderem Haushalt beitreten</button>
-      <button type="button" data-k="password">Passwort ändern</button>
-      <button type="button" data-k="logout">Abmelden</button>${close}`;
+      ${opt("copy", `<span>Code zum Beitreten kopieren<br><span class="cap">${esc((konto.code || "").replace(/(.{4})(?=.)/g, "$1 "))}</span></span>`)}
+      ${opt("join", "Anderem Haushalt beitreten")}${opt("password", "Passwort ändern")}${opt("logout", "Abmelden")}${close}`;
   }
   if (!d.open) d.showModal();
+  d.scrollTop = 0;
 }
 
 const KONTO_ACTIONS = {
@@ -2069,11 +2138,11 @@ if (SERVER.url) {
     else if (k === "join" || k === "password") openKonto(k);
     else if (k === "logout") logout();
     else if (k === "home") { d.close(); goPage(HOME_HASH); }
-    else if (k === "copy") navigator.clipboard.writeText(konto.code).then(() => { e.target.textContent = "Code kopiert"; }, () => {});
+    else if (k === "copy") navigator.clipboard.writeText(konto.code).then(() => { const o = d.querySelector('[data-k="copy"]'); if (o) o.textContent = "Code kopiert"; }, () => {});
   });
   d.addEventListener("submit", async e => {
     e.preventDefault();
-    const form = e.target, kind = form.dataset.form, b = form.querySelector(".konto__main"), s = form.querySelector(".konto__status");
+    const form = e.target, kind = form.dataset.form, b = form.querySelector(".cta"), s = form.querySelector(".status");
     b.disabled = true;
     s.textContent = "Einen Moment …";
     try {
@@ -2127,16 +2196,12 @@ const splitLines = s => String(s || "").split(/\r?\n/)
   .map(l => l.trim().replace(/^(?:[-*•]|\d+[.)])\s+/, "")).filter(Boolean);
 
 function draftCard(d) {
-  const c = el("article", "card card--draft");
+  const c = el("article", "row");
   c.tabIndex = 0;
   c.setAttribute("role", "button");
-  c.innerHTML = `<div class="card__body">
-    <h3 class="card__title">${mark(d.title)} <span class="card__draft">${d.status === "sent" ? "Entwurf" : "Nicht gesendet"}</span></h3>
-    <p class="card__spec">
-      ${d.time ? `<span>${d.time} min</span>` : ""}
-      <span>${d.ingredients.length ? ""
-        : d.photos?.length ? (d.photos.length === 1 ? "als Foto" : `${d.photos.length} Fotos`) : "als Text eingefügt"}</span>
-    </p></div>`;
+  c.innerHTML = `${pic(null)}<div class="row__t"><h3 class="head">${mark(d.title)}</h3><p class="cap">${[
+    d.status === "sent" ? "Entwurf" : `<span class="key">Nicht gesendet</span>`, d.time && `${d.time} Min.`,
+    d.ingredients.length ? "" : d.photos?.length ? (d.photos.length === 1 ? "als Foto" : `${d.photos.length} Fotos`) : "als Text eingefügt"].filter(Boolean).join(" · ")}</p></div>`;
   c.onclick = () => openDraft(d.id);
   c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDraft(d.id); } };
   return c;
@@ -2158,8 +2223,8 @@ function renderDrafts(list) {
   if (!host) return;
   host.hidden = !list.length;
   if (!list.length) return;
-  host.innerHTML = `<h2 class="drafts__title">Eingereicht · wartet auf Freigabe</h2><div class="grid drafts__grid"></div>`;
-  list.forEach(d => host.querySelector(".drafts__grid").append(draftCard(d)));
+  host.innerHTML = `<h2 class="head">Eingereicht</h2><p class="cap gap8">Wartet auf Freigabe</p><div class="grid"></div>`;
+  list.forEach(d => host.querySelector(".grid").append(draftCard(d)));
 }
 
 function openPanel(panel, hash) {
@@ -2223,134 +2288,117 @@ function renderNew() {
   const sheet = $("#sheet");
   sheet.hidden = false;
   sheet.onclick = null;
-  sheet.classList.remove("cook");
-  sheet.style.setProperty("--accent", "var(--saffron)");
-
+  
   const back = newStep === "code" || newStep === "choice" ? ""
-    : `<button type="button" class="newrecipe__back" data-act="choice">← Andere Art wählen</button>`;
+    : `<button type="button" class="txt" data-act="choice">Andere Art wählen</button>`;
   const title = `
-        <label class="newrecipe__field">
-          <span>Titel</span>
+        <label class="field">
+          <span class="cap">Titel</span>
           <input type="text" name="title" maxlength="120" required value="${v("title")}" placeholder="z. B. Türkische Linsensuppe">
-          <small class="newrecipe__dupe" id="dupeHint" hidden></small>
+          <small class="cap" id="dupeHint" hidden></small>
         </label>`;
   const category = `
-          <label class="newrecipe__field">
-            <span>Kategorie</span>
+          <label class="field">
+            <span class="cap">Kategorie</span>
             <select name="category">${CATEGORIES.map(c =>
               `<option${(f.category || "Hauptspeise") === c ? " selected" : ""}>${c}</option>`).join("")}</select>
           </label>`;
   const tail = `
-        <label class="newrecipe__field">
-          <span>Quelle <em>optional, Name oder Link</em></span>
+        <label class="field">
+          <span class="cap">Quelle <em>optional, Name oder Link</em></span>
           <input type="text" name="source" maxlength="300" value="${v("source")}" placeholder="z. B. Oma, Kochbuch oder https://…">
         </label>
-        <label class="newrecipe__field">
-          <span>Anmerkung für Marcel <em>optional</em></span>
+        <label class="field">
+          <span class="cap">Anmerkung für Marcel <em>optional</em></span>
           <textarea name="note" rows="2" maxlength="1000">${v("note")}</textarea>
         </label>
-        <label class="newrecipe__field">
-          <span>Von <em>optional</em></span>
+        <label class="field">
+          <span class="cap">Von <em>optional</em></span>
           <input type="text" name="from" maxlength="60" autocomplete="name" value="${esc(f.from ?? store.get(FROM_KEY, ""))}">
         </label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="feedback__trap">
-        <div class="newrecipe__actions">
-          <button type="submit" class="ghost-btn newrecipe__send">Einreichen</button>
-          <span class="newrecipe__status" id="newRecipeStatus" role="status"></span>
+        <div>
+          <button type="submit" class="cta pill wide">Einreichen</button>
+          <span class="status" id="newRecipeStatus" role="status"></span>
         </div>`;
 
   const steps = {
     code: `
-        <p class="newrecipe__intro">Neue Rezepte kann einreichen, wer den Zugangscode kennt. Den bekommst du von Marcel.</p>
-        <label class="newrecipe__field newrecipe__field--narrow">
-          <span>Zugangscode</span>
+        <p class="mut">Neue Rezepte kann einreichen, wer den Zugangscode kennt. Den bekommst du von Marcel.</p>
+        <label class="field">
+          <span class="cap">Zugangscode</span>
           <input type="password" name="code" required autocomplete="off" autocapitalize="off" enterkeyhint="go">
         </label>
-        <div class="newrecipe__actions">
-          <button type="submit" class="ghost-btn newrecipe__send">Weiter</button>
-          <span class="newrecipe__status" id="newRecipeStatus" role="status"></span>
+        <div>
+          <button type="submit" class="cta pill wide">Weiter</button>
+          <span class="status" id="newRecipeStatus" role="status"></span>
         </div>`,
     choice: `
-        <div class="newrecipe__choices">
-          <button type="button" class="newrecipe__choice" data-act="link">
-            <strong>Aus dem Netz übernehmen</strong>
-            <span>Link zu einem Rezept einfügen – von einer Rezeptseite oder aus Pinterest</span>
-          </button>
-          <button type="button" class="newrecipe__choice" data-act="photo">
-            <strong>Foto hochladen</strong>
-            <span>Rezept aus Kochbuch, Zeitschrift oder von einem Zettel fotografieren oder ein Bild auswählen</span>
-          </button>
-          <button type="button" class="newrecipe__choice" data-act="form">
-            <strong>Selbst aufschreiben</strong>
-            <span>Zutaten und Schritte von Hand eintragen – aus dem Kochbuch, von Oma oder aus dem Kopf</span>
-          </button>
+        <div>
+          <button type="button" class="row" data-act="link"><span class="row__t"><strong>Aus dem Netz übernehmen</strong><span class="cap">Link zu einem Rezept einfügen – von einer Rezeptseite oder aus Pinterest</span></span>${ic("next")}</button>
+          <button type="button" class="row" data-act="photo"><span class="row__t"><strong>Foto hochladen</strong><span class="cap">Rezept aus Kochbuch, Zeitschrift oder von einem Zettel fotografieren oder ein Bild auswählen</span></span>${ic("next")}</button>
+          <button type="button" class="row" data-act="form"><span class="row__t"><strong>Selbst aufschreiben</strong><span class="cap">Zutaten und Schritte von Hand eintragen – aus dem Kochbuch, von Oma oder aus dem Kopf</span></span>${ic("next")}</button>
         </div>`,
     link: `
-        <p class="newrecipe__intro">Füge den Link ein. Die App holt Titel, Zutaten und Schritte von der Seite, danach kannst du alles prüfen.</p>
-        <label class="newrecipe__field">
-          <span>Link</span>
+        <p class="mut">Füge den Link ein. Die App holt Titel, Zutaten und Schritte von der Seite, danach kannst du alles prüfen.</p>
+        <label class="field">
+          <span class="cap">Link</span>
           <input type="url" name="url" required inputmode="url" autocomplete="off" enterkeyhint="go" value="${v("url")}" placeholder="https://…">
         </label>
-        <div class="newrecipe__actions">
-          <button type="submit" class="ghost-btn newrecipe__send">Rezept holen</button>
-          <span class="newrecipe__status" id="newRecipeStatus" role="status"></span>
+        <div>
+          <button type="submit" class="cta pill wide">Rezept holen</button>
+          <span class="status" id="newRecipeStatus" role="status"></span>
         </div>`,
     form: `${title}
-        <div class="newrecipe__row newrecipe__row--meta">${category}
-          <label class="newrecipe__field">
-            <span>Portionen</span>
+        <div class="two">${category}
+          <label class="field">
+            <span class="cap">Portionen</span>
             <input type="number" name="servings" min="1" max="24" inputmode="numeric" value="${v("servings")}" placeholder="2">
           </label>
-          <label class="newrecipe__field">
-            <span>Minuten</span>
+          <label class="field">
+            <span class="cap">Minuten</span>
             <input type="number" name="time" min="1" max="1440" inputmode="numeric" value="${v("time")}" placeholder="30">
           </label>
         </div>
-        <label class="newrecipe__field">
-          <span>Zutaten <em>eine pro Zeile, Menge zuerst</em></span>
+        <label class="field">
+          <span class="cap">Zutaten <em>eine pro Zeile, Menge zuerst</em></span>
           <textarea name="ingredients" rows="7" required placeholder="200 g rote Linsen&#10;1 Zwiebel&#10;2 EL Tomatenmark">${v("ingredients")}</textarea>
         </label>
-        <label class="newrecipe__field">
-          <span>Zubereitung <em>ein Schritt pro Zeile</em></span>
+        <label class="field">
+          <span class="cap">Zubereitung <em>ein Schritt pro Zeile</em></span>
           <textarea name="steps" rows="7" required placeholder="Zwiebel würfeln und in Öl glasig dünsten.&#10;Linsen und Brühe dazugeben, 20 Minuten köcheln.">${v("steps")}</textarea>
         </label>
-        <label class="newrecipe__field">
-          <span>Tipps <em>optional</em></span>
+        <label class="field">
+          <span class="cap">Tipps <em>optional</em></span>
           <textarea name="tips" rows="2">${v("tips")}</textarea>
         </label>${tail}`,
     text: `${title}
-        <div class="newrecipe__row newrecipe__row--text">${category}</div>
-        <label class="newrecipe__field">
-          <span>Rezepttext <em>einfach alles einfügen, Marcel sortiert es</em></span>
+        <div>${category}</div>
+        <label class="field">
+          <span class="cap">Rezepttext <em>einfach alles einfügen, Marcel sortiert es</em></span>
           <textarea name="text" rows="12" required placeholder="Zutaten und Zubereitung, so wie sie im Beitrag stehen">${v("text")}</textarea>
         </label>${tail}`,
     photo: `${title}
-        <div class="newrecipe__row newrecipe__row--text">${category}</div>
-        <div class="newrecipe__field">
-          <span>Fotos <em>bis zu ${MAX_PHOTOS}, z. B. für eine Doppelseite</em></span>
-          <div class="newrecipe__photos" id="photoList"></div>
-          <label class="ghost-btn newrecipe__pick" tabindex="0">
-            <input type="file" accept="image/*" multiple id="photoInput" class="newrecipe__file">
-            <span id="pickLabel">Foto aufnehmen oder auswählen</span>
+        <div>${category}</div>
+        <div class="field">
+          <span class="cap">Fotos <em>bis zu ${MAX_PHOTOS}, z. B. für eine Doppelseite</em></span>
+          <div class="photos" id="photoList"></div>
+          <label class="line" tabindex="0">
+            <input type="file" accept="image/*" multiple id="photoInput" class="file">
+            ${ic("camera")}<span id="pickLabel">Foto aufnehmen oder auswählen</span>
           </label>
         </div>${tail}`,
   };
 
   sheet.innerHTML = `
-    <div class="sheet__bar">
-      <button class="icon-btn nowrap" data-act="close">←<span class="lbl"> Zurück</span></button>
-    </div>
-    <div class="sheet__wrap">
-      <form class="newrecipe" id="newRecipeForm" novalidate>
-        <header class="sheet__head">
-          <p class="sheet__eyebrow">Neues Rezept</p>
-          <h1 class="sheet__title" id="sheetTitle">${TITLES[newStep]}</h1>
-        </header>
-        ${back}
-        ${newNotice ? `<p class="newrecipe__notice">${esc(newNotice)}</p>` : ""}
-        ${steps[newStep]}
-      </form>
-    </div>`;
+    <button type="button" class="glass round topl" data-act="close" aria-label="Zurück">${ic("back")}</button>
+    <form class="page form" id="newRecipeForm" novalidate>
+      ${newStep === "code" ? "" : `<p class="cap">Neues Rezept</p>`}
+      <h1 class="title" id="sheetTitle">${TITLES[newStep]}</h1>
+      ${back}
+      ${newNotice ? `<p class="note">${esc(newNotice)}</p>` : ""}
+      ${steps[newStep]}
+    </form>`;
 
   const form = sheet.querySelector("#newRecipeForm");
   const status = sheet.querySelector("#newRecipeStatus");
@@ -2387,15 +2435,15 @@ function renderNew() {
     const list = formDraft?.photos || [];
     const host = form.querySelector("#photoList");
     host.innerHTML = list.map((p, i) => `
-      <figure class="newrecipe__photo">
+      <figure>
         <img src="${p.thumb}" alt="Foto ${i + 1}">
-        <button type="button" data-drop="${i}" aria-label="Foto ${i + 1} entfernen">×</button>
+        <button type="button" class="glass round" data-drop="${i}" aria-label="Foto ${i + 1} entfernen">${ic("close")}</button>
       </figure>`).join("");
     host.querySelectorAll("[data-drop]").forEach(b => b.onclick = () => {
       formDraft.photos.splice(+b.dataset.drop, 1);
       renderPhotos();
     });
-    form.querySelector(".newrecipe__pick").hidden = list.length >= MAX_PHOTOS;
+    form.querySelector(".line").hidden = list.length >= MAX_PHOTOS;
     form.querySelector("#pickLabel").textContent = list.length ? "Weiteres Foto" : "Foto aufnehmen oder auswählen";
   };
   if (photoInput) {
@@ -2540,7 +2588,7 @@ async function submitNew(form, status, data) {
     status.textContent = { title: "Bitte einen Titel eintragen.", text: "Bitte den Rezepttext einfügen.",
       photo: "Bitte mindestens ein Foto hinzufügen.",
       ingredients: "Bitte mindestens eine Zutat eintragen.", steps: "Bitte mindestens einen Schritt eintragen." }[missing];
-    (form.elements[missing] || form.querySelector(".newrecipe__pick"))?.focus();
+    (form.elements[missing] || form.querySelector(".line"))?.focus();
     return;
   }
   if (photos.reduce((n, p) => n + p.full.length, 0) > MAX_UPLOAD) {
@@ -2613,60 +2661,25 @@ function renderDraft(id) {
   if (!d) return;
   const sheet = $("#sheet");
   sheet.hidden = false;
-  sheet.classList.remove("cook");
-  sheet.style.setProperty("--accent", accent(d.category));
   const sent = d.status === "sent";
   const when = new Date(d.submittedAt).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
+  const part = (title, body) => `<section><h2 class="head">${title}</h2><div class="gap8">${body}</div></section>`;
+  const items = (list, n) => `<ul>${list.map((x, i) => `<li class="step">${n ? `<span class="cap step__n">${i + 1}</span>` : ""}<span>${esc(x)}</span></li>`).join("")}</ul>`;
   sheet.innerHTML = `
-    <div class="sheet__bar">
-      <button class="icon-btn nowrap" data-act="close">←<span class="lbl"> Zurück</span></button>
-      <div class="sheet__bar-actions">
-        ${sent ? "" : `<button class="ghost-btn nowrap" data-act="resend">Erneut senden</button>`}
-        <button class="ghost-btn nowrap" data-act="drop">Entfernen</button>
-      </div>
+    <button type="button" class="glass round topl" data-act="close" aria-label="Zurück">${ic("back")}</button>
+    <div class="page form">
+      <p class="cap">${sent ? `Entwurf vom ${when}, wartet auf Freigabe` : "Entwurf, noch nicht gesendet"}</p>
+      <h1 class="title" id="sheetTitle">${esc(d.title)}</h1>
+      <p class="cap">${[esc(d.category), d.time && `${d.time} Min.`, d.servings && `${esc(d.servings)} Portionen`, d.source && `Quelle: ${esc(d.source)}`].filter(Boolean).join(" · ")}</p>
+      <p class="status" id="draftStatus" role="status"></p>
+      ${d.photos?.length ? part("Fotos", `<div class="photos">${d.photos.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}">`).join("")}</div>`) : ""}
+      ${d.text ? part("Rezepttext", `<p class="pre">${esc(d.text)}</p>`) : ""}
+      ${d.ingredients.length ? part("Zutaten", items(d.ingredients)) + part("Zubereitung", items(d.steps, true)) : ""}
+      ${d.tips.length ? part("Tipps", items(d.tips)) : ""}
+      ${d.note ? part("Anmerkung", `<p>${esc(d.note)}</p>`) : ""}
     </div>
-    <div class="sheet__wrap">
-      <header class="sheet__head">
-        <p class="sheet__eyebrow">${esc(d.category)} · ${sent ? `Entwurf vom ${when}, wartet auf Freigabe` : "Entwurf, noch nicht gesendet"}</p>
-        <h1 class="sheet__title" id="sheetTitle">${esc(d.title)}</h1>
-        <div class="spec">
-          ${d.time ? `<div class="spec__cell"><span class="spec__k">Zeit</span><span class="spec__v">${d.time} min</span></div>` : ""}
-          ${d.servings ? `<div class="spec__cell"><span class="spec__k">Portionen</span><span class="spec__v">${d.servings}</span></div>` : ""}
-          ${d.ingredients.length ? `<div class="spec__cell"><span class="spec__k">Zutaten</span><span class="spec__v">${d.ingredients.length}</span></div>` : ""}
-          ${d.source ? `<div class="spec__cell"><span class="spec__k">Quelle</span><span class="spec__v">${esc(d.source)}</span></div>` : ""}
-        </div>
-        <p class="draft__status" id="draftStatus" role="status"></p>
-      </header>
-      ${d.photos?.length ? `
-      <div class="block">
-        <h2 class="block__title">Fotos</h2>
-        <div class="draft__photos">${d.photos.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}">`).join("")}</div>
-      </div>` : ""}
-      ${d.text ? `
-      <div class="block">
-        <h2 class="block__title">Rezepttext</h2>
-        <p class="draft__text">${esc(d.text)}</p>
-      </div>` : ""}
-      ${d.ingredients.length ? `
-      <div class="cols">
-        <div class="panel">
-          <div class="block">
-            <h2 class="block__title">Zutaten</h2>
-            <ul class="draft__list">${d.ingredients.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-          </div>
-        </div>
-        <div>
-          <div class="block">
-            <h2 class="block__title">Zubereitung</h2>
-            <ol class="draft__list draft__list--steps">${d.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-          </div>
-          ${d.tips.length ? `<div class="block"><h2 class="block__title">Tipps</h2>
-            <div class="tips">${d.tips.map(t => `<p class="tip"><span>${esc(t)}</span></p>`).join("")}</div></div>` : ""}
-          ${d.note ? `<div class="block"><h2 class="block__title">Anmerkung</h2><p class="draft__note">${esc(d.note)}</p></div>` : ""}
-        </div>
-      </div>` : d.note ? `
-      <div class="block"><h2 class="block__title">Anmerkung</h2><p class="draft__note">${esc(d.note)}</p></div>` : ""}
-    </div>`;
+    <div class="dock dock--sub"><button type="button" class="glass pill${sent ? " grow" : ""}" data-act="drop">Entfernen</button>${
+      sent ? "" : `<button type="button" class="cta pill grow" data-act="resend">Erneut senden</button>`}</div>`;
 
   sheet.onclick = null;
   sheet.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
@@ -2707,18 +2720,15 @@ function setView(view, skipHistory) {
   state.view = view;
   document.body.classList.toggle("view-plan", view === "plan");
   set("#menuview", n => { n.hidden = view !== "plan"; });
-  set("#viewToggle", n => { n.firstChild.nodeValue = view === "plan" ? "Rezepte" : "Essensplan"; });
-  // Titel und Knopf hießen im Plan beide "Rezepte" – der Titel sagt, wo man ist.
-  set(".topbar__title", n => { n.textContent = view === "plan" ? "Essensplan" : "Rezepte"; });
   document.querySelectorAll("[data-view]").forEach(b =>
-    b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-  $("#rail")?.classList.remove("open");
+    b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   if (!skipHistory) {
     const target = view === "plan" ? "#/plan" : location.pathname + location.search;
     if (location.hash !== (view === "plan" ? "#/plan" : "")) history.pushState({ view }, "", target);
   }
   // Im Plan Eingeplantes trägt in der Liste sofort sein "geplant".
-  if (view === "plan") renderMenu(); else render();
+  renderMenu();
+  if (view !== "plan") render();
   window.scrollTo(0, 0);
 }
 
@@ -2739,6 +2749,7 @@ function saveProgress() {
     checkedIng: new Set(state.checkedIng),
     checkedStep: new Set(state.checkedStep),
     cook: state.cook,
+    at: state.at,
   });
 }
 
@@ -2757,10 +2768,14 @@ function openRecipe(id, servings) {
   state.checkedIng = saved ? new Set(saved.checkedIng) : new Set();
   state.checkedStep = saved ? new Set(saved.checkedStep) : new Set();
   state.cook = saved ? saved.cook : false;
+  state.at = saved?.at;
+  state.fromPlan = false;
+  state.discs = new Set();
   if (state.cook) requestWakeLock();
   document.body.classList.add("locked");
   if (location.hash !== "#/r/" + id) history.pushState({ id }, "", "#/r/" + id);
   renderSheet();
+  $("#sheet").scrollTop = 0;
 }
 
 function closeRecipe(pop) {
@@ -2786,200 +2801,209 @@ function variantNotes(v) {
     v.max && state.servings > v.max && `In den Mixbehälter passen höchstens ${v.max} Portionen. Koche in mehreren Durchgängen oder wähle die andere Zubereitung.`,
     v.note,
   ].filter(Boolean);
-  return (v.link ? `<a class="ghost-btn variants__link" href="${esc(v.link)}" target="_blank" rel="noopener">Rezept im Browser öffnen</a>` : "")
-    + notes.map(n => `<p class="ing-note">${esc(n)}</p>`).join("");
+  return notes.map(n => `<p class="note">${esc(n)}</p>`).join("")
+    + (v.link ? `<a class="line gap16" href="${esc(v.link)}" target="_blank" rel="noopener">Rezept im Browser öffnen</a>` : "");
+}
+
+/* Zutaten zum Abhaken: links die Menge, rechts der Name. */
+const ingRows = (groups, factor, attr, keyOf, on) => groups.map((g, gi) => `<div class="igroup">${g.name ? `<p class="igroup__name">${esc(g.name)}</p>` : ""}${
+  g.items.map((it, ii) => {
+    const key = keyOf(gi, ii);
+    return `<button type="button" class="ing" data-${attr}="${esc(key)}" aria-pressed="${on(key)}"><span class="ing__amt">${amountText(it.amount, factor)}</span><span>${esc(it.name)}</span></button>`;
+  }).join("")}</div>`).join("");
+const stepRow = (s, factor, n, attrs, on, note = "") => `<button type="button" class="step" ${attrs} aria-pressed="${on}">
+  <span class="cap step__n"><span>${n}</span>${ic("check")}</span>
+  <span class="step__b">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor)}${note}</span></button>`;
+
+/* Zubereitungsvarianten ("Am Vortag vorbereiten" / "Am selben Tag"):
+   Zutaten bleiben gleich, nur die Schritte wechseln. Gezählt, abgehakt und
+   mit Timern versehen wird immer die gewählte Variante. */
+function stepGroupsOf(r) {
+  return r.stepVariants ? r.stepVariants[Math.min(state.variant || 0, r.stepVariants.length - 1)].stepGroups : r.stepGroups;
+}
+const factorOf = r => r.servings ? state.servings / r.servings : 1;
+
+/* Kochmodus eines Rezepts: ein Schritt je Ansicht. */
+function startCook() {
+  state.cook = true;
+  requestWakeLock();
+  renderSheet();
+  $("#sheet").scrollTop = 0;
+}
+function endCook() {
+  state.cook = false;
+  releaseWakeLock();
+  if (state.fromPlan) { closeRecipe(); return; }
+  renderSheet();
+  $("#sheet").scrollTop = 0;
+}
+function renderCook(r) {
+  const factor = factorOf(r);
+  renderCookScreen({
+    hold: state, checked: state.checkedStep,
+    steps: stepGroupsOf(r).flatMap((g, gi) => g.items.map((s, ii) => ({ key: gi + ":" + ii, r, s, factor, where: g.name }))),
+    redraw: renderSheet, close: endCook,
+    finish: () => { state.checkedStep.clear(); state.at = null; endCook(); },
+    ingredients: () => showIngredients([{ title: `Für ${state.servings} ${state.servings === 1 ? "Portion" : "Portionen"}`,
+      html: ingRows(r.ingredientGroups, factor, "ing", (a, b) => a + ":" + b, k => state.checkedIng.has(k)), set: state.checkedIng }]),
+  });
+}
+
+/* Zutaten beim Kochen nachsehen und abhaken, ohne den Schritt zu verlassen. */
+function showIngredients(lists) {
+  const d = openPanelBox(`<h2 class="head" id="planAskTitle">Zutaten</h2>${lists.length === 1
+    ? `<p class="cap">${lists[0].title}</p><div class="gap8">${lists[0].html}</div>`
+    : lists.map((l, i) => disc("i" + i, l.title, l.html, l.open)).join("")}<button type="button" class="opt opt--close" data-close>Schließen</button>`);
+  const click = d.onclick;
+  d.onclick = e => {
+    const b = e.target.closest(".ing");
+    if (!b) { click(e); return; }
+    const key = b.dataset.ing || b.dataset.ming, set = (lists.find(l => l.keys?.(key)) || lists[0]).set;
+    set.has(key) ? set.delete(key) : set.add(key);
+    b.setAttribute("aria-pressed", String(set.has(key)));
+  };
+}
+
+/* Ein Schritt je Ansicht, für ein Rezept und für mehrere Gerichte.
+   steps: [{ key, r, s, factor, where, dish, hint, before }], hold.at: Schlüssel
+   des aktuellen Schritts. "Weiter" hakt ab, "Zurück" nimmt den Haken zurück. */
+function renderCookScreen({ steps, hold, checked, redraw, close, finish, ingredients }) {
+  termsSeen.clear();
+  const sheet = $("#sheet"), n = steps.length;
+  let i = steps.findIndex(x => x.key === hold.at);
+  if (i < 0) i = Math.max(0, steps.findIndex(x => !checked.has(x.key)));
+  const x = steps[i], next = steps[i + 1], last = i === n - 1;
+  hold.at = x.key;
+  const times = (x.s.parts || []).filter(p => p.type === "time");
+  const long = x.s.text.length > (x.dish ? 110 : 150);
+  sheet.hidden = false;
+  sheet.onclick = null;
+  sheet.innerHTML = `
+    <button type="button" class="glass round topl" data-c="close" aria-label="Kochmodus beenden">${ic("close")}</button>
+    <button type="button" class="glass pill topr" data-c="ing">${ic("list")}Zutaten</button>
+    <div class="page cook">
+      <div class="prog" role="img" aria-label="Schritt ${i + 1} von ${n}">${n <= 16
+        ? steps.map((_, k) => `<i${k <= i ? ` class="d"` : ""}></i>`).join("")
+        : `<i class="d" style="flex:${i + 1}"></i>${last ? "" : `<i style="flex:${n - i - 1}"></i>`}`}</div>
+      <p class="cap">Schritt ${i + 1} von ${n}${x.where ? " · " + esc(x.where) : ""}</p>
+      ${x.dish ? `<div class="cook__dish">${pic(x.r)}<div><p class="head">${esc(x.r.title)}</p>${x.dish === true ? "" : `<p class="cap gap8">${esc(x.dish)}</p>`}</div></div>` : ""}
+      ${x.before ? `<p class="note">${esc(x.before)}</p>` : ""}
+      <div class="step">
+        <span class="step__n" hidden>${i + 1}</span>
+        ${x.s.label ? `<p class="head step__label gap16">${esc(x.s.label)}</p>` : ""}
+        <h1 class="${long ? "head cook__long" : "title"}" id="sheetTitle">${stepText(x.s, x.factor).replace(/ role="button" tabindex="0"\s+data-seconds/g, " data-seconds").replace(/ title="Timer starten"/g, "")}</h1>
+      </div>
+      ${times.length ? `<div class="lines">${times.map((p, k) => `<button type="button" class="line" data-c="time" data-k="${k}">${ic("timer")}${esc(p.value)} starten</button>`).join("")}</div>` : ""}
+      ${(x.hint || []).map(h => `<p class="note">${esc(h)}</p>`).join("")}
+      ${next ? `<section><p class="cap">Danach${next.r !== x.r ? ": " + esc(next.r.title) : ""}</p><p class="mut gap8 cook__next">${next.s.label ? esc(next.s.label) + ": " : ""}${stepText(next.s, next.factor).replace(/<[^>]+>/g, "")}</p></section>` : ""}
+    </div>
+    <div class="dock dock--sub">
+      <button type="button" class="glass round big" data-c="prev" aria-label="Vorheriger Schritt"${i ? "" : " disabled"}>${ic("back")}</button>
+      <button type="button" class="cta pill grow" data-c="next">${last ? "Fertig" + ic("check") : "Weiter" + ic("next")}</button>
+    </div>`;
+  const go = (to, c) => {
+    hold.at = steps[to].key;
+    redraw();
+    sheet.scrollTop = 0;
+    sheet.querySelector(`[data-c="${c}"]`)?.focus({ preventScroll: true });
+  };
+  sheet.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    const c = b.dataset.c;
+    if (c === "close") close();
+    else if (c === "ing") ingredients(x);
+    else if (c === "prev") { checked.delete(steps[i - 1].key); go(i - 1, "prev"); }
+    else if (c === "next") { checked.add(x.key); if (last) finish(); else go(i + 1, "next"); }
+    else if (c === "time") {
+      const el = sheet.querySelectorAll(".step__time")[b.dataset.k];
+      startTimer(times[b.dataset.k].seconds, `${timerLabel(el, x.r)} · ${times[b.dataset.k].value}`);
+    }
+  });
 }
 
 function renderSheet() {
-  termsSeen.clear();
   const r = RECIPES.find(x => x.id === state.open);
   if (!r) return;
-  const factor = r.servings ? state.servings / r.servings : 1;
-  const sheet = $("#sheet");
+  if (state.cook) { renderCook(r); return; }
+  termsSeen.clear();
+  const factor = factorOf(r), sheet = $("#sheet"), variants = r.stepVariants || null;
   sheet.hidden = false;
-  sheet.classList.toggle("cook", state.cook);
-  sheet.style.setProperty("--accent", accent(r.category));
-
-  /* Zubereitungsvarianten ("Am Vortag vorbereiten" / "Am selben Tag"):
-     Zutaten bleiben gleich, nur die Schritte wechseln. Gezählt, abgehakt und
-     mit Timern versehen wird immer die gewählte Variante. */
-  const variants = r.stepVariants || null;
   const vi = variants ? Math.min(state.variant || 0, variants.length - 1) : 0;
-  const stepGroups = variants ? variants[vi].stepGroups : r.stepGroups;
-  const totalSteps = stepGroups.reduce((n, g) => n + g.items.length, 0);
-  const doneSteps = state.checkedStep.size;
+  const stepGroups = stepGroupsOf(r);
+  const open = k => state.discs.has(k);
+  const menus = allMenus().filter(m => m.recipes.includes(r));
+  const planned = onPlan(r.id);
 
-  /* Auf dem Handy passen vier Knöpfe nicht in eine Zeile – die Leiste brach
-     zweizeilig um und kostete beim Kochen dauerhaft Platz. Dort bleiben nur
-     Zurück und Kochmodus sichtbar, der Rest liegt hinter "⋯". */
+  /* Reihenfolge nach Wert: Bild und Name, Zutaten, Schritte. Alles Weitere
+     klappt auf oder steckt hinter den drei Punkten. */
   sheet.innerHTML = `
-    <div class="sheet__bar">
-      <button class="icon-btn nowrap" data-act="close">←<span class="lbl"> Zurück</span></button>
-      <div class="sheet__bar-actions">
-        <button data-act="cook" class="ghost-btn nowrap" aria-pressed="${state.cook}">Kochmodus${totalSteps ? ` (${doneSteps}/${totalSteps})` : ""}</button>
-        <button class="ghost-btn sheet__more" data-act="more" aria-expanded="false" aria-controls="sheetMenu" aria-label="Weitere Aktionen">⋯</button>
-        <div class="sheet__menu" id="sheetMenu">
-          <button data-act="menu" class="ghost-btn nowrap" aria-pressed="${onPlan(r.id)}">${planLabel(r)}</button>
-          <a class="ghost-btn nowrap bring" href="${bringLink(r)}" target="_blank" rel="noopener">In Bring! öffnen</a>
-          <button data-act="share" class="ghost-btn nowrap">Teilen</button>
-        </div>
-      </div>
-    </div>
-    <div class="sheet__wrap">
-      <header class="sheet__head${r.image ? " sheet__head--illustrated" : ""}">
-        ${r.image ? `<figure class="sheet__figure"><img src="${esc(r.image)}" alt="" decoding="async"></figure>` : ""}
-        <!-- Oben nur Kategorie und Zeit. Portionen stehen am Regler, Zutaten
-             in der Liste, kcal unter Nährwerte; Tags nur auf Karten und im
-             Filter; Quelle unten. "Passt dazu" ist zugeklappt. -->
-        <p class="sheet__eyebrow">${esc(r.category)}${r.time ? ` <span class="sheet__time">· ${r.time} min</span>` : ""}</p>
-        <h1 class="sheet__title" id="sheetTitle">${esc(r.title)}</h1>
-        ${r.lead ? `<p class="p-lead p-lead--sheet">${LEAD_ICON}<span>${esc(r.lead)}</span></p>` : ""}
-    ${lastCooked(r.id) ? `<p class="sheet__cooked">Zuletzt gekocht ${fmtAgo(lastCooked(r.id))}</p>` : ""}
-        ${allMenus().filter(m => m.recipes.includes(r)).map(m => {
-          const n = setPlanned(m), all = n === m.recipes.length;
-          return `
-        <div class="menuline">
-          <span class="menuline__text"><span class="menuline__k">Menü</span> ${esc(m.name)}
-            <span class="menuline__n">· ${n && !all ? `${n}/${m.recipes.length} geplant` : `${m.recipes.length} Rezepte`}</span></span>
-          <span class="menuline__btns">
-            <button type="button" class="ghost-btn menuline__btn" data-plan-menu="${esc(m.name)}" aria-pressed="${all}"
-              ${all ? `aria-label="Menü aus dem Essensplan nehmen"` : ""}>${all ? "Eingeplant ✓" : n ? "Rest einplanen" : "Ganzes Menü einplanen"}</button>
-            <button type="button" class="ghost-btn menuline__btn" data-cook-menu="${esc(m.name)}">Menü kochen</button>
-          </span>
-        </div>`;
-        }).join("")}
-        ${(r.related || []).length ? `
-        <details class="related">
-          <summary class="related__label">Passt dazu <span class="related__count">${r.related.length}</span></summary>
-          <nav class="related__list" aria-label="Passt dazu">
-          ${r.related.map(x => `<a class="related__link" href="#/r/${encodeURIComponent(x.id)}" data-related="${esc(x.id)}">
-            ${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(x.title)}</span></a>`).join("")}
-          </nav>
-        </details>` : ""}
+    <button type="button" class="glass round topl" data-act="close" aria-label="Zurück">${ic("back")}</button>
+    <button type="button" class="glass round topr" data-act="more" aria-label="Mehr" aria-haspopup="dialog">${ic("more")}</button>
+    <div class="page recipe${r.image ? "" : " nopic"}">
+      ${r.image ? `<div class="hero">${pic(r, "")}</div>` : ""}
+      <header>
+        <h1 class="title" id="sheetTitle">${esc(r.title)}</h1>
+        <p class="cap gap8">${cardMeta(r)}${lastCooked(r.id) ? ` · zuletzt gekocht ${fmtAgo(lastCooked(r.id))}` : ""}</p>
+        ${r.lead ? `<p class="lead">${ic("timer")}<span>${esc(r.lead)}</span></p>` : ""}
       </header>
 
-      <!-- Mobil stehen Zutaten und Schritte untereinander; die Zubereitung
-           begann erst zwei Bildschirme tiefer. Die Sprungmarken kürzen das ab. -->
-      <nav class="jump" aria-label="Abschnitte">
-        <button data-jump="ingBlock">Zutaten</button>
-        <button data-jump="stepBlock">Zubereitung</button>
-        ${r.nutrition.length ? `<button data-jump="nutriBlock">Nährwerte</button>` : ""}
-      </nav>
+      <section id="ingBlock">
+        <div class="bar"><h2 class="head">Zutaten</h2>${stepper("sless", "smore", "", state.servings, r.title, 24)}</div>
+        <p class="cap gap8">Für ${state.servings} ${state.servings === 1 ? "Portion" : "Portionen"}</p>
+        ${(r.ingredientNotes || []).map(n => `<p class="note">${esc(n.replace(/^💡\s*/, ""))}</p>`).join("")}
+        <div class="ings">${ingRows(r.ingredientGroups, factor, "ing", (a, b) => a + ":" + b, k => state.checkedIng.has(k))}</div>
+      </section>
 
-      <div class="cols">
-        <div class="panel">
-          <div class="block" id="ingBlock">
-            <h2 class="block__title">Zutaten</h2>
-            <div class="servings">
-              <div>
-                <div class="servings__label">Portionen</div>
-                ${Math.abs(factor - 1) > .01 ? `<div class="factor">alle Mengen ×${fmtQty(factor)}</div>` : ""}
-              </div>
-              <div class="stepper">
-                <button data-act="minus" aria-label="Weniger Portionen" ${state.servings <= 1 ? "disabled" : ""}>−</button>
-                <span class="servings__val">${state.servings}</span>
-                <button data-act="plus" aria-label="Mehr Portionen" ${state.servings >= 24 ? "disabled" : ""}>+</button>
-              </div>
-            </div>
-            ${(r.ingredientNotes || []).map(n => `<p class="ing-note">${esc(n.replace(/^💡\s*/, ""))}</p>`).join("")}
-            ${r.ingredientGroups.map((g, gi) => `
-              <div class="igroup">
-                ${g.name ? `<div class="igroup__name">${esc(g.name)}</div>` : ""}
-                ${g.items.map((it, ii) => {
-                  const key = gi + ":" + ii;
-                  return `<button class="ing" data-ing="${key}" aria-pressed="${state.checkedIng.has(key)}">
-                    <span class="ing__name">${esc(it.name)}</span>
-                    <span class="ing__amt">${amountText(it.amount, factor)}</span>
-                  </button>`;
-                }).join("")}
-              </div>`).join("")}
-          </div>
-        </div>
+      <section id="stepBlock">
+        <h2 class="head">Zubereitung</h2>
+        ${variants ? `<div class="seg" role="group" aria-label="Zubereitung wählen">
+          ${variants.map((v, i) => `<button type="button" data-variant="${i}" aria-pressed="${i === vi}">${esc(v.name)}</button>`).join("")}</div>${variantNotes(variants[vi])}` : ""}
+        <div class="steps">${stepGroups.map((g, gi) => `<div class="sgroup">${g.name ? `<p class="sgroup__name">${esc(g.name)}</p>` : ""}${
+          g.items.map((s, ii) => stepRow(s, factor, ii + 1, `data-step="${gi}:${ii}"`, state.checkedStep.has(gi + ":" + ii))).join("")}</div>`).join("")}</div>
+      </section>
 
-        <div>
-          <div class="block" id="stepBlock">
-            <h2 class="block__title">Zubereitung</h2>
-            ${variants ? `
-            <div class="variants" role="group" aria-label="Zubereitung wählen">
-              ${variants.map((v, i) => `<button type="button" class="variants__btn" data-variant="${i}" aria-pressed="${i === vi}">${esc(v.name)}</button>`).join("")}
-            </div>${variantNotes(variants[vi])}` : ""}
-            ${stepGroups.map((g, gi) => `
-              <div class="sgroup">
-                ${g.name ? `<div class="sgroup__name">${esc(g.name)}</div>` : ""}
-                ${g.items.map((s, ii) => {
-                  const key = gi + ":" + ii;
-                  return `<button class="step" data-step="${key}" aria-pressed="${state.checkedStep.has(key)}">
-                    <span class="step__n"><span>${String(ii + 1).padStart(2, "0")}</span></span>
-                    <span class="step__body">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor)}</span>
-                  </button>`;
-                }).join("")}
-              </div>`).join("")}
-          </div>
-
-          ${r.tips.length ? `
-          <div class="block">
-            <h2 class="block__title">Tipps</h2>
-            <div class="tips">${r.tips.map(t => `<p class="tip"><span>${esc(t)}</span></p>`).join("")}</div>
-          </div>` : ""}
-
-          ${r.nutrition.length ? `
-          <div class="block" id="nutriBlock">
-            <h2 class="block__title">Nährwerte</h2>
-            <table class="nutri">
-              ${r.nutritionNote ? `<caption>${esc(r.nutritionNote)}</caption>` : ""}
-              <tbody>${r.nutrition.map(n => `<tr><td>${esc(n.label)}</td><td>${esc(n.value)}</td></tr>`).join("")}</tbody>
-            </table>
-            ${r.portion ? `<p class="nutri__portion">1 ${esc(r.portion.label)} wiegt ca. ${r.portion.grams} g und hat ca. ${r.portion.kcal} kcal.</p>` : ""}
-          </div>` : ""}
-
-          ${signedIn() ? `
-          <div class="block sheet__own">
-            <h2 class="block__title">Bewertung und Planung</h2>
-            <p>Deine Bewertung</p>
-            <div>${rateButtons(r.id, r.title)}${otherRatings(r.id).map(([p, n]) =>
-              `<span class="rate__other">${esc(p.split("@")[0])}: ${ratingLabel(n)}</span>`).join("")}</div>
-            <p>In automatische Vorschläge aufnehmen</p>
-            <div>${autoButtons(r)}<span class="rate__other">Gilt für alle in eurem Haushalt</span></div>
-          </div>` : ""}
-
-          ${r.source ? `<p class="sheet__source"><span class="spec__k">Quelle</span> ${esc(r.source)}</p>` : ""}
-
-          <section class="feedback" id="feedback">
-            <button class="ghost-btn" data-act="feedback-open">Änderung vorschlagen</button>
-            <form class="feedback__form" id="feedbackForm" hidden>
-              <p class="feedback__intro">Fehler gefunden oder eine Idee, wie es besser wird? Geht direkt an Marcel.</p>
-              <label class="feedback__field">
-                <span>Worum geht es?</span>
-                <select name="art">
-                  <option>Menge stimmt nicht</option>
-                  <option>Schritt ist unklar</option>
-                  <option>Zutat fehlt</option>
-                  <option>Tipp oder Idee</option>
-                  <option>Sonstiges</option>
-                </select>
-              </label>
-              <label class="feedback__field">
-                <span>Dein Vorschlag</span>
-                <textarea name="nachricht" rows="4" required
-                  placeholder="z. B. 300 g Nudeln sind für 2 Portionen zu viel"></textarea>
-              </label>
-              <label class="feedback__field">
-                <span>Von (optional)</span>
-                <input type="text" name="von" autocomplete="name" value="${esc(store.get(FROM_KEY, ""))}">
-              </label>
-              <label class="feedback__field" id="feedbackCode" ${store.get(CODE_KEY, "") ? "hidden" : ""}>
-                <span>Zugangscode</span>
-                <input type="password" name="code" autocomplete="off" autocapitalize="off">
-              </label>
-              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="feedback__trap">
-              <div class="feedback__actions">
-                <button type="submit" class="ghost-btn">Abschicken</button>
-                <span class="feedback__status" id="feedbackStatus" role="status"></span>
-              </div>
-            </form>
-          </section>
-        </div>
-      </div>
+      <section class="more">
+        ${r.tips.length ? disc("tips", "Tipps", r.tips.map(t => `<p>${esc(t)}</p>`).join(""), open("tips")) : ""}
+        ${r.nutrition.length ? disc("nutri", "Nährwerte", `<table class="nutri">
+            ${r.nutritionNote ? `<caption class="cap">${esc(r.nutritionNote)}</caption>` : ""}
+            <tbody>${r.nutrition.map(n => `<tr><td>${esc(n.label)}</td><td>${esc(n.value)}</td></tr>`).join("")}</tbody></table>
+          ${r.portion ? `<p class="mut">1 ${esc(r.portion.label)} wiegt ca. ${r.portion.grams} g und hat ca. ${r.portion.kcal} kcal.</p>` : ""}`, open("nutri")) : ""}
+        ${signedIn() ? disc("own", "Bewertung und Vorschläge", `<p>Deine Bewertung</p>${rateButtons(r.id, r.title)}${otherRatings(r.id).map(([p, n]) =>
+            `<p class="cap">${esc(p.split("@")[0])}: ${ratingLabel(n)}</p>`).join("")}
+          <p class="gap16">In automatische Vorschläge aufnehmen</p>${autoButtons(r)}<p class="cap">Gilt für alle in eurem Haushalt</p>`, open("own")) : ""}
+        ${menus.length ? disc("menus", menus.length === 1 ? `Menü: ${esc(menus[0].name)}` : "Menüs", menus.map(m => {
+          const n = setPlanned(m), all = n === m.recipes.length;
+          return `<div><p>${menus.length > 1 ? `${esc(m.name)}<br>` : ""}<span class="cap">${m.recipes.length} Rezepte${n ? `, ${n} geplant` : ""}</span></p>
+            <div class="lines"><button type="button" class="line" data-plan-menu="${esc(m.name)}">${all ? "Menü aus dem Plan nehmen" : n ? "Rest einplanen" : "Ganzes Menü einplanen"}</button>
+            <button type="button" class="line" data-cook-menu="${esc(m.name)}">Menü kochen</button></div></div>`;
+        }).join(""), open("menus")) : ""}
+        ${(r.related || []).length ? disc("rel", "Passt dazu", r.related.map(x => `<a class="row" style="text-decoration:none" href="#/r/${encodeURIComponent(x.id)}" data-related="${esc(x.id)}">${pic(x)}<span class="row__t">${esc(x.title)}</span></a>`).join(""), open("rel")) : ""}
+        <details class="disc" id="feedback" data-disc="fb"${open("fb") ? " open" : ""}><summary>Änderung vorschlagen${ic("down")}</summary>
+          <form class="disc__in" id="feedbackForm">
+            <p class="mut">Fehler gefunden oder eine Idee, wie es besser wird? Geht direkt an Marcel.</p>
+            <label class="field"><span class="cap">Worum geht es?</span>
+              <select name="art">
+                <option>Menge stimmt nicht</option>
+                <option>Schritt ist unklar</option>
+                <option>Zutat fehlt</option>
+                <option>Tipp oder Idee</option>
+                <option>Sonstiges</option>
+              </select></label>
+            <label class="field"><span class="cap">Dein Vorschlag</span>
+              <textarea name="nachricht" rows="4" required placeholder="z. B. 300 g Nudeln sind für 2 Portionen zu viel"></textarea></label>
+            <label class="field"><span class="cap">Von (optional)</span>
+              <input type="text" name="von" autocomplete="name" value="${esc(store.get(FROM_KEY, ""))}"></label>
+            <label class="field" id="feedbackCode" ${store.get(CODE_KEY, "") ? "hidden" : ""}><span class="cap">Zugangscode</span>
+              <input type="password" name="code" autocomplete="off" autocapitalize="off"></label>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="feedback__trap">
+            <button type="submit" class="line">Abschicken</button>
+            <p class="status" id="feedbackStatus" role="status"></p>
+          </form></details>
+        ${r.source ? `<p class="cap gap16">Quelle: ${esc(r.source)}</p>` : ""}
+      </section>
+    </div>
+    <div class="dock dock--sub">
+      <button type="button" class="glass pill" data-act="menu">${ic(planned ? "calcheck" : "calplus")}${planLabel(r)}</button>
+      <button type="button" class="cta pill grow" data-act="cook">${ic("pot")}${state.checkedStep.size ? "Weiterkochen" : "Kochen starten"}</button>
     </div>`;
 
   /* Vorschläge landen als Datei im Repository (Branch "vorschlaege") und
@@ -3025,54 +3049,39 @@ function renderSheet() {
     };
   }
 
+  sheet.onclick = null;
   sheet.querySelectorAll("[data-act]").forEach(b => b.onclick = () => {
     const a = b.dataset.act;
     if (a === "close") closeRecipe();
-    if (a === "feedback-open") {
-      const f = sheet.querySelector("#feedbackForm");
-      f.hidden = !f.hidden;
-      b.textContent = f.hidden ? "Änderung vorschlagen" : "Abbrechen";
-      if (!f.hidden) f.querySelector("textarea").focus();
-    }
-    if (a === "cook") { state.cook = !state.cook; state.cook ? requestWakeLock() : releaseWakeLock(); renderSheet(); }
-    if (a === "more") {
-      const open = sheet.querySelector(".sheet__menu").classList.toggle("open");
-      b.setAttribute("aria-expanded", String(open));
-    }
-    if (a === "share") shareRecipe(r);
+    if (a === "cook") startCook();
     if (a === "menu") planRecipe(r, state.servings);
-    if (a === "plus" || a === "minus") {
-      state.servings = Math.min(24, Math.max(1, state.servings + (a === "plus" ? 1 : -1)));
-      renderSheet();
-      sheet.querySelectorAll(".ing__amt em, .step__amt").forEach(n => n.classList.add("flash"));
-    }
+    if (a === "more") ask(r.title, [
+      ["Zutaten an Bring! senden", null, bringLink(r)],
+      ["Teilen", () => shareRecipe(r)],
+      ["Änderung vorschlagen", showFeedback],
+    ]);
   });
-  /* Das Menü hinter "⋯" schließt bei jedem Tipp daneben – und nach jeder
-     Aktion darin, damit es nicht offen über dem Rezept stehen bleibt. */
-  sheet.onclick = e => {
-    const m = sheet.querySelector(".sheet__menu.open");
-    if (!m || e.target.closest('[data-act="more"]')) return;
-    m.classList.remove("open");
-    sheet.querySelector('[data-act="more"]')?.setAttribute("aria-expanded", "false");
-  };
-  sheet.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
-    const target = sheet.querySelector("#" + b.dataset.jump);
-    const bar = sheet.querySelector(".sheet__bar");
-    if (target) sheet.scrollTo({
-      top: target.getBoundingClientRect().top + sheet.scrollTop - (bar ? bar.offsetHeight : 0) - 12,
-      behavior: "smooth",
-    });
+  sheet.querySelectorAll("[data-disc]").forEach(d => d.ontoggle = () =>
+    d.open ? state.discs.add(d.dataset.disc) : state.discs.delete(d.dataset.disc));
+  sheet.querySelectorAll("[data-sless], [data-smore]").forEach(b => b.onclick = () => {
+    const more = "smore" in b.dataset, top = sheet.scrollTop;
+    state.servings = Math.min(24, Math.max(1, state.servings + (more ? 1 : -1)));
+    renderSheet();
+    sheet.scrollTop = top;
+    sheet.querySelector(more ? "[data-smore]" : "[data-sless]").focus({ preventScroll: true });
   });
+
   // Andere Zubereitung: Haken gehören zur alten Variante, Position bleibt.
   sheet.querySelectorAll("[data-variant]").forEach(b => b.onclick = () => {
     const i = Number(b.dataset.variant);
     if (i === vi) return;
     state.variant = i;
     state.checkedStep.clear();
+    state.at = null;
     // Der Umschalter bleibt dort stehen, wo er angetippt wurde.
     const before = b.getBoundingClientRect().top;
     renderSheet();
-    const now = sheet.querySelector(".variants");
+    const now = sheet.querySelector("[data-variant]");
     if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
   });
   /* Einmal tippen plant das Menü (oder den Rest) ein; ist alles geplant,
@@ -3104,10 +3113,8 @@ function renderSheet() {
     const k = b.dataset.step;
     state.checkedStep.has(k) ? state.checkedStep.delete(k) : state.checkedStep.add(k);
     b.setAttribute("aria-pressed", String(state.checkedStep.has(k)));
-    const btn = sheet.querySelector('[data-act="cook"]');
-    if (btn && totalSteps) btn.textContent = `Kochmodus (${state.checkedStep.size}/${totalSteps})`;
+    state.at = null;   // der Kochmodus beginnt beim ersten offenen Schritt
   });
-  sheet.scrollTop = 0;
 }
 
 /* =========================================================================
@@ -3161,7 +3168,7 @@ function openCook(source, hash) {
     // Vorbereiten am Vortag, wenn ein Gang das ohnehin als Standard vorsieht.
     ahead: m.recipes.some(r => VORTAG.test(r.stepVariants?.[0]?.name || "")),
     checked: new Set(), ing: new Set(),
-    cook: !!source.meal, // "Kochen starten" im Plan: große Schrift, Bildschirm bleibt an
+    cook: false,         // Übersicht zuerst: Gerichte, Portionen, Beginn
   };
   if (state.menuCook.cook) requestWakeLock();
   document.body.classList.add("locked");
@@ -3347,6 +3354,37 @@ const fmtDur = min => {
 };
 const fmtAt = min => { min = Math.round(min / 5) * 5; return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; };
 
+/* Ablauf als Liste von Schritten: Vorbereiten, Kochen, nach dem Essen. */
+function menuSteps(before, day, after, factor) {
+  const steps = [], mixed = before.some(x => x.ahead > 1);
+  const plain = (title, list) => list.forEach(({ r, g, gi, ahead }) => g.items.forEach((s, ii) => steps.push({
+    key: `${r.id}|${gi}|${ii}`, r, s, factor: factor(r), dish: true, hint: [],
+    where: title === "Vorbereiten" ? (ahead > 1 ? `${ahead} Tage vorher` : "Am Vortag") : title, mixed,
+  })));
+  plain("Vorbereiten", before);
+  const { out, end, interleaved } = day.length ? scheduleDay(day) : { out: [], end: 0 };
+  let prev = null, prevEnd = 0;
+  out.forEach((x, i) => {
+    const gap = x.at - prevEnd, w = x.st.t.wait, other = prev && prev.r !== x.r;
+    const tag = other && x.resumed ? "weiter" : other && x.during ? "währenddessen" : "";
+    const following = out[i + 1];
+    steps.push({
+      key: x.st.key, r: x.r, s: x.st.s, factor: factor(x.r), where: before.length ? "Am Essenstag" : "",
+      dish: [tag, interleaved && `${fmtAt(x.at)} Std. nach dem Start`].filter(Boolean).join(" · ") || true,
+      tag, at: interleaved ? fmtAt(x.at) : "",
+      before: i && gap >= 10 ? `Pause, ca. ${fmtDur(gap)}` : "",
+      hint: [x.note, interleaved && w >= 5 && following && `Läuft ca. ${fmtDur(w)}${
+        following.r !== x.r && following.at < x.at + x.st.t.active + w ? ", inzwischen geht es woanders weiter" : ""}.`].filter(Boolean),
+    });
+    prev = x;
+    prevEnd = x.at + x.st.t.active;
+  });
+  plain("Nach dem Essen", after);
+  return { steps, end, interleaved };
+}
+
+/* Übersicht: Gerichte, Portionen, Zutaten. Gekocht wird danach Schritt für
+   Schritt (renderCookScreen), jeder Schritt nennt sein Gericht. */
 function renderMenuCook() {
   termsSeen.clear();
   const c = state.menuCook;
@@ -3354,170 +3392,68 @@ function renderMenuCook() {
   if (!m) return;
   const sheet = $("#sheet");
   sheet.hidden = false;
-  sheet.classList.toggle("cook", c.cook);
-  sheet.style.setProperty("--accent", "var(--ink)");
   const { dishes, before, day, after } = menuCookPlan(c, m);
   const portions = r => cookPortions(c, r);
   const factor = r => r.servings ? portions(r) / r.servings : 1;
   const same = sameNumber(dishes.map(portions));
-  const total = before.concat(day, after).reduce((n, x) => n + x.g.items.length, 0);
-  const done = [...c.checked].filter(k => dishes.some(r => k.startsWith(r.id + "|"))).length;
-  const canAhead = m.recipes.some(r => (r.stepVariants || []).some(v => VORTAG.test(v.name)));
+  const { steps, end, interleaved } = menuSteps(before, day, after, factor);
+  const ings = r => ingRows(r.ingredientGroups, factor(r), "ming", (a, b) => `${r.id}|${a}:${b}`, k => c.ing.has(k));
+  const amount = r => `${portions(r)} ${portions(r) === 1 ? "Portion" : "Portionen"}`;
 
-  const stepBtn = (r, s, key, n, note = "") =>
-    `<button class="step" data-mstep="${esc(key)}" data-rid="${esc(r.id)}" aria-pressed="${c.checked.has(key)}">
-      <span class="step__n"><span>${String(n).padStart(2, "0")}</span></span>
-      <span class="step__body">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor(r))}${note}</span>
-    </button>`;
-  const cookStepper = (key, n, label) => `<div class="stepper" role="group" aria-label="Portionen ${esc(label)}">
-      <button type="button" data-mless="${esc(key)}" aria-label="${esc(label)}: weniger Portionen" ${n === 1 ? "disabled" : ""}>−</button>
-      <span class="servings__val"${n ? "" : ` aria-label="unterschiedlich"`}>${n || "–"}</span>
-      <button type="button" data-mmore="${esc(key)}" aria-label="${esc(label)}: mehr Portionen" ${n === MAX_PORTIONS ? "disabled" : ""}>+</button>
-    </div>`;
-  const dot = r => `<span class="mcook__dot" style="--accent:${accent(r.category)}"></span>`;
-
-  /* Essenstag als ein verschachtelter Ablauf; Gruppenkopf bei jedem Wechsel
-     des Gangs, mit ungefährer Uhrzeit ab Start. */
-  const dayPhase = (title, items) => {
-    if (!items.length) return "";
-    const { out, end, interleaved } = scheduleDay(items);
-    let html = "", n = 0, prev = null, prevEnd = 0, open = false;
-    out.forEach((x, i) => {
-      const gap = x.at - prevEnd;
-      if (i && gap >= 10) {
-        html += `${open ? "</div>" : ""}<p class="mcook__pause">Pause · ca. ${fmtDur(gap)}</p>`;
-        open = false;
-      }
-      if (!open || prev.r !== x.r) {
-        const tag = x.resumed && prev && prev.r !== x.r ? "weiter" : x.during && prev && prev.r !== x.r ? "währenddessen" : "";
-        html += `${open ? "</div>" : ""}<div class="sgroup">
-          <div class="sgroup__name mcook__group">${dot(x.r)}${esc(x.r.title)}
-            ${tag ? `<span class="mcook__when">· ${tag}</span>` : ""}
-            ${interleaved ? `<span class="mcook__at">${fmtAt(x.at)}</span>` : ""}</div>`;
-        open = true;
-      }
-      n += 1;
-      const w = x.st.t.wait;
-      const note = (x.note ? `<span class="mcook__wait mcook__wait--hint">${esc(x.note)}</span>` : "") +
-        (interleaved && w >= 5 && i < out.length - 1
-          ? `<span class="mcook__wait">läuft ca. ${fmtDur(w)}${out[i + 1].r !== x.r &&
-              out[i + 1].at < x.at + x.st.t.active + w ? " – inzwischen weiter" : ""}</span>` : "");
-      html += stepBtn(x.r, x.st.s, x.st.key, n, note);
-      prev = x;
-      prevEnd = x.at + x.st.t.active;
+  if (c.cook) {
+    const stop = () => { c.cook = false; releaseWakeLock(); };
+    renderCookScreen({
+      steps, hold: c, checked: c.checked, redraw: renderMenuCook,
+      close: () => { stop(); renderMenuCook(); sheet.scrollTop = 0; },
+      finish: () => { stop(); c.checked.clear(); c.at = null; if (c.meal) closeRecipe(); else { renderMenuCook(); sheet.scrollTop = 0; } },
+      ingredients: now => showIngredients([now.r, ...dishes.filter(r => r !== now.r)].map((r, i) => ({
+        title: `<span>${esc(r.title)}<br><span class="cap">${amount(r)}</span></span>`, html: ings(r), open: !i, set: c.ing }))),
     });
-    return `<div class="phase">
-      <h3 class="phase__title">${title}</h3>
-      <p class="mcook__start">Beginnen ca. ${fmtDur(end)} vor dem Essen${interleaved ? " · Wartezeiten sind für die anderen Gänge genutzt" : ""}.</p>
-      ${html}${open ? "</div>" : ""}
-    </div>`;
-  };
+    return;
+  }
 
-  const phase = (heading, items) => {
-    let title = heading;
-    if (!items.length) return "";
-    let n = 0;
-    // Nur Vortag: Überschrift "Am Vortag". Mischen sich Tage, steht er je Gang dabei.
-    const mixed = items.some(x => x.ahead > 1);
-    if (title === "Vorbereiten" && !mixed) title = "Am Vortag";
-    const when = a => a > 1 ? `${a} Tage vorher` : a === 1 && mixed ? "am Vortag" : "";
-    return `<div class="phase">
-      <h3 class="phase__title">${title}</h3>
-      ${items.map(({ r, g, gi, ahead }) => `
-        <div class="sgroup">
-          <div class="sgroup__name mcook__group" style="--accent:${accent(r.category)}">
-            <span class="mcook__dot"></span>${esc(r.title)}${when(ahead) ? ` <span class="mcook__when">· ${when(ahead)}</span>` : ""}
-          </div>
-          ${g.items.map((s, ii) => {
-            const key = `${r.id}|${gi}|${ii}`;
-            n += 1;
-            return `<button class="step" data-mstep="${esc(key)}" data-rid="${esc(r.id)}" aria-pressed="${c.checked.has(key)}">
-              <span class="step__n"><span>${String(n).padStart(2, "0")}</span></span>
-              <span class="step__body">${s.label ? `<span class="step__label">${esc(s.label)}</span>` : ""}${stepText(s, factor(r))}</span>
-            </button>`;
-          }).join("")}
-        </div>`).join("")}
-    </div>`;
-  };
+  const canAhead = m.recipes.some(r => (r.stepVariants || []).some(v => VORTAG.test(v.name)));
+  const done = steps.filter(x => c.checked.has(x.key)).length;
+  const flow = steps.map((x, i) => {
+    const p = steps[i - 1];
+    return (x.where && x.where !== p?.where ? `<h3 class="head" style="margin-top:24px">${esc(x.where)}</h3>` : "") +
+      (x.before ? `<p class="mut pause">${esc(x.before)}</p>` : "") +
+      (!p || p.r !== x.r || x.where !== p.where || x.before ? `<div class="bar gap16"><p class="sgroup__name">${esc(x.r.title)}${x.tag ? ` <span class="cap">${x.tag}</span>` : ""}</p>${x.at ? `<span class="cap">${x.at}</span>` : ""}</div>` : "") +
+      stepRow(x.s, x.factor, i + 1, `data-mstep="${esc(x.key)}" data-rid="${esc(x.r.id)}"`, c.checked.has(x.key),
+        x.hint.map(h => `<span class="step__hint">${esc(h)}</span>`).join(""));
+  }).join("");
 
   sheet.innerHTML = `
-    <div class="sheet__bar">
-      <button class="icon-btn nowrap" data-mact="close">←<span class="lbl"> Zurück</span></button>
-      <div class="sheet__bar-actions">
-        <button data-mact="cook" class="ghost-btn nowrap" aria-pressed="${c.cook}">Kochmodus${total ? ` (${done}/${total})` : ""}</button>
-      </div>
+    <button type="button" class="glass round topl" data-mact="close" aria-label="Zurück">${ic("back")}</button>
+    <div class="page form mcook">
+      <p class="cap">Zusammen kochen</p>
+      <h1 class="title" id="sheetTitle">${esc(m.name)}</h1>
+      <p>${end ? `Beginne ca. ${fmtDur(end)} vor dem Essen${interleaved ? ". Wartezeiten sind für die anderen Gerichte genutzt" : ""}.` : ""}</p>
+
+      <section><h2 class="head">Gerichte</h2>
+        <div class="chips" role="group" aria-label="Gerichte auswählen">
+          ${m.recipes.map(r => `<button type="button" class="chip" data-mdish="${esc(r.id)}" aria-pressed="${!c.off.has(r.id)}">${ic("check", "ic--on")}${esc(r.title)}</button>`).join("")}</div>
+        <div class="bar gap16"><span>${dishes.length > 1 ? "Portionen für alle" : "Portionen"}</span>${stepper("mless", "mmore", "*", same, "Alle Gerichte", MAX_PORTIONS)}</div>
+        ${canAhead ? `<div class="seg" role="group" aria-label="Ablauf wählen">
+          <button type="button" data-ahead="1" aria-pressed="${c.ahead}">Mit Vortag</button>
+          <button type="button" data-ahead="0" aria-pressed="${!c.ahead}">Alles am selben Tag</button></div>` : ""}</section>
+
+      <section id="ingBlock"><h2 class="head">Zutaten</h2>
+        ${dishes.map(r => disc(r.id, `<span>${esc(r.title)}<br><span class="cap">${amount(r)}</span></span>`,
+          `<div class="bar"><span>Portionen</span>${stepper("mless", "mmore", r.id, portions(r), r.title, MAX_PORTIONS)}</div>${ings(r)}
+           <button type="button" class="txt" data-mopen="${esc(r.id)}">Ganzes Rezept öffnen</button>`, c.openIng.has(r.id))).join("")}</section>
+
+      <section id="stepBlock"><h2 class="head">Ablauf</h2>
+        ${disc("#flow", `<span>Alle ${steps.length} Schritte${done ? `<br><span class="cap">${done} erledigt</span>` : ""}</span>`, flow, c.openIng.has("#flow"))}
+        ${dishes.length > 1 ? disc("#serve", "Reihenfolge beim Servieren", `<ol>${dishes.map((r, i) => `<li class="step"><span class="cap step__n">${i + 1}</span><span>${esc(r.title)}<br><span class="cap">${esc(r.category)}</span></span></li>`).join("")}</ol>`, c.openIng.has("#serve")) : ""}</section>
     </div>
-    <div class="sheet__wrap mcook">
-      <header class="sheet__head">
-        <p class="sheet__eyebrow">Zusammen kochen <span class="sheet__time">· ${dishCount(dishes.length)}</span></p>
-        <h1 class="sheet__title">${esc(m.name)}</h1>
-        <div class="mcook__dishes" role="group" aria-label="Gerichte auswählen">
-          ${m.recipes.map(r => `<button type="button" class="dish" data-mdish="${esc(r.id)}" aria-pressed="${!c.off.has(r.id)}">${esc(r.title)}</button>`).join("")}
-        </div>
-        <div class="mcook__controls">
-          <div class="servings">
-            <div><div class="servings__label">${dishes.length > 1 ? "Portionen für alle" : "Portionen"}</div></div>
-            ${cookStepper("*", same, "Alle Gerichte")}
-          </div>
-          ${canAhead ? `
-          <div class="variants" role="group" aria-label="Ablauf wählen">
-            <button type="button" class="variants__btn" data-ahead="1" aria-pressed="${c.ahead}">Mit Vortag</button>
-            <button type="button" class="variants__btn" data-ahead="0" aria-pressed="${!c.ahead}">Alles am selben Tag</button>
-          </div>` : ""}
-        </div>
-      </header>
-
-      <nav class="jump" aria-label="Abschnitte">
-        <button data-jump="ingBlock">Zutaten</button>
-        <button data-jump="stepBlock">Ablauf</button>
-      </nav>
-
-      <div class="cols">
-        <div class="panel">
-          <div class="block" id="ingBlock">
-            <h2 class="block__title">Zutaten</h2>
-            ${dishes.map(r => `
-            <details class="mcook__ing" data-inglist="${esc(r.id)}" ${c.openIng.has(r.id) ? "open" : ""} style="--accent:${accent(r.category)}">
-              <summary><span class="mcook__dot"></span>${esc(r.title)}
-                <span class="mcook__n">${portions(r)} Port.</span></summary>
-              <div class="mcook__portions"><span>Portionen</span>${cookStepper(r.id, portions(r), r.title)}</div>
-              ${r.ingredientGroups.map((g, gi) => `
-                <div class="igroup">
-                  ${g.name ? `<div class="igroup__name">${esc(g.name)}</div>` : ""}
-                  ${g.items.map((it, ii) => {
-                    const key = `${r.id}|${gi}:${ii}`;
-                    return `<button class="ing" data-ming="${esc(key)}" aria-pressed="${c.ing.has(key)}">
-                      <span class="ing__name">${esc(it.name)}</span>
-                      <span class="ing__amt">${amountText(it.amount, factor(r))}</span>
-                    </button>`;
-                  }).join("")}
-                </div>`).join("")}
-              <button type="button" class="ghost-btn mcook__open" data-mopen="${esc(r.id)}">Ganzes Rezept öffnen</button>
-            </details>`).join("")}
-          </div>
-        </div>
-
-        <div>
-          <div class="block" id="stepBlock">
-            <h2 class="block__title">Ablauf</h2>
-            ${phase("Vorbereiten", before)}
-            ${dayPhase(before.length ? "Am Essenstag" : "Kochen", day)}
-            ${phase("Nach dem Essen", after)}
-          </div>
-          ${dishes.length > 1 ? `
-          <div class="block">
-            <h2 class="block__title">Reihenfolge beim Servieren</h2>
-            <ol class="mcook__serve">${dishes.map(r => `<li><span class="mcook__k">${esc(r.category)}</span> ${esc(r.title)}</li>`).join("")}</ol>
-          </div>` : ""}
-        </div>
-      </div>
-    </div>`;
+    <div class="dock dock--sub"><button type="button" class="cta pill grow" data-mact="cook">${ic("pot")}${done ? "Weiterkochen" : "Kochen starten"}</button></div>`;
 
   const keepScroll = fn => { const top = sheet.scrollTop; fn(); renderMenuCook(); sheet.scrollTop = top; };
   sheet.querySelectorAll("[data-mact]").forEach(b => b.onclick = () => {
     const a = b.dataset.mact;
     if (a === "close") closeRecipe();
-    if (a === "cook") keepScroll(() => { c.cook = !c.cook; c.cook ? requestWakeLock() : releaseWakeLock(); });
+    if (a === "cook") { c.cook = true; requestWakeLock(); renderMenuCook(); sheet.scrollTop = 0; }
   });
   sheet.querySelectorAll("[data-mdish]").forEach(b => b.onclick = () => {
     const id = b.dataset.mdish;
@@ -3535,14 +3471,15 @@ function renderMenuCook() {
     });
     sheet.querySelector(`[data-${k}="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   });
-  sheet.querySelectorAll("[data-inglist]").forEach(d => d.ontoggle = () =>
-    d.open ? c.openIng.add(d.dataset.inglist) : c.openIng.delete(d.dataset.inglist));
+  sheet.querySelectorAll("[data-disc]").forEach(d => d.ontoggle = () =>
+    d.open ? c.openIng.add(d.dataset.disc) : c.openIng.delete(d.dataset.disc));
   sheet.querySelectorAll("[data-ahead]").forEach(b => b.onclick = () => {
     const v = b.dataset.ahead === "1";
     if (v === c.ahead) return;
     const before = b.getBoundingClientRect().top;
     c.ahead = v;
     c.checked.clear();
+    c.at = null;
     renderMenuCook();
     const now = sheet.querySelector("[data-ahead]");
     if (now) sheet.scrollTop += now.getBoundingClientRect().top - before;
@@ -3551,14 +3488,6 @@ function renderMenuCook() {
   sheet.querySelectorAll("[data-mopen]").forEach(b => b.onclick = () => {
     openRecipe(b.dataset.mopen, portions(BY_ID.get(b.dataset.mopen)));
     history.replaceState({ id: b.dataset.mopen, fromMenu: true }, "", location.hash);
-  });
-  sheet.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
-    const target = sheet.querySelector("#" + b.dataset.jump);
-    const bar = sheet.querySelector(".sheet__bar");
-    if (target) sheet.scrollTo({
-      top: target.getBoundingClientRect().top + sheet.scrollTop - (bar ? bar.offsetHeight : 0) - 12,
-      behavior: "smooth",
-    });
   });
   sheet.querySelectorAll("[data-ming]").forEach(b => b.onclick = () => {
     const k = b.dataset.ming;
@@ -3580,9 +3509,7 @@ function renderMenuCook() {
     const k = b.dataset.mstep;
     c.checked.has(k) ? c.checked.delete(k) : c.checked.add(k);
     b.setAttribute("aria-pressed", String(c.checked.has(k)));
-    const n = [...c.checked].filter(x => dishes.some(r => x.startsWith(r.id + "|"))).length;
-    const btn = sheet.querySelector('[data-mact="cook"]');
-    if (btn && total) btn.textContent = `Kochmodus (${n}/${total})`;
+    c.at = null;
   });
 }
 
@@ -3612,7 +3539,7 @@ function toast(message, actionLabel, action) {
   const host = $("#toast");
   if (!host) return;
   clearTimeout(toastTimer);
-  host.innerHTML = `<span>${esc(message)}</span>${actionLabel ? `<button type="button">${esc(actionLabel)}</button>` : ""}`;
+  host.innerHTML = `<span>${esc(message)}</span>${actionLabel ? `<button type="button" class="txt">${esc(actionLabel)}</button>` : ""}`;
   host.hidden = false;
   const btn = host.querySelector("button");
   if (btn) btn.onclick = () => { host.hidden = true; clearTimeout(toastTimer); action(); };
@@ -3630,12 +3557,6 @@ function toast(message, actionLabel, action) {
    Signal bewusst ohne Benachrichtigungs-Berechtigung: Ton, Vibration und
    sichtbare Leiste reichen, wenn das Handy ohnehin in der Küche liegt.
    ========================================================================= */
-// Eigene Symbole statt Unicode-Zeichen: Android rendert ▶ und ❙❙ als bunte
-// Emoji, was in der schwarzen Leiste fehl am Platz wirkt.
-const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l8-4.8z"/></svg>';
-const ICON_CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-
 const timers = [];
 let timerTick = null;
 let swReady = null;
@@ -3766,13 +3687,14 @@ function renderTimers() {
   document.documentElement.style.setProperty("--timers-h", host.hidden ? "0px" : host.offsetHeight + 8 + "px");
   host.innerHTML = timers.map(t => {
     const left = (t.paused ? t.remaining : t.endsAt - Date.now()) / 1000;
-    return `<div class="timer${t.done ? " timer--done" : ""}${t.paused ? " timer--paused" : ""}">
-      <span class="timer__time">${t.done ? "fertig" : fmtClock(left)}</span>
+    return `<div class="glass timer${t.done ? " timer--done" : ""}${t.paused ? " timer--paused" : ""}">
+      <span class="head timer__time">${t.done ? "Fertig" : fmtClock(left)}</span>
       <span class="timer__label">${esc(t.label)}</span>
-      ${t.done ? "" : `<button class="timer__btn" data-pause="${t.id}"
-        aria-label="${t.paused ? "Timer fortsetzen" : "Timer anhalten"}">${t.paused ? ICON_PLAY : ICON_PAUSE}</button>`}
-      <button class="timer__btn" data-stop="${t.id}" aria-label="Timer löschen">${ICON_CLOSE}</button>
+      ${t.done ? "" : `<button type="button" class="round" data-pause="${t.id}"
+        aria-label="${t.paused ? "Timer fortsetzen" : "Timer anhalten"}">${ic(t.paused ? "play" : "pause")}</button>`}
+      <button type="button" class="round" data-stop="${t.id}" aria-label="Timer löschen">${ic("close")}</button>
     </div>`;
+
   }).join("");
   host.querySelectorAll("[data-stop]").forEach(b =>
     b.onclick = () => stopTimer(Number(b.dataset.stop)));
@@ -3798,40 +3720,43 @@ $("#search").addEventListener("input", e => {
   const v = e.target.value;
   searchTimer = setTimeout(() => setQuery(v), 110);
 });
-/* Auf dem Handy verdeckt die Tastatur die halbe Seite. Solange das Suchfeld
-   aktiv ist, rücken Überschrift und Kategorien weg und die Treffer direkt
-   unter das Feld. Enter schließt die Tastatur, damit man die Liste sieht. */
-$("#search").addEventListener("focus", () => document.body.classList.add("searching"));
-$("#search").addEventListener("blur", () => document.body.classList.remove("searching"));
+/* Die Lupe öffnet das Feld oben. Ohne Eingabe schließt es sich beim Verlassen,
+   mit Eingabe bleibt es stehen. Enter schließt die Tastatur. Auf breiten
+   Bildschirmen steht das Feld immer in der Leiste. */
+const openSearch = on => document.body.classList.toggle("search-open", on);
+set("#searchOpen", n => n.addEventListener("click", () => { openSearch(true); $("#search").focus(); window.scrollTo(0, 0); }));
+$("#search").addEventListener("focus", () => openSearch(true));
+$("#search").addEventListener("blur", e => { if (!e.target.value.trim()) openSearch(false); });
 $("#search").addEventListener("keydown", e => {
   if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); setQuery(e.target.value); e.target.blur(); }
-  if (e.key === "Escape" && e.target.value) { e.stopPropagation(); e.target.value = ""; setQuery(""); }
+  if (e.key === "Escape") { e.stopPropagation(); clearTimeout(searchTimer); e.target.value = ""; setQuery(""); e.target.blur(); }
 });
-set("#searchClear", n => n.addEventListener("click", () => {
-  const input = $("#search");
-  input.value = "";
-  setQuery("");
-  input.focus();
-}));
+set("#searchClear", n => {
+  n.addEventListener("mousedown", e => e.preventDefault());   // das Feld behält den Fokus
+  n.addEventListener("click", () => {
+    const input = $("#search"), had = !!input.value;
+    clearTimeout(searchTimer);
+    input.value = "";
+    setQuery("");
+    if (had) input.focus(); else { input.blur(); openSearch(false); }
+  });
+});
 $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
-set("#newRecipe", n => n.addEventListener("click", openForm));
 $("#timeRange").addEventListener("input", e => { state.maxTime = +e.target.value; render(); });
-set("#viewToggle", n => n.addEventListener("click", () =>
-  setView(state.view === "plan" ? "list" : "plan")));
-document.querySelectorAll("[data-view]").forEach(b =>
-  b.addEventListener("click", () => setView(b.dataset.view)));
-
-$("#filterToggle").addEventListener("click", e => {
-  const open = $("#rail").classList.toggle("open");
-  e.currentTarget.setAttribute("aria-expanded", String(open));
-  renderActiveFilters(sorted(RECIPES.filter(matches)).length);
-});
-set("#railDone", n => n.addEventListener("click", () => {
-  $("#rail").classList.remove("open");
-  set("#filterToggle", t => t.setAttribute("aria-expanded", "false"));
-  render();
-  window.scrollTo(0, 0);
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.view === state.view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  setView(b.dataset.view);
 }));
+set("#planAdd", n => n.addEventListener("click", () => openPick()));
+set("#moreBtn", n => n.addEventListener("click", () => state.view === "plan" ? planMore() : listMore()));
+
+const filterBox = $("#filter");
+set("#filterToggle", n => n.addEventListener("click", () => { filterBox.showModal(); filterBox.scrollTop = 0; }));
+set("#railDone", n => n.addEventListener("click", () => { filterBox.close(); window.scrollTo(0, 0); }));
+filterBox?.addEventListener("click", e => {
+  const b = filterBox.getBoundingClientRect();
+  if (e.target === filterBox && (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right)) filterBox.close();
+});
 
 /* Android friert Zeitgeber im Hintergrund ein. Kommt die Seite zurück, wird
    deshalb sofort nachgerechnet: abgelaufene Timer melden sich dann hier, auch
@@ -3846,6 +3771,8 @@ document.addEventListener("visibilitychange", () => {
 document.addEventListener("keydown", e => {
   if (e.key === "/" && state.view === "list" && !e.target.closest?.("input, textarea")) { e.preventDefault(); $("#search").focus(); }
   if (e.key === "Escape" && !$("dialog[open]") && (state.open || state.panel || state.menuCook)) closeRecipe();
+  // Kochmodus am Computer: mit den Pfeiltasten blättern.
+  if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !$("dialog[open]")) $(`#sheet [data-c="${e.key === "ArrowRight" ? "next" : "prev"}"]`)?.click();
 });
 
 /* Adresse → Ansicht: Rezept, Entwurf oder das Formular für ein neues Rezept. */
@@ -3893,6 +3820,7 @@ function viewFromHash() {
 }
 
 window.addEventListener("popstate", () => {
+  document.querySelectorAll("dialog[open]").forEach(d => d.close());
   if (draft && location.hash !== PICK_HASH) leavePick();
   if (openFromHash()) return;
   if (state.open || state.panel || state.menuCook) closeRecipe(true);
@@ -3904,15 +3832,19 @@ window.addEventListener("popstate", () => {
    wieder her – ohne ein Event auszulösen. Sicht und Zustand liefen dadurch
    auseinander. Deshalb beim Aufruf alle Eingaben ausdrücklich auf Standard
    setzen, damit garantiert kein Filter aktiv ist. */
-function resetFilters() {
-  state.q = ""; state.terms = []; state.not = []; state.typed = {}; state.cat = null; state.maxTime = 120; state.sort = "title";
+function clearFilters() {
+  state.cat = null; state.maxTime = 120; state.sort = "title";
   state.tags.clear();
-  set("#search", n => { n.value = ""; });
   set("#timeRange", n => { n.value = 120; });
   set("#sort", n => { n.value = "title"; });
 }
+function resetFilters() {
+  clearFilters();
+  state.q = ""; state.terms = []; state.not = []; state.typed = {};
+  set("#search", n => { n.value = ""; });
+}
 
-set("#resetBtn", n => n.addEventListener("click", () => { resetFilters(); render(); }));
+set("#resetBtn", n => n.addEventListener("click", () => { clearFilters(); render(); }));
 
 resetFilters();
 render();

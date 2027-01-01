@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Rezepte</title>
 <meta name="description" content="Persönliche Rezeptsammlung – suchen, filtern, kochen.">
-<meta name="theme-color" content="#141A15">
+<meta name="theme-color" content="#F3F5EE">
 <!-- Logo: Monogramm-R mit Löffel und Safranblatt (public/icons/). -->
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
@@ -15,115 +15,81 @@
 <meta name="apple-mobile-web-app-title" content="Rezepte">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=37df42655f">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6bd5918199">
 </head>
 <body>
 
 <a class="skip" href="#grid">Zur Rezeptliste springen</a>
 
-<header class="topbar">
-  <button class="icon-btn" id="filterToggle" aria-expanded="false" aria-controls="rail">Filter</button>
-  <span class="topbar__brand"><img class="topbar__logo" src="icons/icon-192.png" alt="" width="22" height="22"><span class="topbar__title">Rezepte</span></span>
-  <button class="icon-btn nowrap" id="viewToggle">Essensplan<span class="pill" id="menuCount" hidden></span></button>
+<!-- Symbole setzt app.js ein (data-ic, Liste ICONS) -->
+<header class="dock" id="dock">
+  <nav class="glass tabs" aria-label="Bereiche">
+    <button type="button" class="tab" data-view="list" data-ic="book" aria-current="page"><span class="cap">Rezepte</span></button>
+    <button type="button" class="tab" data-view="plan" data-ic="calendar"><span class="cap">Essensplan</span><span class="badge" id="menuCount" hidden></span></button>
+  </nav>
+  <div class="glass search" role="search">
+    <input type="search" id="search" placeholder="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search" aria-label="Rezepte durchsuchen">
+    <span class="cap" id="searchCount" role="status" hidden></span>
+    <button type="button" id="searchClear" data-ic="close" aria-label="Suche schließen"></button>
+  </div>
+  <button type="button" class="glass round big" id="filterToggle" data-ic="filter" aria-label="Filter" aria-haspopup="dialog"><span class="badge" id="filterCount" hidden></span></button>
+  <button type="button" class="cta round big" id="searchOpen" data-ic="search" aria-label="Suchen"></button>
+  <button type="button" class="glass round big" id="planAdd" data-ic="plus" aria-label="Gericht oder Menü planen"></button>
+  <button type="button" class="glass round topr" id="moreBtn" data-ic="more" aria-label="Mehr" aria-haspopup="dialog"></button>
 </header>
 
-<div class="shell">
+<main class="page main">
+  <h1 class="title">Rezepte</h1>
+  <p class="cap gap8" id="count"></p>
+  <div class="chips" id="activeFilters" aria-label="Aktive Filter" hidden></div>
+  <section class="drafts" id="drafts" aria-label="Eingereichte Rezepte" hidden></section>
+  <p class="body mut search-note" id="searchNote" role="status" hidden></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="body empty" id="empty" hidden></p>
+  <!-- Beste Teiltreffer, wenn kein Rezept alle Suchwörter enthält -->
+  <section class="grid" id="nearGrid" hidden></section>
+</main>
 
-  <aside class="rail" id="rail" aria-label="Filter">
-    <div class="rail__inner">
-      <div class="brand">
-        <img class="brand__mark" src="icons/icon-192.png" alt="" width="30" height="30">
-        <span class="brand__word">Rezepte</span>
-      </div>
-
-      <nav class="navlist" aria-label="Bereiche">
-        <button class="navlist__item" data-view="list" aria-pressed="true">Rezepte</button>
-        <button class="navlist__item" data-view="plan" aria-pressed="false">Essensplan<span class="pill" id="menuCountRail" hidden></span></button>
-      </nav>
-
-      <nav class="facet" aria-labelledby="f-tags">
-        <h2 class="facet__title" id="f-tags">Tags</h2>
-        <div class="chips" id="tagList"></div>
-      </nav>
-
-
-      <div class="facet">
-        <h2 class="facet__title" id="f-time">Zeit bis <output class="facet__out" id="timeOut" for="timeRange">–</output></h2>
-        <input type="range" id="timeRange" min="5" max="120" step="5" value="120" aria-labelledby="f-time">
-      </div>
-
-      <div class="facet facet--row">
-        <button class="ghost-btn" id="resetBtn">Filter zurücksetzen</button>
-      </div>
-    </div>
-    <button type="button" class="rail__done" id="railDone">Rezepte anzeigen</button>
-  </aside>
-
-  <main class="main">
-    <div class="masthead">
-      <!-- Kein sichtbarer Kopf mehr – die Liste beginnt direkt mit der Suche.
-           Die Überschrift bleibt für Screenreader. -->
-      <h1 class="sr-only">Rezepte</h1>
-      <div class="search">
-        <input type="search" id="search" placeholder="Rezept, Zutat oder Technik suchen" autocomplete="off" enterkeyhint="search" aria-label="Rezepte durchsuchen">
-        <kbd class="search__kbd">/</kbd>
-        <span class="search__count" id="searchCount" role="status" hidden></span>
-        <button type="button" class="search__clear" id="searchClear" aria-label="Suche leeren" hidden>×</button>
-      </div>
-      <div class="quickfilter" id="catList" role="group" aria-label="Kategorie"></div>
-      <div class="activefilters" id="activeFilters" aria-label="Aktive Filter" hidden></div>
-    </div>
-
-    <div class="toolbar">
-      <p class="toolbar__count" id="count"></p>
-      <div class="toolbar__actions">
-        <button type="button" class="ghost-btn nowrap toolbar__new" id="newRecipe">+ Rezept</button>
-        <label class="select">
-          <span>Sortieren</span>
-          <select id="sort" aria-label="Sortieren">
-            <option value="title">A–Z</option>
-            <option value="time">Zeit aufsteigend</option>
-            <option value="kcal">Kalorien aufsteigend</option>
-            <option value="ingredients">Wenigste Zutaten</option>
-            <option value="bewertung">Beste Bewertung</option>
-            <option value="lange">Lange nicht gekocht</option>
-          </select>
-        </label>
-      </div>
-    </div>
-
-    <section class="drafts" id="drafts" aria-label="Eingereichte Rezepte" hidden></section>
-
-    <p class="search-note" id="searchNote" role="status" hidden></p>
-
-    <section class="grid" id="grid" aria-live="polite"></section>
-
-    <p class="empty" id="empty" hidden>Kein Rezept passt zu dieser Kombination. Suchbegriff kürzen oder einen Filter lösen.</p>
-    <!-- Beste Teiltreffer, wenn kein Rezept alle Suchwörter enthält -->
-    <section class="grid" id="nearGrid" hidden></section>
-  </main>
-
-  <!-- Essensplan: eigener Bereich, wird statt der Rezeptliste eingeblendet -->
-  <section class="menu" id="menuview" aria-label="Essensplan" hidden>
-    <div id="planBody"></div>
-    <div class="p-dock" id="planDock"></div>
-  </section>
-</div>
+<!-- Essensplan: eigener Bereich, wird statt der Rezeptliste eingeblendet -->
+<section class="page menu" id="menuview" aria-label="Essensplan" hidden>
+  <div id="planBody"></div>
+  <div class="dock dock--sub" id="planDock"></div>
+</section>
 
 <!-- Rezeptansicht -->
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
 
+<dialog class="glass panel" id="filter" aria-labelledby="filterTitle">
+  <div class="bar"><h2 class="head" id="filterTitle">Filter</h2><button type="button" class="txt" id="resetBtn">Zurücksetzen</button></div>
+  <p class="cap" id="f-cat">Kategorie</p>
+  <div class="chips" id="catList" role="group" aria-labelledby="f-cat"></div>
+  <div class="pick"><p class="cap" id="f-tags">Art</p></div>
+  <div class="chips" id="tagList" role="group" aria-labelledby="f-tags"></div>
+  <div class="bar pick"><p class="cap" id="f-time">Zeit</p><output class="key" id="timeOut" for="timeRange"></output></div>
+  <div><input type="range" id="timeRange" min="5" max="120" step="5" value="120" aria-labelledby="f-time"></div>
+  <div class="bar pick"><label class="cap" for="sort">Sortieren</label>
+    <select id="sort">
+      <option value="title">A bis Z</option>
+      <option value="time">Kürzeste zuerst</option>
+      <option value="kcal">Wenigste Kalorien</option>
+      <option value="ingredients">Wenigste Zutaten</option>
+      <option value="bewertung">Beste Bewertung</option>
+      <option value="lange">Lange nicht gekocht</option>
+    </select></div>
+  <button type="button" class="cta pill" id="railDone"></button>
+</dialog>
 
-<dialog class="ask" id="planAsk" aria-labelledby="planAskTitle"></dialog>
+<dialog class="glass panel" id="planAsk" aria-labelledby="planAskTitle"></dialog>
 
-<dialog class="ask konto" id="konto" aria-labelledby="kontoTitle"></dialog>
+<dialog class="glass panel" id="konto" aria-labelledby="kontoTitle"></dialog>
 
 <div class="timers" id="timers" aria-live="polite" hidden></div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="glass toast" id="toast" role="status" aria-live="polite" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lens"></defs></svg>
 
 <script src="data/recipes.js?v=f2108de94d"></script>
 <script src="assets/config.js?v=99f880da01"></script>
-<script src="assets/app.js?v=668f5520c3"></script>
+<script src="assets/app.js?v=82a154c6d0"></script>
 </body>
 </html>
