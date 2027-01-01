@@ -59,7 +59,9 @@ export function collect(recipes, wanted, home = new Set()) {
     const r = recipes.find(x => x.id === id);
     if (!r) continue;
     const factor = r.servings ? servings / r.servings : 1;
-    for (const item of r.ingredientGroups.flatMap(g => g.items)) {
+    // "Salz, Pfeffer, Chili" zerlegt build.py in einzelne Zutaten (parts).
+    const items = r.ingredientGroups.flatMap(g => g.items).flatMap(i => i.parts ? i.parts.map(p => ({ amount: i.amount, ...p })) : [i]);
+    for (const item of items) {
       const a = item.amount;
       // Von "Salz und Pfeffer" bleibt übrig, was nicht im Haus ist.
       const labels = item.home || [], need = labels.filter(l => !home.has(homeKey(l)));

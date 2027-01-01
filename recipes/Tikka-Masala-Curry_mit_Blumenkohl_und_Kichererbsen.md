@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: HelloFresh (hellofresh.de)
 Tags: Orientalisch, Pfannengericht, Schnell
 Zubereitungszeit: 30
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

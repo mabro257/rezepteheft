@@ -6,6 +6,7 @@ Portionen: 8
 Quelle: Rezeptheft
 Tags: Frühstück, Meal Prep, Ofengericht
 Zubereitungszeit: 40
+Geräte: + Backblech
 
 ## 🛒 Zutaten
 

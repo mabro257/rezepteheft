@@ -6,6 +6,7 @@ Portionen: 4
 Quelle: Rezeptheft
 Tags: Burger, Meal Prep, Schnell
 Zubereitungszeit: 30
+Geräte: Pfanne oder Grill
 
 ## 🛒 Zutaten
 

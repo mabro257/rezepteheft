@@ -5,6 +5,7 @@ Portionen: 6
 Quelle: Rezeptheft
 Tags: Brot & Teig, Grillen, Italienisch
 Zubereitungszeit: 60
+Geräte: Backofen oder Grill
 Vorlauf: Teig 2 Tage vorher ansetzen
 Menü: Italienischer Abend
 

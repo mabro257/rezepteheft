@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: Tämptästic (taemptaestic.de)
 Tags: Asiatisch, Vegan
 Zubereitungszeit: 35
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

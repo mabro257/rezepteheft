@@ -86,6 +86,7 @@ Tags: Italienisch, Pasta
 Zubereitungszeit: 30
 Vorlauf: Teig 2 Tage vorher ansetzen    # optional, siehe unten
 Dazu: Pizza-Soße, Brioche Burger Buns   # optional, verwandte Rezepte
+Geräte: + Topf                          # optional, siehe unten
 
 ## 🛒 Zutaten      (Tabelle | Menge | Zutat |, optional Gruppen via **Name:**)
 ## 👨‍🍳 Zubereitung (nummerierte Liste, optional **Label:** je Schritt)
@@ -98,6 +99,10 @@ empfohlen ist (Teig gehen lassen, marinieren, abtropfen), als kurzer Satz mit
 Zeitpunkt. Steht unter dem Rezepttitel, im Essensplan, in der Auswahl und bei
 den Vorschlägen. Kurze Ruhezeiten und freiwilliges Vorbereiten gehören nicht
 hinein.
+
+**Geräte.** `find_tools` in build.py erkennt sie am Text der Schritte (Liste
+`TOOLS`), je Variante. Nur eintragen, wenn etwas fehlt oder nicht stimmt:
+`Geräte: + Topf` ergänzt, `Geräte: Pfanne oder Grill` ersetzt die erkannten.
 
 **Zubereitungsvarianten.** Hat ein Rezept mehrere Wege (vorbereiten oder
 direkt kochen), bekommt jeder einen eigenen Abschnitt mit Namen nach dem
@@ -299,6 +304,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   Teiltreffer mit „es fehlt: Tofu“ (`nearMisses`). Füllwörter (mit, und, für …)
   werden übergangen. Vorgabe: Die Suche darf nicht langsamer werden – Zutaten
   und Titel werden deshalb einmal beim Start in Wörter zerlegt.
+  **Zuletzt angesehen**: Beim Antippen der leeren Suche stehen die letzten fünf
+  geöffneten Rezepte oben (`gesehen.v1`, nur auf diesem Gerät).
 - **Filter** als Auswahl von unten (`<dialog id="filter">`, am Computer rechts
   oben): Kategorie, Art, Zeit, Sortierung, je zuerst die häufigsten Werte und
   dahinter „Alle N“. Der Filterknopf zeigt die Zahl aktiver Filter, über der
@@ -368,7 +375,8 @@ einem `state`-Objekt, alles rendert aus `RECIPES`.
   **ein Schritt je Ansicht**, darunter „Danach“ als Vorschau. „Weiter“ hakt ab,
   zurück nimmt den Haken weg. Zeiten haben einen eigenen Startknopf, die Zutaten
   öffnen sich darüber. Lange Schritte (über 150, mit Gericht über 110 Zeichen)
-  stehen kleiner. Am Computer blättern die Pfeiltasten. Display bleibt an (Wake Lock).
+  stehen kleiner. Vor dem ersten Schritt kommt eine eigene Seite „Du brauchst“
+  mit den Geräten, bei mehreren Gerichten für alle. Ohne Geräte entfällt sie. Am Computer blättern die Pfeiltasten. Display bleibt an (Wake Lock).
   Haken, Portionen und Kochmodus bleiben pro Rezept für die Sitzung erhalten
   (`progress`), wer zwischendurch ein anderes Rezept ansieht, verliert nichts.
 - **Begriffe erklären**: Kochbegriffe und weniger bekannte Zutaten in den
@@ -428,7 +436,8 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   Titeln und Zutaten, ganze Menüs, Gerichte nach Kategorie. Was nicht in der
   Sammlung ist, wird als freier Text eingetragen. Unten steht die Auswahl als
   kleine Bilder, antippen entfernt. Verlassen (auch per Zurück-Geste) verwirft
-  sie, mit Rückgängig. Kommt beim Ändern ein Rezept dazu, beginnt die Mahlzeit
+  sie, mit Rückgängig. In den letzten zwei Wochen Gekochtes trägt den Hinweis
+  „vor 5 Tagen gekocht“. Kommt beim Ändern ein Rezept dazu, beginnt die Mahlzeit
   wieder beim Einkaufen.
 - **Passt dazu** in der Auswahl: bis zu zwölf Rezepte, die dieselben schnell
   verderblichen Zutaten nutzen wie Auswahl und Plan (`freshHits`).
@@ -473,6 +482,9 @@ kein „Tisch decken“, „gegessen“ und Ähnliches).
   *Verbesserung melden* (öffnet das Vorschlagsformular aus 6.3). Ausdrücklich
   nur für Fehler und Verbesserungen, nicht für „gerne wieder“. Sind alle Gerichte
   der Mahlzeit bewertet, verschwindet er von selbst.
+- **Noch nicht bewertet** (`unratedSection`, zugeklappt im Plan, nur mit
+  Anmeldung): in den letzten 60 Tagen gekochte Gerichte ohne eigene Bewertung,
+  fünf auf einmal. Bewertetes verschwindet, mit Rückgängig.
 - **Zuletzt gekocht**: die letzten fünf Mahlzeiten, auf Wunsch alle, mit
   „Erneut planen“. Der Zeitpunkt steht auch im Rezeptkopf und in der Sortierung
   „Lange nicht gekocht“, immer relativ („vor 3 Wochen“). Eigener Speicher
@@ -528,6 +540,10 @@ speichern ohne die neuen Felder; `syncPlan` ergänzt sie dann aus dem letzten St
   3. `supabase/erinnerung.sql` im SQL Editor ausführen.
   4. Änderungen pushen. Solange `push` in config.js leer ist, zeigt die App die
      Einstellung nicht.
+- **Timer** stehen in `timer.v1` und überstehen das Neuladen, auch angehalten.
+  Abgelaufene bleiben zwei Stunden als „Fertig“ sichtbar. „+1 Min.“ verlängert
+  laufende, angehaltene und abgelaufene. Der übrige
+  Kochfortschritt wird bewusst nicht gespeichert.
 - **Pause:** Kostenlose Supabase-Projekte pausieren bei geringer Nutzung über
   sieben Tage. Der Plan bleibt dann auf den Geräten nutzbar; im Dashboard wieder
   starten.
@@ -732,7 +748,9 @@ Funktioniert nur auf der öffentlichen Adresse, nicht lokal.
 
 **Ganzer Plan auf einmal:** Weil Bring! nur einzelne Rezeptseiten einliest, gibt
 die Funktion `einkauf.mjs` mehrere Rezepte als eine Seite aus:
-`/einkauf/<id>_<portionen>~<id>_<portionen>`. Sie liest `data/recipes.json`,
+`/einkauf/<id>_<portionen>~<id>_<portionen>`. Aufzählungen ohne Menge („Salz,
+Pfeffer, Chili“) zerlegt build.py in einzelne Zutaten (`parts_of`, Feld `parts`),
+damit jede ankommt und einzeln als vorhanden gelten kann. Sie liest `data/recipes.json`,
 rechnet auf die Portionen um, zählt gleiche Zutaten zusammen (TL/EL ineinander,
 sonst nur bei gleicher Einheit), lässt Wasser weg und nimmt bei Bereichen den
 größeren Wert. Gespeichert wird nichts. Die Rundung muss zu `roundHalf()` in

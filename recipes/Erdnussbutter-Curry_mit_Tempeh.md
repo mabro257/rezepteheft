@@ -5,6 +5,7 @@ Portionen: 2
 Quelle: Knuspr-Küche (knuspr.de)
 Tags: Asiatisch, Schnell, Vegan
 Zubereitungszeit: 25
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

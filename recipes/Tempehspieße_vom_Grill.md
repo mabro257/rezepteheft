@@ -5,6 +5,7 @@ Portionen: 4
 Quelle: Tämptästic (taemptaestic.de)
 Tags: Grillen, Vegan
 Zubereitungszeit: 150
+Geräte: Grill, Holz- oder Metallspieße
 Vorlauf: Tempeh 2 Stunden vorher marinieren
 Menü: Grillabend
 

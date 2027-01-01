@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Instagram Reel
 Tags: Asiatisch, Bowl & Salat, Meal Prep, Ofengericht, Vegan
 Zubereitungszeit: 40
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

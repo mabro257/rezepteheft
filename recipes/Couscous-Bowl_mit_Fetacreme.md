@@ -5,6 +5,7 @@ Portionen: 1
 Quelle: Jussilicious-Foodblog (jussilicious-foodblog.de)
 Tags: Bowl & Salat, Schnell
 Zubereitungszeit: 25
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

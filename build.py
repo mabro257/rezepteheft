@@ -222,6 +222,25 @@ def pantry_of(name):
     return found
 
 
+def parts_of(item):
+    """"Salz, Pfeffer, Chili" ohne Menge sind drei Zutaten. Zubereitungen wie
+    "Feta, gewürfelt" beginnen klein und bleiben eine."""
+    a = item["amount"]
+    if a["qty"] is not None or a["unit"] not in NO_QUANTITY or "(" in item["name"]:
+        return []
+    names = re.split(r",\s*|\s+und\s+", item["name"])
+    if len(names) < 2 or not all(n[:1].isupper() for n in names[1:]):
+        return []
+    parts = []
+    for n in names:
+        part = {"name": re.sub(r"^Prise\s+", "", n).strip()}
+        home = pantry_of(part["name"])
+        if home:
+            part["home"] = home
+        parts.append(part)
+    return parts
+
+
 def parse_ingredients(lines):
     groups, notes, current = [], [], None
 
@@ -254,6 +273,10 @@ def parse_ingredients(lines):
             home = pantry_of(item["name"])
             if home:
                 item["home"] = home
+            parts = parts_of(item)
+            if parts:
+                item.pop("home", None)
+                item["parts"] = parts
             current["items"].append(item)
         elif s.startswith(">"):
             note = strip_md(s.lstrip("> ").strip())
@@ -295,6 +318,69 @@ def parse_steps(lines):
             current = None
             ensure(strip_md(s).rstrip(":"))
     return [g for g in groups if g["items"]]
+
+
+# Geräte für den Kochmodus ("Du brauchst", vor dem ersten Schritt), erkannt am
+# Text der Schritte. Was dort nicht steht, ergänzt die Kopfzeile "Geräte:".
+TOOLS = [(name, re.compile(r"(?<!\w)(?:" + pattern + ")")) for name, pattern in [
+    ("Monsieur Cuisine", r"Monsieur Cuisine"),
+    ("Backofen", r"(?:Back)?[Oo]fen(?:gitter)?\b(?!fest)|Ober-/Unterhitze|Ober- und Unterhitze|Heißluft\b|Umluft\b"),
+    ("Grill", r"(?:Gas|Plancha-)?[Gg]rills?\b|Grillrost|Grillplatte|Plancha\b"),
+    ("Heißluftfritteuse", r"Heißluftfritteuse|Airfryer"),
+    ("Backblech", r"(?:Back)?[Bb]lech(?:e|en|s)?\b"),
+    ("Backpapier", r"Backpapier"),
+    ("Auflaufform", r"Auflaufform|ofenfeste\w* Form"),
+    ("Brotbackform", r"Brotbackform|Kastenform"),
+    ("Pfanne", r"(?:\w+)?[Pp]fannen?\b|Pfanneninhalt"),
+    ("Topf", r"(?:Suppen|Koch)?[Tt](?:opf|öpfen?)\b"),
+    ("Wok", r"Wok\b"),
+    ("Pürierstab", r"Pürierstab|Stabmixer"),
+    ("Mixer", r"(?:Stand)?[Mm]ixer\b"),
+    ("Zerkleinerer", r"Zerkleinerer"),
+    ("Handrührgerät", r"Handrührgerät|Handmixer|steif schlagen|steifschlagen"),
+    ("Küchenmaschine", r"Küchenmaschine|Knetmaschine|Knethaken"),
+    ("Nudelmaschine", r"Nudelmaschine"),
+    ("Ravioliform", r"Ravioliform"),
+    ("Nudelholz", r"Nudelholz|Teigrolle"),
+    ("Waffeleisen", r"Waffeleisen"),
+    ("Pizzastein", r"Pizzastein"),
+    ("Räucherbox", r"Räucherbox"),
+    ("Schraubglas", r"Schraubglas"),
+    ("Gemüsehobel", r"[Hh]obel(?:n|t)?\b"),
+    ("Reibe", r"Reibe\b|raspeln"),
+    ("Sieb", r"Sieb\b"),
+    ("Küchentuch", r"Küchentuch|(?:sauberes|sauberen|feuchten|feuchtes) Tuch"),
+    ("Spieße", r"(?:Holz|Grill|Metall)?[Ss]pieße\b"),
+]]
+
+
+def find_tools(name, step_groups, manual=""):
+    """Geräte einer Zubereitung in der Reihenfolge der Schritte.
+
+    "Geräte: + Topf" ergänzt die erkannten, "Geräte: Pfanne oder Grill" ersetzt
+    sie. Sätze mit "Alternativ …" zählen nicht."""
+    extra = [t.strip() for t in manual.lstrip("+ ").split(",") if t.strip()]
+    if extra and not manual.startswith("+"):
+        return extra
+    found = []
+    for text in [name] + [s["text"] for g in step_groups for s in g["items"]]:
+        text = " ".join(x for x in re.split(r"(?<=[.!?])\s+", text) if not x.startswith("Alternativ"))
+        text = text.replace("(per Hand oder Küchenmaschine)", "")
+        hits = sorted((m.start(), m.end(), n) for n, p in TOOLS for m in p.finditer(text))
+        prev = None
+        for a, b, n in hits:
+            if prev and prev[2] != n and re.fullmatch(r"\s+oder\s+(?:\w+\s+){0,3}", text[prev[1]:a]):
+                found[-1] += " oder " + n
+            else:
+                found.append(n)
+            prev = (a, b, n)
+        if re.search(r"(?<!\w)pürieren", text):
+            found.append("Pürierstab oder Mixer")
+        if re.search(r"[Aa]usrollen", text) and "Nudelmaschine" not in text:
+            found.append("Nudelholz")
+    found = list(dict.fromkeys(found + extra))
+    # "Grill oder Pfanne" entfällt, wenn die Pfanne ohnehin gebraucht wird.
+    return [t for t in found if " oder " not in t or not set(t.split(" oder ")) & set(found)]
 
 
 def variant_info(lines):
@@ -1102,6 +1188,8 @@ def parse_file(path):
                  "stepGroups": annotate_steps(parse_steps(sections[key]), ingredients, title)}
                 for name, key in sections.get("_variants", [])]
     variants = [v for v in variants if v["stepGroups"]]
+    for v in variants:
+        v["tools"] = find_tools(v["name"], v["stepGroups"], meta.get("Geräte", ""))
     plain = annotate_steps(parse_steps(sections.get("steps", [])), ingredients, title)
     step_groups = variants[0]["stepGroups"] if variants else plain
 
@@ -1118,6 +1206,7 @@ def parse_file(path):
         "ingredientNotes": ing_notes,
         "ingredientCount": sum(len(g["items"]) for g in ingredients),
         "stepGroups": step_groups,
+        "tools": variants[0]["tools"] if variants else find_tools("", plain, meta.get("Geräte", "")),
         "tips": parse_tips(sections.get("tips", [])),
         "nutrition": parse_nutrition(sections.get("nutrition", [])),
         "nutritionNote": caps.get("nutrition", ""),
@@ -1195,7 +1284,8 @@ def write_recipe_pages(recipes):
             "recipeCategory": r["category"],
             "recipeYield": f"{r['servings']} Portionen" if r["servings"] else "",
             "totalTime": iso_duration(r["time"]),
-            "recipeIngredient": [ingredient_line(it) for it in items],
+            "recipeIngredient": [line for it in items for line in (
+                [p["name"] for p in it["parts"]] if it.get("parts") else [ingredient_line(it)])],
             "recipeInstructions": [
                 {"@type": "HowToStep", "text": (s["label"] + ": " if s["label"] else "") + s["text"]}
                 for g in r["stepGroups"] for s in g["items"]

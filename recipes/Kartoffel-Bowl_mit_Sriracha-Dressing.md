@@ -5,6 +5,7 @@ Portionen: 1
 Quelle: Jussilicious-Foodblog (jussilicious-foodblog.de)
 Tags: Bowl & Salat
 Zubereitungszeit: 35
+Geräte: Gemüsehobel, Heißluftfritteuse oder Backofen, Pfanne
 
 ## 🛒 Zutaten
 

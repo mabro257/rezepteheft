@@ -5,6 +5,7 @@ Portionen: 4
 Quelle: Knusperstübchen (knusperstuebchen.net)
 Tags: Orientalisch, Vegan, Meal Prep
 Zubereitungszeit: 40
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

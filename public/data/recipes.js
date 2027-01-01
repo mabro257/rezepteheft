@@ -480,6 +480,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backblech",
+   "Backofen",
+   "Pfanne"
+  ],
   "tips": [
    "Gewürzgurke, Senf und Ketchup sind der klassische süß-sauer-salzige Dreiklang der Soße – Essigsäure und Süße balancieren sich gegenseitig aus.",
    "Wer es würziger mag, kann die Kartoffelgewürze um Knoblauchpulver ergänzen.",
@@ -708,6 +713,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Brotbackform"
   ],
   "tips": [
    "Essig gibt dem Brot einen leicht herzhaften Geschmack und verbessert die Krume",
@@ -1445,6 +1454,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Auflaufform"
+  ],
   "tips": [
    "Flavor-Pairing-Logik: Blumenkohl teilt Sulphur- und Citrus-Aromen mit Tomate/Käse; das Rösten im Ofen erzeugt zusätzliche Maillard-Röstaromen, die laut Flavour Matrix Blumenkohl besonders gut mit Cocoa/Käse/Curry harmonieren lassen. Der braune Zucker balanciert die Säure der Tomaten (Süß↔Sauer).",
    "Auflaufform ist mit 28 cm angegeben, unsere große Form hat 30×20 cm – passt problemlos, ggf. Sauce etwas breiter verteilen.",
@@ -2154,6 +2167,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne",
+   "Topf"
   ],
   "tips": [
    "Schmeckt aufgewärmt am nächsten Tag noch aromatischer und hält sich 3 Tage im Kühlschrank.",
@@ -3042,6 +3059,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech"
+  ],
   "tips": [
    "Bei Umluft reichen 220 °C.",
    "Dazu passen Naan, Basmatireis oder Fladenbrot.",
@@ -3232,9 +3253,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -3492,6 +3523,13 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Backpapier",
+   "Mixer",
+   "Pfanne"
   ],
   "tips": [
    "Schmecken warm und kalt, zum Beispiel als Snack oder im Brötchen.",
@@ -3908,6 +3946,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Küchenmaschine",
+   "Backofen",
+   "Backblech"
+  ],
   "tips": [
    "Die Brötchen etwas größer formen als der Burger-Durchmesser – sie gehen noch auf",
    "Frische Hefe ist wichtig für Volumen; nicht durch Trockenhefe ersetzen (falls doch: halbe Menge)",
@@ -4147,7 +4190,15 @@ window.RECIPES = [
        "unit": "nach Bedarf",
        "note": ""
       },
-      "name": "Thymian und Rosmarin"
+      "name": "Thymian und Rosmarin",
+      "parts": [
+       {
+        "name": "Thymian"
+       },
+       {
+        "name": "Rosmarin"
+       }
+      ]
      },
      {
       "amount": {
@@ -4173,9 +4224,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -4544,6 +4605,11 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Topf",
+   "Backofen",
+   "Auflaufform"
   ],
   "tips": [
    "Gut für Meal Prep: Der Auflauf hält sich abgedeckt 3–4 Tage im Kühlschrank und lässt sich portionsweise einfrieren.",
@@ -4985,6 +5051,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backblech",
+   "Backofen",
+   "Pfanne"
+  ],
   "tips": [
    "Süßkartoffel lässt sich gut mit Pastinake oder Kürbis variieren",
    "Halloumi nicht zu lange braten – er wird innen cremig und außen goldbraun",
@@ -5151,8 +5222,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -5396,6 +5478,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Grill",
+   "Pfanne"
   ],
   "tips": [
    "Pfirsich bringt durch Grillen zusätzliche Röst- und Karamellnoten hinzu, die hervorragend mit den buttrig-cremigen Laktonen der Burrata harmonieren – eine klassische Dairy-Tree-Fruit-Verbindung.",
@@ -5798,6 +5884,12 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backpapier",
+   "Backblech",
+   "Pfanne"
   ],
   "tips": [
    "Als Hartkäse eignen sich Bergkäse, Gruyère oder Parmesan – je würziger, desto aromatischer der Belag.",
@@ -6675,6 +6767,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Pfanne",
+   "Auflaufform"
+  ],
   "tips": [
    "Mit einem Klecks Schmand oder Crème fraîche servieren.",
    "Statt Pankomehl funktioniert auch eine zerbröselte Scheibe Toastbrot.",
@@ -7151,6 +7248,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pürierstab oder Mixer",
+   "Pfanne oder Grill"
+  ],
   "tips": [
    "Die Mojo Verde hält sich im Kühlschrank mehrere Tage.",
    "Bohnenpatties gut abtupfen, damit sie beim Braten nicht auseinanderfallen",
@@ -7337,6 +7438,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pürierstab oder Mixer",
+     "Pfanne oder Grill"
     ]
    },
    {
@@ -7497,6 +7602,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pürierstab oder Mixer",
+     "Backpapier",
+     "Pfanne oder Grill"
     ]
    }
   ],
@@ -7914,6 +8024,12 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Gemüsehobel",
+   "Pfanne",
+   "Pürierstab",
+   "Topf"
+  ],
   "tips": [
    "Mit weniger Mandelmilch wird die Fetacreme fest genug zum Dippen – z. B. für einen in der Pfanne angerösteten Wrap, in Dreiecke geschnitten.",
    "Salz braucht die Creme meist nicht, der Feta bringt genug Würze mit.",
@@ -8304,6 +8420,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pürierstab oder Mixer",
+   "Topf"
   ],
   "tips": [
    "Berbere ist je nach Mischung deutlich scharf. Erst mit der angegebenen Menge kochen, dann nachwürzen.",
@@ -8970,6 +9090,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Reibe",
+   "Pürierstab",
+   "Topf"
+  ],
   "tips": [
    "Der Salat schmeckt auch durchgezogen am nächsten Tag sehr gut – ideal für Meal Prep. Crispy Reis dann separat aufbewahren und erst beim Essen dazugeben.",
    "Flavor Pairing: Minze und Avocado teilen grün-frische Aldehyde – die Kombination ist aromatisch kein Zufall. Der Zitronensaft in der Sauce hebt beide Noten zusätzlich an.",
@@ -9469,6 +9596,12 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backblech",
+   "Backofen",
+   "Reibe",
+   "Topf"
+  ],
   "tips": [
    "Salat schmeckt auch durchgezogen und an den nächsten Tagen sehr lecker – gut vorzubereiten.",
    "Reis und Tofu können gleichzeitig auf zwei Schienen im Backofen backen, um Zeit zu sparen.",
@@ -9891,6 +10024,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backpapier",
+   "Backblech"
+  ],
   "tips": [
    "Die Salzung der Gurke ist wichtig – sie entzieht Wasser und verhindert einen aufgeweichten Burger.",
    "Honig und BBQ-Sauce sorgen für den klassischen Süß-Rauchig-Kontrast, der gut mit dem salzig-käsigen Halloumi harmoniert.",
@@ -10119,6 +10257,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Küchenmaschine"
   ],
   "tips": [
    "Getrocknete Datteln gibt es oft günstig in Bio-Qualität in der Drogerie.",
@@ -10684,6 +10825,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne"
+  ],
   "tips": [
    "Gemüsebrühepulver ist bereits salzig – das Salz erst am Ende nach Geschmack zugeben.",
    "Zucchini- oder Karottenwürfel passen gut als zusätzliches Gemüse.",
@@ -10893,6 +11037,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Küchenmaschine",
+   "Nudelmaschine"
   ],
   "tips": [
    "Die Ruhephase ist Pflicht – erst dann lässt sich der Teig ohne Reißen dünn ausrollen.",
@@ -11462,6 +11610,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Statt Spinat passen grüne Bohnen; sie brauchen ein paar Minuten länger in der Sauce.",
    "Wer es schärfer mag, nimmt etwas mehr Currypaste oder gibt Chiliflocken dazu.",
@@ -11662,6 +11814,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pürierstab"
   ],
   "tips": [
    "Für eine Dip-Konsistenz weniger Wasser; für Salatdressing mehr Wasser hinzufügen",
@@ -12143,6 +12298,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Topf",
+   "Pürierstab"
+  ],
   "tips": [
    "Mit Ziegenfrischkäse statt Ricotta als Topping wird das Gericht kräftiger.",
    "Frischer Brokkoli funktioniert genauso – die Röschen dann 1–2 Minuten länger garen.",
@@ -12486,6 +12645,11 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Nudelholz",
+   "Pfanne",
+   "Küchentuch"
   ],
   "tips": [
    "Zataar erst nach dem Backen daraufgeben: Thymian und Sesam verbrennen in der heißen Pfanne.",
@@ -13035,6 +13199,12 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backpapier",
+   "Backblech",
+   "Nudelholz"
   ],
   "tips": [
    "Je dünner der Teig ausgerollt wird, desto knuspriger wird der Flammkuchen – ideal ist ein vorgeheiztes Blech oder ein Pizzastein.",
@@ -13622,6 +13792,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Gemüsehobel",
+   "Backpapier",
+   "Nudelholz"
+  ],
   "tips": [
    "Ein Pizzastein statt des Blechs macht den Boden noch knuspriger.",
    "Ein paar Walnüsse und ein Hauch Honig nach dem Backen passen hervorragend zu Birne und Ziegenkäse."
@@ -13983,6 +14160,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Backofen",
+     "Backblech",
+     "Gemüsehobel",
+     "Backpapier",
+     "Nudelholz"
     ]
    },
    {
@@ -14305,6 +14489,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Backofen",
+     "Backblech",
+     "Gemüsehobel",
+     "Backpapier",
+     "Nudelholz"
     ]
    }
   ],
@@ -14574,6 +14765,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne oder Grill"
   ],
   "tips": [
    "Brie mit Rinde schmilzt besser als entrindeter – einfach drauflegen und Deckel für 1 Minute auf die Pfanne",
@@ -15021,6 +15215,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Grill",
+   "Pfanne"
+  ],
   "tips": [
    "Avocado und Tomate teilen fruchtig-vegetabile Aromen und sind laut Flavour Matrix / Food Pairing Science ein Klassiker-Pairing.",
    "Limette liefert die von Avocado besonders geschätzte Zitrusnote, Chili und Feta sorgen für Schärfe/Fett-Kontrast, Pinienkerne für Crunch.",
@@ -15201,8 +15399,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -15495,6 +15704,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Grill"
   ],
   "tips": [
    "Tomate und Burrata verbinden sich über die cremig-dairy-artigen Noten der Burrata und das natürliche Umami der Tomate – Rösten verstärkt zusätzlich die fruchtig-vegetabilen Aromen der Tomate (Dimethylsulfid entsteht beim Erhitzen).",
@@ -16100,6 +16312,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backpapier",
+   "Backblech",
+   "Topf",
+   "Reibe"
+  ],
   "tips": [
    "Wird die geraspelte Gurke vorher leicht ausgedrückt, bleibt der Dip schön cremig und wässert nicht.",
    "Statt Hirse passen auch Quinoa, Couscous oder Basmatireis.",
@@ -16396,9 +16615,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -16838,6 +17067,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne"
+  ],
   "tips": [
    "Vegan wird die Paella, wenn du die Butter durch Olivenöl ersetzt.",
    "Je nach Saison passen Zucchini oder Aubergine statt Paprika.",
@@ -17032,9 +17264,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -17454,6 +17696,12 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Mixer",
+   "Topf",
+   "Backofen",
+   "Auflaufform"
+  ],
   "tips": [
    "Vor dem Anschneiden 5–10 Minuten ruhen lassen, dann lassen sich die Stücke sauber herausheben.",
    "Das Gemüse lässt sich tauschen: Aubergine, Pilze oder Kürbis passen ebenso, insgesamt etwa 600 g."
@@ -17830,6 +18078,12 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Mixer",
+     "Topf",
+     "Backofen",
+     "Auflaufform"
     ]
    },
    {
@@ -18201,6 +18455,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Mixer",
+     "Topf",
+     "Backofen",
+     "Backpapier",
+     "Auflaufform"
     ]
    }
   ],
@@ -18686,6 +18947,11 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Reibe",
+   "Sieb oder Küchentuch",
+   "Waffeleisen"
   ],
   "tips": [
    "Gut für Meal Prep: Die Waffeln halten sich gekühlt 2–3 Tage und werden im Toaster oder Ofen wieder knusprig.",
@@ -19302,6 +19568,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Pürierstab"
+  ],
   "tips": [
    "Kichererbsen werden knuspriger, wenn sie vor dem Rösten wirklich gut trocken getupft werden – das macht den größten Unterschied.",
    "Flavor Pairing: Geröstete Süßkartoffel entwickelt durch die Maillard-Reaktion Beta-Ionon (Veilchen-Aroma), das perfekt mit dem nussig-sesam-artigen Tahini und der Zitrusnote des Dressings harmoniert.",
@@ -19681,6 +19952,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech"
+  ],
   "tips": [
    "Tahini wird beim Rühren erst fest und dann cremig. Wasser löffelweise zugeben, bis die Sauce vom Löffel läuft.",
    "Den Granatapfel in einer Schüssel mit Wasser auslösen: Die Kerne sinken, die weißen Häutchen schwimmen oben.",
@@ -19940,8 +20215,25 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer, Prise Cumin",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       },
+       {
+        "name": "Cumin",
+        "home": [
+         "Kreuzkümmel"
+        ]
+       }
       ]
      }
     ]
@@ -20184,6 +20476,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne"
   ],
   "tips": [
    "Kichererbsen aus der Dose sind völlig ausreichend – kurzes Anrösten in der trockenen Pfanne macht sie deutlich interessanter.",
@@ -20431,6 +20726,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne"
   ],
   "tips": [
    "Halloumi zuletzt braten: Beim Abkühlen wird er fest und quietscht.",
@@ -20996,6 +21294,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Topf",
+   "Pfanne"
+  ],
   "tips": [
    "Statt Bulgur passt auch Couscous; der muss nur 5 Minuten in heißem Wasser quellen.",
    "Gurkenwürfel, Granatapfelkerne oder ein Klecks Hummus machen den Teller noch bunter."
@@ -21319,6 +21621,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Topf",
+     "Pfanne"
     ]
    },
    {
@@ -21645,6 +21951,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Topf",
+     "Pfanne"
     ]
    }
   ],
@@ -22236,6 +22546,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Topf"
+  ],
   "tips": [
    "Kürbis entwickelt beim Rösten durch Beta-Carotin-Umwandlung verstärkte veilchenartig-blumige Aromen, die gut mit dem würzigen Kreuzkümmel und Knoblauch harmonieren.",
    "Tahini und Ahornsirup im Dressing balancieren die Süße-Fett-Schärfe-Komponente – Fett dämpft dabei die Schärfe von Harissa/Sriracha.",
@@ -22332,9 +22647,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -22660,6 +22985,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Auflaufform"
+  ],
   "tips": [
    "Beim Garen werden die blumigen Noten der Möhre stärker, Orange bringt Frische dazu.",
    "Mit Ahornsirup statt Honig und Pflanzenmargarine statt Butter sind die Möhren vegan.",
@@ -22944,6 +23274,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Backofen",
+     "Backblech",
+     "Auflaufform"
     ]
    },
    {
@@ -23161,6 +23496,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Backofen",
+     "Backblech"
     ]
    }
   ],
@@ -23397,6 +23736,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Topf",
+   "Schraubglas"
   ],
   "tips": [
    "Hält sich dank des hohen Zuckergehalts und der getrockneten Flocken mehrere Monate an einem kühlen, dunklen Ort.",
@@ -23676,6 +24019,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backblech",
+   "Backofen"
+  ],
   "tips": [
    "Die Masse lässt sich gut mit Kräutern wie Dill oder Basilikum variieren",
    "Als Dip passt Joghurt mit Schnittlauch hervorragend",
@@ -23836,8 +24183,22 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer, Italienische Gewürzmischung",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       },
+       {
+        "name": "Italienische Gewürzmischung"
+       }
       ]
      }
     ]
@@ -24086,6 +24447,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne oder Grill"
   ],
   "tips": [
    "Getrocknete Tomaten in Öl sind aromatischer als die trockene Variante",
@@ -24624,6 +24988,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Gemüsehobel",
+   "Heißluftfritteuse oder Backofen",
+   "Pfanne"
+  ],
   "tips": [
    "Statt Joghurt-Dressing passt auch eine Sriracha-Mayo aus Mayonnaise und Sriracha.",
    "Die Kartoffeln werden besonders kross, wenn sie nach dem Wässern wirklich trocken sind.",
@@ -24909,9 +25278,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -25320,6 +25699,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Topf"
   ],
   "tips": [
    "Dazu passen Couscous, Bulgur oder Fladenbrot.",
@@ -25753,6 +26135,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Topf"
     ]
    },
    {
@@ -26172,6 +26557,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Monsieur Cuisine"
     ]
    }
   ],
@@ -26465,6 +26853,11 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Backpapier"
   ],
   "tips": [
    "Warm servieren – dann lassen sich die einzelnen Stücke am besten abzupfen.",
@@ -26777,6 +27170,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Waffeleisen"
   ],
   "tips": [
    "Die Waffeln lieber etwas länger und bei mittlerer Hitze backen – zu früh geöffnet, reißen sie leicht auseinander.",
@@ -27384,6 +27780,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Backofen",
+   "Auflaufform"
+  ],
   "tips": [
    "Vor dem Anschneiden 5–10 Minuten ruhen lassen, dann lassen sich die Stücke sauber portionieren.",
    "Hokkaido muss nicht geschält werden – die Schale wird beim Garen weich.",
@@ -27787,6 +28188,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Backofen",
+     "Auflaufform"
     ]
    },
    {
@@ -28165,6 +28571,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Auflaufform",
+     "Backofen"
     ]
    }
   ],
@@ -28538,6 +28949,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Topf",
+   "Pfanne",
+   "Pürierstab oder Mixer"
+  ],
   "tips": [
    "Rote Currypaste funktioniert ebenfalls gut und gibt mehr Schärfe",
    "Wer keine Kokosmilch mag, kann auch Sahne verwenden",
@@ -28797,6 +29213,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Sieb",
+   "Küchentuch"
   ],
   "tips": [
    "Je länger der Joghurt abtropft, desto fester wird der Labneh. Nach 24 Stunden ist er so fest wie Frischkäse.",
@@ -29226,6 +29646,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Handrührgerät",
+   "Reibe"
   ],
   "tips": [
    "Espresso unbedingt komplett auskühlen lassen, sonst wird die Creme flüssig.",
@@ -29675,6 +30099,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Topf"
+  ],
   "tips": [
    "Saucen bewusst unverändert nach dem Originalrezept – keine Anpassung nach Flavor Pairing.",
    "Die Avocado in der Joghurtsauce ist die entscheidende Ergänzung zum Original – macht die Sauce extra cremig.",
@@ -30045,6 +30472,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne"
   ],
   "tips": [
    "Wird die Pfanne zu trocken, bevor der Reis gar ist, einfach noch einen Schuss Wasser nachgießen.",
@@ -30484,6 +30914,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne"
+  ],
   "tips": [
    "Gerösteter Sesam gibt nochmal deutlich mehr Aroma",
    "Edamame lässt sich gut durch Zuckerschoten ersetzen",
@@ -30722,6 +31155,7 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [],
   "tips": [
    "Kochendes Wasser macht Grüntee bitter, deshalb kurz abkühlen lassen.",
    "Ohne Koffein: den Grüntee weglassen und die Minze 8 Minuten ziehen lassen.",
@@ -31067,6 +31501,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Nudelholz",
+   "Pfanne"
   ],
   "tips": [
    "Für Knoblauch-Naan eine gehackte Knoblauchzehe und etwas Petersilie oder Koriander unter das Öl zum Bestreichen rühren.",
@@ -31628,6 +32066,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen oder Grill"
+  ],
   "tips": [
    "Nicht verwendete Kugeln halten sich 2 Tage im Kühlschrank (Stückgare)",
    "Je höher die Ofentemperatur, desto besser – Pizzastein oder Pizzaofen vorheizen",
@@ -31797,9 +32238,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -32047,6 +32498,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Auflaufform"
   ],
   "tips": [
    "Getrocknete Tortellini vorher nach Packungsangabe halb gar kochen, sonst bleiben sie hart.",
@@ -32370,6 +32825,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Küchentuch",
+   "Backblech"
+  ],
   "tips": [
    "Nur trockene Kichererbsen werden knusprig. Nasse dämpfen auf dem Blech.",
    "Aprikosen erst zum Schluss dazugeben, sie verbrennen schnell.",
@@ -32607,8 +33067,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -32800,6 +33271,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Topf"
   ],
   "tips": [
    "Flavor-Pairing-Logik: Kokosmilch (Laktone, fruchtig) und Currypaste (würzig-scharf) ergänzen sich klassisch; der Zitronensaft am Ende bringt eine sauer-frische Balance, die die Süße der Kokosmilch ausgleicht (Balancing-Pairing Sauer↔Süß).",
@@ -33019,9 +33493,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -33485,6 +33969,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne"
+  ],
   "tips": [
    "Alternativ die Sauce 5–10 Minuten einkochen lassen und die Nudeln separat in Salzwasser garen.",
    "Mit veganem Reibekäse oder Mozzarella bestreut und kurz überbacken wird daraus eine Enchilada-Pasta.",
@@ -33734,8 +34221,22 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer, Chili",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       },
+       {
+        "name": "Chili"
+       }
       ]
      },
      {
@@ -34108,6 +34609,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne"
   ],
   "tips": [
    "Granatapfelkerne geben Frische und Biss – nicht weglassen!",
@@ -34852,6 +35356,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Die Gewürze zu Beginn kurz in Öl anzurösten intensiviert das Aroma enorm – nicht überspringen.",
    "Wer es cremiger möchte: 1 EL Tahini unter den Couscous mischen (Sesam bildet eine Aromabrücke zu Kichererbsen und Feta).",
@@ -35230,6 +35738,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne"
+  ],
   "tips": [
    "Orzo-Nudeln (auch Kritharaki genannt) quellen stark auf – nicht zu viel Flüssigkeit auf einmal dazugeben",
    "Frische Kirschtomaten geben eine schöne Frische als Kontrast zur cremigen Basis",
@@ -35456,6 +35967,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne"
     ]
    },
    {
@@ -35682,6 +36196,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Monsieur Cuisine"
     ]
    }
   ],
@@ -36351,6 +36868,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Topf"
+  ],
   "tips": [
    "Hält sich abgedeckt im Kühlschrank 3–4 Tage und lässt sich gut portionsweise einfrieren – ideal zum Vorkochen.",
    "Zucchini, Möhren oder Spinat passen gut dazu und können einfach mitgekocht werden.",
@@ -36778,6 +37298,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Topf"
     ]
    },
    {
@@ -37181,6 +37704,9 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Monsieur Cuisine"
     ]
    }
   ],
@@ -37356,6 +37882,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Nudelmaschine"
   ],
   "tips": [],
   "nutrition": [
@@ -37912,6 +38441,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Topf",
+   "Backblech",
+   "Pfanne",
+   "Pürierstab"
+  ],
   "tips": [
    "Das Backpulver ist der Trick für die extra-krosse Kruste – Ankochen nicht auslassen.",
    "Wer es milder mag, reduziert den Cayennepfeffer; wer es rauchiger mag, erhöht den Anteil an geräuchertem Paprikapulver.",
@@ -38109,6 +38645,9 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pürierstab"
+  ],
   "tips": [
    "Pistazien kurz rösten vor der Verarbeitung für tieferes Aroma",
    "Das Pesto hält sich im Kühlschrank mit etwas Olivenöl als Abschlussschicht bis zu 2 Wochen",
@@ -38292,6 +38831,7 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [],
   "tips": [
    "San-Marzano-Tomaten mit Erntetag 190–250 sind ideal – nicht kochen, die Sauce bleibt frisch",
    "Die Sauce niemals erhitzen – sie wird auf der Pizza bei der Hitze erst richtig gut",
@@ -38469,6 +39009,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backblech"
   ],
   "tips": [
    "Sesam, Kümmel oder Chiliflocken auf die Stangen streuen für mehr Geschmack",
@@ -39084,6 +39628,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Grill mit Räucherbox oder Backofen",
+   "Topf"
+  ],
   "tips": [
    "Foodpairing-Hintergrund: Pilze (Earthy/Umami) harmonieren laut Flavor Matrix stark mit Allium.",
    "Worcestershiresauce enthält selbst Tamarindenextrakt und liefert eine fruchtig-säuerliche, umami-reiche Tiefe – gängiger im Vorrat als reine Tamarindenpaste.",
@@ -39351,6 +39899,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Topf",
+   "Pfanne"
   ],
   "tips": [
    "Der Käse außen sorgt für eine schöne Kruste – nicht weglassen!",
@@ -39887,6 +40439,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Nudelholz",
+   "Topf",
+   "Pfanne",
+   "Nudelmaschine",
+   "Ravioliform"
+  ],
   "tips": [
    "Den Ricotta am besten über Nacht im Kühlschrank in einem Sieb abtropfen lassen – das verhindert eine zu feuchte Füllung, die beim Kochen aufplatzen kann",
    "Beim Formen darauf achten, dass die Teigränder frei von Füllung bleiben, damit sie gut verbinden",
@@ -40225,6 +40784,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Nudelholz",
+     "Topf",
+     "Pfanne",
+     "Nudelmaschine",
+     "Ravioliform"
     ]
    },
    {
@@ -40538,6 +41104,14 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Nudelholz",
+     "Backpapier",
+     "Topf",
+     "Pfanne",
+     "Nudelmaschine",
+     "Ravioliform"
     ]
    }
   ],
@@ -40857,6 +41431,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Pfanne"
   ],
   "tips": [
    "Einen einfachen Rotwein nehmen – er muss nicht teuer sein, aber trinkbar",
@@ -41294,6 +41871,12 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Küchenmaschine",
+   "Backpapier",
+   "Backblech",
+   "Backofen"
   ],
   "tips": [
    "Skyr und Apfelmark sorgen zusammen mit dem Honig für eine leicht säuerlich-fruchtige Basis, die die Bitterschokolade schön ausbalanciert.",
@@ -42144,6 +42727,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Pürierstab",
+   "Grill"
+  ],
   "tips": [
    "Das Mango-Jalapeño-Chutney lässt sich auf Vorrat kochen – hält im Kühlschrank bis zu einer Woche",
    "Halloumi niemals in kalter Pfanne starten – die Plancha muss richtig heiß sein, sonst klebt er und bildet keine Kruste",
@@ -42621,6 +43209,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Pürierstab",
+     "Grill"
     ]
    },
    {
@@ -43033,6 +43626,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Pürierstab"
     ]
    }
   ],
@@ -43253,9 +43850,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -43323,9 +43930,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -43752,6 +44369,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Reibe",
+   "Pfanne"
   ],
   "tips": [
    "Der Salat schmeckt am nächsten Tag noch besser und hält sich gekühlt 2–3 Tage – ideal für Meal Prep und als Mitbringsel.",
@@ -44384,6 +45005,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Gemüsehobel",
+   "Pfanne"
+  ],
   "tips": [
    "Das Reispapier nicht zu lange einweichen, sonst wird es klebrig und reißt beim Rollen.",
    "Die fertigen Rollen mit etwas Abstand zueinander legen und mit einem feuchten Tuch abdecken, damit sie nicht zusammenkleben oder austrocknen.",
@@ -44697,6 +45322,11 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Pizzastein",
+   "Backpapier"
   ],
   "tips": [
    "Über Nacht im Kühlschrank ist ideal; 10 Stunden sind das Minimum",
@@ -45070,6 +45700,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen",
+   "Backblech"
   ],
   "tips": [
    "Die Wedges nicht zu eng auf dem Blech platzieren – Abstand sorgt für Röstaromen statt Dampfgaren",
@@ -45891,6 +46525,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Mixer",
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Die Brühe nach dem Zugeben des Sojadrinks nur noch kurz aufkochen, nicht lange sprudelnd kochen lassen – sonst kann sie ausflocken.",
    "Die Tare lässt sich 2–3 Tage im Voraus mixen und im Kühlschrank aufbewahren.",
@@ -46541,6 +47180,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Gemüsehobel",
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Die Erdnuss-Karotten schmecken auch kalt als Salat und halten sich einen Tag im Kühlschrank.",
    "Ungesalzene Erdnüsse gehen genauso; dann etwas mehr Sojasauce nehmen.",
@@ -46821,9 +47465,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -47457,6 +48111,13 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Zerkleinerer",
+   "Pfanne",
+   "Backpapier",
+   "Backofen",
+   "Backblech"
+  ],
   "tips": [
    "Je trockener die Füllung gebraten und je kälter sie eingeschlagen wird, desto knuspriger bleibt der Blätterteig. Kräftiges Anbraten bringt Röstaromen.",
    "Frische Maronen statt fertiger: etwa 140 g mit Schale auf der gewölbten Seite kreuzweise einritzen, bei 200 °C 20–25 Minuten rösten oder 15–20 Minuten kochen und noch warm schälen, samt der braunen Innenhaut. In ein Küchentuch gewickelt lassen sie sich leichter schälen; abgekühlte kurz wieder erwärmen.",
@@ -48057,6 +48718,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Zerkleinerer",
+     "Pfanne",
+     "Backpapier",
+     "Backofen",
+     "Backblech"
     ]
    },
    {
@@ -48628,6 +49296,13 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Zerkleinerer",
+     "Pfanne",
+     "Backblech",
+     "Backofen",
+     "Backpapier"
     ]
    }
   ],
@@ -49131,6 +49806,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Grill",
+   "Holz- oder Metallspieße"
+  ],
   "tips": [
    "Holzspieße vorher mindestens 30 Minuten wässern, dann fangen sie auf dem Grill kein Feuer.",
    "Mit Honig statt Agavendicksaft ist das Rezept nicht mehr vegan.",
@@ -49430,6 +50109,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Grill",
+     "Holz- oder Metallspieße"
     ]
    },
    {
@@ -49697,6 +50380,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Grill",
+     "Holz- oder Metallspieße"
     ]
    }
   ],
@@ -49918,9 +50605,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -50391,6 +51088,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Sieb",
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Wird das Curry zu dick, einfach einen Schuss Wasser zugeben.",
    "Für mehr Personen zwei Pfannen verwenden, damit das Gemüse richtig anbrät statt zu dünsten.",
@@ -50816,6 +51518,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pürierstab",
+   "Topf"
+  ],
   "tips": [
    "Die Schokolade verbindet sich mit Zwiebel und Pilzen und gibt der Soße Tiefe, ohne süß zu schmecken.",
    "Mit Pflanzenmargarine statt Butter ist die Soße vegan.",
@@ -51072,6 +51778,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pürierstab",
+     "Topf"
     ]
    },
    {
@@ -51269,6 +51979,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pürierstab",
+     "Topf"
     ]
    }
   ],
@@ -51400,9 +52114,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz und Pfeffer",
-      "home": [
-       "Salz",
-       "Pfeffer"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      },
      {
@@ -51664,6 +52388,10 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Küchentuch",
+   "Topf"
   ],
   "tips": [
    "Perfekte kühle Grillbeilage, z. B. zu Halloumi oder Gemüsespießen – die Frische des Joghurts gleicht kräftige Röstaromen gut aus.",
@@ -52506,6 +53234,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Nudelholz"
+  ],
   "tips": [
    "Erst kurz vor dem Ausbacken füllen – sonst weicht die Füllung den Teig auf.",
    "Teig und Füllung halten sich gekühlt bis zu 2 Tage.",
@@ -53039,6 +53771,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Nudelholz"
     ]
    },
    {
@@ -53538,6 +54274,10 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Pfanne",
+     "Nudelholz"
     ]
    }
   ],
@@ -54069,6 +54809,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Backofen",
+   "Backblech",
+   "Backpapier"
+  ],
   "tips": [
    "Blumenkohl (Sulphur/Green/Citrus-Aromen) harmoniert klassisch mit Zitrus und Koriander – hier als frischer Gegenpol zur süß-rauchigen BBQ-Sauce eingesetzt (Säure balanciert Süße).",
    "Hefeflocken in der Panade bringen zusätzliches Umami, das die BBQ-Süße runder macht.",
@@ -54394,6 +55139,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Nudelmaschine",
+   "Ravioliform",
+   "Topf"
+  ],
   "tips": [
    "Füllung sparsam dosieren: ca. 1 TL pro Mulde in der Ravioli-Form – zu viel lässt die Ränder aufplatzen.",
    "Ohne Ei in der Füllung ist die Konsistenz etwas weicher – kurz kühlen lassen macht das Befüllen der Ravioli leichter.",
@@ -54601,6 +55351,11 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Nudelmaschine",
+     "Ravioliform",
+     "Topf"
     ]
    },
    {
@@ -54785,6 +55540,12 @@ window.RECIPES = [
        }
       ]
      }
+    ],
+    "tools": [
+     "Nudelmaschine",
+     "Ravioliform",
+     "Backpapier",
+     "Topf"
     ]
    }
   ],
@@ -55161,6 +55922,11 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Nudelmaschine",
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Zitrone, schwarzer Pfeffer, Pinienkerne und Basilikum bilden eine klassische Aromabrücke – alle vier gelten im Flavor Pairing als Partner der Zitrone.",
    "Parmesan bringt Umami und Salz, die die Säure der Zitrone abrunden – ein klassisches Säure-Fett-Gleichgewicht.",
@@ -55371,8 +56137,19 @@ window.RECIPES = [
        "note": ""
       },
       "name": "Salz, Pfeffer",
-      "home": [
-       "Salz"
+      "parts": [
+       {
+        "name": "Salz",
+        "home": [
+         "Salz"
+        ]
+       },
+       {
+        "name": "Pfeffer",
+        "home": [
+         "Pfeffer"
+        ]
+       }
       ]
      }
     ]
@@ -55638,6 +56415,10 @@ window.RECIPES = [
     ]
    }
   ],
+  "tools": [
+   "Pfanne",
+   "Topf"
+  ],
   "tips": [
    "Flavor-Pairing-Logik: Parmesan (Dairy/Umami) und Tomatenmark (Umami) verstärken sich gegenseitig; die gerösteten Pinienkerne bringen über die Maillard-Röstaromen eine nussige Brücke, die laut Flavour Matrix ideal zu Käse und Tomate passt.",
    "Parmesan portionsweise einrühren, nicht alles auf einmal – so wird die Sauce gleichmäßig cremig statt klumpig.",
@@ -55815,6 +56596,9 @@ window.RECIPES = [
      }
     ]
    }
+  ],
+  "tools": [
+   "Backofen"
   ],
   "tips": [
    "Wer mag, kann noch Kümmel oder Sonnenblumenkerne einarbeiten",

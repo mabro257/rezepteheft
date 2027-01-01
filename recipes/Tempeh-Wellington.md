@@ -5,6 +5,7 @@ Portionen: 4
 Quelle: Eigenes Rezept (Weihnachtsmenü)
 Tags: Ofengericht, Meal Prep
 Zubereitungszeit: 150
+Geräte: + Backblech
 Menü: Weihnachtsmenü
 
 ## 🛒 Zutaten

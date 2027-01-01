@@ -5,6 +5,7 @@ Portionen: 4
 Quelle: Gaumenfreundin (gaumenfreundin.de)
 Tags: Italienisch, Meal Prep, Ofengericht, Pasta
 Zubereitungszeit: 55
+Geräte: + Auflaufform
 
 ## 🛒 Zutaten
 

@@ -20,6 +20,7 @@ self.addEventListener("message", event => {
   const data = event.data || {};
 
   if (data.type === "timer") {
+    geplant.get(data.id)?.();   // nach dem Neuladen meldet die Seite denselben Timer erneut
     const wartezeit = data.at - Date.now();
     if (wartezeit <= 0) return zeigen(data);
     // waitUntil hält den Worker am Leben, solange das Versprechen offen ist.

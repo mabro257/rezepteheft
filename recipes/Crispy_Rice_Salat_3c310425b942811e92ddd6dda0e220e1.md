@@ -6,6 +6,7 @@ Portionen: 4
 Quelle: Eigenes Rezept
 Tags: Asiatisch, Bowl & Salat, Meal Prep, Ofengericht, Vegan
 Zubereitungszeit: 50
+Geräte: + Topf
 
 ## 🛒 Zutaten
 

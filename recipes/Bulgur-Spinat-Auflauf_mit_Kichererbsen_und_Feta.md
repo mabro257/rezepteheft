@@ -5,6 +5,7 @@ Portionen: 6
 Quelle: Oats and Crumbs (oatsandcrumbs.com)
 Tags: Ofengericht, Meal Prep
 Zubereitungszeit: 75
+Geräte: + Auflaufform
 
 ## 🛒 Zutaten
 

@@ -921,6 +921,13 @@ document.addEventListener("click", e => {
     toast("Bewertung gespeichert");
   }, 400);
   document.querySelectorAll(`[data-rate="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.n) === myRating(id))));
+  // In "Noch nicht bewertet" rückt das nächste Gericht nach.
+  if (given && b.closest("#unrated")) setTimeout(() => {
+    if (!b.isConnected || !myRating(id)) return;
+    renderMenu();
+    $("#unrated [data-rate]")?.focus({ preventScroll: true });
+    toast("Bewertung gespeichert", "Rückgängig", () => { delete plan.ratings[key]; savePlan(); renderMenu(); });
+  }, 400);
 });
 
 /* ---------- Menüs ("Menü: Grillabend" im Rezeptkopf der Datei) ----------
@@ -1196,7 +1203,7 @@ function mealPicture(items, size) {
    solange man noch weiß, was nicht gepasst hat. Nur Fehler und Verbesserungen –
    kein "gerne wieder", das wäre nur Rauschen in den Vorschlägen. */
 let justCooked = null;   // { meal, before } – Mahlzeit und vorherige Zeitpunkte
-let allPast = false, pastOpen = false;
+let allPast = false, pastOpen = false, unratedOpen = false;
 
 function cookedBox() {
   if (!justCooked) return "";
@@ -1272,6 +1279,19 @@ function stepAll(list, step) {
   if (sameNumber(list)) return clampPortions(list[0] + step);
   const count = n => list.filter(x => x === n).length;
   return [...list].sort((a, b) => count(b) - count(a))[0];
+}
+
+/* Gekochte Gerichte der letzten 60 Tage ohne eigene Bewertung, neueste zuerst.
+   Was gerade im Hinweis nach dem Kochen steht, fehlt hier. */
+function unratedSection() {
+  if (!signedIn()) return "";
+  const asked = new Set((justCooked?.meal.items || []).map(i => i.id));
+  const list = RECIPES.filter(r => lastCooked(r.id) && daysAgo(lastCooked(r.id)) <= 60 && !myRating(r.id) && !asked.has(r.id))
+    .sort((a, b) => lastCooked(b.id) - lastCooked(a.id));
+  if (!list.length) return "";
+  return `<section id="unrated">${disc("unrated", `Noch nicht bewertet (${list.length})`, `<ul>${list.slice(0, 5).map(r => `
+      <li class="unrated"><p>${esc(r.title)}</p><p class="cap">${fmtAgo(lastCooked(r.id))} gekocht</p>${rateButtons(r.id, r.title)}</li>`).join("")}</ul>${
+    list.length > 5 ? `<p class="cap">Weitere folgen, sobald du bewertet hast.</p>` : ""}`, unratedOpen)}</section>`;
 }
 
 function pastSection() {
@@ -1394,7 +1414,7 @@ function renderPlan() {
     host.innerHTML = `${cookedBox()}<div class="top"><h1 class="title">Noch nichts geplant</h1></div>
       <p class="mut gap8">Wähle einzelne Gerichte oder ein ganzes Menü.${SERVER.url ? "" : " Der Plan bleibt auf diesem Gerät."}</p>
       <button type="button" class="cta pill wide" data-new>Gericht oder Menü planen</button>${
-      signedIn() ? `<button type="button" class="txt center" data-suggest>Plan vorschlagen lassen</button>` : ""}${pastSection()}`;
+      signedIn() ? `<button type="button" class="txt center" data-suggest>Plan vorschlagen lassen</button>` : ""}${unratedSection()}${pastSection()}`;
     return;
   }
   // Was am Kochtag selbst vorzubereiten ist, steht direkt über der Mahlzeit.
@@ -1429,7 +1449,7 @@ function renderPlan() {
     <p class="sr-only" id="gripHelp">Ziehen verschiebt die Mahlzeit, Antippen öffnet die Tage. Mit den Pfeiltasten geht es tageweise.</p>
     <div class="cols"><div class="flow">${flow}</div><div>
       ${open.length > 1 ? `<button type="button" class="line gap16" data-shopmany>${ic("bag")}Für mehrere Mahlzeiten einkaufen</button>` : ""}
-      ${pastSection()}</div></div>`;
+      ${unratedSection()}${pastSection()}</div></div>`;
 }
 
 /* ---------- Eine Mahlzeit: Tag, Gerichte, Portionen, Vorbereitung ---------- */
@@ -1715,8 +1735,9 @@ function pickHits(q) {
 }
 
 const tick = `<span class="tick">${ic("check")}</span>`;
+const cookedNote = r => { const at = lastCooked(r.id); return at && daysAgo(at) < 14 ? `${fmtAgo(at)} gekocht` : ""; };
 const dishRow = (r, note) => `<button type="button" class="row" data-pick="${esc(r.id)}" aria-pressed="${inDraft(r.id)}">
-  ${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${note ? esc(note) : [r.time && `${r.time} Min.`, ratingText(r.id), r.lead].filter(Boolean).map(esc).join(" · ")}</span></span>${tick}</button>`;
+  ${pic(r)}<span class="row__t"><span>${esc(r.title)}</span><span class="cap">${[cookedNote(r), ...(note ? [note] : [r.time && `${r.time} Min.`, ratingText(r.id), r.lead])].filter(Boolean).map(esc).join(" · ")}</span></span>${tick}</button>`;
 
 /* Unterseiten des Plans: unten Abbrechen oder Zurück und die Hauptaktion. */
 const subDock = (act, leave, main, above = "") => `${above}<button type="button" class="glass round big" ${act} aria-label="${leave}">${ic(leave === "Zurück" ? "back" : "close")}</button>${main}`;
@@ -2055,7 +2076,7 @@ set("#menuview", n => {
   n.addEventListener("click", e => draft ? pickClick(e) : ["", "meal"].includes(planPage()) ? planClick(e) : pageClick(e));
   n.addEventListener("pointerdown", e => { const g = e.target.closest("[data-grip]"); if (g && !e.button && !dragging) startDrag(e, g); });
   n.addEventListener("keydown", gripKey);
-  n.addEventListener("toggle", e => { if (e.target.dataset.disc === "past") pastOpen = e.target.open; }, true);
+  n.addEventListener("toggle", e => { const k = e.target.dataset.disc; if (k === "past") pastOpen = e.target.open; else if (k === "unrated") unratedOpen = e.target.open; }, true);
 });
 window.addEventListener("resize", measureDock);
 /* Nach Mitternacht stimmt "Heute" nicht mehr. */
@@ -3125,10 +3146,24 @@ function saveProgress() {
   });
 }
 
+/* Zuletzt angesehen: die letzten fünf Rezepte auf diesem Gerät, erscheinen
+   beim Antippen der leeren Suche. */
+const SEEN_KEY = "gesehen.v1";
+const seen = () => { const l = store.get(SEEN_KEY, []); return Array.isArray(l) ? l.filter(id => BY_ID.has(id)) : []; };
+function renderRecent() {
+  const list = seen().map(id => BY_ID.get(id));
+  set("#recent", n => {
+    n.hidden = !list.length;
+    n.innerHTML = !list.length ? "" : `<h2 class="head">Zuletzt angesehen</h2><div class="rows gap8">${list.map(r => `
+      <button type="button" class="row" data-recent="${esc(r.id)}">${pic(r)}<span class="row__t">${esc(r.title)}</span></button>`).join("")}</div>`;
+  });
+}
+
 /* servings: Portionen aus dem Essensplan, sonst die zuletzt eingestellten. */
 function openRecipe(id, servings) {
   const r = RECIPES.find(x => x.id === id);
   if (!r) return;
+  store.set(SEEN_KEY, [id, ...seen().filter(x => x !== id)].slice(0, 5));
   saveProgress();
   saveMenuProgress();
   state.menuCook = null;
@@ -3189,9 +3224,8 @@ const stepRow = (s, factor, n, attrs, on, note = "") => `<button type="button" c
 /* Zubereitungsvarianten ("Am Vortag vorbereiten" / "Am selben Tag"):
    Zutaten bleiben gleich, nur die Schritte wechseln. Gezählt, abgehakt und
    mit Timern versehen wird immer die gewählte Variante. */
-function stepGroupsOf(r) {
-  return r.stepVariants ? r.stepVariants[Math.min(state.variant || 0, r.stepVariants.length - 1)].stepGroups : r.stepGroups;
-}
+const variantOf = r => r.stepVariants ? r.stepVariants[Math.min(state.variant || 0, r.stepVariants.length - 1)] : r;
+const stepGroupsOf = r => variantOf(r).stepGroups;
 const factorOf = r => r.servings ? state.servings / r.servings : 1;
 
 /* Kochmodus eines Rezepts: ein Schritt je Ansicht. */
@@ -3213,7 +3247,7 @@ function renderCook(r) {
   renderCookScreen({
     hold: state, checked: state.checkedStep,
     steps: stepGroupsOf(r).flatMap((g, gi) => g.items.map((s, ii) => ({ key: gi + ":" + ii, r, s, factor, where: g.name }))),
-    redraw: renderSheet, close: endCook,
+    tools: variantOf(r).tools, redraw: renderSheet, close: endCook,
     finish: () => { state.checkedStep.clear(); state.at = null; endCook(); },
     ingredients: () => showIngredients([{ title: `Für ${state.servings} ${state.servings === 1 ? "Portion" : "Portionen"}`,
       html: ingRows(r.ingredientGroups, factor, "ing", (a, b) => a + ":" + b, k => state.checkedIng.has(k)), set: state.checkedIng }]),
@@ -3237,10 +3271,39 @@ function showIngredients(lists) {
 
 /* Ein Schritt je Ansicht, für ein Rezept und für mehrere Gerichte.
    steps: [{ key, r, s, factor, where, dish, hint, before }], hold.at: Schlüssel
-   des aktuellen Schritts. "Weiter" hakt ab, "Zurück" nimmt den Haken zurück. */
-function renderCookScreen({ steps, hold, checked, redraw, close, finish, ingredients }) {
+   des aktuellen Schritts. "Weiter" hakt ab, "Zurück" nimmt den Haken zurück.
+   tools: Geräte, stehen auf einer eigenen Seite vor dem ersten Schritt
+   (hold.at = "tools"). */
+function renderCookScreen({ steps, tools, hold, checked, redraw, close, finish, ingredients }) {
   termsSeen.clear();
   const sheet = $("#sheet"), n = steps.length;
+  if (tools?.length && (hold.at === "tools" || (!hold.at && !steps.some(x => checked.has(x.key))))) {
+    hold.at = "tools";
+    sheet.hidden = false;
+    sheet.onclick = null;
+    sheet.innerHTML = `
+      <button type="button" class="glass round topl" data-c="close" aria-label="Kochmodus beenden">${ic("close")}</button>
+      <button type="button" class="glass pill topr" data-c="ing">${ic("list")}Zutaten</button>
+      <div class="page cook">
+        <p class="cap">Vor dem ersten Schritt</p>
+        <h1 class="title gap8" id="sheetTitle">Du brauchst</h1>
+        <ul class="cook__tools">${tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+      <div class="dock dock--sub">
+        <button type="button" class="cta pill grow" data-c="next">Zum ersten Schritt${ic("next")}</button>
+      </div>`;
+    sheet.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+      if (b.dataset.c === "close") close();
+      else if (b.dataset.c === "ing") ingredients(steps[0]);
+      else {
+        hold.at = steps[0].key;
+        redraw();
+        sheet.scrollTop = 0;
+        sheet.querySelector(`[data-c="next"]`)?.focus({ preventScroll: true });
+      }
+    });
+    return;
+  }
   let i = steps.findIndex(x => x.key === hold.at);
   if (i < 0) i = Math.max(0, steps.findIndex(x => !checked.has(x.key)));
   const x = steps[i], next = steps[i + 1], last = i === n - 1;
@@ -3269,7 +3332,7 @@ function renderCookScreen({ steps, hold, checked, redraw, close, finish, ingredi
       ${next ? `<section><p class="cap">Danach${next.r !== x.r ? ": " + esc(next.r.title) : ""}</p><p class="mut gap8 cook__next">${next.s.label ? esc(next.s.label) + ": " : ""}${stepText(next.s, next.factor).replace(/<[^>]+>/g, "")}</p></section>` : ""}
     </div>
     <div class="dock dock--sub">
-      <button type="button" class="glass round big" data-c="prev" aria-label="Vorheriger Schritt"${i ? "" : " disabled"}>${ic("back")}</button>
+      <button type="button" class="glass round big" data-c="prev" aria-label="${i || !tools?.length ? "Vorheriger Schritt" : "Zurück zu den Geräten"}"${i || tools?.length ? "" : " disabled"}>${ic("back")}</button>
       <button type="button" class="cta pill grow" data-c="next">${last ? "Fertig" + ic("check") : "Weiter" + ic("next")}</button>
     </div>`;
   const go = (to, c) => {
@@ -3282,6 +3345,7 @@ function renderCookScreen({ steps, hold, checked, redraw, close, finish, ingredi
     const c = b.dataset.c;
     if (c === "close") close();
     else if (c === "ing") ingredients(x);
+    else if (c === "prev" && !i) { hold.at = "tools"; redraw(); sheet.scrollTop = 0; sheet.querySelector(`[data-c="next"]`)?.focus({ preventScroll: true }); }
     else if (c === "prev") { checked.delete(steps[i - 1].key); go(i - 1, "prev"); }
     else if (c === "next") { checked.add(x.key); if (last) finish(); else go(i + 1, "next"); }
     else if (c === "time") {
@@ -3559,17 +3623,21 @@ function setCookPortions(c, r, n) {
 
 function menuCookPlan(c, m) {
   const dishes = m.recipes.filter(r => !c.off.has(r.id));
-  const groupsOf = r => {
+  const versionOf = r => {
     const vs = r.stepVariants;
-    if (!vs) return r.stepGroups;
+    if (!vs) return r;
     const i = vs.findIndex(v => VORTAG.test(v.name) === c.ahead);
-    return vs[i < 0 ? 0 : i].stepGroups;
+    return vs[i < 0 ? 0 : i];
   };
+  // Geräte aller Gerichte. Ein Pürierstab genügt für alle, die Wahl zwischen
+  // Backofen und Grill bleibt dagegen stehen: Der Grill kann belegt sein.
+  const all = [...new Set(dishes.flatMap(r => versionOf(r).tools || []))];
+  const tools = all.filter(t => t !== "Pürierstab oder Mixer" || !(all.includes("Pürierstab") || all.includes("Mixer")));
   const order = [...dishes].sort((a, b) =>
     (WAITS.has(b.category) - WAITS.has(a.category)) || (b.time || 0) - (a.time || 0));
   const before = [], day = [], after = [];
   order.forEach(r => {
-    const gs = groupsOf(r);
+    const gs = versionOf(r).stepGroups;
     const days = gs.map(g => /^Tag (\d+)/i.exec(g.name || "")).filter(Boolean).map(x => +x[1]);
     const last = days.length ? Math.max(...days) : 0;
     gs.forEach((g, gi) => {
@@ -3581,7 +3649,7 @@ function menuCookPlan(c, m) {
     });
   });
   before.sort((a, b) => b.ahead - a.ahead);
-  return { dishes, before, day, after };
+  return { dishes, tools, before, day, after };
 }
 
 /* ---------- Verschachteln am Essenstag ----------
@@ -3763,7 +3831,7 @@ function renderMenuCook() {
   if (!m) return;
   const sheet = $("#sheet");
   sheet.hidden = false;
-  const { dishes, before, day, after } = menuCookPlan(c, m);
+  const { dishes, tools, before, day, after } = menuCookPlan(c, m);
   const portions = r => cookPortions(c, r);
   const factor = r => r.servings ? portions(r) / r.servings : 1;
   const same = sameNumber(dishes.map(portions));
@@ -3774,7 +3842,7 @@ function renderMenuCook() {
   if (c.cook) {
     const stop = () => { c.cook = false; releaseWakeLock(); };
     renderCookScreen({
-      steps, hold: c, checked: c.checked, redraw: renderMenuCook,
+      steps, tools, hold: c, checked: c.checked, redraw: renderMenuCook,
       close: () => { stop(); renderMenuCook(); sheet.scrollTop = 0; },
       finish: () => { stop(); c.checked.clear(); c.at = null; if (c.meal) closeRecipe(); else { renderMenuCook(); sheet.scrollTop = 0; } },
       ingredients: now => showIngredients([now.r, ...dishes.filter(r => r !== now.r)].map((r, i) => ({
@@ -3928,8 +3996,38 @@ function toast(message, actionLabel, action) {
    Signal bewusst ohne Benachrichtigungs-Berechtigung: Ton, Vibration und
    sichtbare Leiste reichen, wenn das Handy ohnehin in der Küche liegt.
    ========================================================================= */
+const TIMER_KEY = "timer.v1";
+const TIMER_KEEP = 2 * 3600e3;   // so lange bleibt ein abgelaufener Timer nach dem Neuladen sichtbar
 const timers = [];
+const saveTimers = () => store.set(TIMER_KEY, timers);
+/* Timer überstehen das Neuladen: Beim Start und wenn ein anderer Tab etwas
+   ändert, kommt der Stand aus dem Speicher. */
+function loadTimers() {
+  const list = store.get(TIMER_KEY, null);
+  const ok = (Array.isArray(list) ? list : []).filter(t => t && [t.id, t.endsAt, t.remaining].every(Number.isFinite) &&
+    typeof t.label === "string" && (t.paused || t.endsAt > Date.now() - TIMER_KEEP)).slice(-4);
+  timers.splice(0, timers.length, ...ok);
+  runTimers();
+}
+function runTimers() {
+  renderTimers();
+  if (timers.length && !timerTick) timerTick = setInterval(renderTimers, 500);
+  if (!timers.length && timerTick) { clearInterval(timerTick); timerTick = null; releaseWakeLock(); }
+}
+function restoreTimers() {
+  loadTimers();
+  const active = timers.filter(t => !t.done && !t.paused);
+  if (!active.length) return;
+  requestWakeLock();
+  // Das System kann den Service Worker inzwischen beendet haben. Gefragt wird hier nicht.
+  if ("serviceWorker" in navigator && window.Notification?.permission === "granted") { startWorker(); active.forEach(scheduleNotification); }
+}
+window.addEventListener("storage", e => { if (e.key === TIMER_KEY) loadTimers(); });
+// Eine neue Fassung des Service Workers kennt die laufenden Timer noch nicht.
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("controllerchange", () =>
+  timers.filter(t => !t.done && !t.paused).forEach(scheduleNotification));
 let timerTick = null;
+let timersShown = "[]";
 let swReady = null;
 
 /* Benachrichtigungen laufen über einen Service Worker, weil Android den
@@ -3951,7 +4049,7 @@ function ensureNotifications() {
 }
 
 function scheduleNotification(timer) {
-  if (!swReady || Notification?.permission !== "granted") return;
+  if (!swReady || window.Notification?.permission !== "granted") return;
   swReady.then(reg => reg?.active?.postMessage({
     type: "timer", id: timer.id, at: timer.endsAt, label: timer.label,
     icon: "icons/icon-192.png",
@@ -3999,7 +4097,7 @@ function timerLabel(el, recipe) {
 }
 
 function startTimer(seconds, label) {
-  if (timers.length >= 4) timers.shift();
+  if (timers.length >= 4) cancelNotification(timers.shift().id);
   timers.push({
     id: Date.now() + Math.random(), label,
     endsAt: Date.now() + seconds * 1000,
@@ -4008,8 +4106,8 @@ function startTimer(seconds, label) {
   requestWakeLock();
   ensureNotifications();
   scheduleNotification(timers[timers.length - 1]);
-  renderTimers();
-  if (!timerTick) timerTick = setInterval(renderTimers, 500);
+  saveTimers();
+  runTimers();
 }
 
 function togglePause(id) {
@@ -4024,15 +4122,31 @@ function togglePause(id) {
     t.paused = true;
     cancelNotification(t.id);
   }
+  saveTimers();
   renderTimers();
+}
+
+/* Eine Minute mehr, auch angehalten oder schon abgelaufen. */
+function extendTimer(id) {
+  const t = timers.find(x => x.id === id);
+  if (!t) return;
+  if (t.paused) t.remaining += 60e3;
+  else {
+    t.endsAt = Math.max(t.endsAt, Date.now()) + 60e3;
+    t.done = false;
+    if ("serviceWorker" in navigator) startWorker();
+    scheduleNotification(t);
+  }
+  saveTimers();
+  runTimers();
 }
 
 function stopTimer(id) {
   cancelNotification(id);
   const i = timers.findIndex(t => t.id === id);
   if (i > -1) timers.splice(i, 1);
-  renderTimers();
-  if (!timers.length && timerTick) { clearInterval(timerTick); timerTick = null; releaseWakeLock(); }
+  saveTimers();
+  runTimers();
 }
 
 function alarm() {
@@ -4055,22 +4169,29 @@ function renderTimers() {
   const host = $("#timers");
   if (!host) return;
   timers.forEach(t => {
-    if (!t.done && !t.paused && t.endsAt - Date.now() <= 0) { t.done = true; alarm(); }
+    if (!t.done && !t.paused && t.endsAt - Date.now() <= 0) { t.done = true; saveTimers(); alarm(); }
   });
+  // Im Sekundentakt nur die Zeit ändern: Ein Tipp geht sonst ins Leere, wenn
+  // der Knopf gerade neu gezeichnet wird.
+  const clock = t => t.done ? "Fertig" : fmtClock((t.paused ? t.remaining : t.endsAt - Date.now()) / 1000);
+  const shape = JSON.stringify(timers.map(t => [t.id, t.label, t.done, t.paused]));
+  if (shape === timersShown) {
+    host.querySelectorAll(".timer__time").forEach((n, i) => { n.textContent = clock(timers[i]); });
+    return;
+  }
+  timersShown = shape;
   host.hidden = timers.length === 0;
-  // Meldungen ("Rückgängig") rücken über die Timerleiste statt darunter.
-  document.documentElement.style.setProperty("--timers-h", host.hidden ? "0px" : host.offsetHeight + 8 + "px");
-  host.innerHTML = timers.map(t => {
-    const left = (t.paused ? t.remaining : t.endsAt - Date.now()) / 1000;
-    return `<div class="glass timer${t.done ? " timer--done" : ""}${t.paused ? " timer--paused" : ""}">
-      <span class="head timer__time">${t.done ? "Fertig" : fmtClock(left)}</span>
-      <span class="timer__label">${esc(t.label)}</span>
+  host.innerHTML = timers.map(t => `<div class="glass timer${t.done ? " timer--done" : ""}${t.paused ? " timer--paused" : ""}">
+      <span class="timer__text"><span class="head timer__time">${clock(t)}</span><span class="timer__label">${esc(t.label)}</span></span>
+      <button type="button" class="timer__more" data-longer="${t.id}" aria-label="Timer um eine Minute verlängern">+1 Min.</button>
       ${t.done ? "" : `<button type="button" class="round" data-pause="${t.id}"
         aria-label="${t.paused ? "Timer fortsetzen" : "Timer anhalten"}">${ic(t.paused ? "play" : "pause")}</button>`}
       <button type="button" class="round" data-stop="${t.id}" aria-label="Timer löschen">${ic("close")}</button>
-    </div>`;
-
-  }).join("");
+    </div>`).join("");
+  // Meldungen ("Rückgängig") rücken über die Timerleiste statt darunter.
+  document.documentElement.style.setProperty("--timers-h", host.hidden ? "0px" : host.offsetHeight + 8 + "px");
+  host.querySelectorAll("[data-longer]").forEach(b =>
+    b.onclick = () => extendTimer(Number(b.dataset.longer)));
   host.querySelectorAll("[data-stop]").forEach(b =>
     b.onclick = () => stopTimer(Number(b.dataset.stop)));
   host.querySelectorAll("[data-pause]").forEach(b =>
@@ -4099,8 +4220,21 @@ $("#search").addEventListener("input", e => {
    mit Eingabe bleibt es stehen. Enter schließt die Tastatur. Auf breiten
    Bildschirmen steht das Feld immer in der Leiste. */
 const openSearch = on => document.body.classList.toggle("search-open", on);
-set("#searchOpen", n => n.addEventListener("click", () => { openSearch(true); $("#search").focus(); window.scrollTo(0, 0); }));
-$("#search").addEventListener("focus", () => openSearch(true));
+set("#searchOpen", n => n.addEventListener("click", () => { renderRecent(); openSearch(true); $("#search").focus(); window.scrollTo(0, 0); }));
+$("#search").addEventListener("focus", e => {
+  if (!document.body.classList.contains("search-open")) {
+    renderRecent();
+    if (!e.target.value.trim() && !$("#recent").hidden) window.scrollTo(0, 0);
+  }
+  openSearch(true);
+});
+set("#recent", n => {
+  n.addEventListener("mousedown", e => e.preventDefault());   // sonst schließt die Suche vor dem Klick
+  n.addEventListener("click", e => {
+    const b = e.target.closest("[data-recent]");
+    if (b) { $("#search").blur(); openRecipe(b.dataset.recent); }
+  });
+});
 $("#search").addEventListener("blur", e => { if (!e.target.value.trim()) openSearch(false); });
 $("#search").addEventListener("keydown", e => {
   if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); setQuery(e.target.value); e.target.blur(); }
@@ -4226,5 +4360,6 @@ render();
 renderMenu();
 setView(viewFromHash(), true);
 if (!takeShared()) openFromHash();
+restoreTimers();
 
 })();

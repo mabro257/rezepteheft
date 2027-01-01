@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Rezeptheft
 Tags: Pfannengericht, Schnell
 Zubereitungszeit: 20
+Geräte: + Pfanne
 
 ## 🛒 Zutaten
 

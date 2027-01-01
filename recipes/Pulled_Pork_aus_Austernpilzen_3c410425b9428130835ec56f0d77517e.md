@@ -6,6 +6,7 @@ Portionen: 2
 Quelle: Claude
 Tags: Grillen, Meal Prep, Ofengericht, Vegan
 Zubereitungszeit: 55
+Geräte: Grill mit Räucherbox oder Backofen, Topf
 
 ## 🛒 Zutaten
 

@@ -237,6 +237,9 @@ body.search-open #moreBtn { display: none; }
 .grid { margin-top: 16px !important; }
 .main .drafts { margin-top: 24px; }
 body.search-open #count { margin-top: 16px; }
+/* Zuletzt angesehen: nur bei geöffneter, leerer Suche */
+body:not(.search-open) #recent, body.has-query #recent { display: none; }
+body.search-open #recent:not([hidden]) ~ #count { margin-top: 32px; }
 .main .empty { margin-top: 32px; }
 .main .search-note { margin-top: 16px; }
 
@@ -328,6 +331,9 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 2px s
 .prog .d { background: var(--accent); }
 .cook__dish { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
 .cook .step { display: block; padding: 0; border: 0; margin-top: 8px; }
+.cook__tools { margin-top: 24px; }
+.cook__tools li { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cook__tools li:last-child { border-bottom: 0; }
 .cook .step .head { margin-bottom: 8px; }
 .cook .step__amt, .cook .step__item { color: var(--accent); }
 .cook .step__time { color: inherit; text-decoration: none; cursor: default; }
@@ -408,7 +414,8 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 2px s
 .cta[aria-disabled="true"] { background: var(--border); color: var(--text-2); }
 .done { margin-bottom: 32px; padding: 16px; border-radius: 24px; background: var(--raised); }
 .done li { margin-top: 16px; }
-.done .seg { margin-top: 8px; }
+.done .seg, .unrated .seg { margin-top: 8px; }
+.unrated + .unrated { margin-top: 24px; }
 
 /* Gerichte auswählen */
 .find { margin-top: 24px; }
@@ -448,8 +455,10 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 2px s
 }
 .timers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; pointer-events: none; }
 .timer { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 8px 0 24px; border-radius: 32px; pointer-events: auto; --glass: rgba(248, 250, 244, .84); }
-.timer__time { min-width: 64px; font-variant-numeric: tabular-nums; }
-.timer__label { flex: 1; min-width: 0; padding: 8px 0; font-size: 13px; line-height: 16px; overflow-wrap: anywhere; }
+.timer__text { flex: 1; min-width: 0; padding: 8px 0; }
+.timer__time { display: block; font-variant-numeric: tabular-nums; }
+.timer__label { display: block; font-size: 13px; line-height: 16px; overflow-wrap: anywhere; }
+.timer__more { flex: none; min-height: 48px; padding: 0 8px; font-weight: 600; white-space: nowrap; }
 .timer--paused .timer__time { color: var(--text-2); }
 .timer--done { --glass: var(--accent); color: var(--on-accent); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .8; } }
